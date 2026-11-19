@@ -2008,7 +2008,7 @@ async function main() {
     const shL = createModelLayers({ mode: 'shadow', modes: { survival: 'shadow' }, fetchImpl: pickFetch(/set a block over my head/), now: () => mClock });
     const shAct = await tick2(createLayerStack({ random: () => 0.99, modelLayers: shL, stack: 'three' }), lDrives(), sDusk);
     const shAsk = sAsked.find((b) => /keeps it alive/.test(b.job));
-    dreamCheck(shAsk && shAsk.layer === 'shelter' && !sAsked.some((b) => /keeps it safe at night/.test(b.job)), 'Survival is asked on Shelter\'s model, and Shelter\'s own model is not asked');
+    dreamCheck(shAsk && shAsk.layer === 'shelter' && shAsk.view === 'survival' && !sAsked.some((b) => /keeps it safe at night/.test(b.job)), 'Survival is asked on Shelter\'s model, and Shelter\'s own model is not asked');
     dreamCheck(shAct.layer === 'shelter' && shAct.shadow.survival && shAct.shadow.survival.pick === 'place above' && shAct.shadow.survival.hand === 'dig below' && !!shAct.shadow.survival.q && !shAct.learned,
       'Survival in shadow: the hand-written Shelter acts, and Survival\'s pick is logged with the question it answered');
     // On: its pick acts, above Make; Shelter and Forage don't speak.

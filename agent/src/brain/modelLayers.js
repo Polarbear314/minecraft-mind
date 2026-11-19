@@ -149,7 +149,7 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
         for (let i = order.length - 1; i > 0; i--) { const k = Math.floor(random() * (i + 1)); [order[i], order[k]] = [order[k], order[i]]; }
         const res = await fetchImpl(`${endpoint}/choose`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(10000),
-          body: JSON.stringify({ layer: SERVICE[layer] || layer, job: JOB[layer], situation, memories, acts: order.map((m) => m.text) }),
+          body: JSON.stringify({ layer: SERVICE[layer] || layer, view: layer, job: JOB[layer], situation, memories, acts: order.map((m) => m.text) }),
         });
         if (!res.ok) throw new Error(`service ${res.status}`);
         const j = await res.json();
