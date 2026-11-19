@@ -135,12 +135,13 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
       }
       const best = menu.reduce((b, m) => (total[m.key] > total[b.key] ? m : b), menu[0]);
       const ranked = menu.slice().sort((x, y) => total[y.key] - total[x.key]).map((m) => ({ key: m.key, p: Math.round(total[m.key] * 1000) / 1000, act: m.act }));
-      st.answer = { layer, key: best.key, p: Math.round(total[best.key] * 1000) / 1000, act: best.act, at: now(), ms, model, menuSize: menu.length, memories: memories.length, patch, ranked };
+      const at = now();
+      st.answer = { layer, key: best.key, p: Math.round(total[best.key] * 1000) / 1000, act: best.act, at, q: new Date(at).toISOString(), ms, model, menuSize: menu.length, memories: memories.length, patch, ranked };
       // The exact question, for nightly learning (cortex/nightly_write.py): what the
       // model saw, so a lesson is fitted to real prompts, not reconstructions.
       if (logQuestion) {
         try {
-          logQuestion({ ts: new Date(now()).toISOString(), layer, job: JOB[layer], situation, memories, keys: menu.map((m) => m.key), acts: menu.map((m) => m.text), probs: Object.fromEntries(menu.map((m) => [m.key, Math.round(total[m.key] * 1000) / 1000])), patch });
+          logQuestion({ ts: st.answer.q, layer, job: JOB[layer], situation, memories, keys: menu.map((m) => m.key), acts: menu.map((m) => m.text), probs: Object.fromEntries(menu.map((m) => [m.key, Math.round(total[m.key] * 1000) / 1000])), patch });
         } catch (_) { /* logging must never stop a layer */ }
       }
     } catch (_) {
@@ -156,7 +157,17 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
     const due = ticks % (every[layer] || 1) === 0;
     if (due && !st.busy && now() - down > 30000) ask(layer, o, drives, extra); // fire and forget: the body doesn't wait
     const a = st.answer;
-    return a && now() - a.at < FRESH_MS ? a : null;
+    if (!a || now() - a.at >= FRESH_MS) return null;
+    // An answer is always to an EARLIER observation (it arrives while the body
+    // goes on: at least one tick old). Its acts are re-read from the menu of
+    // what the body sees NOW: an option that's no longer there doesn't act
+    // (2026-11-19: ~30% of Gather's side-digs hit air, the block already broken
+    // by the last tick's dig or the body moved since the question).
+    try {
+      a.current = Object.fromEntries(menuFor(layer, o, extra).map((m) => [m.key, m.act]));
+      a.unsafe = layer === 'gather' && gatherRule && !gatherSafe(o);
+    } catch (_) { a.current = null; a.unsafe = false; }
+    return a;
   }
 
   return {
@@ -164,6 +175,12 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
     modes,
     consider,
     tick() { ticks += 1; },
+    /** Was this answer's pick dropped because it's no longer on the current menu (or no longer safe)? */
+    gone(answer) {
+      if (!answer) return false;
+      const pick = answer.explored ? (answer.ranked || [])[1] || answer : answer;
+      return pick.key !== 'nothing' && (!!answer.unsafe || !!(answer.current && !(pick.key in answer.current)));
+    },
     /** In 'on' mode, the act to use in place of the hand-written proposal (undefined = keep the hand-written one). */
     actFor(answer, layer = answer && answer.layer) {
       if (!answer || modeOf(layer) !== 'on') return undefined;
@@ -173,6 +190,13 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
       if (explore > 0 && answer.explored === undefined) answer.explored = !answer.gated && (answer.ranked || []).length > 1 && random() < explore;
       const pick = answer.explored ? answer.ranked[1] : answer;
       if (pick.key === 'nothing' || (!answer.explored && answer.p < SURE)) return null;
+      // The act as it stands now (consider() re-read the current menu); gone = quiet.
+      if (answer.unsafe) return null;
+      if (answer.current) {
+        if (!(pick.key in answer.current)) return null;
+        const act = answer.current[pick.key];
+        return act ? { ...act } : null;
+      }
       return pick.act ? { ...pick.act } : null;
     },
     modeOf,

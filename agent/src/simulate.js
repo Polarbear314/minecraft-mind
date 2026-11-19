@@ -1428,6 +1428,18 @@ async function main() {
   dreamCheck(!/Carry Wood Before Dusk/.test((/Goals you hold that have no plan yet:\n([\s\S]*?)\n\n/.exec(buildDreamPromptP(vaultPath)) || [])[1] || ''),
     'a goal with a plan is no longer listed as needing one');
 
+  // A step's action that comes back after the run moved on is not that step's (2026-11-19).
+  goalP('Stale Step Goal');
+  planStore.writePlan(vaultPath, { name: 'Stale Step Check', goal: 'Stale Step Goal', plan: compiled({ when: 'any', steps: ['jump', 'jump', 'jump'], test: 'carrying dirt' }) });
+  const stR = runnerFor();
+  stR.start('Stale Step Check', 'test');
+  const st0 = stR.next(pDay());
+  stR.afterTick({ action: st0, result: okR('jumped'), observation: pDay() });
+  stR.afterTick({ action: st0, result: okR('jumped'), observation: pDay() }); // step 1's action replayed
+  const stAt = (stR.status().running || {}).step;
+  stR.stop('test over');
+  dreamCheck(st0 && st0.planStep === 0 && stAt === 2, 'an old plan step action does not advance the run a second time');
+
   // The arbiter: emergencies, then the plan, then Claude; the cortex calls skills by name.
   const pbb = createBlackboard({});
   const pr = runnerFor();
@@ -1959,6 +1971,28 @@ async function main() {
     const exAct = s3.actFor(exAns, 'gather');
     dreamCheck(exAns && exAns.explored === true && exAns.ranked[1].key !== exAns.key && (exAct === null ? exAns.ranked[1].key === 'nothing' : true) && s3.actFor(exAns, 'gather') === exAct || JSON.stringify(s3.actFor(exAns, 'gather')) === JSON.stringify(exAct),
       'exploring, an acting layer sometimes takes its second choice, decided once per answer');
+  }
+
+  // ---- A standing answer acts only as what's on the menu NOW (2026-11-19: ~30% of
+  // Gather's side-digs hit air: the block was broken by the last tick's dig, or the body had moved).
+  {
+    const dFetch = async (url, opts) => { const b = JSON.parse(opts.body); const i = b.acts.findIndex((a) => /break the block ahead/.test(a)); const probs = b.acts.map((_, k) => (k === Math.max(0, i) ? 0.8 : 0.2 / (b.acts.length - 1))); return { ok: true, json: async () => ({ pick: Math.max(0, i), p: 0.8, probs, ms: 5 }) }; };
+    const dL = createModelLayers({ mode: 'shadow', modes: { gather: 'on' }, explore: 0, fetchImpl: dFetch, now: () => mClock });
+    const solid = lObs({ affordances: lAff({ canDig: ['below', 'ahead'] }) });
+    const airAhead = lObs({ affordances: lAff({ canDig: ['below'] }) }); // broken since, or the body turned
+    dL.consider('gather', solid, lDrives()); await new Promise((r) => setTimeout(r, 20));
+    const dA = dL.consider('gather', solid, lDrives());
+    const dOk = dL.actFor(dA, 'gather');
+    const dGoneAns = dL.consider('gather', airAhead, lDrives());
+    const dGone = dL.actFor(dGoneAns, 'gather');
+    dreamCheck(dA && dA.key === 'dig ahead' && dOk && dOk.type === 'dig' && dOk.at === 'ahead' && dGoneAns.key === 'dig ahead' && dGone === null && dL.gone(dGoneAns),
+      'a standing "dig ahead" answer stays quiet once there is only air ahead (its option is gone from the current menu)');
+    const night = lObs({ isDay: false, timeOfDay: 18000, affordances: lAff({ canDig: ['below', 'ahead'] }) });
+    dreamCheck(dL.actFor(dL.consider('gather', night, lDrives()), 'gather') === null, 'a Gather answer from the day does not act once it is evening');
+    const lStack = createLayerStack({ random: () => 0.99, modelLayers: dL });
+    const lAct = lStack(lDrives(), airAhead);
+    dreamCheck(!(lAct.layer === 'gather' && lAct.type === 'dig' && lAct.at === 'ahead') && lAct.shadow && lAct.shadow.gather && lAct.shadow.gather.gone === true && !!lAct.shadow.gather.q,
+      'in the stack, a gone pick is logged (gone, with the question it answered) and the body does not dig at air');
   }
 
   // ---- The dig-in instinct doesn't sink forever (2026-11-18: dug a dozen blocks into stone and water)

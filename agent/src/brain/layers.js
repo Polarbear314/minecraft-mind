@@ -326,9 +326,10 @@ function createLayerStack({
       for (const name of ['make', 'shelter', 'gather']) {
         const ans = modelLayers.consider(name, o, drives, { planStep: name === 'make' && proposals.make && proposals.make.plan ? proposals.make : null });
         if (!ans) continue;
-        learnedOut.shadow[name] = { pick: ans.key, p: Math.round(ans.p * 100) / 100, hand: keyOf(proposals[name]), ms: ans.ms ?? null, ...(ans.gated ? { gated: true } : {}), ...(ans.patch ? { patch: ans.patch } : {}) };
+        learnedOut.shadow[name] = { pick: ans.key, p: Math.round(ans.p * 100) / 100, hand: keyOf(proposals[name]), ms: ans.ms ?? null, ...(ans.gated ? { gated: true } : {}), ...(ans.patch ? { patch: ans.patch } : {}), ...(ans.q ? { q: ans.q } : {}) };
         const swap = modelLayers.actFor(ans, name);
         if (ans.explored) learnedOut.shadow[name].explored = true; // its second choice, on purpose
+        if (modelLayers.gone && modelLayers.gone(ans)) learnedOut.shadow[name].gone = true; // its pick isn't on the menu any more: it stayed quiet
         if (swap === undefined) continue; // shadow mode: logged only
         if (name === 'make' && inhibited) continue; // Brooks's wires still hold over a model layer
         proposals[name] = swap;

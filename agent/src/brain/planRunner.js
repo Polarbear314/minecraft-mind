@@ -356,6 +356,8 @@ function createPlanRunner({ vaultPath, logDir = null, blackboard = null, autoSta
     try { gradePending(o); } catch (_) { /* never */ }
     const r = run;
     if (!r || !action || action.source !== 'plan' || action.planRun !== r.id) return;
+    // A step's action that arrives after the run moved on (an older answer) isn't this step's.
+    if (action.planStep != null && action.planStep !== r.step) return;
     r.ticks += 1;
     r.stepTicks += 1;
     if (r.trace.length < 60) {
