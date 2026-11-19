@@ -2126,6 +2126,30 @@ async function main() {
     fs.rmSync(ntLogs, { recursive: true, force: true });
   }
 
+  // ---- Step 1b's script arm (learn/survivalLabels.js): targets from what came of each moment
+  {
+    const { scriptRows } = require('./learn/survivalLabels');
+    const keys = ['dig below', 'place above', 'eat', 'hunt', 'look for food', 'nothing'];
+    const mk = (n, f) => Array.from({ length: n }, (_, k) => f(k));
+    const ts = (k) => new Date(Date.parse('2026-11-20T10:00:00Z') + k * 1500).toISOString();
+    const q = (name) => ({ ts: name, layer: 'survival', job: 'j', situation: `s-${name}`, memories: [], keys, acts: keys });
+    // A: dusk, Shelter digs in, closed in all night -> good: "dig below".
+    const A = mk(100, (k) => ({ ts: ts(k), tod: 12500 + k * 30, health: 20, food: 15, foodCarried: 1, aff: { enclosed: k > 5 }, action: k === 0 ? { type: 'dig', at: 'below', layer: 'shelter', shadow: { survival: { q: 'QA', pick: 'stay' } } } : { type: 'idle', layer: 'shelter' } }));
+    // B: dusk, Make explores, out in the open all night -> bad: the remedy on the menu ("place above").
+    const B = mk(100, (k) => ({ ts: ts(200 + k), tod: 12500 + k * 30, health: 20, food: 15, foodCarried: 1, aff: { enclosed: false }, action: k === 0 ? { type: 'explore', layer: 'make', shadow: { survival: { q: 'QB', pick: 'look for food' } } } : { type: 'explore', layer: 'make' } }));
+    // C: by day, starving, Forage seeks food and stays starving -> bad, but the remedy order gives "eat"; it carries none... the menu has "eat": label eat.
+    const C = mk(60, (k) => ({ ts: ts(400 + k), tod: 3000 + k * 20, health: 18, food: 2, foodCarried: 0, aff: {}, action: k === 0 ? { type: 'seekFood', layer: 'forage', shadow: { survival: { q: 'QC', pick: 'hunt' } } } : { type: 'seekFood', layer: 'forage' } }));
+    // D: by day, Forage hunts and the food bar rises -> good: "hunt".
+    const D = mk(60, (k) => ({ ts: ts(600 + k), tod: 3000 + k * 20, health: 20, food: k < 20 ? 8 : 14, foodCarried: 0, aff: {}, action: k === 0 ? { type: 'swingAt', layer: 'forage', shadow: { survival: { q: 'QD', pick: 'hunt' } } } : { type: 'idle', layer: 'wander' } }));
+    // E: night, closed in, starving, carrying nothing -> no row (not "go out after food in the dark").
+    const E = mk(100, (k) => ({ ts: ts(800 + k), tod: 15000 + k * 20, health: 20, food: 3, foodCarried: 0, aff: { enclosed: true }, action: k === 0 ? { type: 'idle', layer: 'shelter', shadow: { survival: { q: 'QE', pick: 'look for food' } } } : { type: 'idle', layer: 'shelter' } }));
+    const qE = { ...q('QE'), keys: ['stay', 'look for food', 'nothing'], acts: ['stay', 'look for food', 'nothing'] };
+    const sr = scriptRows({ ticks: [...A, ...B, ...C, ...D, ...E], questions: [...['QA', 'QB', 'QC', 'QD'].map(q), qE], day: 'd' });
+    const lab = Object.fromEntries(sr.rows.map((r) => [r.situation, r.label]));
+    dreamCheck(lab['s-QA'] === 'dig below' && lab['s-QB'] === 'place above' && lab['s-QC'] === 'eat' && lab['s-QD'] === 'hunt' && !('s-QE' in lab) && sr.rows.every((r) => r.source === 'script'),
+      'the script arm: what worked is the label; a night in the open or still starving gets the remedy on that menu, by need (never going out after food in the dark)');
+  }
+
   // ---- The dig-in instinct doesn't sink forever (2026-11-18: dug a dozen blocks into stone and water)
   {
     const { createReflexes: mkRx } = require('./decision/reflexes');
