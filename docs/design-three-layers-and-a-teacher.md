@@ -222,6 +222,52 @@ Mistake rates on labels stop being the measure.
 
 *Done when* Survival beats the baseline on deaths and nights closed in, and 1c shows the teacher caused it.
 
+### Step 1b's plan: four teachers, one editor
+
+*Added 2026-11-19.* Before committing to Opus as the teacher, compare who should decide the targets. In every arm the same script makes the edit:
+- the same closed-form solve (`cortex/nightly_write.py`), into the same layer, of the same model;
+- on the same shadow days;
+- the same moments, each with its exact logged question;
+- the same gate.
+
+Only the source of the targets differs:
+
+| Arm | Who decides what Survival should have chosen | Built from |
+|---|---|---|
+| **Script** | Mechanical outcome labels: kept fed, unhurt, closed in at night = good; hurt, starving or out in the open at night = "should have done otherwise" | a new `learn/survivalLabels.js`, in the manner of `gatherLabels.js` |
+| **Opus** | The teacher's agreed verdicts | `learn/teacher.js`, as built |
+| **Laya** | Laya's decision head fitted on what actually happened, giving soft targets per act | `cortex/laya_teacher.py`, extended from Gather's two answers to Survival's menu |
+| **Laya + Opus** | Laya fitted on the outcomes plus Opus's verdicts, weighted so they are a real voice | the same, with the verdicts in |
+
+**Why it is worth running:** the 7b trial (`results-7b-trial.md`, on Gather) compared three of these arms and found that each lesson was written in faithfully. What differed was what each teacher taught:
+- rule labels: 13 test cases right and 16 controls;
+- Laya on outcomes: 15 and 6;
+- Laya + 27 Opus corrections: 18 and 4.
+
+Opus helped where it was heard, but 27 corrections against about 450 outcome rows was a small voice, and nobody tested how the creature then fared. This test fixes both.
+
+**Judging it: never by one of the arms.** Opus can't judge, since it would favour its own arm.
+1. **Offline, on held-out days.** All four patches are built from the same earlier days and scored on later days none of them saw:
+   - **Labelled moments:** about 60 held-out moments that **the person running the experiment labels**, blind to which arm said what (a short page for it).
+   - **Controls** with an obvious right answer: starving with food carried → eat; dusk in the open with blocks and a spot that holds one → roof over or dig in; closed in at night → stay; a hostile within reach → not "hunt".
+   - **Side effects:** the plain-text KL against the downloaded model, and how often each patch changes a choice that was right before.
+2. **Live, the top two only.** The two best patches alternate day by day (the model service reloads Survival's patch at dawn), so both meet the same world: the same nights, the same thinning food. They are compared on the scoreboard (deaths, night deaths, nights closed in, health lost, food at dusk) over about 10 Minecraft days each.
+
+**What it needs before it runs:**
+- the shadow days (collecting since 2026-11-19 17:56);
+- a few nights of teacher verdicts (`TEACHER=survival`);
+- `survivalLabels.js`;
+- Survival's Laya head;
+- the ~60 labelled moments;
+- the terms check, since two arms train on Opus's output.
+
+About a day of building.
+
+**What would count as a result:**
+- *Opus or Laya + Opus wins live:* the loop as designed. A larger model's judgment makes the edits worth having.
+- *The script or Laya wins:* the creature's own outcomes teach as well as a larger model's reading of them, and the teacher's cost is not justified for Survival.
+- *Nothing beats the starter patch (1a):* teaching a 3B model this way does not move its behaviour. See "If Step 1 shows no effect" below.
+
 **Step 2: Exploration**, replacing Wander and Gather, the same three phases.
 **Step 3: Creation**, replacing Make, with wants posted downward.
 
