@@ -40,6 +40,22 @@
 
 **Shelter works; food is the weak point:** the bot goes into almost every night with no food and a low bar. So the teacher's first lessons for Survival are likely about food, not walls.
 
+**The teacher, built (2026-11-19).** `learn/teacher.js` (`npm run teacher -- --layer survival --days <dates> [--dry]`).
+- *Moments:* up to 30 per day, at most one per 10 ticks, each with its logged question (matched by `q`):
+  - shortly before each death, and just before each loss of 4+ health;
+  - each dusk (time 11500 and 12600);
+  - food in reach while another layer had the body;
+  - hungry by day;
+  - a few ordinary moments that went well.
+- *What Opus sees per moment:* what the layer was told, its menu, what it chose, what the body actually did, and what followed over the next 2 minutes.
+- *Asking:* Opus is asked through `claude -p` with no local fallback, twice, the moments in a different order. A verdict is kept only if both passes agree and it names a key on that moment's menu; otherwise it is uncertain.
+- *Output* (in `logs/layers/teacher/`, NOT where the write reads):
+  - `verdicts-<day>.jsonl`: every moment and both passes;
+  - `<layer>-rows-<day>.jsonl`: the agreed verdicts as rows, each the question as the layer saw it;
+  - `<layer>-<day>.md`: to read.
+- *First dry run* (15 minutes of shadow): 9 moments. For example, food bar 0/20 with a pig 6 blocks away: Survival chose "look for food" while Gather dug a block, and "hunt" was on the menu.
+- `npm run sim`: 4 new checks.
+
 **Next, before Survival can act:**
 1. **Run in shadow:** `MIND=layers`, `STACK=three`, `SURVIVAL_MODE=shadow` for about 10 Minecraft days.
 2. **Build the starter rows:** `npm run starter -- --layer survival --days <dates>`.
