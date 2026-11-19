@@ -253,6 +253,14 @@ Opus helped where it was heard, but 27 corrections against about 450 outcome row
    - **Side effects:** the plain-text KL against the downloaded model, and how often each patch changes a choice that was right before.
 2. **Live, the top two only.** The two best patches alternate day by day (the model service reloads Survival's patch at dawn), so both meet the same world: the same nights, the same thinning food. They are compared on the scoreboard (deaths, night deaths, nights closed in, health lost, food at dusk) over about 10 Minecraft days each.
 
+**The script arm, built (2026-11-19).** `learn/survivalLabels.js`. Its rows go to `logs/layers/arms/script/`, not where the write reads.
+- *Rule:* one row per Survival question, labelled by what came of the moment:
+  - *went well* (got food, or closed in for the night): the label is what Survival effectively chose;
+  - *went badly* (died, lost 4+ health, a night in the open, or ended starving): the label is the remedy on that menu, by need. At dusk and at night the only food remedy is eating what it carries.
+- *First run* on the first afternoon of shadow (1,392 questions): 639 rows, mostly "stay" (went well, 320) and "look for food" (by day, 188).
+- *The first version taught "look for food" 411 times at night, while closed in and starving.* That is exactly the lesson a script can get wrong and a reader wouldn't: the rule had to be patched by hand. Keep that in mind when comparing the arms.
+- `npm run sim`: 1 new check.
+
 **What it needs before it runs:**
 - the shadow days (collecting since 2026-11-19 17:56);
 - a few nights of teacher verdicts (`TEACHER=survival`);
