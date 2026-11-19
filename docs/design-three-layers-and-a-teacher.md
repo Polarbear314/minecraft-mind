@@ -27,6 +27,19 @@
   - Gather's write is unchanged (checked on synthetic rows: the same 50/50 and 100/100 samples).
 - *Views in the model service* (`cortex/layer_service.py`): a request names the model (`layer`) and the view (`view`). Survival's patches (`survival-*` in `logs/layers/patches/`) act only on Survival's questions to Shelter's model (checked on a toy model on the CPU). Takes effect at the service's next restart; until then Survival is answered unpatched, which is all shadow needs.
 
+**The scoreboard (2026-11-19).** `npm run days` gains Survival's measures:
+- per day: night deaths, health lost, night ticks out in the open with a hostile within 8 blocks, food carried and the food bar at dusk, and Survival's own record (asked, agrees with the hand-written layers, acted, patch);
+- a phase table: before Survival / shadow / on, averaged over full days. A day that changed phase part-way counts as "mixed" and is left out.
+
+*Baseline*, the 20 Minecraft days before Survival (days 78–98):
+- 0.4 deaths a day, but only 0.1 at night;
+- 9.1 health lost a day;
+- 78% of each night closed in (on 4 nights, 0%);
+- 0.4 night ticks exposed to a hostile;
+- **0.1 food carried at dusk**, and the food bar at 6.6 of 20.
+
+**Shelter works; food is the weak point:** the bot goes into almost every night with no food and a low bar. So the teacher's first lessons for Survival are likely about food, not walls.
+
 **Next, before Survival can act:**
 1. **Run in shadow:** `MIND=layers`, `STACK=three`, `SURVIVAL_MODE=shadow` for about 10 Minecraft days.
 2. **Build the starter rows:** `npm run starter -- --layer survival --days <dates>`.

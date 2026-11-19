@@ -17,6 +17,8 @@ const LOGS = path.join(ROOT, 'logs');
 const GAP_MS = 10 * 60 * 1000;
 const FULL_DAY_TICKS = 600; // fewer ticks than this: a partial day
 const NIGHT = [13000, 23000];
+const DUSK = 12000; // the first tick of a day at or after this time of day is its dusk
+const EXPOSED_RANGE = 8; // a hostile this close at night, out in the open: exposed
 
 function readTicks() {
   const files = fs.readdirSync(LOGS).filter((f) => /^ticks-\d{4}-\d{2}-\d{2}\.jsonl$/.test(f)).sort();
@@ -45,6 +47,7 @@ function splitDays(ticks) {
   return days;
 }
 
+const isNight = (t) => (t.tod != null ? t.tod >= NIGHT[0] && t.tod < NIGHT[1] : t.isDay === false);
 const did = (t, re) => !!(t.result && t.result.ok !== false && re.test(String(t.result.did || '')));
 
 function measure(day, i) {
@@ -52,6 +55,8 @@ function measure(day, i) {
   let dist = 0;
   const cells = new Set();
   let deaths = 0;
+  let nightDeaths = 0;
+  let hpLost = 0;
   for (let k = 0; k < n; k++) {
     const t = day[k];
     if (t.pos) cells.add(`${Math.floor(t.pos.x / 8)},${Math.floor(t.pos.z / 8)}`);
@@ -60,8 +65,13 @@ function measure(day, i) {
       const d = Math.hypot(t.pos.x - p.pos.x, t.pos.z - p.pos.z);
       if (d < 12) dist += d; // a bigger jump is a respawn, not walking
       // Died: health was low and comes back full with a jump in position.
-      if (p.health != null && t.health === 20 && p.health <= 6 && d > 12) deaths += 1;
+      const died = p.health != null && t.health === 20 && p.health <= 6 && d > 12;
+      if (died) {
+        deaths += 1;
+        if (isNight(p)) nightDeaths += 1;
+      }
     }
+    if (p && p.health != null && t.health != null && t.health < p.health) hpLost += p.health - t.health;
   }
   const layers = {};
   const voices = {};
@@ -70,7 +80,16 @@ function measure(day, i) {
     for (const v of t.action.voices || []) voices[v] = (voices[v] || 0) + 1;
   }
   const share = (obj) => Object.fromEntries(Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, Math.round((100 * v) / n)]));
-  const night = day.filter((t) => (t.tod != null ? t.tod >= NIGHT[0] && t.tod < NIGHT[1] : t.isDay === false));
+  const night = day.filter(isNight);
+  // Survival's scoreboard (docs/design-three-layers-and-a-teacher.md): what it is
+  // for, measured the same way before it exists, in shadow, and once it acts.
+  const dusk = day.find((t) => t.tod != null && t.tod >= DUSK && t.tod < NIGHT[1]);
+  const exposed = night.filter((t) => !(t.aff && t.aff.enclosed) && (t.hostiles || []).some((h) => h.d != null && h.d <= EXPOSED_RANGE));
+  const sv = day.map((t) => (t.action.shadow || {}).survival).filter(Boolean);
+  const svActed = day.filter((t) => t.action.learned === 'survival').length;
+  const svPatches = {};
+  for (const x of sv) if (x.patch != null) svPatches[x.patch] = (svPatches[x.patch] || 0) + 1;
+  const svPatch = Object.entries(svPatches).sort((a, b) => b[1] - a[1])[0];
   const foods = day.map((t) => t.food).filter((f) => f != null);
   // Gather's own record (stage 2: learning from its own outcomes): ticks where its
   // model's choice moved the body, how each gathering turned out, and which
@@ -110,6 +129,19 @@ function measure(day, i) {
     refused: day.filter((t) => t.result && t.result.ok === false).length,
     nightTicks: night.length,
     nightEnclosed: night.length ? Math.round((100 * night.filter((t) => t.aff && t.aff.enclosed).length) / night.length) : null,
+    nightDeaths,
+    hpLost: Math.round(hpLost),
+    nightExposed: exposed.length,
+    duskFoodCarried: dusk && dusk.foodCarried != null ? dusk.foodCarried : null,
+    duskFoodBar: dusk && dusk.food != null ? dusk.food : null,
+    // Survival's own record: asked (ticks with its pick), agreed with the hand-written
+    // Shelter and Forage (in shadow), acted (its pick moved the body), the patch live.
+    survivalAsked: sv.length,
+    survivalAgree: sv.length ? Math.round((100 * sv.filter((x) => x.pick === x.hand).length) / sv.length) : null,
+    survivalActed: svActed,
+    survivalPatch: svPatch ? Number(svPatch[0]) : null,
+    // A day counts for a phase when most of it was spent so (a restart mid-day is "mixed").
+    phase: svActed >= n / 4 ? 'survival on' : !svActed && sv.length >= n / 2 ? 'survival shadow' : sv.length || svActed ? 'mixed' : 'before survival',
     animalsSeen: day.filter((t) => (t.near || []).some((e) => /cow|pig|sheep|chicken|rabbit/.test(e.name))).length,
     ripeCropsSeen: day.filter((t) => (t.crops || []).some((c) => c.ripe)).length,
     inControl: share(layers),
@@ -121,6 +153,30 @@ function measure(day, i) {
     gatherMistakeRate: gGood + gBad ? Math.round((100 * gBad) / (gGood + gBad)) : null,
     gatherPatch: gPatch ? Number(gPatch[0]) : null,
   };
+}
+
+/** Survival's scoreboard: its own days, and each phase's averages over full days. */
+function survivalSection(days) {
+  if (!days.some((d) => d.survivalAsked)) return [];
+  const phases = ['before survival', 'survival shadow', 'survival on'];
+  const full = (ph) => days.filter((d) => !d.partial && d.phase === ph);
+  const mean = (xs, k) => { const v = xs.map((d) => d[k]).filter((x) => x != null); return v.length ? Math.round((10 * v.reduce((a, b) => a + b, 0)) / v.length) / 10 : '—'; };
+  const first = days.findIndex((d) => d.survivalAsked);
+  const base = days.slice(Math.max(0, first - 20), first).filter((d) => !d.partial && d.phase === 'before survival');
+  return [
+    '## Survival (three layers, docs/design-three-layers-and-a-teacher.md)',
+    '',
+    '*Better means fewer deaths, more of the night closed in, less health lost, fewer night ticks out in the open with a hostile within 8 blocks, and food carried into the night. "Before" is the 20 Minecraft days before Survival was first asked; shadow = asked and logged while the hand-written Shelter and Forage act; on = its pick acts; mixed = a day that changed phase part-way (left out of the averages). Averages are over full days.*',
+    '',
+    '| Phase | Full days | Deaths | Night deaths | Health lost | Night enclosed % | Night exposed | Food carried at dusk | Food bar at dusk |',
+    '|---|---|---|---|---|---|---|---|---|',
+    ...phases.map((ph) => { const xs = ph === 'before survival' ? base : full(ph); return `| ${ph} | ${xs.length} | ${mean(xs, 'deaths')} | ${mean(xs, 'nightDeaths')} | ${mean(xs, 'hpLost')} | ${mean(xs, 'nightEnclosed')} | ${mean(xs, 'nightExposed')} | ${mean(xs, 'duskFoodCarried')} | ${mean(xs, 'duskFoodBar')} |`; }),
+    '',
+    '| Day | Phase | Asked | Agrees with hand-written % | Acted | Deaths | Health lost | Night enclosed % | Night exposed | Food at dusk | Patch |',
+    '|---|---|---|---|---|---|---|---|---|---|---|',
+    ...days.filter((d) => d.survivalAsked).map((d) => `| ${d.day}${d.partial ? '*' : ''} | ${d.phase.replace('survival ', '')} | ${d.survivalAsked} | ${d.survivalAgree ?? '—'} | ${d.survivalActed} | ${d.deaths} | ${d.hpLost} | ${d.nightEnclosed ?? '—'} | ${d.nightExposed} | ${d.duskFoodCarried ?? '—'} | ${d.survivalPatch != null ? `v${d.survivalPatch}` : 'none'} |`),
+    '',
+  ];
 }
 
 const SPARK = '▁▂▃▄▅▆▇█';
@@ -171,6 +227,7 @@ function main() {
       `Mistake rate, day by day: \`${spark(days.filter((d) => d.gatherActed && d.gatherMistakeRate != null).map((d) => d.gatherMistakeRate))}\``,
       '',
     ] : []),
+    ...survivalSection(days),
   ].join('\n');
   fs.writeFileSync(path.join(ROOT, 'docs', 'results-days.md'), md);
   // The same, in the vault's Lab/ folder (for reading in Obsidian; MindBot never reads it).
@@ -182,4 +239,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { splitDays, measure, spark, readTicks };
+module.exports = { splitDays, measure, spark, readTicks, survivalSection };
