@@ -2060,6 +2060,36 @@ async function main() {
       'the Survival scoreboard: deaths at night, health lost, nights out in the open, food at dusk, and its agreement in shadow');
   }
 
+  // ---- The teacher (learn/teacher.js, step 1b): verdicts on the moments that mattered
+  {
+    const { teach } = require('./learn/teacher');
+    const keys = ['dig below', 'hunt', 'look for food', 'nothing'];
+    const qs = []; const tks = [];
+    for (let k = 0; k < 120; k++) {
+      const ts = `2026-11-20T10:${String(Math.floor(k / 60)).padStart(2, '0')}:${String(k % 60).padStart(2, '0')}.000Z`;
+      const q = `Q${k}`;
+      qs.push({ ts: q, layer: 'survival', job: 'j', situation: `situation ${k}`, memories: [], keys, acts: keys });
+      tks.push({ ts, health: k >= 60 && k < 64 ? 20 - (k - 59) * 2 : 20, food: 4, isDay: true, tod: 6000 + k * 20, foodCarried: 0, aff: { enclosed: false }, hostiles: [],
+        action: { type: 'dig', at: 'right', layer: 'gather', shadow: { survival: { pick: 'look for food', p: 0.6, hand: 'nothing', q } } } });
+    }
+    let asked = 0;
+    const answers = (shouldFor) => async (prompt) => { asked += 1; const ids = [...prompt.matchAll(/^#(\d+) /gm)].map((m) => Number(m[1])); return { by: 'fake', text: JSON.stringify(ids.map((id) => shouldFor(id, asked))) }; };
+    const dry = await teach({ layer: 'survival', ticks: tks, questions: qs, dry: true, ask: answers(() => ({})) });
+    dreamCheck(dry.moments.length >= 3 && asked === 0 && dry.moments.every((m) => m.question && keys.includes(m.chose)) && /menu key/.test(dry.prompts[0]),
+      'the teacher picks moments whose question is in the log, and a dry run asks nobody');
+    const agreeOn = await teach({ layer: 'survival', ticks: tks, questions: qs, day: 'd', ask: answers((id) => (id === 1 ? { id, verdict: 'should have', should: 'hunt', why: 'a pig was close' } : id === 2 ? { id, verdict: 'right', why: 'fine' } : { id, verdict: 'should have', should: 'teleport home' })) });
+    const v1 = agreeOn.verdicts[0]; const v2 = agreeOn.verdicts[1]; const v3 = agreeOn.verdicts[2];
+    dreamCheck(v1.verdict === 'should have' && v1.should === 'hunt' && v2.verdict === 'right' && v2.should === 'look for food' && v3.verdict === 'uncertain' && agreeOn.tally.offMenu >= 2,
+      'teacher verdicts: a correction must be on the menu it had; "right" confirms its own pick; anything off the menu is uncertain');
+    const row = agreeOn.rows.find((r) => r.label === 'hunt');
+    dreamCheck(row && row.situation === qs.find((q) => q.ts === v1.q).situation && !/health|followed|2 minutes/.test(row.situation) && row.source === 'teacher' && agreeOn.rows.length === 2,
+      'a teacher row is the question as the layer saw it (no hindsight), labelled with the agreed verdict');
+    asked = 0;
+    const split = await teach({ layer: 'survival', ticks: tks, questions: qs, day: 'd', ask: answers((id, n) => ({ id, verdict: 'should have', should: n === 1 ? 'hunt' : 'dig below' })) });
+    dreamCheck(asked === 2 && split.rows.length === 0 && split.verdicts.every((v) => v.verdict === 'uncertain' && /disagreed/.test(v.why)),
+      'each moment is judged twice; where the two passes disagree it counts as uncertain and teaches nothing');
+  }
+
   // ---- The dig-in instinct doesn't sink forever (2026-11-18: dug a dozen blocks into stone and water)
   {
     const { createReflexes: mkRx } = require('./decision/reflexes');
