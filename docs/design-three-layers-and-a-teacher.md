@@ -2,7 +2,27 @@
 
 *From a conversation on 2026-11-19, after the dig-at-air fix. Two decisions: simplify the stack to three model layers on a wired reflex floor, and let a larger model teach them from their own experiences.*
 
-*Status: draft for approval. Nothing built yet.*
+*Status: approved 2026-11-19. Step 1a in part built (below); nothing switched on live.*
+
+**Step 1a, first part, built (2026-11-19).**
+- *Survival* (`brain/modelLayers.js`):
+  - **Menu:** Shelter's acts (dig below, roof over, wall a side, bed, stay) and Forage's (eat, pick up food, harvest, hunt, look for food), plus "nothing".
+  - **Model:** asked on Shelter's model in the service (`SERVICE`, so no service change), every tick, with its own job text and what lies on the ground.
+- *The stack* (`brain/layers.js`): `STACK=three` in `agent/.env` (default `six`, unchanged).
+  - **With an answer that acts** (`SURVIVAL_MODE=on`): Survival stands in for Shelter and Forage, above Make. "Nothing" means the others act; the hand-written Forage no longer covers for it.
+  - **In shadow, or with the service down:** the six-layer stack acts as before.
+  - **Below it:** the reflex floor (Survive) is unchanged, so it still eats when starving and flees.
+  - **Logging:** each tick logs `shadow.survival` with its pick, the hand-written key and `q`.
+  - **Shelter's own model** isn't asked in this mode.
+- *Starter rows* (`learn/starter.js`, `npm run starter -- --layer survival --days <dates>`): from shadow days, each Survival question exactly once (paired by `q`), labelled with what the hand-written Shelter or Forage did, else "nothing". The output is `logs/layers/write/survival-rows-<day>.jsonl`, in the nightly write's row format.
+- `npm run sim`: 8 new checks.
+
+**Next, before Survival can act:**
+1. **Run in shadow:** `MIND=layers`, `STACK=three`, `SURVIVAL_MODE=shadow` for a few Minecraft days.
+2. **Build the starter rows.**
+3. **Extend `cortex/nightly_write.py` to many answers.** It is built around Gather's two ("gather"/"nothing"), and Survival has up to nine.
+4. **Patches per layer:** let the service and the write keep Survival's patches as `survival-*` on Shelter's model.
+5. **Write the starter patch,** then switch `SURVIVAL_MODE=on` (Step 1a proper).
 
 ## Why
 

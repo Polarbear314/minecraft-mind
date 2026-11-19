@@ -51,6 +51,17 @@ const BREAD_COOLDOWN_MS = 4000; // the steps to bread (planks, table, set it dow
 
 const ORDER = ['survive', 'make', 'shelter', 'gather', 'forage', 'wander']; // who wins, first to last
 const RANK = { survive: 0, wander: 1, forage: 2, gather: 3, shelter: 4, make: 5 };
+// STACK=three (docs/design-three-layers-and-a-teacher.md): the reflexes, then
+// Survival (one model layer in place of Shelter and Forage), then Make, Gather, Wander.
+const ORDER_THREE = ['survive', 'survival', 'make', 'gather', 'wander'];
+
+/** An act as a model layer's menu key (brain/modelLayers.js menuFor), or 'nothing'. */
+const keyOf = (p) => (!p ? 'nothing' : p.plan ? 'plan step' : p.type === 'idle' ? 'stay'
+  : p.type === 'craft' ? `craft ${String(p.item || '').replace(/^.*_planks$/, 'planks').replace('crafting_table', 'table')}`
+    : p.type === 'dig' && p.harvest ? 'harvest'
+      : p.type === 'dig' && p.target && /_(log|stem)$/.test(p.target.name || '') ? 'dig log'
+        : p.type === 'swingAt' ? 'hunt' : p.type === 'seekFood' ? 'look for food'
+          : p.type === 'place' && p.item === 'crafting_table' ? 'place table' : `${p.type}${p.at ? ` ${p.at}` : p.target && p.target === 'bed' ? ' bed' : ''}`);
 
 const count = (o, test) => (o.inventory || []).filter((i) => test(i.name)).reduce((n, i) => n + (i.count || 1), 0);
 const isLog = (n) => /_(log|stem)$/.test(n);
@@ -75,6 +86,9 @@ function createLayerStack({
   // Stage 6: the language-model layers for Make, Shelter and Gather
   // (brain/modelLayers.js), shadowing or replacing the hand-written ones.
   modelLayers = null,
+  // 'six' (default: the stack as it was) or 'three': Survival, a model layer,
+  // stands in for Shelter and Forage whenever it has an answer that acts.
+  stack = 'six',
 } = {}) {
   const ownReflexes = createReflexes();
   let lastMade = 0;
@@ -304,6 +318,27 @@ function createLayerStack({
     const anyLearned = learnedMode !== 'off' && Object.keys(learned() || {}).length;
     const x = anyLearned ? vector(recordFromObservation(o, drives)) : null;
     if (anyLearned) applyLearned('forage', proposals, drives, o, rx, x, learnedOut);
+    // Survival (STACK=three). Its hand-written counterpart is Shelter, else Forage.
+    // No answer yet, or in shadow mode: the six-layer stack acts as it did.
+    let survival; // undefined = no say this tick
+    if (modelLayers && stack === 'three') {
+      const ans = modelLayers.consider('survival', o, drives);
+      if (ans) {
+        const hand = proposals.shelter || proposals.forage || null;
+        learnedOut.shadow.survival = { pick: ans.key, p: Math.round(ans.p * 100) / 100, hand: keyOf(hand), ms: ans.ms ?? null, ...(ans.patch ? { patch: ans.patch } : {}), ...(ans.q ? { q: ans.q } : {}) };
+        const swap = modelLayers.actFor(ans, 'survival');
+        if (ans.explored) learnedOut.shadow.survival.explored = true;
+        if (modelLayers.gone && modelLayers.gone(ans)) learnedOut.shadow.survival.gone = true;
+        survival = swap;
+      }
+    }
+    const three = survival !== undefined;
+    if (three) {
+      proposals.survival = survival; // null: it chose "nothing", and the layers above it act
+      proposals.shelter = null;
+      proposals.forage = null;
+      if (survival) learnedOut.learnedBy.push('survival');
+    }
     // Food right here (a concrete act, not just "go looking") while carrying
     // little: Make and Gather give way to it.
     const foodChance = !!(proposals.forage && proposals.forage.type !== 'seekFood' && foodCarried(o) < STOCK);
@@ -311,7 +346,7 @@ function createLayerStack({
     // Shelter is holding it at night.
     // Urgent hunger inhibits it too: a starving body isn't kept busy with a
     // project (2026-11-17: hunger reached 90 while a plan kept exploring).
-    const inhibited = !!proposals.survive || !!(proposals.shelter && isOverriding(proposals.shelter, o)) ||
+    const inhibited = !!proposals.survive || !!proposals.survival || !!(proposals.shelter && isOverriding(proposals.shelter, o)) ||
       drives.hunger > HUNGER_URGENT || foodChance;
     for (const name of ORDER) {
       if (name === 'shelter' || name === 'survive' || name === 'forage') continue;
@@ -319,11 +354,8 @@ function createLayerStack({
     }
     if (anyLearned) applyLearned('wander', proposals, drives, o, rx, x, learnedOut);
     if (modelLayers) {
-      const keyOf = (p) => (!p ? 'nothing' : p.plan ? 'plan step' : p.type === 'idle' ? 'stay'
-        : p.type === 'craft' ? `craft ${String(p.item || '').replace(/^.*_planks$/, 'planks').replace('crafting_table', 'table')}`
-          : p.type === 'dig' && p.target && /_(log|stem)$/.test(p.target.name || '') ? 'dig log'
-            : p.type === 'place' && p.item === 'crafting_table' ? 'place table' : `${p.type}${p.at ? ` ${p.at}` : p.target && p.target === 'bed' ? ' bed' : ''}`);
-      for (const name of ['make', 'shelter', 'gather']) {
+      // With STACK=three, Shelter's model answers as Survival instead.
+      for (const name of stack === 'three' ? ['make', 'gather'] : ['make', 'shelter', 'gather']) {
         const ans = modelLayers.consider(name, o, drives, { planStep: name === 'make' && proposals.make && proposals.make.plan ? proposals.make : null });
         if (!ans) continue;
         learnedOut.shadow[name] = { pick: ans.key, p: Math.round(ans.p * 100) / 100, hand: keyOf(proposals[name]), ms: ans.ms ?? null, ...(ans.gated ? { gated: true } : {}), ...(ans.patch ? { patch: ans.patch } : {}), ...(ans.q ? { q: ans.q } : {}) };
@@ -337,7 +369,7 @@ function createLayerStack({
       }
       modelLayers.tick(); // after asking: every layer is asked on the first tick
     }
-    const voices = ORDER.filter((n) => proposals[n]);
+    const voices = (three ? ORDER_THREE : ORDER).filter((n) => proposals[n]);
     const layer = voices[0] || 'wander';
     const act = { ...(proposals[layer] || { type: 'idle' }) };
     act.layer = layer;
@@ -390,4 +422,4 @@ function learnedLoader(dir, { layers = ['forage', 'wander'] } = {}) {
   };
 }
 
-module.exports = { createLayerStack, learnedLoader, ORDER, RANK };
+module.exports = { createLayerStack, learnedLoader, keyOf, ORDER, ORDER_THREE, RANK };

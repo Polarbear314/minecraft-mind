@@ -136,13 +136,14 @@ const layerStack = layersMode ? createLayerStack({
   learned: learnedLoader(path.resolve(__dirname, '..', '..', 'logs', 'layers')),
   learnedMode: config.learnedLayers,
   modelLayers,
+  stack: config.stack,
 }) : null;
 const decideFn = layersMode
   ? (narrator ? narrator.narrated(layerStack) : layerStack)
   : claudeMode && llmDecideFn
     ? createArbiter({ decide: llmDecideFn, blackboard, toAction, planRunner })
     : llmDecideFn;
-if (layersMode) console.log(`[mind] MIND=layers: the behaviour stack decides (survive > make > shelter > gather > forage > wander); Claude ${narrator ? 'narrates and dreams, but never decides' : 'only dreams'}. Learned layers: ${config.learnedLayers}. Model layers (Make/Shelter/Gather): ${['make', 'shelter', 'gather'].map((l) => `${l} ${config.layerModes[l] || config.upperLayers}`).join(', ')}${config.gatherRule ? '' : '; the Gather day/no-hostile rule OFF'}${Object.values(config.layerModes).includes('on') ? `; exploring ${Math.round(config.explore * 100)}%` : ''}.`);
+if (layersMode) console.log(`[mind] MIND=layers: the behaviour stack decides (survive > make > shelter > gather > forage > wander); Claude ${narrator ? 'narrates and dreams, but never decides' : 'only dreams'}. Learned layers: ${config.learnedLayers}. Model layers: ${(config.stack === 'three' ? ['survival', 'make', 'gather'] : ['make', 'shelter', 'gather']).map((l) => `${l} ${config.layerModes[l] || config.upperLayers}`).join(', ')}${config.stack === 'three' ? ' (STACK=three: Survival stands in for Shelter and Forage)' : ''}${config.gatherRule ? '' : '; the Gather day/no-hostile rule OFF'}${Object.values(config.layerModes).includes('on') ? `; exploring ${Math.round(config.explore * 100)}%` : ''}.`);
 
 // Always-on regions on the local model, each its own loop (brain/regions.js).
 const localMind = brain.local && brain.local.model

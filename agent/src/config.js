@@ -50,7 +50,10 @@ const config = {
     ? (process.env.UPPER_LAYERS || '').trim().toLowerCase() : 'shadow'),
   // Per layer (GATHER_MODE / SHELTER_MODE / MAKE_MODE = off | shadow | on), over UPPER_LAYERS:
   // one layer can act while the others shadow, so a change in behaviour is clearly that layer's.
-  layerModes: Object.fromEntries(['make', 'shelter', 'gather'].map((l) => {
+  // STACK=three (docs/design-three-layers-and-a-teacher.md): Survival, a model layer
+  // on Shelter's model, stands in for Shelter and Forage (SURVIVAL_MODE: shadow | on).
+  stack: (process.env.STACK || 'six').trim().toLowerCase() === 'three' ? 'three' : 'six',
+  layerModes: Object.fromEntries(['make', 'shelter', 'gather', 'survival'].map((l) => {
     const v = (process.env[`${l.toUpperCase()}_MODE`] || '').trim().toLowerCase();
     return [l, ['off', 'shadow', 'on'].includes(v) ? v : null];
   }).filter(([, v]) => v)),

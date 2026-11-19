@@ -1995,6 +1995,53 @@ async function main() {
       'in the stack, a gone pick is logged (gone, with the question it answered) and the body does not dig at air');
   }
 
+  // ---- STACK=three: Survival, one model layer, in place of Shelter and Forage
+  // (docs/design-three-layers-and-a-teacher.md, step 1a)
+  {
+    const sAsked = [];
+    const pickFetch = (re) => async (url, opts) => { const b = JSON.parse(opts.body); sAsked.push(b); const i = b.acts.findIndex((a) => re.test(a)); const probs = b.acts.map((_, k) => (k === Math.max(0, i) ? 0.8 : 0.2 / (b.acts.length - 1))); return { ok: true, json: async () => ({ pick: Math.max(0, i), p: 0.8, probs, ms: 5 }) }; };
+    const sDusk = lObs({ timeOfDay: 12500, affordances: lAff({ canDigBelow: true, roof: false, placeable: ['dirt'], canPlace: ['ahead'] }), inventory: [{ name: 'dirt', count: 5 }, { name: 'carrot', count: 2 }], inventoryFood: [{ name: 'carrot', count: 2 }], nearbyEntities: [{ name: 'cow', distance: 5 }] });
+    const sKeys = menuFor('survival', sDusk).map((m) => m.key).join(',');
+    dreamCheck(sKeys === 'dig below,place above,place ahead,stay,eat,hunt,look for food,nothing', 'Survival\'s menu is Shelter\'s acts and Forage\'s, plus "nothing"');
+    const tick2 = async (stack, d, o) => { stack(d, o); await new Promise((r) => setTimeout(r, 20)); mClock += 1500; return stack(d, o); };
+    // Shadow: the six-layer stack acts; Survival's pick is logged beside the hand-written one.
+    const shL = createModelLayers({ mode: 'shadow', modes: { survival: 'shadow' }, fetchImpl: pickFetch(/set a block over my head/), now: () => mClock });
+    const shAct = await tick2(createLayerStack({ random: () => 0.99, modelLayers: shL, stack: 'three' }), lDrives(), sDusk);
+    const shAsk = sAsked.find((b) => /keeps it alive/.test(b.job));
+    dreamCheck(shAsk && shAsk.layer === 'shelter' && !sAsked.some((b) => /keeps it safe at night/.test(b.job)), 'Survival is asked on Shelter\'s model, and Shelter\'s own model is not asked');
+    dreamCheck(shAct.layer === 'shelter' && shAct.shadow.survival && shAct.shadow.survival.pick === 'place above' && shAct.shadow.survival.hand === 'dig below' && !!shAct.shadow.survival.q && !shAct.learned,
+      'Survival in shadow: the hand-written Shelter acts, and Survival\'s pick is logged with the question it answered');
+    // On: its pick acts, above Make; Shelter and Forage don't speak.
+    const onL = createModelLayers({ mode: 'shadow', modes: { survival: 'on' }, fetchImpl: pickFetch(/set a block over my head/), now: () => mClock });
+    const onAct = await tick2(createLayerStack({ random: () => 0.99, modelLayers: onL, stack: 'three' }), lDrives(), sDusk);
+    dreamCheck(onAct.layer === 'survival' && onAct.type === 'place' && onAct.at === 'above' && onAct.learned === 'survival' && !onAct.voices.includes('shelter') && !onAct.voices.includes('forage'),
+      'Survival on: its pick acts, and Shelter and Forage are silent');
+    // On, "nothing": the layers above it act; the hand-written Forage does not cover for it.
+    const sHungry = lObs({ inventory: [{ name: 'carrot', count: 2 }], inventoryFood: [{ name: 'carrot', count: 2 }] });
+    const noL = createModelLayers({ mode: 'shadow', modes: { survival: 'on' }, fetchImpl: pickFetch(/^nothing/), now: () => mClock });
+    const noAct = await tick2(createLayerStack({ random: () => 0.99, modelLayers: noL, stack: 'three' }), lDrives({ hunger: 60 }), sHungry);
+    dreamCheck(noAct.layer !== 'forage' && noAct.type !== 'eat' && noAct.shadow.survival.pick === 'nothing' && noAct.shadow.survival.hand === 'eat',
+      'Survival on, choosing "nothing": the hand-written Forage does not eat for it (it meets its own outcome)');
+    const rxAct = await tick2(createLayerStack({ random: () => 0.99, modelLayers: noL, stack: 'three' }), lDrives({ hunger: 90 }), sHungry);
+    dreamCheck(rxAct.layer === 'survive' && rxAct.type === 'eat', 'the reflex floor still eats when starving, whatever Survival says');
+    const downL = createModelLayers({ mode: 'shadow', modes: { survival: 'on' }, fetchImpl: async () => { throw new Error('no service'); }, now: () => mClock });
+    const downAct = await tick2(createLayerStack({ random: () => 0.99, modelLayers: downL, stack: 'three' }), lDrives(), sDusk);
+    dreamCheck(downAct.layer === 'shelter' && downAct.type === 'dig', 'with the model service down, the hand-written Shelter and Forage carry on');
+    // Starter rows: each question once, labelled by what the hand-written layers did.
+    const { starterRows } = require('./learn/starter');
+    const q = (ts, keys) => ({ ts, layer: 'survival', job: 'j', situation: 's', memories: [], keys, acts: keys });
+    const tk = (ts, action) => ({ ts, action });
+    const sr = starterRows({ layer: 'survival', day: 'd',
+      questions: [q('Q1', ['dig below', 'stay', 'nothing']), q('Q2', ['eat', 'nothing']), q('Q3', ['eat', 'nothing'])],
+      ticks: [tk('t1', { type: 'dig', at: 'below', layer: 'shelter', shadow: { survival: { q: 'Q1' } } }),
+        tk('t2', { type: 'idle', layer: 'shelter', shadow: { survival: { q: 'Q1' } } }),
+        tk('t3', { type: 'explore', layer: 'wander', shadow: { survival: { q: 'Q2' } } }),
+        tk('t4', { type: 'eat', layer: 'survival', learned: 'survival', shadow: { survival: { q: 'Q3' } } }),
+        tk('t5', { type: 'eat', layer: 'forage', shadow: { survival: { q: 'Q9' } } })] });
+    dreamCheck(sr.rows.length === 2 && sr.rows[0].label === 'dig below' && sr.rows[1].label === 'nothing' && sr.tally.ownAct === 1 && sr.tally.noQuestion === 1,
+      'starter rows: each Survival question once, labelled by what the hand-written Shelter or Forage did, never by its own acts');
+  }
+
   // ---- The dig-in instinct doesn't sink forever (2026-11-18: dug a dozen blocks into stone and water)
   {
     const { createReflexes: mkRx } = require('./decision/reflexes');
