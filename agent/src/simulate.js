@@ -2042,6 +2042,24 @@ async function main() {
       'starter rows: each Survival question once, labelled by what the hand-written Shelter or Forage did, never by its own acts');
   }
 
+  // ---- Survival's scoreboard (npm run days)
+  {
+    const { measure: dayMeasure } = require('./tools/days');
+    const T = (k, over) => ({ ts: `2026-11-20T10:${String(Math.floor(k / 60)).padStart(2, '0')}:${String(k % 60).padStart(2, '0')}.000Z`, pos: { x: 0, y: 64, z: 0 }, health: 20, food: 15, tod: 6000, foodCarried: 3, aff: { enclosed: false }, hostiles: [], action: { type: 'idle', layer: 'wander', shadow: { survival: { pick: 'stay', hand: 'stay' } } }, ...over });
+    const sd = [
+      ...Array.from({ length: 10 }, (_, k) => T(k)),
+      T(10, { tod: 12100, foodCarried: 2, food: 9 }), // dusk
+      T(11, { tod: 14000, health: 14, hostiles: [{ name: 'zombie', d: 4 }] }), // night, out in the open, hurt
+      T(12, { tod: 14100, health: 5 }),
+      T(13, { tod: 14200, health: 20, pos: { x: 40, y: 64, z: 0 } }), // died at night, respawned
+      T(14, { tod: 14300, aff: { enclosed: true }, action: { type: 'idle', layer: 'shelter', shadow: { survival: { pick: 'dig below', hand: 'stay' } } } }),
+    ];
+    const sm = dayMeasure(sd, 0);
+    dreamCheck(sm.deaths === 1 && sm.nightDeaths === 1 && sm.hpLost === 15 && sm.nightExposed === 1 && sm.duskFoodCarried === 2 && sm.duskFoodBar === 9
+      && sm.survivalAsked === 15 && sm.survivalAgree === 93 && sm.phase === 'survival shadow',
+      'the Survival scoreboard: deaths at night, health lost, nights out in the open, food at dusk, and its agreement in shadow');
+  }
+
   // ---- The dig-in instinct doesn't sink forever (2026-11-18: dug a dozen blocks into stone and water)
   {
     const { createReflexes: mkRx } = require('./decision/reflexes');
