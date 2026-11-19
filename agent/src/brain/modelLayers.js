@@ -69,7 +69,7 @@ function menuFor(layer, o, { planStep = null } = {}) {
   const add = (key, text, act) => out.push({ key, text, act });
   const shelterActs = () => {
     if (a.canDigBelow) add('dig below', 'dig down where I stand', { type: 'dig', at: 'below' });
-    if (!a.roof && (a.placeable || []).length) add('place above', 'set a block over my head', { type: 'place', at: 'above' });
+    if (!a.roof && (a.placeable || []).length && (a.canPlace || []).includes('above')) add('place above', 'set a block over my head', { type: 'place', at: 'above' });
     for (const side of (a.canPlace || []).filter((d) => ['ahead', 'behind', 'left', 'right'].includes(d)).slice(0, 2)) {
       if ((a.placeable || []).length) add(`place ${side}`, `wall in the open side ${side}`, { type: 'place', at: side });
     }
