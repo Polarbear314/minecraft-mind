@@ -1,0 +1,183 @@
+# Three layers and a teacher
+
+*From a conversation on 2026-11-19, after the dig-at-air fix. Two decisions: simplify the stack to three model layers on a wired reflex floor, and let a larger model teach them from their own experiences.*
+
+*Status: draft for approval. Nothing built yet.*
+
+## Why
+
+The idea of MindBot is a simple loop:
+
+1. small open models act;
+2. what happens becomes experiences (notes and events);
+3. a larger model reads those experiences and changes the small models' weights.
+
+What we built for step 3 drifted from that. No larger model reads anything. A script stamps thousands of ticks mechanically (pack grew = good, hurt = bad, otherwise "nothing" one time in five), and the weights are fitted to the stamps. That was meant to keep learning honest. In practice the stamps couldn't tell a mistake from bad luck or a bug:
+- 560 "went badly" rows were digs at air: a timing bug, fixed 2026-11-19 in `ba724da`;
+- quiet afternoons were labelled "you should have done nothing";
+- real harm is 1.3% of rows, so "nothing" was learned from quiet, not danger.
+
+The fit check (2026-11-19) showed the result: Gather fits its teaching cases and does not carry them to new days.
+
+This changes one principle of the nightly write: **outcomes become evidence for a teacher, not labels.** The model layers still learn only from what really happened to the creature, but a larger model decides what the lesson was. The older softmax layers already worked this way (stage 5: Opus reviews and corrections); this brings it to the language-model layers.
+
+## The stack
+
+Six layers today (Survive, Make, Shelter, Gather, Forage, Wander), three of them models. They become three model layers, by what each is *for*:
+
+| Layer | Job | Takes over from | Model (as now) |
+|---|---|---|---|
+| **3 · Creation** | build, craft, carry out its own plans and goals | Make | Qwen3-4B |
+| **2 · Exploration** | go places, find and collect resources | Wander, Gather | Qwen3-1.7B |
+| **1 · Survival** | stay alive and fed; be closed in at night | Shelter, Forage, the slow half of Survive | Qwen2.5-3B |
+| *floor · Reflexes* | instant, wired, not learned | the fast half of Survive | none |
+
+**Why three:** every act then belongs to one learner. Today a hand-written layer acts on many ticks, so an outcome often can't be credited to any model, and when a model is unsure a hand-written layer covers for it, so it never meets the result of its own choice.
+
+**The reflex floor** stays hand-wired, because it can't wait for an answer about a second old (the dig-at-air bug was exactly that lag):
+- flee a hostile within reach;
+- avoid lava and drops;
+- step back inside the world border;
+- get unstuck;
+- eat when about to starve or to heal at low health.
+
+When a reflex fires, the tick is logged as the reflex's, and the teacher reads it as "the floor took over".
+
+**Who wins:**
+1. A reflex, if one fires.
+2. Survival, if it speaks. Nothing above it can override that: the 2026-11-17 lesson about Gather near zombies.
+3. Otherwise Creation, then Exploration.
+
+**Redirecting downward:** a higher layer guides a lower one through its question, not by seizing the body. When Creation needs something, it posts a want ("oak logs for a crafting table"); Exploration's question then includes "Creation wants: …", and Exploration decides. So "can redirect lower layers" never lets Creation override Survival.
+
+**Menus** (each always ends with "nothing: not for me right now"):
+- *Survival:* dig in below; roof over; wall an open side; go to the bed; stay closed in (evening or enclosed only); eat <food>; harvest a ripe crop; pick up food; hunt an animal in reach; go looking for food.
+- *Exploration:* explore toward <direction or remembered place>; pick up <item>; break the <log>; break a block to carry; go to <thing in view>.
+- *Creation:* go on with my plan; craft <item>; set the table down; want <resource> (posted to Exploration).
+
+The old hand-written layers stay in the code as a **fallback only**: when the model service is down. They no longer act otherwise. Nothing is deleted.
+
+## The loop, each night
+
+```
+the three layers act all day (questions logged, with the q stamp)
+          ↓
+experience notes + the logged questions, acts and what followed
+          ↓
+the teacher picks the moments that mattered and gives verdicts
+          ↓
+confident verdicts → training rows, in the layer's own question format
+          ↓
+nightly_write.py writes them into the weights (as now: stacked patch)
+          ↓
+gate against the live version; keep or roll back
+          ↓
+scoreboard over the following days, against a frozen baseline
+```
+
+The teacher supplies the judgment; the training step does the arithmetic. The teacher does not edit weights directly here (that stays the separate 7b question).
+
+## The teacher
+
+**Who:** Opus, as in the stage 5 reviews.
+
+**What it reads**, per layer, per night: at most ~30 moments, chosen the FreeLAB way (as `learn/nightly.js` does now):
+- *Survival:* each dusk (the last ~3 minutes before night), every time health dropped, every death, hungry stretches, and some nights that went well.
+- *Exploration:* each trip out and what it came back with, ticks with nothing to do by day, and the times Creation's want went unmet.
+- *Creation:* each plan run and how it ended, crafts that failed for lack of something.
+
+For each moment it gets:
+- the exact logged question (situation, memories, menu, the probabilities);
+- what the layer chose;
+- what followed over the next minutes: health, pack, enclosure, deaths;
+- the experience notes written about that stretch.
+
+**What it writes**, per moment:
+
+```json
+{ "layer": "survival", "q": "2026-11-20T18:02:11.400Z",
+  "chose": "go looking for food",
+  "verdict": "should have",            // or "right" or "uncertain"
+  "should": "roof over",               // a key on that question's own menu
+  "why": "dusk at tod 11900, open sky, 31 dirt carried; a zombie reached it 40 s later",
+  "evidence": ["2026-11-20T18:02:50.900Z"] }
+```
+
+Rules the teacher is given, and that the code checks:
+1. **Only the menu it had.** "should" must be on that question's menu. A lesson the layer couldn't act on becomes a note for the dream, not a row.
+2. **"Uncertain" is a full answer.** A bad outcome doesn't prove a bad choice. It skips what it can't call.
+3. **"Right" counts too.** Good choices are confirmed, so the layer isn't only ever told it was wrong.
+4. **Asked twice.** Each moment is judged twice, independently. Only verdicts that agree become rows; disagreements count as uncertain.
+5. **Hindsight stays with the teacher.** The teacher sees what came next. The training row is only the question as the layer saw it (the `q`-matched log line), never anything later.
+
+Each night's verdicts are kept in `logs/layers/verdicts-<date>.jsonl` and summarised in the vault's `Lab/Night Reviews.md`, so a person can read what was taught and why.
+
+## From verdicts to weights
+
+- **Rows:** each agreed verdict is (exact logged question → target key: "should", or "chose" when right).
+- **The write:** `cortex/nightly_write.py` unchanged in method: the closed-form solve into the second-to-last layer, built on the live patch, the setting chosen on validation. Only the source of targets changes (verdicts, not `learn/gatherLabels.js`).
+- **Keeping what it knew:** every write also includes a sample of older verdict rows (as route B kept its own successes), so a new lesson can't quietly erase an old one.
+- **The starting point:** before the teacher, each new layer is first taught what the hand-written layers it replaces would have done, from the logs (each tick's `hand` in the shadow entry, or rebuilt the way `gatherLabels.rebuildQuestion` does). It starts competent, and the teacher improves on that. Otherwise an untrained Survival model would die every night.
+
+## Three checks
+
+Each answers a different question, and each can fail on its own:
+
+1. **Was the lesson real?**
+   - The teacher's two passes agree.
+   - The person reads a sample each week in `Lab/Night Reviews.md`.
+   - The lessons that repeat across nights are the ones to trust.
+2. **Did the write install it?** On the corrected questions themselves, the probability of the taught answer before and after. The gate also checks held-out verdicts from the days since the last write (must improve) and the older rows (must not drop by more than 0.02), and keeps the KL guard against the downloaded model.
+3. **Did it help when the bot acted again?** The scoreboard, over days, against the frozen version.
+
+## The scoreboard
+
+Per Minecraft day, from `npm run days` (most of it is there already):
+
+| Layer | Better means |
+|---|---|
+| Survival | fewer deaths; more of the night closed in; less damage; food carried at dusk |
+| Exploration | more new ground covered; more resources carried home; Creation's wants met sooner |
+| Creation | more crafts; more plans that pass their test |
+
+Mistake rates on labels stop being the measure.
+
+## Build order
+
+**Step 0: baseline (now).** The current stack, with the dig-at-air fix, runs about 10 Minecraft days; the Gather nightly write is paused so the patch stays fixed. These numbers are what everything after must beat.
+
+**Step 1: Survival, the first full loop.** Three phases, each about 10 or more Minecraft days, so the teacher's effect can be separated out:
+- **1a.** Survival model on, with its starting point only (no teacher). Does it match the hand-written Shelter and Forage?
+- **1b.** The teacher on. Do the scoreboard and the corrected questions improve over 1a?
+- **1c.** Ablation: roll back to 1a's weights for a few days. Does the improvement go away?
+
+*Done when* Survival beats the baseline on deaths and nights closed in, and 1c shows the teacher caused it.
+
+**Step 2: Exploration**, replacing Wander and Gather, the same three phases.
+**Step 3: Creation**, replacing Make, with wants posted downward.
+
+**If Step 1 shows no effect** after about 20 Minecraft days of 1b: that is a finding about teaching a 3B model this way, not a reason to add parts. The options then:
+- a LoRA adapter instead of the closed-form patch;
+- more and better-chosen moments;
+- a bigger Survival model.
+
+Try them one at a time.
+
+## What changes in the existing work
+
+- `learn/gatherLabels.js` no longer supplies targets; its outcome tally becomes part of the evidence the teacher reads.
+- `brain/layers.js`: the order becomes reflexes, Survival, Creation, Exploration; the hand-written layers become the fallback.
+- `brain/modelLayers.js`: three new menus and the want wire. Today's re-check against the current menu stays.
+- New:
+  - `learn/teacher.js`: picks the moments, asks the teacher, checks the verdicts;
+  - `learn/starter.js`: builds the starting rows from the hand-written layers;
+  - the verdict log;
+  - scoreboard columns in `npm run days`.
+- `npm run sim`: checks for each rule above (menu-only targets, agreement, no future in rows, Survival can't be overridden).
+
+## Choices still open
+
+- **Anthropic's terms.** The layers would train on Opus's verdicts. This was already open for stage 5 (`design-plasticity-and-a-learning-cortex.md`); it needs your check before Step 1b.
+- **How many moments a night**, and whether the teacher reads every Minecraft night or every few.
+- **Survival's model:** keep Shelter's Qwen2.5-3B (a research licence), or move all three to the Qwen3 family.
+- **The reflex list:** whether eating when starving stays a reflex or becomes Survival's to learn.
