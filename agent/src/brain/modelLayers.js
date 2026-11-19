@@ -17,8 +17,12 @@
 // unless it chose "nothing" or isn't sure enough).
 const { situationWords } = require('./narrator');
 const { isEvening } = require('../decision/reflexes');
+const { FOOD_DROPS, FOOD_ANIMALS } = require('../vault/inheritance');
 
-const EVERY = { make: 5, shelter: 2, gather: 1 }; // ticks between questions
+const EVERY = { make: 5, shelter: 2, gather: 1, survival: 1 }; // ticks between questions
+// Which model in the service answers for a layer (docs/design-three-layers-and-a-teacher.md):
+// Survival (STACK=three) is asked on Shelter's model; every other layer on its own.
+const SERVICE = { survival: 'shelter' };
 const FRESH_MS = 15000; // an answer older than this no longer stands
 const SURE = 0.35; // in 'on' mode, below this the layer stays quiet
 const MEMORIES = 3;
@@ -28,10 +32,13 @@ const JOB = {
   make: 'I am the part of MindBot that makes things and carries out plans: wood into planks, planks into a crafting table, wheat into bread, and the plans I wrote for myself in dreams.',
   shelter: 'I am the part of MindBot that keeps it safe at night: digging in at dusk, sealing the roof and the open sides, lying in a bed, and staying put until morning.',
   gather: 'I am the part of MindBot that gathers by day: picking up what lies about, breaking wood, keeping enough blocks to build a shelter.',
+  survival: 'I am the part of MindBot that keeps it alive: finding food and eating when it is needed, and at dusk digging in, sealing the roof and the open sides, lying in a bed, and staying put until morning.',
 };
 const NOTHING = 'nothing: this is not for me right now (let another part of me act)';
 const GATHER_SAFE = 10; // Gather's model is asked only by day with no hostile this close
 const ITEM_RANGE = 8;
+const CROP_REACH = 16;
+const PREY_RANGE = 16;
 
 /**
  * Whether Gather's model is asked at all (2026-11-17, docs/results-7b-trial.md).
@@ -60,7 +67,7 @@ function menuFor(layer, o, { planStep = null } = {}) {
   const out = [];
   const a = o.affordances || {};
   const add = (key, text, act) => out.push({ key, text, act });
-  if (layer === 'shelter') {
+  const shelterActs = () => {
     if (a.canDigBelow) add('dig below', 'dig down where I stand', { type: 'dig', at: 'below' });
     if (!a.roof && (a.placeable || []).length) add('place above', 'set a block over my head', { type: 'place', at: 'above' });
     for (const side of (a.canPlace || []).filter((d) => ['ahead', 'behind', 'left', 'right'].includes(d)).slice(0, 2)) {
@@ -70,6 +77,23 @@ function menuFor(layer, o, { planStep = null } = {}) {
     // Staying put is a shelter act only once it's evening or the body is closed in
     // (2026-11-17: untested, the 3B model chose "stay closed in" at sunny midday).
     if (isEvening(o) || a.enclosed) add('stay', a.enclosed ? 'stay where I am, closed in' : 'stay where I am', { type: 'idle' });
+  };
+  if (layer === 'shelter') {
+    shelterActs();
+  } else if (layer === 'survival') {
+    // Shelter's acts and Forage's, the slower half of staying alive (the reflexes
+    // below it still flee, avoid hazards, and eat when starving or badly hurt).
+    shelterActs();
+    const food = (o.inventoryFood || [])[0];
+    if (food) add('eat', `eat a ${food.name.replace(/_/g, ' ')} I carry`, { type: 'eat', item: food.name });
+    const drop = (o.nearbyItems || []).find((i) => FOOD_DROPS.includes(i.name) && (i.distance == null || i.distance <= ITEM_RANGE));
+    if (drop) add('pickup', `pick up the ${drop.name.replace(/_/g, ' ')} lying nearby`, { type: 'pickup', target: drop });
+    const crop = (o.nearbyCrops || []).find((c) => c.ripe && c.position && (c.distance == null || c.distance <= CROP_REACH));
+    if (crop) add('harvest', `harvest the ripe ${crop.name.replace(/_/g, ' ')}${crop.distance != null ? ` ${Math.round(crop.distance)} blocks away` : ''}`, { type: 'dig', target: crop, harvest: crop.name });
+    const prey = (o.nearbyEntities || []).filter((e) => FOOD_ANIMALS.includes(e.name) && e.distance != null && e.distance <= PREY_RANGE)
+      .sort((x, y) => x.distance - y.distance)[0];
+    if (prey) add('hunt', `hunt the ${prey.name.replace(/_/g, ' ')} ${Math.round(prey.distance)} blocks away`, { type: 'swingAt', target: prey });
+    add('look for food', 'go looking for food', { type: 'seekFood' });
   } else if (layer === 'gather') {
     const item = (o.nearbyItems || []).find((i) => i.distance == null || i.distance <= ITEM_RANGE);
     if (item) add('pickup', `pick up the ${item.name.replace(/_/g, ' ')} lying nearby`, { type: 'pickup', target: item });
@@ -98,7 +122,7 @@ function menuFor(layer, o, { planStep = null } = {}) {
 function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, mode = 'shadow', modes = {}, gatherRule = true, explore = 0, fetchImpl = (...a) => fetch(...a), now = () => Date.now(), every = EVERY, random = Math.random, logQuestion = null } = {}) {
   // Each layer's own mode (modes.gather = 'on' ...), else the shared one.
   const modeOf = (layer) => modes[layer] || mode;
-  const state = { make: {}, shelter: {}, gather: {} };
+  const state = { make: {}, shelter: {}, gather: {}, survival: {} };
   let ticks = 0;
   let down = 0; // when the service was last found unreachable
 
@@ -109,7 +133,7 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
       const menu = menuFor(layer, o, extra);
       if (menu.length < 2) { st.answer = { key: 'nothing', p: 1, act: null, at: now(), menuSize: 1 }; return; }
       if (layer === 'gather' && gatherRule && !gatherSafe(o)) { st.answer = { key: 'nothing', p: 1, act: null, at: now(), menuSize: menu.length, gated: true }; return; }
-      const situation = situationWords(o, drives) + (isEvening(o) ? ' Evening is here or coming.' : '') + (layer === 'gather' ? itemsWords(o) : '');
+      const situation = situationWords(o, drives) + (isEvening(o) ? ' Evening is here or coming.' : '') + (layer === 'gather' || layer === 'survival' ? itemsWords(o) : '');
       let memories = [];
       if (memory) {
         try { memories = (await memory.retrieve(situation, { layer, k: MEMORIES })).map((h) => `${h.title}: ${h.text.replace(/\s+/g, ' ').slice(0, 160)}`); } catch (_) { /* none */ }
@@ -125,7 +149,7 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
         for (let i = order.length - 1; i > 0; i--) { const k = Math.floor(random() * (i + 1)); [order[i], order[k]] = [order[k], order[i]]; }
         const res = await fetchImpl(`${endpoint}/choose`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(10000),
-          body: JSON.stringify({ layer, job: JOB[layer], situation, memories, acts: order.map((m) => m.text) }),
+          body: JSON.stringify({ layer: SERVICE[layer] || layer, job: JOB[layer], situation, memories, acts: order.map((m) => m.text) }),
         });
         if (!res.ok) throw new Error(`service ${res.status}`);
         const j = await res.json();
@@ -203,4 +227,4 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
   };
 }
 
-module.exports = { createModelLayers, menuFor, gatherSafe, itemsWords, JOB, EVERY, NOTHING };
+module.exports = { createModelLayers, menuFor, gatherSafe, itemsWords, JOB, EVERY, NOTHING, SERVICE };
