@@ -17,12 +17,21 @@
 - *Starter rows* (`learn/starter.js`, `npm run starter -- --layer survival --days <dates>`): from shadow days, each Survival question exactly once (paired by `q`), labelled with what the hand-written Shelter or Forage did, else "nothing". The output is `logs/layers/write/survival-rows-<day>.jsonl`, in the nightly write's row format.
 - `npm run sim`: 8 new checks.
 
+**Built next (2026-11-19): the write and the service take Survival.**
+- *Many answers* (`cortex/nightly_write.py --layer survival`):
+  - every layer but Gather learns the exact act;
+  - rows are grouped by act, and each act with at least 10 learning rows is taught (120 teacher rows shared between them), validated (25 each) and tested (40 each);
+  - the gate's balanced accuracy is the mean over those acts;
+  - a setting may not lower any act's validation probability by more than 0.02;
+  - rarer acts wait until they have rows enough.
+  - Gather's write is unchanged (checked on synthetic rows: the same 50/50 and 100/100 samples).
+- *Views in the model service* (`cortex/layer_service.py`): a request names the model (`layer`) and the view (`view`). Survival's patches (`survival-*` in `logs/layers/patches/`) act only on Survival's questions to Shelter's model (checked on a toy model on the CPU). Takes effect at the service's next restart; until then Survival is answered unpatched, which is all shadow needs.
+
 **Next, before Survival can act:**
-1. **Run in shadow:** `MIND=layers`, `STACK=three`, `SURVIVAL_MODE=shadow` for a few Minecraft days.
-2. **Build the starter rows.**
-3. **Extend `cortex/nightly_write.py` to many answers.** It is built around Gather's two ("gather"/"nothing"), and Survival has up to nine.
-4. **Patches per layer:** let the service and the write keep Survival's patches as `survival-*` on Shelter's model.
-5. **Write the starter patch,** then switch `SURVIVAL_MODE=on` (Step 1a proper).
+1. **Run in shadow:** `MIND=layers`, `STACK=three`, `SURVIVAL_MODE=shadow` for about 10 Minecraft days.
+2. **Build the starter rows:** `npm run starter -- --layer survival --days <dates>`.
+3. **Write the starter patch,** by hand for now: restart the model service (so it knows views), then `python agent/src/cortex/nightly_write.py --layer survival --reload http://127.0.0.1:3010`. It is gated on the last 3 Minecraft days, against Survival unedited.
+4. **Switch `SURVIVAL_MODE=on`** (Step 1a proper) and compare against the baseline.
 
 ## Why
 

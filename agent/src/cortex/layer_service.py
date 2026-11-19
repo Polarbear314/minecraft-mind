@@ -39,6 +39,10 @@ MODELS = {
     "shelter": "Qwen/Qwen2.5-3B-Instruct",
     "gather": "Qwen/Qwen3-1.7B",
 }
+# Views: a layer asked on another layer's model, with patches of its own
+# (docs/design-three-layers-and-a-teacher.md). A request names the model's layer
+# ("layer") and the view ("view", default the same); only the view's patch acts.
+VIEWS = {"survival": "shelter"}
 LETTERS = "ABCDEFGHIJKL"
 PORT = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 3010
 WANT = sys.argv[sys.argv.index("--layers") + 1].split(",") if "--layers" in sys.argv else list(MODELS)
@@ -53,12 +57,18 @@ lock = threading.Lock()  # one forward pass at a time on the GPU
 PATCHES = os.path.join(os.path.dirname(__file__), "..", "..", "..", "logs", "layers", "patches")
 
 
-def apply_patch(layer):
-    L = loaded[layer]
-    for h in L.get("hooks", []):
+def base_of(view):
+    return VIEWS.get(view, view)
+
+
+def apply_patch(view):
+    """(Re)apply a view's current patch on its model. Its hooks act only while that view is asked."""
+    L = loaded[base_of(view)]
+    V = L.setdefault("views", {}).setdefault(view, {"hooks": [], "patch": None})
+    for h in V["hooks"]:
         h.remove()
-    L["hooks"], L["patch"] = [], None
-    cur = os.path.join(PATCHES, f"{layer}-current.json")
+    V["hooks"], V["patch"] = [], None
+    cur = os.path.join(PATCHES, f"{view}-current.json")
     if not os.path.exists(cur):
         return None
     try:
@@ -69,15 +79,22 @@ def apply_patch(layer):
             ci = torch.tensor(part["cols"], device="cuda")
             dW = part["dW"].half().cuda()
             mlp = L["model"].model.layers[part["layer"]].mlp
-            L["hooks"].append(mlp.down_proj.register_forward_hook(lambda m, inp, out, ci=ci, dW=dW: out + inp[0][..., ci] @ dW.T))
-        L["patch"] = meta.get("version")
-        print(f"[cortex] {layer}: patch v{L['patch']} applied ({meta['file']}, {len(p['parts'])} layer(s))", flush=True)
+            V["hooks"].append(mlp.down_proj.register_forward_hook(
+                lambda m, inp, out, ci=ci, dW=dW, view=view: out + inp[0][..., ci] @ dW.T if L.get("active") == view else out))
+        V["patch"] = meta.get("version")
+        print(f"[cortex] {view}: patch v{V['patch']} applied ({meta['file']}, {len(p['parts'])} layer(s))", flush=True)
     except Exception as err:  # a bad patch must not stop the layer: it runs unedited
-        for h in L["hooks"]:
+        for h in V["hooks"]:
             h.remove()
-        L["hooks"], L["patch"] = [], None
-        print(f"[cortex] {layer}: patch not applied ({err}); running unedited", flush=True)
-    return L["patch"]
+        V["hooks"], V["patch"] = [], None
+        print(f"[cortex] {view}: patch not applied ({err}); running unedited", flush=True)
+    if view == base_of(view):
+        L["patch"] = V["patch"]
+    return V["patch"]
+
+
+def views_of(layer):
+    return [layer] + [v for v, b in VIEWS.items() if b == layer]
 
 
 def load(layer):
@@ -92,8 +109,9 @@ def load(layer):
     for L in LETTERS:
         ids = tok.encode(L, add_special_tokens=False)
         letter_ids.append(ids[0])
-    loaded[layer] = {"name": name, "tok": tok, "model": model, "letters": letter_ids}
-    apply_patch(layer)
+    loaded[layer] = {"name": name, "tok": tok, "model": model, "letters": letter_ids, "active": layer}
+    for view in views_of(layer):
+        apply_patch(view)
     print(f"[cortex] {layer}: {name} loaded in {time.time() - t0:.0f}s "
           f"({torch.cuda.memory_allocated() / 1e9:.1f} GB on the GPU so far)", flush=True)
 
@@ -122,24 +140,30 @@ def choose(req):
     if layer not in loaded:
         raise KeyError(f"layer {layer} is not loaded")
     L = loaded[layer]
+    view = req.get("view") or layer
+    if base_of(view) != layer:
+        view = layer  # a view of another model: answer as the model's own layer
     text, n = prompt_for(layer, req)
     t0 = time.time()
     with lock:
+        L["active"] = view  # only this view's patch acts
         ids = L["tok"](text, return_tensors="pt").to("cuda")
         logits = L["model"](**ids).logits[0, -1].float()
     letter_logits = logits[torch.tensor(L["letters"][:n], device=logits.device)]
     probs = torch.softmax(letter_logits, dim=-1).tolist()
     pick = max(range(n), key=lambda i: probs[i])
-    return {"probs": [round(p, 4) for p in probs], "pick": pick, "p": round(probs[pick], 4), "ms": int((time.time() - t0) * 1000), "model": L["name"], "patch": L.get("patch")}
+    return {"probs": [round(p, 4) for p in probs], "pick": pick, "p": round(probs[pick], 4), "ms": int((time.time() - t0) * 1000), "model": L["name"], "patch": L.get("views", {}).get(view, {}).get("patch"), "view": view}
 
 
 @torch.no_grad()
 def activations(req):
-    L = loaded[req["layer"]]
+    L = loaded[base_of(req["layer"])]
+    view = req["layer"]
     at = req.get("at") or [-1]
     out = []
     for text in req["texts"][:64]:
         with lock:
+            L["active"] = view
             ids = L["tok"](text, return_tensors="pt", truncation=True, max_length=512).to("cuda")
             hs = L["model"](**ids, output_hidden_states=True).hidden_states
         out.append({str(a): hs[a][0].float().mean(dim=0).cpu().tolist() for a in at})
@@ -157,7 +181,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/health":
-            return self._send(200, {"loaded": {k: v["name"] for k, v in loaded.items()}, "patches": {k: v.get("patch") for k, v in loaded.items()},
+            return self._send(200, {"loaded": {k: v["name"] for k, v in loaded.items()}, "patches": {view: V.get("patch") for v in loaded.values() for view, V in v.get("views", {}).items()},
                                     "gpuGB": round(torch.cuda.memory_allocated() / 1e9, 2)})
         self._send(404, {"error": "not found"})
 
@@ -170,7 +194,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, activations(req))
             if self.path == "/reload":  # after a night's edit passed its gate
                 with lock:
-                    out = {l: apply_patch(l) for l in (req.get("layers") or list(loaded)) if l in loaded}
+                    want = req.get("layers") or [view for l in loaded for view in views_of(l)]
+                    out = {l: apply_patch(l) for l in want if base_of(l) in loaded}
                 return self._send(200, {"patches": out})
             self._send(404, {"error": "not found"})
         except Exception as err:  # one bad request must not stop the service

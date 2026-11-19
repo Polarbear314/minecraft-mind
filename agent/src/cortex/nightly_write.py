@@ -48,7 +48,8 @@ import random
 import sys
 import time
 
-MODELS = {"gather": "Qwen/Qwen3-1.7B", "shelter": "Qwen/Qwen2.5-3B-Instruct", "make": "Qwen/Qwen3-4B-Instruct-2507"}
+MODELS = {"gather": "Qwen/Qwen3-1.7B", "shelter": "Qwen/Qwen2.5-3B-Instruct", "make": "Qwen/Qwen3-4B-Instruct-2507",
+          "survival": "Qwen/Qwen2.5-3B-Instruct"}  # Survival is asked on Shelter's model, with its own patches
 
 
 def arg(name, default=None):
@@ -68,12 +69,20 @@ import decision_write as dw  # noqa: E402
 ROOT = st.ROOT
 ROWS = os.path.join(ROOT, "logs", "layers", "write")
 PATCHES = os.path.join(ROOT, "logs", "layers", "patches")
+# Gather's lesson is gather-or-nothing (any act counts as "gather"). Every other layer's
+# (Survival, docs/design-three-layers-and-a-teacher.md) is the exact act, out of up to ten:
+# its rows are grouped by that act, and each act with enough rows is taught, validated
+# and tested as its own answer, with fewer rows of each so the write takes about as long.
+MULTI = LAYER != "gather"
+MIN_CLASS = 10  # an answer with fewer learning rows than this isn't taught or tested (too few to tell)
 PER_LABEL = int(arg("per-label", 50))  # teacher rows per answer (was 40; 60 took 11.5 min beside the live models)
 VALID_PER_LABEL = 50  # validation rows per answer, to choose the setting
+TEACH_TOTAL = 120  # MULTI: teacher rows over all answers
+VALID_PER_MULTI, HELD_PER_MULTI = 25, 40  # MULTI: per answer
 MAX_DROP = 0.02  # a setting may not lower either answer's validation probability by more than this
 # The settings tried (lam, dose); lam 1 dose 1.5 was always refused (plain KL), lam 100 never won.
 SETTINGS = [(1.0, 0.5), (1.0, 1.0), (10.0, 0.5), (10.0, 1.0), (10.0, 1.5), (10.0, 2.0)]
-RECENT_FROM = int(arg("recent-from", 64))  # the Minecraft day Gather's model began to act (its own bad outcomes from here)
+RECENT_FROM = int(arg("recent-from", 64 if LAYER == "gather" else 0))  # the Minecraft day Gather's model began to act (its own bad outcomes from here)
 RECENT_SHARE = 2 / 3  # of the teacher rows per answer, from the days it acted
 STEPS = 10  # steps per teacher example to find its target change (was 20)
 MARGIN = 0.03
@@ -86,8 +95,20 @@ def rows_for(day):
 
 
 def as_case(r, set_name="eval"):
-    acts_right = [k for k in r["keys"] if k != "nothing"] if r["label"] != "nothing" else None
+    acts_right = [k for k in r["keys"] if k != "nothing"] if r["label"] != "nothing" and not MULTI else None
     return {**r, "set": set_name, "right": r["label"], "rightAny": acts_right}
+
+
+def cls(r):
+    """The answer a row teaches: its exact act (MULTI), or "gather" / "nothing" (Gather)."""
+    return r["right"] if MULTI or r["right"] == "nothing" else "gather"
+
+
+def by_class(rows):
+    out = {}
+    for r in rows:
+        out.setdefault(cls(r), []).append(r)
+    return out
 
 
 def spread(items, n):
@@ -98,17 +119,19 @@ def spread(items, n):
 
 
 def balanced(rows):
-    g = [r for r in rows if r["right"] != "nothing"]
-    n = [r for r in rows if r["right"] == "nothing"]
-    acc = lambda xs: sum(x["ok"] for x in xs) / len(xs) if xs else None
-    a, b = acc(g), acc(n)
-    return {"balanced": round(((a or 0) + (b or 0)) / ((a is not None) + (b is not None) or 1), 3),
-            "gather": a and round(a, 3), "nothing": b and round(b, 3), "n": len(rows)}
+    """Accuracy per answer, and their mean (Gather: "gather" and "nothing" as before)."""
+    accs = {c: round(sum(x["ok"] for x in xs) / len(xs), 3) for c, xs in by_class(rows).items()}
+    out = {"balanced": round(sum(accs.values()) / len(accs), 3) if accs else 0, "n": len(rows)}
+    if MULTI:
+        out["byAnswer"] = accs
+    else:
+        out.update({"gather": accs.get("gather"), "nothing": accs.get("nothing")})
+    return out
 
 
 def p_right(r):
     """The probability the layer put on what the outcome says was right (any act, for a "gather" row)."""
-    if r["right"] == "nothing":
+    if MULTI or r["right"] == "nothing":
         return r["probs"].get("nothing", 0.0)
     return sum(v for k, v in r["probs"].items() if k != "nothing")
 
@@ -116,10 +139,25 @@ def p_right(r):
 def leaning(rows):
     """Validation: the mean probability on the right answer, per answer and balanced. Continuous, so it
     tells settings apart on 100 rows where accuracy ties (v4, 2026-11-19: every setting 0.65-0.675)."""
-    g = [p_right(r) for r in rows if r["right"] != "nothing"]
-    n = [p_right(r) for r in rows if r["right"] == "nothing"]
-    mg, mn = sum(g) / len(g), sum(n) / len(n)
-    return {"p": round((mg + mn) / 2, 4), "pGather": round(mg, 4), "pNothing": round(mn, 4), **balanced(rows)}
+    pby = {c: round(sum(p_right(r) for r in xs) / len(xs), 4) for c, xs in by_class(rows).items()}
+    out = {"p": round(sum(pby.values()) / len(pby), 4), "pBy": pby, **balanced(rows)}
+    if not MULTI:
+        out.update({"pGather": pby.get("gather"), "pNothing": pby.get("nothing")})
+    return out
+
+
+def fair_to_all(v, base):
+    """A setting may not lower any answer's validation probability by more than MAX_DROP."""
+    return all(v["pBy"].get(c, 0) >= p - MAX_DROP for c, p in base["pBy"].items())
+
+
+def too_few(teach, held):
+    """Too few examples to teach or to test on: Gather needs 10 of each answer; any other
+    layer needs at least two answers taught (MIN_CLASS rows) and tested (5 held-out rows)."""
+    taught = {c: n for c, n in teach.items() if c not in ("recent", "recentFrom")}
+    if MULTI:
+        return sum(n >= MIN_CLASS for n in taught.values()) < 2 or sum(n >= 5 for n in held.values()) < 2
+    return min(taught.get("gather", 0), taught.get("nothing", 0)) < 10 or min(held.get("gather", 0), held.get("nothing", 0)) < 10
 
 
 def score(cases):
@@ -221,13 +259,21 @@ def split_rows(rows, last):
     """Learn from the days up to `last`, hold out the days after: (train, learn, valid, teach, held)."""
     train = [as_case(r, "train") for r in rows if r["mcDay"] <= last]
     held = [as_case(r, "held") for r in rows if r["mcDay"] > last]
-    held = spread([r for r in held if r["right"] != "nothing"], 100) + spread([r for r in held if r["right"] == "nothing"], 100)
     # Validation: every 4th learning row (not the last quarter in time, which would take
     # most of the days the layer acted away from the teacher); it chooses the setting.
     learn = [r for i, r in enumerate(train) if i % 4 != 3]
     valid = [r for i, r in enumerate(train) if i % 4 == 3]
-    valid = spread([r for r in valid if r["right"] != "nothing"], VALID_PER_LABEL) + spread([r for r in valid if r["right"] == "nothing"], VALID_PER_LABEL)
-    teach = teacher_sample([r for r in learn if r["right"] != "nothing"], PER_LABEL) + teacher_sample([r for r in learn if r["right"] == "nothing"], PER_LABEL)
+    if MULTI:  # each answer with enough learning rows, a share each
+        answers = sorted(c for c, xs in by_class(learn).items() if len(xs) >= MIN_CLASS)
+        per = max(MIN_CLASS, TEACH_TOTAL // max(1, len(answers)))
+        lc, vc, hc = by_class(learn), by_class(valid), by_class(held)
+        teach = [r for c in answers for r in teacher_sample(lc.get(c, []), per)]
+        valid = [r for c in answers for r in spread(vc.get(c, []), VALID_PER_MULTI)]
+        held = [r for c in answers for r in spread(hc.get(c, []), HELD_PER_MULTI)]
+    else:
+        held = spread([r for r in held if r["right"] != "nothing"], 100) + spread([r for r in held if r["right"] == "nothing"], 100)
+        valid = spread([r for r in valid if r["right"] != "nothing"], VALID_PER_LABEL) + spread([r for r in valid if r["right"] == "nothing"], VALID_PER_LABEL)
+        teach = teacher_sample([r for r in learn if r["right"] != "nothing"], PER_LABEL) + teacher_sample([r for r in learn if r["right"] == "nothing"], PER_LABEL)
     for c in teach:
         c["teacher"] = {k: (0.85 if k == c["right"] else 0.15 / (len(c["keys"]) - 1)) for k in c["keys"]}
     return train, learn, valid, teach, held
@@ -256,8 +302,9 @@ def save_run(rid, report, layer=None, cols=None, T=None, examples=None, solved=N
     is_g = torch.tensor([c["right"] != "nothing" for c, _ in examples])
     cand = {}
     for lam, W in (solved or {}).items():
-        cand[str(lam)] = {"dW": W.half(), "gather": dw.solve(zero_rows(T, ~is_g), cols, lam).half(),
-                          "nothing": dw.solve(zero_rows(T, is_g), cols, lam).half()}
+        cand[str(lam)] = {"dW": W.half()} if MULTI else {
+            "dW": W.half(), "gather": dw.solve(zero_rows(T, ~is_g), cols, lam).half(),
+            "nothing": dw.solve(zero_rows(T, is_g), cols, lam).half()}
     torch.save({"layer": layer, "cols": cols, "builtOn": report.get("liveVersion"), "candidates": cand,
                 "targets": {"delta": torch.stack([r["delta"] for r in T["rows"]]).half(),
                             "key": torch.stack([r["key"] for r in T["rows"]]).half(),
@@ -302,10 +349,10 @@ def main():
     timing["load"] = round(time.time() - t0)
     layer = st.model.config.num_hidden_layers - 2
     report = {"layer": LAYER, "model": st.NAME, "writeLayer": layer, "trainDays": [train_days[0], train_days[-1]], "heldDays": held_days, "heldDay": held_day,
-              "teach": {"gather": sum(c["right"] != "nothing" for c in teach), "nothing": sum(c["right"] == "nothing" for c in teach),
+              "teach": {**{c: len(xs) for c, xs in by_class(teach).items()},
                         "recent": sum(c["mcDay"] >= RECENT_FROM for c in teach), "recentFrom": RECENT_FROM},
-              "held": {"gather": sum(c["right"] != "nothing" for c in held), "nothing": sum(c["right"] == "nothing" for c in held)}}
-    if min(report["teach"]["gather"], report["teach"]["nothing"]) < 10 or min(report["held"].values()) < 10:
+              "held": {c: len(xs) for c, xs in by_class(held).items()}}
+    if too_few(report["teach"], report["held"]):
         report["skipped"] = "too few examples of one answer to teach or to test on (waiting for more days)"
         print("[write] RESULT " + json.dumps({k: report.get(k) for k in ("layer", "skipped", "teach", "held")}))
         return
@@ -367,7 +414,7 @@ def main():
         # Choose on the continuous score: better than the layer as it is (balanced), and not
         # buying one answer with the other (v4 bought "gather" 0.61 -> 0.72 with "nothing" 0.84 -> 0.71).
         ok = [r for r in tried if r["valid"]]
-        fair = [r for r in ok if r["valid"]["pGather"] >= base_valid["pGather"] - MAX_DROP and r["valid"]["pNothing"] >= base_valid["pNothing"] - MAX_DROP]
+        fair = [r for r in ok if fair_to_all(r["valid"], base_valid)]
         better = [r for r in fair if r["valid"]["p"] > base_valid["p"]]
         best = max(better, key=lambda r: (r["valid"]["p"], -r["plainKL"])) if better else None
         report.update({"validLive" if live_parts else "validUnedited": base_valid, "tried": tried, "chosen": best, "neurons": len(cols)})
