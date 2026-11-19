@@ -767,6 +767,10 @@ async function main() {
     'dig below breaks the block under the feet, and the dirt comes with it');
   const inPit = senseAffordances(wb);
   dreamCheck(inPit.walls === 4 && inPit.skyOverhead && !inPit.enclosed, 'in the pit: walls on four sides, but sky still overhead');
+  // A block can only go where something holds it (2026-11-19: Shelter tried to roof
+  // itself over in the open, refused all night, on 3 nights of 20).
+  dreamCheck(!openGround.canPlace.includes('above') && !openGround.canPlace.includes('ahead-up') && inPit.canPlace.includes('above'),
+    'on open ground nothing holds a block over the head, so it is not offered; down a pit the walls hold one');
   const sealed = await execute(wb, { type: 'place', at: 'above' });
   const afterSeal = senseAffordances(wb);
   dreamCheck(sealed.ok && afterSeal.enclosed && !afterSeal.skyOverhead,
@@ -1909,7 +1913,7 @@ async function main() {
   // ---- Language-model layers (stage 6)
   console.log('\n=== Model layers ===');
   const { createModelLayers, menuFor } = require('./brain/modelLayers');
-  const mDusk = lObs({ timeOfDay: 12500, affordances: lAff({ canDigBelow: true, roof: false, placeable: ['dirt'], canPlace: ['ahead', 'left'] }), inventory: [{ name: 'dirt', count: 5 }] });
+  const mDusk = lObs({ timeOfDay: 12500, affordances: lAff({ canDigBelow: true, roof: false, placeable: ['dirt'], canPlace: ['above', 'ahead', 'left'] }), inventory: [{ name: 'dirt', count: 5 }] });
   const mShelterMenu = menuFor('shelter', mDusk);
   dreamCheck(mShelterMenu.map((m) => m.key).join(',') === 'dig below,place above,place ahead,place left,stay,nothing',
     'a model layer\'s menu is what it could do right now, plus "nothing: not for me"');
@@ -2000,7 +2004,7 @@ async function main() {
   {
     const sAsked = [];
     const pickFetch = (re) => async (url, opts) => { const b = JSON.parse(opts.body); sAsked.push(b); const i = b.acts.findIndex((a) => re.test(a)); const probs = b.acts.map((_, k) => (k === Math.max(0, i) ? 0.8 : 0.2 / (b.acts.length - 1))); return { ok: true, json: async () => ({ pick: Math.max(0, i), p: 0.8, probs, ms: 5 }) }; };
-    const sDusk = lObs({ timeOfDay: 12500, affordances: lAff({ canDigBelow: true, roof: false, placeable: ['dirt'], canPlace: ['ahead'] }), inventory: [{ name: 'dirt', count: 5 }, { name: 'carrot', count: 2 }], inventoryFood: [{ name: 'carrot', count: 2 }], nearbyEntities: [{ name: 'cow', distance: 5 }] });
+    const sDusk = lObs({ timeOfDay: 12500, affordances: lAff({ canDigBelow: true, roof: false, placeable: ['dirt'], canPlace: ['above', 'ahead'] }), inventory: [{ name: 'dirt', count: 5 }, { name: 'carrot', count: 2 }], inventoryFood: [{ name: 'carrot', count: 2 }], nearbyEntities: [{ name: 'cow', distance: 5 }] });
     const sKeys = menuFor('survival', sDusk).map((m) => m.key).join(',');
     dreamCheck(sKeys === 'dig below,place above,place ahead,stay,eat,hunt,look for food,nothing', 'Survival\'s menu is Shelter\'s acts and Forage\'s, plus "nothing"');
     const tick2 = async (stack, d, o) => { stack(d, o); await new Promise((r) => setTimeout(r, 20)); mClock += 1500; return stack(d, o); };
@@ -2090,6 +2094,38 @@ async function main() {
       'each moment is judged twice; where the two passes disagree it counts as uncertain and teaches nothing');
   }
 
+  // ---- The teacher each night: since the last teaching, and only feeding the write when asked
+  {
+    const { nightlyTeach, AFTER: T_AFTER } = require('./learn/teacher');
+    const ntLogs = fs.mkdtempSync(path.join(os.tmpdir(), 'minecraft-mind-teacher-'));
+    const day = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const now = new Date('2026-11-21T15:00:00');
+    const keys = ['hunt', 'look for food', 'nothing'];
+    const lines = []; const qlines = [];
+    for (let k = 0; k < 400; k++) {
+      const ts = new Date(now.getTime() - (400 - k) * 1500).toISOString();
+      qlines.push(JSON.stringify({ ts: `Q${k}`, layer: 'survival', job: 'j', situation: `s${k}`, memories: [], keys, acts: keys }));
+      lines.push(JSON.stringify({ ts, health: 20, food: 4, isDay: true, tod: 3000 + k * 20, foodCarried: 0, aff: {}, hostiles: [], action: { type: 'explore', layer: 'make', shadow: { survival: { pick: 'look for food', p: 0.6, hand: 'nothing', q: `Q${k}` } } } }));
+    }
+    fs.writeFileSync(path.join(ntLogs, `ticks-${day(now)}.jsonl`), lines.join('\n') + '\n');
+    fs.writeFileSync(path.join(ntLogs, `questions-${day(now)}.jsonl`), qlines.join('\n') + '\n');
+    const fakeOpus = async (prompt) => ({ by: 'fake', text: JSON.stringify([...prompt.matchAll(/^#(\d+) /gm)].map((m) => ({ id: Number(m[1]), verdict: 'should have', should: 'hunt', why: 'w' }))) });
+    const n1 = await nightlyTeach({ layer: 'survival', logs: ntLogs, ask: fakeOpus, now });
+    const writeDir = path.join(ntLogs, 'layers', 'write');
+    const state = JSON.parse(fs.readFileSync(path.join(ntLogs, 'layers', 'teacher', 'survival-state.json'), 'utf8'));
+    const n2 = await nightlyTeach({ layer: 'survival', logs: ntLogs, ask: fakeOpus, now });
+    dreamCheck(n1.tally && n1.tally.moments > 0 && !n1.trained && !fs.existsSync(writeDir) && state.lastTs < JSON.parse(lines[400 - T_AFTER]).ts && n2.skipped,
+      'each night the teacher judges only the moments since the last teaching (the last 2 minutes wait), and with TEACHER_TRAIN off nothing reaches the write');
+    fs.unlinkSync(path.join(ntLogs, 'layers', 'teacher', 'survival-state.json'));
+    const n3 = await nightlyTeach({ layer: 'survival', logs: ntLogs, ask: fakeOpus, now, train: true });
+    const fed = fs.existsSync(writeDir) ? fs.readdirSync(writeDir).filter((f) => /^survival-rows-teacher-/.test(f)) : [];
+    dreamCheck(n3.trained && fed.length === 1, 'with TEACHER_TRAIN=on the agreed rows go where the nightly write reads them: the loop closes');
+    fs.unlinkSync(path.join(ntLogs, 'layers', 'teacher', 'survival-state.json'));
+    const silent = await nightlyTeach({ layer: 'survival', logs: ntLogs, ask: async () => ({ by: 'fake', text: 'I cannot help with that' }), now });
+    dreamCheck(silent.skipped && !fs.existsSync(path.join(ntLogs, 'layers', 'teacher', 'survival-state.json')), 'a teacher that gives no verdicts leaves those moments for next time');
+    fs.rmSync(ntLogs, { recursive: true, force: true });
+  }
+
   // ---- The dig-in instinct doesn't sink forever (2026-11-18: dug a dozen blocks into stone and water)
   {
     const { createReflexes: mkRx } = require('./decision/reflexes');
@@ -2100,6 +2136,11 @@ async function main() {
     const bare = (y) => ({ isDay: true, timeOfDay: 12100, position: { y }, affordances: { roof: false, walls: 2, enclosed: false, canDigBelow: true, placeable: [], canPlace: [], bed: null } });
     const acts = [60, 60, 59, 58, 57, 56, 55, 54].map((y) => rx2.shelter(bare(y)).type);
     dreamCheck(acts.filter((t) => t === 'dig').length <= 6 && acts[acts.length - 1] === 'idle', 'with nothing to seal with, it digs at most two blocks more for material, then waits');
+    const rx5 = mkRx();
+    const unheld = (y) => ({ isDay: true, timeOfDay: 12100, position: { y }, affordances: { roof: false, walls: 4, enclosed: false, canDigBelow: true, placeable: ['dirt'], canPlace: [], bed: null } });
+    const acts5 = [60, 60, 59, 58, 57, 56, 55].map((y) => rx5.shelter(unheld(y)));
+    dreamCheck(acts5.every((x) => x.type !== 'place') && acts5.filter((x) => x.type === 'dig').length <= 6 && /hold a roof/.test(acts5[acts5.length - 1].reason || ''),
+      'with blocks but nothing to hold a roof, the dig-in instinct digs deeper instead of retrying a refused placement all night');
     // ...and its other half: by day it climbs back out (2026-11-18: stuck 25 blocks down for days).
     const rx3 = mkRx();
     const morning = (over) => ({ isDay: true, timeOfDay: 1000, position: { y: 40 }, affordances: { roof: false, walls: 4, enclosed: false, canDigBelow: true, placeable: ['dirt'], canPlace: ['above'], bed: null, ...over } });

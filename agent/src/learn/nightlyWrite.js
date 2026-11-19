@@ -8,14 +8,15 @@
 // (POST /reload on the model service). Its log: logs/layers/write/nightly-<layer>-<date>.log;
 // every version's report: logs/layers/patches/<layer>-v<N>.json.
 //
-// On with NIGHTLY_WRITE=gather in agent/.env (off by default). Only Gather has
-// outcome labels so far.
+// On with NIGHTLY_WRITE=gather (or survival) in agent/.env (off by default).
 const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..', '..');
-const LABELLERS = { gather: path.join(__dirname, 'gatherLabels.js') };
+// Survival's rows: its starter rows (what the hand-written Shelter and Forage did, from
+// days in shadow). The teacher's rows join them in the same folder with TEACHER_TRAIN=on.
+const LABELLERS = { gather: path.join(__dirname, 'gatherLabels.js'), survival: path.join(__dirname, 'starter.js') };
 const WRITE_LOGS = path.join(ROOT, 'logs', 'layers', 'write');
 
 const localDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
