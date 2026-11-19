@@ -57,6 +57,12 @@ function nearbyUsable(bot, feet) {
   return found;
 }
 
+/** Something solid beside a spot to set a block against (actions.placeAt looks in this order). */
+const SUPPORT = [[0, -1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, 1, 0]];
+function hasSupport(bot, p) {
+  return !!p && SUPPORT.some(([dx, dy, dz]) => isSolid(at(bot, p.x + dx, p.y + dy, p.z + dz)));
+}
+
 /**
  * The body's affordances, or null without a body. Shape:
  * { skyOverhead, roof, walls (0-4 sides closed at both feet and head height),
@@ -88,7 +94,10 @@ function senseAffordances(bot) {
     const p = resolve(bot, dir);
     const b = p && at(bot, p.x, p.y, p.z);
     if (isDiggable(b)) canDig.push(dir);
-    if (isOpen(b) && dir !== 'below') canPlace.push(dir); // body space excluded below
+    // Open, and something solid beside it to set a block against (the same check
+    // the hand makes, actions.placeAt). Without it, Shelter tried to place over its
+    // head in the open, refused, all night long (2026-11-19: 3 nights of 20).
+    if (isOpen(b) && dir !== 'below' && hasSupport(bot, p)) canPlace.push(dir); // body space excluded below
   }
 
   const items = bot.inventory && typeof bot.inventory.items === 'function' ? bot.inventory.items() : [];

@@ -56,6 +56,17 @@
 - *First dry run* (15 minutes of shadow): 9 moments. For example, food bar 0/20 with a pig 6 blocks away: Survival chose "look for food" while Gather dug a block, and "hunt" was on the menu.
 - `npm run sim`: 4 new checks.
 
+**The loop, wired into the bot's sleep (2026-11-19).** At each Minecraft night's sleep, after the stage 5 review, in the loop's order:
+1. **The teacher.** With `TEACHER=survival`, Opus judges the moments since the last teaching (`logs/layers/teacher/survival-state.json`).
+   - The last 2 minutes wait for the next night, since what followed them isn't in yet.
+   - Only Opus answers, never a local fallback. If it gives no verdicts, those moments wait too.
+   - Verdicts and rows go to `logs/layers/teacher/`; a summary is appended to the vault's `Lab/Teacher` note.
+2. **Rows to the write.** Only with `TEACHER_TRAIN=on` (off by default, until training on Opus's verdicts is cleared) do the agreed rows also go to `logs/layers/write/survival-rows-teacher-*.jsonl`, where the write reads them.
+3. **The write**, which starts only after the teacher is done. With `NIGHTLY_WRITE=survival` it runs every `WRITE_EVERY` Minecraft days: `learn/starter.js` labels the shadow days, and `nightly_write.py` writes and gates the starter rows plus any teacher rows into Survival's own patch.
+4. **The gate** keeps or refuses the patch, and the scoreboard (`npm run days`) shows how the creature fares.
+
+`npm run sim`: 3 new checks.
+
 **Next, before Survival can act:**
 1. **Run in shadow:** `MIND=layers`, `STACK=three`, `SURVIVAL_MODE=shadow` for about 10 Minecraft days.
 2. **Build the starter rows:** `npm run starter -- --layer survival --days <dates>`.

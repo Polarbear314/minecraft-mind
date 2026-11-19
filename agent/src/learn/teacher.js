@@ -12,6 +12,12 @@
 // The rows are NOT put where the nightly write reads them (logs/layers/write/):
 // training on them is a separate, deliberate step (and waits on the terms check).
 //
+// Each night (nightlyTeach, from the bot's sleep with TEACHER=survival in agent/.env):
+// the moments since the last teaching are judged, the verdicts kept and summarised in
+// the vault's Lab/Teacher note. With TEACHER_TRAIN=on (off by default) the agreed rows
+// are also put where the nightly write reads them, so the loop closes:
+//   the layer acts -> what happened -> the teacher's verdicts -> rows -> the write -> the gate.
+//
 // Rules, given to the teacher and checked here:
 //   1. Only the menu it had: "should" must be one of that question's own keys.
 //   2. "uncertain" is a full answer: a bad outcome doesn't prove a bad choice.
@@ -73,8 +79,8 @@ function followed(ticks, i, span = AFTER) {
  * real hurt, hungry stretches, food in reach that the body didn't take, and a few
  * that went well. Only ticks whose Survival question is in the log (q stamp).
  */
-function survivalMoments(ticks, byQ, { max = MAX_MOMENTS } = {}) {
-  const ok = (i) => { const sh = ((ticks[i] || {}).action || {}).shadow; const q = sh && sh.survival && sh.survival.q; return !!(q && byQ.has(q)); };
+function survivalMoments(ticks, byQ, { max = MAX_MOMENTS, endAt = ticks.length } = {}) {
+  const ok = (i) => i < endAt && i >= 0 && (() => { const sh = ((ticks[i] || {}).action || {}).shadow; const q = sh && sh.survival && sh.survival.q; return !!(q && byQ.has(q)); })();
   const near = (i) => { for (let d = 0; d <= APART; d++) { if (ok(i - d)) return i - d; if (ok(i + d)) return i + d; } return -1; };
   const picked = [];
   const add = (i, kind) => {
@@ -176,11 +182,11 @@ const shuffled = (xs, seed) => {
  * teach({ layer, ticks, questions, ask, day, mcDayOf, dry }) -> { moments, prompts, verdicts, rows, tally }
  * ask(prompt) -> Promise<{ text, by }>. Pure apart from ask.
  */
-async function teach({ layer = 'survival', ticks, questions, ask, day = null, mcDayOf = () => null, dry = false }) {
+async function teach({ layer = 'survival', ticks, questions, ask, day = null, mcDayOf = () => null, dry = false, endAt = ticks.length }) {
   const { JOB } = require('../brain/modelLayers');
   const byQ = new Map(questions.filter((q) => q.layer === layer).map((q) => [q.ts, q]));
   if (layer !== 'survival') throw new Error(`no moments chosen for ${layer} yet`);
-  const moments = survivalMoments(ticks, byQ);
+  const moments = survivalMoments(ticks, byQ, { endAt });
   const prompts = [teacherPrompt(layer, JOB[layer], moments), teacherPrompt(layer, JOB[layer], shuffled(moments, 7))];
   if (dry || !moments.length) return { moments, prompts, verdicts: [], rows: [], tally: { moments: moments.length } };
   const passes = [];
@@ -212,6 +218,50 @@ function report(layer, day, out) {
     lines.push(`  - What followed: ${v.followed}`);
   }
   return lines.join('\n') + '\n';
+}
+
+const localDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const MIN_TICKS = 100; // fewer new ticks than this: nothing worth teaching yet
+
+/**
+ * nightlyTeach({ layer, logs, ask, now, train, vaultPath, mcDayOf }) -> { layer, skipped? | tally, rowsFile, trained }
+ * The moments since the last teaching (logs/layers/teacher/<layer>-state.json), judged
+ * and kept. The last 2 minutes wait for next time: what followed them isn't in yet.
+ */
+async function nightlyTeach({ layer = 'survival', logs = path.join(ROOT, 'logs'), ask, now = new Date(), train = false, vaultPath = null, mcDayOf = () => null }) {
+  const out = path.join(logs, 'layers', 'teacher');
+  const stateFile = path.join(out, `${layer}-state.json`);
+  let last = null;
+  try { last = JSON.parse(fs.readFileSync(stateFile, 'utf8')).lastTs || null; } catch (_) { /* first night */ }
+  const days = [];
+  for (let d = new Date(last ? Date.parse(last) : now.getTime()); localDate(d) <= localDate(now); d = new Date(d.getTime() + 86400000)) days.push(localDate(d));
+  if (!days.includes(localDate(now))) days.push(localDate(now));
+  const ticks = days.flatMap((d) => readJsonl(path.join(logs, `ticks-${d}.jsonl`))).filter((t) => t.action && (!last || t.ts > last)).sort((a, b) => (a.ts < b.ts ? -1 : 1));
+  const questions = days.flatMap((d) => readJsonl(path.join(logs, `questions-${d}.jsonl`)));
+  const endAt = ticks.length - AFTER;
+  if (endAt < MIN_TICKS) return { layer, skipped: `only ${Math.max(0, endAt)} new ticks to teach from` };
+  const run = `${localDate(now)}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+  const r = await teach({ layer, ticks, questions, ask, day: run, mcDayOf, endAt });
+  if (r.moments.length && !r.verdicts.some((v) => v.passes.some((x) => x.verdict !== 'uncertain' || x.why))) {
+    return { layer, skipped: 'the teacher gave no verdicts (not answering?): these moments wait for next time', tally: r.tally };
+  }
+  fs.mkdirSync(out, { recursive: true });
+  fs.writeFileSync(path.join(out, `verdicts-${run}.jsonl`), r.verdicts.map((v) => JSON.stringify(v)).join('\n') + (r.verdicts.length ? '\n' : ''));
+  const rowsFile = path.join(out, `${layer}-rows-${run}.jsonl`);
+  fs.writeFileSync(rowsFile, r.rows.map((x) => JSON.stringify(x)).join('\n') + (r.rows.length ? '\n' : ''));
+  const md = report(layer, run, r);
+  fs.appendFileSync(path.join(out, `${layer}-${localDate(now)}.md`), md + '\n');
+  try { require('../vault/labNotes').appendLab(vaultPath, 'Teacher', md.replace(/^# /, '## ')); } catch (_) { /* no vault: logs/ has it */ }
+  // Closing the loop (off until TEACHER_TRAIN=on): the agreed rows go where the nightly write reads them.
+  let trained = false;
+  if (train && r.rows.length) {
+    const write = path.join(logs, 'layers', 'write');
+    fs.mkdirSync(write, { recursive: true });
+    fs.writeFileSync(path.join(write, `${layer}-rows-teacher-${run}.jsonl`), r.rows.map((x) => JSON.stringify(x)).join('\n') + '\n');
+    trained = true;
+  }
+  fs.writeFileSync(stateFile, JSON.stringify({ lastTs: ticks[endAt - 1].ts, ran: now.toISOString(), tally: r.tally }));
+  return { layer, tally: r.tally, rowsFile, trained, by: r.verdicts[0] && r.verdicts[0].by };
 }
 
 async function main() {
@@ -247,4 +297,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((err) => { console.error(err); process.exit(1); });
-module.exports = { teach, survivalMoments, followed, teacherPrompt, parseVerdicts, check, report };
+module.exports = { teach, nightlyTeach, survivalMoments, followed, teacherPrompt, parseVerdicts, check, report, MIN_TICKS, AFTER };

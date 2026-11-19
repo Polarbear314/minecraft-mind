@@ -69,7 +69,9 @@ function createReflexes() {
     // sometimes lost and the body dug straight down a dozen blocks, into stone
     // and water (2026-11-18: two deaths). A normal dig-in is untouched: it starts
     // in the open, and at 1-2 blocks deep the spot over its head still sits above ground.
-    if (depth === 0 && a.walls >= 4 && !a.roof && a.placeable && a.placeable.length) return { type: 'place', at: 'above', reflex: 'shelter' };
+    // (A block goes over the head only where something holds it: canPlace says so.)
+    const canRoof = !!(a.placeable && a.placeable.length && (a.canPlace || []).includes('above'));
+    if (depth === 0 && a.walls >= 4 && !a.roof && canRoof) return { type: 'place', at: 'above', reflex: 'shelter' };
     if (depth < DIG_DEPTH) {
       if (a.canDigBelow) return { type: 'dig', at: 'below', reflex: 'shelter' };
       dig = null; // can't dig here (water, air below...): let other instincts move us
@@ -77,10 +79,11 @@ function createReflexes() {
     }
     // Deep enough: seal overhead, then any open side.
     if (!a.roof) {
-      if (a.placeable && a.placeable.length) return { type: 'place', at: 'above', reflex: 'shelter' };
-      // Dig for something to seal with, but at most two blocks more.
+      if (canRoof) return { type: 'place', at: 'above', reflex: 'shelter' };
+      // Dig for something to seal with (or deeper, until the spot over the head has
+      // walls to hold a roof), but at most two blocks more.
       if (a.canDigBelow && depth < DIG_DEPTH + 2) return { type: 'dig', at: 'below', reflex: 'shelter' };
-      return { type: 'idle', reflex: 'shelter', reason: 'nothing to seal with; waiting here' };
+      return { type: 'idle', reflex: 'shelter', reason: a.placeable && a.placeable.length ? 'nothing here to hold a roof; waiting here' : 'nothing to seal with; waiting here' };
     }
     const open = (a.canPlace || []).filter((d) => SIDES.includes(d));
     if (open.length && a.placeable && a.placeable.length) return { type: 'place', at: open[0], reflex: 'shelter' };
