@@ -2243,6 +2243,30 @@ async function main() {
     dreamCheck(ns.length === 1 && ns[0].title === 'new' && ns[0].involves[0] === 'GiantAxe619' && /hunt when you are hungry/.test(ns[0].text), 'the teacher reads only the notes written since it last taught');
   }
 
+  // ---- Talking in chat (brain/conversation.js): it answers, asks when something went wrong, keeps Q and A together
+  {
+    const { createConversation } = require('./brain/conversation');
+    let cClock = 9000000;
+    const said = []; const notes = [];
+    const fake = { ask: async (prompt) => ({ text: /ONE short question/.test(prompt) ? '"How do you get into a bed that says it is occupied?"' : 'I am digging in for the night.' }) };
+    const conv = createConversation({ provider: fake, sendChat: (t) => said.push(t), writeNote: (n) => notes.push(n), now: () => cClock });
+    const alone = lObs({ isDay: false, timeOfDay: 14000 });
+    const withPlayer = lObs({ isDay: false, timeOfDay: 14000, nearbyEntities: [{ name: 'GiantAxe619', isPlayer: true, distance: 5 }] });
+    const settle = () => new Promise((r) => setTimeout(r, 20));
+    conv.observe(alone, { type: 'idle', layer: 'shelter', setAside: ['use bed'] }, lDrives()); await settle();
+    const askedAlone = said.length;
+    conv.observe(withPlayer, { type: 'dig', at: 'below', layer: 'shelter', setAside: ['use bed'] }, lDrives()); await settle();
+    const question = said[said.length - 1];
+    cClock += 30000;
+    conv.heard('GiantAxe619', 'break the bed and put it back down, then it works'); await settle();
+    const reply = said[said.length - 1];
+    cClock += 60000;
+    conv.observe(withPlayer, { type: 'idle', layer: 'shelter', setAside: ['use bed'] }, lDrives()); await settle();
+    dreamCheck(askedAlone === 0 && /occupied/.test(question) && !/^"/.test(question) && reply === 'I am digging in for the night.' && said.length === 2
+      && notes.length === 1 && /I asked GiantAxe619/.test(notes[0].body) && /break the bed/.test(notes[0].body) && notes[0].involves[0] === 'GiantAxe619',
+      'in chat it answers, asks a nearby person about what went wrong (not alone, not twice in a row), and keeps their answer with its question as one memory');
+  }
+
   // ---- The dig-in instinct doesn't sink forever (2026-11-18: dug a dozen blocks into stone and water)
   {
     const { createReflexes: mkRx } = require('./decision/reflexes');

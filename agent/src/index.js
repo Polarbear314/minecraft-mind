@@ -138,8 +138,23 @@ const layerStack = layersMode ? createLayerStack({
   modelLayers,
   stack: config.stack,
 }) : null;
+// Talking with people in chat (brain/conversation.js): MindBot answers, and asks a
+// nearby person about what went wrong; an answer to its question is kept with the
+// question as one memory, for the teacher's lessons. Never moves the body. CONVERSE=off to stop.
+const conversation = layersMode && claudeMode && (process.env.CONVERSE || 'on').trim().toLowerCase() !== 'off' ? (() => {
+  const { createConversation } = require('./brain/conversation');
+  const { logExperience } = require('./vault/experienceLog');
+  const { appendJsonLine } = require('./decision/decisionLog');
+  return createConversation({
+    provider: regionProvider(brain, 'cortex', { timeoutMs: 60000 }),
+    sendChat: (t) => { try { bot.chat(t); console.log(`[chat] MindBot: ${t}`); } catch (_) { /* not connected */ } },
+    writeNote: (n) => logExperience(config.vaultPath, { title: n.title, timestamp: n.timestamp, involves: n.involves, causes: [], deltas: {}, valenceBand: 'neutral', body: n.body }),
+    log: (e) => { if (config.decisionLogDir) appendJsonLine(config.decisionLogDir, 'conversation', e); },
+  });
+})() : null;
+const stackDecide = layersMode ? (narrator ? narrator.narrated(layerStack) : layerStack) : null;
 const decideFn = layersMode
-  ? (narrator ? narrator.narrated(layerStack) : layerStack)
+  ? (conversation ? async (drives, o) => { const a = await stackDecide(drives, o); try { conversation.observe(o, a, drives); } catch (_) { /* talk must never stop the body */ } return a; } : stackDecide)
   : claudeMode && llmDecideFn
     ? createArbiter({ decide: llmDecideFn, blackboard, toAction, planRunner })
     : llmDecideFn;
@@ -278,6 +293,7 @@ bot.on('chat', (username, message) => {
   if (username === bot.username) return; // its own voice is not news
   chat.hear(username, message);
   console.log(`[chat] ${username}: ${message}`);
+  if (conversation) { try { conversation.heard(username, message); } catch (_) { /* never stop the ears */ } }
 });
 bot.on('whisper', (username, message) => {
   if (username === bot.username) return;
