@@ -397,7 +397,7 @@ Now each write picks its own targets (`--only auto`, `WRITE_TARGET=auto`, the de
 1. It scores the layer as it acts now on validation, per answer.
 2. It takes the two weakest answers that score under 0.7, that the teacher or a lesson has
    named right at least 5 times, and that have 5 held-out moments to be tested on.
-3. Only those are pushed. Ten moments of every other answer go into the solve with a zero
+3. Only those are pushed. Forty moments of every other answer go into the solve with a zero
    change, so the edit is held away from what already works.
 4. It passes if the targets rise by 0.03 on the held-out days and the layer as a whole falls
    by no more than 0.02. Like a full write, it moves the held-out days on.

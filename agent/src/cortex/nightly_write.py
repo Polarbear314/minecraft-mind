@@ -104,7 +104,9 @@ TARGETS = os.path.join(ROWS, f"{LAYER}-targets.json")  # per answer: targeted wr
 AUTO = MULTI and arg("only", "") == "auto"
 ONLY = [a.strip() for a in arg("only", "").split(",") if a.strip()] if MULTI and not AUTO else []
 PICK, PICK_BELOW, PICK_VOICED = 2, 0.7, 5
-HOLD_PER = 10  # targeted: moments of each other answer held still in the solve
+HOLD_PER = 40  # targeted: moments of each other answer held still in the solve (10 was too few: the first
+#   targeted write, 2026-11-20, lifted dig below 0.04 -> 0.36 and hunt 0.12 -> 0.40 on validation, but
+#   took look for food 0.92 -> 0.12 and stay 0.64 -> 0.2 with it; holding costs only a forward pass each)
 PARK_AFTER, PARK_MORE = 3, 10
 
 
