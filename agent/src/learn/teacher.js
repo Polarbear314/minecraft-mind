@@ -98,6 +98,7 @@ function survivalMoments(ticks, byQ, { max = MAX_MOMENTS, endAt = ticks.length }
     picked.push({ i: j, kind });
   };
   const n = ticks.length;
+  const every = (xs, m, kind) => { for (let k = 0; k < xs.length; k += Math.max(1, Math.floor(xs.length / m))) add(xs[k], kind); };
   const died = (k) => k > 0 && ticks[k - 1].health != null && ticks[k - 1].health <= 6 && ticks[k].health === 20;
   for (let k = 1; k < n; k++) if (died(k)) add(Math.max(0, k - 12), 'shortly before it died');
   for (let k = 1; k < n; k++) {
@@ -109,6 +110,16 @@ function survivalMoments(ticks, byQ, { max = MAX_MOMENTS, endAt = ticks.length }
     if (t.tod != null && p.tod != null && t.tod >= DUSK[0] && p.tod < DUSK[0]) add(k, 'dusk is coming');
     if (t.tod != null && p.tod != null && t.tod >= 12600 && p.tod < 12600) add(k, 'dusk');
   }
+  // Settling in: the stretch after dusk when the body digs in and seals its roof. Those acts come
+  // once a night against a whole night of "stay", so the write had 16 dig-below rows in two days
+  // (2026-11-20); a few more of these moments a night give the weak answers something to learn from.
+  const SETTLE = ['dig below', 'place above', 'place sides', 'place ahead'];
+  const settling = [];
+  for (let k = 0; k < n; k++) {
+    const t = ticks[k];
+    if (t.tod != null && t.tod >= 12000 && t.tod < 14000 && ok(k) && byQ.get(t.action.shadow.survival.q).keys.some((x) => SETTLE.includes(x))) settling.push(k);
+  }
+  every(settling, 4, 'settling in for the night');
   const hungry = [];
   const missed = [];
   for (let k = 0; k < n; k++) {
@@ -118,7 +129,6 @@ function survivalMoments(ticks, byQ, { max = MAX_MOMENTS, endAt = ticks.length }
     if (t.food != null && t.food <= 6 && isDayTime(t)) hungry.push(k);
     if (['eat', 'hunt', 'harvest', 'pickup'].some((x) => keys.includes(x)) && !['shelter', 'forage', 'survival'].includes(t.action.layer)) missed.push(k);
   }
-  const every = (xs, m, kind) => { for (let k = 0; k < xs.length; k += Math.max(1, Math.floor(xs.length / m))) add(xs[k], kind); };
   every(missed, 5, 'food in reach, and the body did something else');
   every(hungry, 5, 'hungry by day');
   const well = [];
