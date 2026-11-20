@@ -50,16 +50,52 @@ async function restock({ rcon, center, size, add = { cow: 5, pig: 5 }, cap = 30,
 }
 
 /** The configured top-up (nature.restock), if this world is held and RCON is set: else null. */
-async function scheduledRestock({ log = console, why } = {}) {
+async function scheduledRestock({ log = console, why, now = new Date() } = {}) {
   const nature = readNature();
   const r = nature.restock;
   if (!r || !nature.fixedBorder || !process.env.RCON_PASSWORD) return null;
+  // Its own clock: once per EVERY_MS (3 Minecraft days of 20 minutes), whatever the write did
+  // (a write that waits for rows is due again at the next dawn, and must not feed each time).
+  const last = lastRestock();
+  if (last && now.getTime() - Date.parse(last.ts) < EVERY_MS) return null;
+  const add = adaptiveAmount(r, readHunger());
   const { createRcon } = require('./rcon');
   const rcon = createRcon({ port: Number(process.env.RCON_PORT || 25575), password: process.env.RCON_PASSWORD });
-  return restock({ rcon, center: nature.fixedCenter || [0, 0], size: nature.fixedBorder, add: { cow: r.cows || 0, pig: r.pigs || 0 }, cap: r.cap || 30, why, log });
+  return restock({ rcon, center: nature.fixedCenter || [0, 0], size: nature.fixedBorder, add: { cow: add.n, pig: add.n }, cap: r.cap || 30, why: `${why}; ${add.why}`, log, now });
 }
 
-module.exports = { restock, scheduledRestock, count };
+const EVERY_MS = 57 * 60 * 1000;
+// Food that follows the bot (2026-11-20): enough that choosing well matters, not so much that
+// every act ends well, nor so little that every act ends badly. The share of ticks hungry over the
+// experiment's last 3 Minecraft days (logs/layers/scoreboard.jsonl) sets the next top-up.
+const EASY = 0.2; const HARD = 0.6;
+function adaptiveAmount(r, hunger) {
+  const base = r.cows || 5;
+  if (hunger == null) return { n: base, why: 'no full day of the experiment scored yet: the usual amount' };
+  const pct = Math.round(100 * hunger);
+  if (hunger < EASY) return { n: Math.max(1, Math.round(base / 2)), why: `hungry ${pct}% of the last days: fewer animals` };
+  if (hunger > HARD) return { n: base * 2, why: `hungry ${pct}% of the last days: more animals` };
+  return { n: base, why: `hungry ${pct}% of the last days: the usual amount` };
+}
+
+function lastRestock() {
+  try {
+    const lines = fs.readFileSync(EVENTS, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((e) => e.event === 'restock');
+    return lines[lines.length - 1] || null;
+  } catch (_) { return null; }
+}
+
+/** Mean hungry share over the experiment's last 3 scored Minecraft days, or null. */
+function readHunger() {
+  try {
+    const mark = JSON.parse(fs.readFileSync(path.join(ROOT, 'logs', 'layers', 'write', 'survival-experience.json'), 'utf8'));
+    const days = fs.readFileSync(path.join(ROOT, 'logs', 'layers', 'scoreboard.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l))
+      .filter((d) => mark.fromMcDay == null || d.mcDay > mark.fromMcDay).slice(-3);
+    return days.length ? days.reduce((s, d) => s + d.hungryShare, 0) / days.length : null;
+  } catch (_) { return null; }
+}
+
+module.exports = { restock, scheduledRestock, count, adaptiveAmount };
 
 if (require.main === module) {
   require('dotenv').config({ path: path.join(ROOT, 'agent', '.env') });

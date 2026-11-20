@@ -512,3 +512,12 @@ this design gave three changes:
   layers. The fixed tests from before were set aside (survival-tests-before.json), and new ones
   are made once the village has shown three situations where another act did better. The
   scoreboard keeps every day, so before and after can be compared.
+- **Food that follows the bot.** The top-up keeps its own clock, once every 3 Minecraft days
+  (a write that waits for rows is due again each dawn, and must not feed each time). Its size
+  follows the scoreboard over the experiment's last 3 Minecraft days: hungry under 20% of the
+  time, 3 of each (fewer); over 60%, 10 of each (more); else 5. The aim is a world where choosing
+  well matters: when every act ends well there is nothing to learn, and nothing either when every
+  act ends badly. The reason is logged with each top-up.
+- **No pause for nothing.** Before the runner stops the live models, it asks each layer whether
+  it has enough rows to write (nightly_write.py --check, no model loaded). A layer still waiting
+  says so in the runner's log, and the models keep running.

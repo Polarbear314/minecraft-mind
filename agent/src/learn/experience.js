@@ -328,7 +328,8 @@ function main() {
     fs.writeFileSync(path.join(out, `survival-rows-experience-${day}.jsonl`), rs.map((r) => JSON.stringify(r)).join('\n') + (rs.length ? '\n' : ''));
   }
   // The marker the write reads: which experiment its experience rows belong to.
-  fs.writeFileSync(path.join(out, 'survival-experience.json'), JSON.stringify({ experiment: exp ? exp.name : null, from: exp ? exp.from : null, tries: all.length, rows: rows.length, ts: new Date().toISOString() }));
+  fs.writeFileSync(path.join(out, 'survival-experience.json'), JSON.stringify({ experiment: exp ? exp.name : null, from: exp ? exp.from : null,
+    fromMcDay: exp ? (allTicks.find((t) => t.ts >= exp.from) ? mcDayOf(allTicks.find((t) => t.ts >= exp.from).ts) : null) : null, tries: all.length, rows: rows.length, ts: new Date().toISOString() }));
   // Fixed tests belong to one experiment: another's are set aside (kept), and new ones are made once
   // the new world has shown at least three situations where another act did better.
   const testFile = path.join(out, 'survival-tests.json');
