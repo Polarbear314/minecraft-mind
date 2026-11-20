@@ -2418,6 +2418,12 @@ async function main() {
     steps.length = 0;
     const locked = await nightlyWriteMod.pausedWrite({ layers: ['survival'], ops: ops(0), dir: pDir, log: () => {} });
     dreamCheck(locked.length === 0 && steps.length === 0, 'a second write never starts while one is running (the lock)');
+    fs.unlinkSync(path.join(pDir, 'write.lock'));
+    steps.length = 0;
+    const waiting = { ...ops(0), check: async () => ({ code: 0, out: '[write] RESULT {"layer":"survival","skipped":"too few examples"}\n' }) };
+    const notYet = await nightlyWriteMod.pausedWrite({ layers: ['survival'], ops: waiting, dir: pDir, log: () => {} });
+    dreamCheck(steps.length === 0 && notYet[0].result.skipped && !fs.existsSync(path.join(pDir, 'write.lock')),
+      'a write without enough rows yet never pauses the live models (asked first, with no model loaded)');
   }
 
   // ---- Weighted memory and forgetting (docs/design-subsumption.md, stage 2)

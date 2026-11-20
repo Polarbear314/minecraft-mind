@@ -621,7 +621,7 @@ def main():
         fade_from = state.get("fadeFrom")
         if fade_from is None:  # the first write from experience: the teacher starts to fade from here
             fade_from = last
-            if "--dry" not in sys.argv:
+            if "--dry" not in sys.argv and "--check" not in sys.argv:
                 state["fadeFrom"] = last
                 with open(STATE, "w", encoding="utf8") as f:
                     json.dump(state, f)
@@ -634,20 +634,26 @@ def main():
                                               + (f" (experiment {experiment['experiment']}: Minecraft days {days[0]}-{days[-1]} so far)" if experiment else "")}))
         return
     train, learn, valid, teach, held = split_rows(rows, last)
+    report = {"layer": LAYER, "only": ONLY or None, "from": "experience" if TEACHER_SHARE is not None else "others", "teacherShare": TEACHER_SHARE,
+              "trainDays": [train_days[0], train_days[-1]], "heldDays": held_days, "heldDay": held_day,
+              "teach": {**{c: len(xs) for c, xs in by_class([c for c in teach if not c.get("hold")]).items()},
+                        "recent": sum(c["mcDay"] >= RECENT_FROM for c in teach), "recentFrom": RECENT_FROM,
+                        "voiced": sum(c.get("source") in ("teacher", "lesson") for c in teach), "own": sum(own(c) for c in teach)},
+              "held": {c: len(xs) for c, xs in by_class(held).items()}}
+    # Before the model loads (and before the runner pauses the live models for it): enough to write?
+    if too_few(report["teach"], report["held"]):
+        report["skipped"] = "too few examples of one answer to teach or to test on (waiting for more days)"
+        print("[write] RESULT " + json.dumps({k: report.get(k) for k in ("layer", "skipped", "teach", "held")}))
+        return
+    if "--check" in sys.argv:  # learn/nightlyWrite.js asks first: only pause the models for a write that will run
+        print("[write] RESULT " + json.dumps({"layer": LAYER, "ready": True, "teach": report["teach"], "held": report["held"]}))
+        return
     t0 = time.time()
     timing = {}
     st.load()
     timing["load"] = round(time.time() - t0)
     layer = st.model.config.num_hidden_layers - 2
-    report = {"layer": LAYER, "only": ONLY or None, "from": "experience" if TEACHER_SHARE is not None else "others", "teacherShare": TEACHER_SHARE, "model": st.NAME, "writeLayer": layer, "trainDays": [train_days[0], train_days[-1]], "heldDays": held_days, "heldDay": held_day,
-              "teach": {**{c: len(xs) for c, xs in by_class([c for c in teach if not c.get("hold")]).items()},
-                        "recent": sum(c["mcDay"] >= RECENT_FROM for c in teach), "recentFrom": RECENT_FROM,
-                        "voiced": sum(c.get("source") in ("teacher", "lesson") for c in teach), "own": sum(own(c) for c in teach)},
-              "held": {c: len(xs) for c, xs in by_class(held).items()}}
-    if too_few(report["teach"], report["held"]):
-        report["skipped"] = "too few examples of one answer to teach or to test on (waiting for more days)"
-        print("[write] RESULT " + json.dumps({k: report.get(k) for k in ("layer", "skipped", "teach", "held")}))
-        return
+    report.update({"model": st.NAME, "writeLayer": layer})
     base_plain = dw.plain_logprobs()  # the model as downloaded: the KL guard is on the whole stack
     t = time.time()
     before = balanced(score(held))

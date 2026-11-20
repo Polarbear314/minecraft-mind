@@ -146,6 +146,9 @@ const live = {
     const env = { ...process.env, TRANSFORMERS_VERBOSITY: 'error', HF_HUB_DISABLE_PROGRESS_BARS: '1', PYTHONUNBUFFERED: '1' };
     return run(python, [path.join(ROOT, 'agent', 'src', 'cortex', 'nightly_write.py'), '--layer', layer, ...targetArgs()], { env });
   },
+  check(layer, python) { // enough rows to write? (nightly_write.py --check: no model loaded)
+    return run(python, [path.join(ROOT, 'agent', 'src', 'cortex', 'nightly_write.py'), '--layer', layer, ...targetArgs(), '--check'], { env: { ...process.env, PYTHONUNBUFFERED: '1' } });
+  },
   sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
 };
 
@@ -166,6 +169,20 @@ async function pausedWrite({ layers, endpoint = 'http://127.0.0.1:3010', ops = l
   const out = [];
   let wasUp = false;
   try {
+    // Only pause the live models for a layer that has enough to write (a new experiment waits
+    // a few Minecraft days for rows; pausing for nothing each dawn would cost the bot its models).
+    if (ops.check) {
+      const ready = [];
+      for (const layer of layers) {
+        const c = await ops.check(layer, python);
+        const res = String(c.out || '').split('\n').reverse().find((l) => l.startsWith('[write] RESULT '));
+        let r = null; try { r = res ? JSON.parse(res.slice('[write] RESULT '.length)) : null; } catch (_) { /* unreadable */ }
+        if (r && r.ready) ready.push(layer);
+        else { log(`[write] ${now().toISOString()} ${layer}: not writing yet (${r ? r.skipped || 'not ready' : `check failed: ${String(c.out || '').slice(-300)}`}); models not paused`); out.push({ layer, code: c.code, result: r }); }
+      }
+      layers = ready;
+      if (!layers.length) return out;
+    }
     wasUp = ops.stop();
     log(`[write] ${now().toISOString()} ${wasUp ? 'models paused' : 'the model service was not running'}; writing ${layers.join(', ')}`);
     await ops.sleep(5000);
