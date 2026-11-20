@@ -199,28 +199,24 @@ const nightly = layersMode && dreamProvider && config.learnedLayers !== 'off' ? 
     const writeLayers = (process.env.NIGHTLY_WRITE || '').split(',').map((x) => x.trim()).filter(Boolean)
       .filter((l) => writeDue(l, mcDay, every)); // every WRITE_EVERY Minecraft days
     // The teacher (docs/design-three-layers-and-a-teacher.md): TEACHER=survival has Opus
-    // judge the moments since the last teaching, in the background. In the loop's order,
-    // the write starts after it: the layer acts -> what happened -> the teacher's verdicts
-    // -> rows (only with TEACHER_TRAIN=on) -> the write -> the gate.
+    // judge the moments since the last teaching, in ITS OWN process (a reconnect of the bot
+    // used to kill it mid-run), which then starts the write: the loop's order is kept, the
+    // layer acts -> what happened -> the teacher's verdicts -> rows (only with
+    // TEACHER_TRAIN=on) -> the write -> the gate.
     const teachLayers = (process.env.TEACHER || '').split(',').map((x) => x.trim()).filter(Boolean);
-    const teaching = (async () => {
-      if (!teachLayers.length) return;
-      const { nightlyTeach } = require('./learn/teacher');
-      const { claudeProvider } = require('./brain/providers');
-      const opus = claudeProvider({ model: brain.hippocampus.model || 'opus', timeoutMs: 300000 }); // Opus only: no fallback teacher
-      const train = (process.env.TEACHER_TRAIN || 'off').trim().toLowerCase() === 'on';
-      for (const layer of teachLayers) {
-        try {
-          const r = await nightlyTeach({ layer, ask: (p) => opus.ask(p), train, vaultPath: config.vaultPath, now: new Date() });
-          const text = r.skipped ? `${layer}: ${r.skipped}` : `${layer}: ${r.tally.moments} moments, ${r.tally.right} right, ${r.tally.shouldHave} corrected, ${r.tally.uncertain} uncertain${r.trained ? '; rows go to the weight write' : ' (not trained on: TEACHER_TRAIN is off)'}`;
-          console.log(`[sleep] teacher: ${text}`);
-          blackboard.fire('hippocampus', `teacher: ${text}`);
-        } catch (err) { console.log(`[sleep] teacher (${layer}) failed: ${err.message}`); }
-      }
-    })();
-    if (writeLayers.length) {
+    const endpoint = `http://127.0.0.1:${config.cortexPort}`;
+    if (teachLayers.length) {
+      try {
+        const { startNightlyTeacher } = require('./learn/teacher');
+        const train = (process.env.TEACHER_TRAIN || 'off').trim().toLowerCase() === 'on';
+        const t = startNightlyTeacher({ layers: teachLayers, train, write: writeLayers, endpoint });
+        const text = `${teachLayers.join(', ')}: judging in its own process${writeLayers.length ? `, then the weight write (${writeLayers.join(', ')})` : ''} (log ${path.relative(path.resolve(__dirname, '..', '..'), t.log)})`;
+        console.log(`[sleep] teacher: ${text}`);
+        blackboard.fire('hippocampus', `teacher: ${text}`);
+      } catch (err) { console.log(`[sleep] teacher failed to start: ${err.message}`); }
+    } else if (writeLayers.length) {
       const { runNightlyWrite } = require('./learn/nightlyWrite');
-      teaching.then(() => runNightlyWrite({ layers: writeLayers, endpoint: `http://127.0.0.1:${config.cortexPort}` })).then((rs) => {
+      runNightlyWrite({ layers: writeLayers, endpoint }).then((rs) => {
         for (const r of rs) {
           const text = r.error ? `${r.layer || ''} write failed: ${r.error}` : `${r.layer}: labelled; writing and gating in its own process (log ${path.relative(path.resolve(__dirname, '..', '..'), r.log)})`;
           console.log(`[sleep] weight write: ${text}`);

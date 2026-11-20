@@ -264,9 +264,74 @@ async function nightlyTeach({ layer = 'survival', logs = path.join(ROOT, 'logs')
   return { layer, tally: r.tally, rowsFile, trained, by: r.verdicts[0] && r.verdicts[0].by };
 }
 
+const LOCK_MS = 45 * 60 * 1000; // a teacher run older than this is taken to have died
+
+/**
+ * The night's teaching in its OWN process (node teacher.js --nightly --layers survival
+ * [--train] [--write survival] [--endpoint url]), started detached by the bot's sleep
+ * (startNightlyTeacher): a reconnect of the bot no longer kills it mid-run (2026-11-19:
+ * the connection reset seconds after the teacher started, and the night's teaching was lost).
+ * A lock keeps two from running at once. In the loop's order, the weight write starts after it.
+ */
+async function nightly({ layers, train, write, endpoint, logs = path.join(ROOT, 'logs'), ask, runWrite = null, vaultPath = process.env.VAULT_PATH || null, now = () => new Date() }) {
+  const lock = path.join(logs, 'layers', 'teacher', 'nightly.lock');
+  fs.mkdirSync(path.dirname(lock), { recursive: true });
+  try {
+    const held = JSON.parse(fs.readFileSync(lock, 'utf8'));
+    if (now().getTime() - Date.parse(held.ts) < LOCK_MS) return { skipped: `another teacher is running (pid ${held.pid}, since ${held.ts})` };
+  } catch (_) { /* no lock */ }
+  fs.writeFileSync(lock, JSON.stringify({ pid: process.pid, ts: now().toISOString() }));
+  const results = [];
+  try {
+    let mcDayOf = () => null;
+    try { const { splitDays, readTicks } = require('../tools/days'); const mc = new Map(); splitDays(readTicks()).forEach((d, k) => { for (const t of d) mc.set(t.ts, k + 1); }); mcDayOf = (ts) => mc.get(ts) || null; } catch (_) { /* none */ }
+    for (const layer of layers) {
+      try {
+        const r = await nightlyTeach({ layer, logs, ask, train, vaultPath, now: now(), mcDayOf });
+        results.push(r);
+        console.log(`[teacher] ${r.skipped ? `${layer}: ${r.skipped}` : `${layer}: ${r.tally.moments} moments, ${r.tally.right} right, ${r.tally.shouldHave} corrected, ${r.tally.uncertain} uncertain${r.trained ? '; rows go to the weight write' : ' (not trained on: TEACHER_TRAIN is off)'}`}`);
+      } catch (err) { results.push({ layer, error: err.message }); console.log(`[teacher] ${layer} failed: ${err.message}`); }
+    }
+    if (write && write.length) {
+      const rs = await (runWrite || require('./nightlyWrite').runNightlyWrite)({ layers: write, endpoint });
+      for (const r of rs) console.log(`[teacher] then the weight write: ${r.error ? `${r.layer} failed: ${r.error}` : `${r.layer} labelled, writing in its own process (log ${r.log})`}`);
+      results.push({ write: rs });
+    }
+  } finally {
+    try { fs.unlinkSync(lock); } catch (_) { /* gone */ }
+  }
+  return { results };
+}
+
+/** From the bot's sleep: start the night's teaching (and then the write) detached. Returns { pid, log }. */
+function startNightlyTeacher({ layers, train = false, write = [], endpoint, spawnImpl = require('child_process').spawn, logs = path.join(ROOT, 'logs'), now = new Date() }) {
+  const dir = path.join(logs, 'layers', 'teacher');
+  fs.mkdirSync(dir, { recursive: true });
+  const log = path.join(dir, `nightly-${localDate(now)}.log`);
+  const fd = fs.openSync(log, 'a');
+  const args = [__filename, '--nightly', '--layers', layers.join(','), ...(train ? ['--train'] : []), ...(write.length ? ['--write', write.join(',')] : []), ...(endpoint ? ['--endpoint', endpoint] : [])];
+  try {
+    const p = spawnImpl(process.execPath, args, { cwd: ROOT, detached: true, windowsHide: true, stdio: ['ignore', fd, fd] });
+    if (p && typeof p.unref === 'function') p.unref(); // survives the bot reconnecting
+    return { pid: p && p.pid, log };
+  } finally {
+    try { fs.closeSync(fd); } catch (_) { /* fine */ }
+  }
+}
+
 async function main() {
   require('dotenv').config({ path: path.resolve(__dirname, '..', '..', '.env') });
   const arg = (n, d) => (process.argv.includes(`--${n}`) ? process.argv[process.argv.indexOf(`--${n}`) + 1] : d);
+  if (process.argv.includes('--nightly')) {
+    const { loadBrainMap } = require('../brain/brainMap');
+    const { claudeProvider } = require('../brain/providers');
+    const opus = claudeProvider({ model: loadBrainMap().hippocampus.model || 'opus', timeoutMs: 300000 }); // Opus only: no fallback teacher
+    console.log(`[teacher] ${new Date().toISOString()} nightly run (pid ${process.pid})`);
+    const r = await nightly({ layers: (arg('layers', 'survival') || '').split(',').filter(Boolean), train: process.argv.includes('--train'),
+      write: (arg('write', '') || '').split(',').filter(Boolean), endpoint: arg('endpoint', 'http://127.0.0.1:3010'), ask: (p) => opus.ask(p) });
+    if (r.skipped) console.log(`[teacher] ${r.skipped}`);
+    return;
+  }
   const layer = arg('layer', 'survival');
   const days = (arg('days', '') || '').split(',').filter(Boolean);
   const logs = arg('logs', path.join(ROOT, 'logs'));
@@ -297,4 +362,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((err) => { console.error(err); process.exit(1); });
-module.exports = { teach, nightlyTeach, survivalMoments, followed, teacherPrompt, parseVerdicts, check, report, MIN_TICKS, AFTER };
+module.exports = { teach, nightlyTeach, nightly, startNightlyTeacher, survivalMoments, followed, teacherPrompt, parseVerdicts, check, report, MIN_TICKS, AFTER };

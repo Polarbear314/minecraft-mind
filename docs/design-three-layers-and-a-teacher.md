@@ -67,6 +67,13 @@
 
 `npm run sim`: 3 new checks.
 
+**In its own process (2026-11-19).**
+- *What happened before:* at its first dawn the teacher started inside the bot, and seconds later the connection to the server reset. The bot restarted, and the night's teaching was lost.
+- *Now:* the sleep starts it detached (`teacher.js --nightly`, log in `logs/layers/teacher/nightly-<date>.log`). The weight write starts after it, in the same process.
+- *A lock* (`nightly.lock`, 45 minutes) keeps two from running at once.
+- *Also fixed:* the sleep now survives a restart, because the last day or night seen is kept in `logs/last-light.json` for 15 minutes.
+- *First complete nightly run* (the 19:30 dawn): 30 moments, 8 right, 11 corrected, 11 uncertain.
+
 **Next, before Survival can act:**
 1. **Run in shadow:** `MIND=layers`, `STACK=three`, `SURVIVAL_MODE=shadow` for about 10 Minecraft days.
 2. **Build the starter rows:** `npm run starter -- --layer survival --days <dates>`.
