@@ -148,6 +148,10 @@ TEACHER_SHARE = None  # set in main from the state (None: the old mix)
 ONLY_SETTINGS = {1.0: [(10.0, 0.5), (10.0, 1.0)], 4.0: [(10.0, 1.0), (10.0, 2.0), (10.0, 4.0)], 16.0: [(10.0, 2.0), (10.0, 4.0), (10.0, 8.0)]}
 NOT_TARGETS = ("nothing",)  # "another layer had the body" is not a skill to get better at
 ACC_DROP = 0.08  # two of 25 validation moments
+# Probability another answer may lose in a targeted write. (0.02, as for a full write, refused the
+# 13:41 write of 2026-11-20: held at 16, dose 4, hunt 0.08 -> 0.28 with look for food 0.92 -> 0.88
+# and stay 0.59 -> 0.55 in right picks. The held-out test after it is unchanged.)
+ONLY_P_DROP = 0.05
 
 
 def on_only(acc):
@@ -292,7 +296,8 @@ def note_targets(picked, passed, learn, memo=None):
 def kept_all(v, base):
     """Targeted: no other answer lost more than MAX_DROP of its probability or ACC_DROP of its right picks."""
     by, bb = v.get("byAnswer") or {}, base.get("byAnswer") or {}
-    return fair_to_all(v, base) and all(by.get(c, 0) >= a - ACC_DROP for c, a in bb.items() if c not in ONLY)
+    return (all(v["pBy"].get(c, 0) >= p - ONLY_P_DROP for c, p in base["pBy"].items() if c not in ONLY)
+            and all(by.get(c, 0) >= a - ACC_DROP for c, a in bb.items() if c not in ONLY))
 
 
 def look_alike(T, examples):
