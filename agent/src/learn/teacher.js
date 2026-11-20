@@ -31,7 +31,10 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..', '..');
 const MAX_MOMENTS = 30;
 const AFTER = 80; // ticks (~2 minutes) of what followed, shown to the teacher
-const APART = 10; // not two moments within this many ticks: one per episode
+// Not two moments within this many ticks (~45 s): one per episode. At 10, one death
+// gave three moments in 30 seconds, so its lesson counted three times (2026-11-19).
+const APART = 30;
+const isDayTime = (t) => (t.tod != null ? t.tod < 12000 || t.tod >= 23000 : t.isDay !== false); // the isDay flag lags dusk
 const DUSK = [11500, 13000];
 const VERDICTS = ['right', 'should have', 'uncertain'];
 
@@ -48,23 +51,29 @@ function readJsonl(file) {
 /** What followed tick i, in words (health, food, shelter, deaths, what the body did). */
 function followed(ticks, i, span = AFTER) {
   const t = ticks[i];
-  const after = ticks.slice(i + 1, i + span + 1);
+  let after = ticks.slice(i + 1, i + span + 1);
   if (!after.length) return 'the log ends here';
-  const end = after[after.length - 1];
-  let lost = 0; let died = false;
+  // A death: what followed ends there (the respawn at full health would read as "no harm").
+  let diedAt = -1;
   for (let k = 0; k < after.length; k++) {
     const p = k ? after[k - 1] : t; const c = after[k];
-    if (p.health != null && c.health != null) {
-      if (c.health < p.health) lost += p.health - c.health;
-      if (p.health <= 6 && c.health === 20) died = true;
-    }
+    if (p.health != null && c.health != null && p.health <= 6 && c.health === 20) { diedAt = k; break; }
+  }
+  const died = diedAt >= 0;
+  if (died) after = after.slice(0, diedAt);
+  if (!after.length) after = [t];
+  const end = after[after.length - 1];
+  let lost = 0;
+  for (let k = 0; k < after.length; k++) {
+    const p = k ? after[k - 1] : t; const c = after[k];
+    if (p.health != null && c.health != null && c.health < p.health) lost += p.health - c.health;
   }
   const acts = {};
   for (const c of after) { const a = c.action || {}; const k = `${a.layer || '?'}: ${a.type}${a.at ? ` ${a.at}` : ''}`; acts[k] = (acts[k] || 0) + 1; }
   const night = after.filter((c) => c.tod != null && c.tod >= 13000 && c.tod < 23000);
   const parts = [];
-  if (died) parts.push('it DIED');
-  parts.push(lost ? `lost ${Math.round(lost)} health (health ${t.health} -> ${end.health})` : `no harm (health ${t.health} -> ${end.health})`);
+  if (died) parts.push(`it DIED ${Math.round((diedAt + 1) * 1.5)} seconds later (health ${t.health} -> dead${lost ? `, after losing ${Math.round(lost)}` : ''})`);
+  else parts.push(lost ? `lost ${Math.round(lost)} health (health ${t.health} -> ${end.health})` : `no harm (health ${t.health} -> ${end.health})`);
   if (t.food != null && end.food != null) parts.push(`food bar ${t.food} -> ${end.food}`);
   if (t.foodCarried != null && end.foodCarried != null) parts.push(`food carried ${t.foodCarried} -> ${end.foodCarried}`);
   if (night.length) parts.push(`${Math.round((100 * night.filter((c) => c.aff && c.aff.enclosed).length) / night.length)}% of the night ticks closed in`);
@@ -106,14 +115,14 @@ function survivalMoments(ticks, byQ, { max = MAX_MOMENTS, endAt = ticks.length }
     if (!ok(k)) continue;
     const t = ticks[k];
     const keys = byQ.get(t.action.shadow.survival.q).keys;
-    if (t.food != null && t.food <= 6 && t.isDay !== false) hungry.push(k);
+    if (t.food != null && t.food <= 6 && isDayTime(t)) hungry.push(k);
     if (['eat', 'hunt', 'harvest', 'pickup'].some((x) => keys.includes(x)) && !['shelter', 'forage', 'survival'].includes(t.action.layer)) missed.push(k);
   }
   const every = (xs, m, kind) => { for (let k = 0; k < xs.length; k += Math.max(1, Math.floor(xs.length / m))) add(xs[k], kind); };
   every(missed, 5, 'food in reach, and the body did something else');
   every(hungry, 5, 'hungry by day');
   const well = [];
-  for (let k = 0; k < n; k += 40) if (ok(k) && !followed(ticks, k).includes('lost') && ticks[k].food >= 14) well.push(k);
+  for (let k = 0; k < n; k += 40) if (ok(k) && !/lost|DIED/.test(followed(ticks, k)) && ticks[k].food >= 14) well.push(k);
   every(well, 4, 'an ordinary moment that went well');
   return picked.sort((a, b) => a.i - b.i).map((m, id) => {
     const t = ticks[m.i];
