@@ -2235,6 +2235,12 @@ async function main() {
       'one watched lesson reaches many moments: only where its act was on the menu and both checks agree it applies (not at night, not off its acts)');
     const split = await lessonsFromNotes({ layer: 'survival', notes, questions: lq, day: 'd', ask: async (prompt) => (/Pick out only the notes/.test(prompt) ? fakeOpus(prompt) : { text: JSON.stringify([...prompt.matchAll(/^#(\d+) /gm)].map((m, k) => ({ id: Number(m[1]), applies: /— reversed/.test(prompt) ? false : k % 2 === 0 }))) }) });
     dreamCheck(split.rows.length < 10, 'a lesson the two checks disagree on is applied less, not more');
+    const { refusedIndex } = require('./learn/lessons');
+    const refusedAt = refusedIndex([{ ts: '2026-11-20T10:00:00.000Z', action: { type: 'swingAt', target: { name: 'pig' } }, result: { ok: false, reason: 'no pig there' } }]);
+    const rq = lq.map((q, k) => ({ ...q, ts: new Date(Date.parse('2026-11-20T09:50:00.000Z') + k * 60000).toISOString() })); // L0..L29 a minute apart from 9:50
+    const ref = await lessonsFromNotes({ layer: 'survival', notes, questions: rq, ask: fakeOpus, day: 'd', refused: refusedAt });
+    dreamCheck(ref.rows.length > 0 && ref.rows.every((r) => Math.abs(Date.parse(r.ts) - Date.parse('2026-11-20T10:00:00.000Z')) > 5 * 60000),
+      'a lesson is not taught where its act was refused around that time');
     const ntVault = fs.mkdtempSync(path.join(require('os').tmpdir(), 'minecraft-mind-notes-'));
     fs.mkdirSync(path.join(ntVault, 'Experiences'));
     fs.writeFileSync(path.join(ntVault, 'Experiences', 'old.md'), '---\ntimestamp: "2026-11-19T10:00:00.000Z"\n---\nold');

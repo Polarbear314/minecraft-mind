@@ -26,6 +26,9 @@ const KEYS = { survival: SURVIVAL_KEYS };
 const MAX_NOTES = 40;
 const MAX_LESSONS = 5;
 const CANDIDATES = 24; // moments checked per lesson
+const REFUSED_NEAR_MS = 5 * 60 * 1000; // a moment within this of the act being refused is no place to teach it
+const APART_MS = 45000; // candidates at least this far apart, and no two with the same situation:
+// the first real lesson (2026-11-19) reached 24 near-copies of one sheltered night.
 
 /** The Experience notes written after `since` (ISO), newest last: [{ title, ts, involves, text }]. */
 function notesSince(vaultPath, since, { max = MAX_NOTES } = {}) {
@@ -42,6 +45,33 @@ function notesSince(vaultPath, since, { max = MAX_NOTES } = {}) {
     } catch (_) { /* unreadable note */ }
   }
   return out.sort((a, b) => (a.ts < b.ts ? -1 : 1)).slice(-max);
+}
+
+/**
+ * What was said in chat since `since`, both sides (logs/conversation-<date>.jsonl), as ONE
+ * note, so a lesson told in answers keeps its questions (a person's "it makes 3 sticks"
+ * means little without "how many sticks does a plank give?").
+ */
+function conversationNote(logs, since, now = new Date()) {
+  const lines = [];
+  for (let k = 2; k >= 0; k--) {
+    const d = new Date(now.getTime() - k * 86400000);
+    const file = path.join(logs, `conversation-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.jsonl`);
+    if (!fs.existsSync(file)) continue;
+    for (const l of fs.readFileSync(file, 'utf8').split('\n')) {
+      if (!l.trim()) continue;
+      try {
+        const e = JSON.parse(l);
+        if (since && e.ts <= since) continue;
+        if (e.heard) lines.push({ ts: e.ts, text: `${e.to}: ${e.heard}` });
+        if (e.question && e.answer) lines.push({ ts: e.ts, text: `MindBot asked: ${e.question} / ${e.from}: ${e.answer}` });
+        if (e.said) lines.push({ ts: e.ts, text: `MindBot: ${e.said}` });
+      } catch (_) { /* partial line */ }
+    }
+  }
+  if (!lines.length) return null;
+  lines.sort((a, b) => (a.ts < b.ts ? -1 : 1));
+  return { title: `Conversation since ${lines[0].ts.slice(0, 16)}`, ts: lines[lines.length - 1].ts, involves: [], text: lines.map((x) => x.text).join(' | ').slice(0, 6000) };
 }
 
 function lessonsPrompt(layer, job, notes) {
@@ -76,6 +106,22 @@ const parseArray = (text) => {
 };
 const words = (s) => new Set(String(s).toLowerCase().match(/[a-z]+/g) || []);
 
+/** The top n of a ranking, each a distinct moment: not the same situation, not within APART_MS of another. */
+function distinct(ranked, n) {
+  const out = [];
+  const seen = new Set();
+  for (const c of ranked) {
+    if (out.length >= n) break;
+    const key = String(c.q.situation).replace(/\s+/g, ' ').trim();
+    const t = Date.parse(c.q.ts);
+    if (seen.has(key)) continue;
+    if (!Number.isNaN(t) && out.some((o) => Math.abs(Date.parse(o.q.ts) - t) < APART_MS)) continue;
+    seen.add(key);
+    out.push(c);
+  }
+  return out;
+}
+
 /** Questions ranked by resemblance to the lesson's situation: embeddings if given, else shared words. */
 async function rank(when, questions, embed = null) {
   if (embed && questions.length) {
@@ -95,7 +141,28 @@ async function rank(when, questions, embed = null) {
  * lessonsFromNotes({ layer, notes, questions, ask, embed, day, mcDayOf }) -> { lessons, rows, tally }
  * questions: the layer's logged questions (the pool a lesson reaches into). Pure apart from ask/embed.
  */
-async function lessonsFromNotes({ layer = 'survival', notes, questions, ask, embed = null, day = null, mcDayOf = () => null }) {
+/**
+ * refusedIndex(ticks) -> (key, ts) => true when that act was refused within REFUSED_NEAR_MS of ts.
+ * A lesson must not be taught where its act could not be done (2026-11-19: "use a bed at dark"
+ * reached the night the beds were stuck "occupied", refused all night).
+ */
+function refusedIndex(ticks) {
+  const { keyOf } = require('../brain/layers');
+  const by = new Map();
+  for (const t of ticks || []) {
+    if (!t.action || !t.result || t.result.ok !== false) continue;
+    const k = keyOf(t.action);
+    if (!by.has(k)) by.set(k, []);
+    by.get(k).push(Date.parse(t.ts));
+  }
+  return (key, ts) => {
+    const xs = by.get(key);
+    const t = Date.parse(ts);
+    return !!xs && !Number.isNaN(t) && xs.some((x) => Math.abs(x - t) <= REFUSED_NEAR_MS);
+  };
+}
+
+async function lessonsFromNotes({ layer = 'survival', notes, questions, ask, embed = null, day = null, mcDayOf = () => null, refused = () => false }) {
   const { JOB } = require('../brain/modelLayers');
   const tally = { notes: notes.length, lessons: 0, candidates: 0, rows: 0 };
   if (!notes.length) return { lessons: [], rows: [], tally };
@@ -110,7 +177,7 @@ async function lessonsFromNotes({ layer = 'survival', notes, questions, ask, emb
   tally.lessons = lessons.length;
   const rows = [];
   for (const [n, lesson] of lessons.entries()) {
-    const cands = (await rank(lesson.when, pool.filter((q) => q.keys.includes(lesson.should)), embed)).slice(0, CANDIDATES);
+    const cands = distinct(await rank(lesson.when, pool.filter((q) => q.keys.includes(lesson.should) && !refused(lesson.should, q.ts)), embed), CANDIDATES);
     lesson.candidates = cands.length;
     tally.candidates += cands.length;
     if (!cands.length) continue;
@@ -135,4 +202,4 @@ function lessonsReport(r) {
     ...r.lessons.map((l) => `- **"${l.should}"**: ${l.lesson} (when ${l.when}; from [[${l.note}]]): applied to ${(l.applied || []).length} of ${l.candidates || 0} moments.`)].join('\n');
 }
 
-module.exports = { lessonsFromNotes, notesSince, rank, lessonsPrompt, checkPrompt, lessonsReport, KEYS };
+module.exports = { lessonsFromNotes, notesSince, conversationNote, distinct, refusedIndex, rank, lessonsPrompt, checkPrompt, lessonsReport, KEYS };

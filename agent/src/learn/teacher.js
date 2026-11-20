@@ -259,10 +259,18 @@ async function nightlyTeach({ layer = 'survival', logs = path.join(ROOT, 'logs')
   let L = { lessons: [], rows: [], tally: { notes: 0, lessons: 0, rows: 0 } };
   try {
     const { lessonsFromNotes, notesSince } = require('./lessons');
-    const notes = notesSince(vaultPath, last);
+    const { conversationNote } = require('./lessons');
+    const talk = conversationNote(logs, last, now);
+    const notes = notesSince(vaultPath, last).concat(talk ? [talk] : []);
     const pool = [];
-    for (let k = 2; k >= 0; k--) pool.push(...readJsonl(path.join(logs, `questions-${localDate(new Date(now.getTime() - k * 86400000))}.jsonl`)));
-    L = await lessonsFromNotes({ layer, notes, questions: pool, ask, embed, day: run, mcDayOf });
+    const poolTicks = [];
+    for (let k = 2; k >= 0; k--) {
+      const d = localDate(new Date(now.getTime() - k * 86400000));
+      pool.push(...readJsonl(path.join(logs, `questions-${d}.jsonl`)));
+      poolTicks.push(...readJsonl(path.join(logs, `ticks-${d}.jsonl`)));
+    }
+    const { refusedIndex } = require('./lessons');
+    L = await lessonsFromNotes({ layer, notes, questions: pool, ask, embed, day: run, mcDayOf, refused: refusedIndex(poolTicks) });
   } catch (err) { L.error = err.message; }
   r.rows = r.rows.concat(L.rows);
   r.tally.lessons = L.tally.lessons;
