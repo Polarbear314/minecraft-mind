@@ -498,3 +498,10 @@ this design gave three changes:
   start and held there; advancements are credited but grow nothing. The learning compares tries
   in like moments, and a world that doubled four times in three days (128 to 1024) kept changing
   what "like" means. Delete the setting to let it grow again.
+- **The village, 75 blocks, fed on a clock** (later the same day). In the 128-block world the bot
+  ran its food bar from 20 to 0 within the hour: passive animals hardly respawn, and it saw a pig
+  or a cow only now and then. The world is now held at 75 blocks around the village
+  (nature.fixedCenter [-192, 608], the server's own `locate`). It starts with 10 cows and 10
+  pigs, and with each weight write (every 3 Minecraft days) 5 more of each are added at random
+  spots inside the border (brain/restock.js, nature.restock), never past 30 of either. Every
+  top-up is a line in logs/world-events.jsonl, so a better hunt can be told from a fuller world.

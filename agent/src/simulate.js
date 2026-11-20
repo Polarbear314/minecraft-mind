@@ -1236,6 +1236,14 @@ async function main() {
     dreamCheck(shrunk === 'worldborder set 128 120' && held.state().size === 128 && !cmds.slice(from + 1).some((c) => c.startsWith('worldborder'))
       && held.state().credited.includes('minecraft:story/enter_the_nether'),
       'a fixed world: the border is set back to 128 (slowly, so the body can walk inside), and a new advancement grows nothing');
+    // Food on a schedule: a few cows and pigs with each write, never past the cap.
+    const { restock } = require('./brain/restock');
+    const rc = [];
+    const res = await restock({ rcon: { command: async (c) => { rc.push(c); return /type=minecraft:cow/.test(c) ? 'Test passed, count: 28' : /execute if/.test(c) ? 'Test failed' : ''; } },
+      center: [-192, 608], size: 75, add: { cow: 5, pig: 5 }, cap: 30, log: quietLog });
+    dreamCheck(res.added.cow === 2 && res.added.pig === 5 && rc.filter((c) => c.startsWith('summon minecraft:pig')).length === 5
+      && rc.some((c) => c.startsWith('spreadplayers -192 608 2 33 false @e[tag=mm_new]')),
+      'the held world is restocked: 5 pigs and only 2 cows (28 already, the cap is 30), spread inside the border');
   }
 
   // ------------------------------- hunting at the edge (2026-11-16 fix)

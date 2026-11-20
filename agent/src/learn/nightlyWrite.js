@@ -76,6 +76,9 @@ async function runNightlyWrite({ layers = ['gather'], now = new Date(), endpoint
   const paused = [];
   // Label today, and yesterday only if it hasn't been (a finished day's labels don't change).
   const yesterday = localDate(new Date(now.getTime() - 86400000));
+  // Food for the held world, on the same clock as the write (brain/restock.js, nature.restock).
+  // (only for a real write: a test's fake spawn must not add animals to the live world)
+  if (spawnImpl === spawn) try { await require('../brain/restock').scheduledRestock({ why: 'with the weight write' }); } catch (err) { console.log(`[world] restock failed: ${err.message}`); }
   for (const layer of layers) {
     if (!LABELLERS[layer]) { results.push({ layer, error: 'no outcome labels for this layer yet' }); continue; }
     const days = [...(fs.existsSync(path.join(WRITE_LOGS, `${layer}-rows-${yesterday}.jsonl`)) ? [] : [yesterday]), localDate(now)];

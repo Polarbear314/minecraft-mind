@@ -34,6 +34,7 @@ function readState(vaultPath, startSize) {
     const { data } = fm.parse(fs.readFileSync(path.join(vaultPath, FILE), 'utf8'));
     return {
       size: Number(data.border_size) || startSize,
+      center: Array.isArray(data.border_center) ? data.border_center.map(Number) : null,
       credited: Array.isArray(data.credited) ? data.credited : null, // null = no baseline yet
       grown: Array.isArray(data.grown) ? data.grown : [],
     };
@@ -49,7 +50,7 @@ function writeState(vaultPath, s, now) {
     ? 'My world has no edge any more.'
     : `My world is a square ${s.size} blocks across. It has grown when I did something I had never done before.`;
   fs.writeFileSync(file, fm.stringify({
-    border_size: s.size, grows_on: 'new advancements', credited: s.credited || [], grown: s.grown,
+    border_size: s.size, ...(s.center ? { border_center: s.center } : {}), grows_on: 'new advancements', credited: s.credited || [], grown: s.grown,
     updated: now.toISOString(), tags: ['type/state'],
   }, body), 'utf8');
 }
@@ -93,13 +94,15 @@ function words(id) {
  * readEarned(): the earned advancement ids (or null if unknown). onNight never
  * throws; a failed RCON call keeps the new advancements uncredited so the next dawn retries.
  */
-function createWorldGrowth({ vaultPath, rcon, startSize = 128, readEarned, log = console, saveWaitMs = SAVE_WAIT_MS, fixed = null }) {
+function createWorldGrowth({ vaultPath, rcon, startSize = 128, readEarned, log = console, saveWaitMs = SAVE_WAIT_MS, fixed = null, center = null }) {
   /** Fixed world: set the border to `fixed` if the state says otherwise. Never throws. */
   async function hold(now = new Date()) {
     if (!fixed) return false;
     const s = readState(vaultPath, startSize);
-    if (s.size === fixed) return false;
+    if (s.size === fixed && (!center || (s.center && s.center[0] === center[0] && s.center[1] === center[1]))) return false;
     try {
+      if (center) await rcon.command(`worldborder center ${center[0]} ${center[1]}`);
+      s.center = center || s.center;
       await rcon.command(`worldborder set ${fixed} ${fixed < s.size ? 120 : 0}`);
       log.log(`[world] The world is held at ${fixed} blocks for a controlled experiment (it was ${s.size >= FULL ? 'the whole world' : s.size}).`);
       s.grown.push({ on: now.toISOString(), from: s.size, to: fixed, for: ['fixed for the experiment'] });

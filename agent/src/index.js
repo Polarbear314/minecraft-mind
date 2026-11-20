@@ -51,6 +51,7 @@ const growth = nature.growth && config.rcon.password
     rcon: createRcon({ port: config.rcon.port, password: config.rcon.password }),
     startSize: nature.startBorder || 128,
     fixed: Number(nature.fixedBorder) || null, // a controlled experiment: the world held at this size
+    center: Array.isArray(nature.fixedCenter) ? nature.fixedCenter.map(Number) : null, // ... around this point (the village)
     // The world grows for real advancements (the server's own record of them),
     // not for surviving nights. SERVER_DIR overrides the repo's server/ folder.
     readEarned: () => {
