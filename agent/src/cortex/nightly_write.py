@@ -108,6 +108,13 @@ HOLD_PER = 40  # targeted: moments of each other answer held still in the solve 
 #   targeted write, 2026-11-20, lifted dig below 0.04 -> 0.36 and hunt 0.12 -> 0.40 on validation, but
 #   took look for food 0.92 -> 0.12 and stay 0.64 -> 0.2 with it; holding costs only a forward pass each)
 PARK_AFTER, PARK_MORE = 3, 10
+# Learning one thing without forgetting another. A held moment is weighted by how much the layer's
+# inner state there looks like a target moment (a dusk "stay" next to "dig below" weighs most), and
+# the write tries holding at HOLDS strengths. It keeps the setting that lifts the targets most while
+# no other answer loses more than MAX_DROP of its probability or ACC_DROP of its right picks.
+HOLDS = (1.0, 4.0, 16.0)
+ONLY_SETTINGS = [(10.0, 0.5), (10.0, 1.0), (10.0, 2.0)]  # (lam, dose), each at every hold strength
+ACC_DROP = 0.08  # two of 25 validation moments
 
 
 def on_only(acc):
@@ -245,6 +252,30 @@ def note_targets(picked, passed, learn, memo=None):
     with open(TARGETS, "w", encoding="utf8") as f:
         json.dump(memo, f, indent=1)
     return memo
+
+
+def kept_all(v, base):
+    """Targeted: no other answer lost more than MAX_DROP of its probability or ACC_DROP of its right picks."""
+    by, bb = v.get("byAnswer") or {}, base.get("byAnswer") or {}
+    return fair_to_all(v, base) and all(by.get(c, 0) >= a - ACC_DROP for c, a in bb.items() if c not in ONLY)
+
+
+def look_alike(T, examples):
+    """Per held row, how close its inner state is to the nearest target row's (0.25 far .. 1 nearest)."""
+    hold = [i for i, (c, _) in enumerate(examples) if c.get("hold")]
+    aim = [i for i, (c, _) in enumerate(examples) if not c.get("hold")]
+    if not hold or not aim:
+        return {}
+    unit = lambda i: T["rows"][i]["key"].float() / (T["rows"][i]["key"].float().norm() + 1e-6)
+    A = torch.stack([unit(i) for i in aim])
+    sims = [float((A @ unit(i)).max()) for i in hold]
+    lo, hi = min(sims), max(sims)
+    return {i: 0.25 + 0.75 * ((x - lo) / (hi - lo) if hi > lo else 1.0) for i, x in zip(hold, sims)}
+
+
+def holding(T, near, h):
+    """T with each held row counted h * nearness times in the solve (its key scaled by the root: no change wanted there)."""
+    return {"rows": [dict(r, key=r["key"] * (h * near[i]) ** 0.5) if i in near else r for i, r in enumerate(T["rows"])], "plain": T["plain"]}
 
 
 def score(cases):
@@ -519,6 +550,11 @@ def main():
         cols = (ans / (rest + 1e-3)).topk(K).indices.sort().values.tolist()
         # Candidates: the whole teacher sample, or only the days the layer acted.
         samples = {"all": T}
+        settings = SETTINGS
+        if ONLY:  # targeted: the same rows, held at each strength, nearest look-alikes weighing most
+            near = look_alike(T, examples)
+            samples = {f"hold {h:g}": holding(T, near, h) for h in HOLDS} if near else samples
+            settings = ONLY_SETTINGS
         recent_rows = [r for r, (c, _) in zip(T["rows"], examples) if c["mcDay"] >= RECENT_FROM]
         # (off by default: in the first dry run, 2026-11-19, it lost at every setting and cost ~80 s)
         if "--recent-candidate" in sys.argv and 20 <= len(recent_rows) < len(T["rows"]):
@@ -528,10 +564,10 @@ def main():
         kept = {}  # the "all" sample's undosed solve per lam, kept with the run
         for sname, TS in samples.items():
             solved = {}
-            for lam, dose in SETTINGS:
+            for lam, dose in settings:
                 if lam not in solved:
                     solved[lam] = dw.solve(TS, cols, lam)
-                    if sname == "all":
+                    if sname in ("all", f"hold {HOLDS[1]:g}"):
                         kept[lam] = solved[lam]
                 with dw.Write(layer, cols, dose * solved[lam]):
                     k = dw.plain_kl(base_plain)
@@ -543,8 +579,8 @@ def main():
         # buying one answer with the other (v4 bought "gather" 0.61 -> 0.72 with "nothing" 0.84 -> 0.71).
         ok = [r for r in tried if r["valid"]]
         if ONLY:
-            # Targeted: its answers picked right more often, and no answer's probability lowered.
-            better = [r for r in ok if on_only(r["valid"]) > on_only(base_valid) and fair_to_all(r["valid"], base_valid)]
+            # Targeted: its answers picked right more often, and every other answer kept.
+            better = [r for r in ok if on_only(r["valid"]) > on_only(base_valid) and kept_all(r["valid"], base_valid)]
             best = max(better, key=lambda r: (on_only(r["valid"]), r["valid"]["balanced"], -r["plainKL"])) if better else None
         elif MULTI:
             # Many answers: by right picks (as the gate judges), not the mean probability. With nine
@@ -560,6 +596,7 @@ def main():
         report.update({"validLive" if live_parts else "validUnedited": base_valid, "tried": tried, "chosen": best, "neurons": len(cols)})
         if best:
             W = dw.solve(samples[best["sample"]], cols, best["lam"]) * best["dose"]
+            print(f"[write] chosen: {best['sample']} lam {best['lam']} dose {best['dose']}", flush=True)
             t = time.time()
             with dw.Write(layer, cols, W):
                 after = balanced(score(held))
