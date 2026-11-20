@@ -109,15 +109,44 @@ function scriptRows({ ticks, questions, day = null, mcDayOf = () => null }) {
   return { rows, tally };
 }
 
+/**
+ * outcomeRecords({ ticks, questions }) -> one record per Survival question: what it
+ * effectively chose and what came of it, with no label. The Laya arms fit on these
+ * (cortex/laya_survival.py): outcomes only, none of this file's remedy rules.
+ */
+function outcomeRecords({ ticks, questions }) {
+  const { keyOf } = require('../brain/layers');
+  const byQ = new Map(questions.filter((q) => q.layer === 'survival').map((q) => [q.ts, q]));
+  const seen = new Set();
+  const out = [];
+  ticks.forEach((t, i) => {
+    const sh = t.action && t.action.shadow && t.action.shadow.survival;
+    if (!sh || !sh.q || seen.has(sh.q) || !byQ.has(sh.q)) return;
+    seen.add(sh.q);
+    const q = byQ.get(sh.q);
+    const o = outcome(ticks, i);
+    out.push({ ts: t.ts, q: sh.q, job: q.job, situation: q.situation, memories: q.memories || [], keys: q.keys, acts: q.acts,
+      chose: REPLACES.includes(t.action.layer) ? keyOf(t.action) : 'nothing', outcome: o.good ? 'good' : o.bad ? 'bad' : 'neither', why: o.why });
+  });
+  return out;
+}
+
 function main() {
   const arg = (n, d) => (process.argv.includes(`--${n}`) ? process.argv[process.argv.indexOf(`--${n}`) + 1] : d);
   const days = (arg('days', '') || '').split(',').filter(Boolean);
   const logs = arg('logs', path.join(ROOT, 'logs'));
-  const out = arg('out', path.join(logs, 'layers', 'arms', 'script'));
+  const outcomes = process.argv.includes('--outcomes'); // the records the Laya arms fit on, not the script's rows
+  const out = arg('out', path.join(logs, 'layers', 'arms', outcomes ? 'outcomes' : 'script'));
   const mc = new Map();
   try { const { splitDays, readTicks } = require('../tools/days'); splitDays(readTicks()).forEach((d, k) => { for (const t of d) mc.set(t.ts, k + 1); }); } catch (_) { /* no Minecraft days */ }
   fs.mkdirSync(out, { recursive: true });
   for (const day of days) {
+    if (outcomes) {
+      const recs = outcomeRecords({ ticks: readJsonl(path.join(logs, `ticks-${day}.jsonl`)).filter((t) => t.action), questions: readJsonl(path.join(logs, `questions-${day}.jsonl`)) });
+      fs.writeFileSync(path.join(out, `survival-outcomes-${day}.jsonl`), recs.map((r) => JSON.stringify(r)).join('\n') + (recs.length ? '\n' : ''));
+      console.log(`[outcomes] survival ${day}: ${recs.length} questions, ${recs.filter((r) => r.outcome === 'good').length} went well, ${recs.filter((r) => r.outcome === 'bad').length} badly`);
+      continue;
+    }
     const { rows, tally } = scriptRows({ day, ticks: readJsonl(path.join(logs, `ticks-${day}.jsonl`)).filter((t) => t.action), questions: readJsonl(path.join(logs, `questions-${day}.jsonl`)), mcDayOf: (ts) => mc.get(ts) || null });
     fs.writeFileSync(path.join(out, `survival-rows-${day}.jsonl`), rows.map((r) => JSON.stringify(r)).join('\n') + (rows.length ? '\n' : ''));
     console.log(`[script] survival ${day}: ${JSON.stringify(tally)}`);
@@ -125,4 +154,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { scriptRows, outcome, SHELTER_REMEDY, FOOD_REMEDY };
+module.exports = { scriptRows, outcomeRecords, outcome, SHELTER_REMEDY, FOOD_REMEDY };
