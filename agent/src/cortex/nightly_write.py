@@ -294,7 +294,7 @@ def note_targets(picked, passed, learn, memo=None):
 
 
 def kept_all(v, base):
-    """Targeted: no other answer lost more than MAX_DROP of its probability or ACC_DROP of its right picks."""
+    """Targeted: no other answer lost more than ONLY_P_DROP of its probability or ACC_DROP of its right picks."""
     by, bb = v.get("byAnswer") or {}, base.get("byAnswer") or {}
     return (all(v["pBy"].get(c, 0) >= p - ONLY_P_DROP for c, p in base["pBy"].items() if c not in ONLY)
             and all(by.get(c, 0) >= a - ACC_DROP for c, a in bb.items() if c not in ONLY))
