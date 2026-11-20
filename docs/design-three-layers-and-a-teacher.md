@@ -424,3 +424,56 @@ undo an old one, so a targeted write now:
 
 On a made-up problem where targets and look-alikes share most of their state, the change at the
 look-alikes fell from the same as the targets' (no holding) to a third of it (held at 16).
+
+## Learning from what happened (2026-11-20)
+
+Counting the rows Survival's weights were written from showed the project had drifted from
+its aim: 27,177 copied the hand-written layers (starter), 971 were Opus's (teacher and
+lessons), and none said what came of anything. The layer was learning to imitate, not from
+its own life. Now its own experience is the signal, and the teacher fades.
+
+**What happened** (learn/experience.js). For each moment Survival was asked about: what the
+body did, and how life went over the next minute (two at dusk and at night), as one number.
+Dying -10, each health point lost -1, each food point gained +0.5, food picked up +0.25 each,
+a night closed in +2 (in the open -2), ending starving -2. These say what is good for a living
+thing. None of them says which act brings it about.
+
+**What worked here.** Moments are grouped by what the body could feel (day, dusk or night;
+health; food bar; food carried; sealed, roofed or open; a hostile near). Back-to-back moments
+doing the same thing are one try. Across every day so far, each act's tries in each group are
+averaged, pulled towards the group's mean while few. A try's label is the act that did better
+in its group by at least 1, with 5 tries behind it. If no act did better, the label is what the
+body did, if it went fine. If it went badly and nothing is known to be better, there is no row.
+The natural experiments are the body's own variety: the hand-written layers differ in like
+moments, and it explores. First run, three days: 3,873 tries, 1,088 rows (620 "something else
+did better here", 500 "it went fine"), 52 dig below and 47 place above against the teacher's 16
+and 27.
+
+**Findings become notes.** A clear finding (best act over 5 tries, ahead of the next by 2) is
+kept in Lessons/ as "From Experience - ..." (source experience), rewritten each run and taken
+down when the evidence no longer holds. So it reaches the layer's question the same day,
+like Opus's lessons. The first: hungry with no food, by day or at dusk, hunting went better
+than looking for food or doing nothing.
+
+**The write** (nightly_write.py) teaches from these rows once they exist:
+- the starter rows are no longer taught;
+- the teacher's and lessons' rows are a fading share of each answer: half at the first such
+  write, falling with each Minecraft day to none after 30 (`fadeFrom` in survival-state.json);
+- validation and the held-out test use experience rows only. The question is no longer "does it
+  agree with the labels" but "does it pick what worked for this body here";
+- a rare answer has few tries in three days (digging in comes once a night), so each answer
+  gets 8 to be tested on. If the held days are short, its latest earlier tries are held back
+  from teaching;
+- the targeted picker counts an answer's experience rows, not the teacher's.
+`--from others` gives the old mix.
+
+**The scoreboard** (logs/layers/scoreboard.jsonl, each run): deaths, health lost, share of
+ticks hungry, and share of night ticks closed in, per Minecraft day. That is how we judge the
+project, whatever any label says. On days 146-151 the bot was hungry 60-100% of the time.
+
+**What the teacher still does.** It judges moments at dawn, its notes and lessons still reach
+the question, and its rows fade from the weights. It is a scaffold, and what replaces it is the
+body's own record.
+
+**The limit.** Survival only watches, so the tries it learns from are the body's, not its own
+picks. Learning by its own trial and error starts when it acts.

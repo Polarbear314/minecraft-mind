@@ -25,6 +25,9 @@ const ROOT = path.resolve(__dirname, '..', '..', '..');
 // Survival's rows: its starter rows (what the hand-written Shelter and Forage did, from
 // days in shadow). The teacher's rows join them in the same folder with TEACHER_TRAIN=on.
 const LABELLERS = { gather: path.join(__dirname, 'gatherLabels.js'), survival: path.join(__dirname, 'starter.js') };
+// Survival also learns from what came of its own tries (learn/experience.js): those rows,
+// not the starter's, are what nightly_write.py teaches once they exist.
+const EXPERIENCE = { survival: path.join(__dirname, 'experience.js') };
 const WRITE_LOGS = path.join(ROOT, 'logs', 'layers', 'write');
 
 const localDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -78,6 +81,11 @@ async function runNightlyWrite({ layers = ['gather'], now = new Date(), endpoint
     const days = [...(fs.existsSync(path.join(WRITE_LOGS, `${layer}-rows-${yesterday}.jsonl`)) ? [] : [yesterday]), localDate(now)];
     const lab = await run(process.execPath, [LABELLERS[layer], '--days', days.join(',')], { spawnImpl });
     if (lab.code !== 0) { results.push({ layer, error: `labelling failed: ${lab.out.slice(-300)}` }); continue; }
+    if (EXPERIENCE[layer]) { // what came of the body's own tries, relabelled from every day (learn/experience.js)
+      const ex = await run(process.execPath, ['--max-old-space-size=8192', EXPERIENCE[layer]], { spawnImpl });
+      for (const l of String(ex.out || '').split('\n').filter((x) => /^\[experience\]/.test(x))) console.log(l.slice(0, 600));
+      if (ex.code !== 0) console.log(`[experience] labelling failed (the write goes on with the rows it has): ${String(ex.out || '').slice(-300)}`);
+    }
     const log = path.join(WRITE_LOGS, `nightly-${layer}-${localDate(now)}.log`);
     if (pause) { paused.push(layer); results.push({ layer, started: true, paused: true, log }); continue; }
     let fd = 'ignore';
