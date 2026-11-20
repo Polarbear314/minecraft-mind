@@ -50,6 +50,7 @@ const growth = nature.growth && config.rcon.password
     vaultPath: config.vaultPath,
     rcon: createRcon({ port: config.rcon.port, password: config.rcon.password }),
     startSize: nature.startBorder || 128,
+    fixed: Number(nature.fixedBorder) || null, // a controlled experiment: the world held at this size
     // The world grows for real advancements (the server's own record of them),
     // not for surviving nights. SERVER_DIR overrides the repo's server/ folder.
     readEarned: () => {
@@ -59,6 +60,7 @@ const growth = nature.growth && config.rcon.password
     },
   })
   : null;
+if (growth) growth.hold().catch(() => {});
 if (nature.growth && !growth) console.log('[mind] World growth is on but RCON_PASSWORD is not set in agent/.env: the border will not grow.');
 blackboard.start();
 onExperience((title) => blackboard.fire('temporal', `remembered: ${title}`));
@@ -337,7 +339,7 @@ bot.once('spawn', () => {
   if (claudeMode) {
     console.log(`[mind] Brain map: ${describeBrain(brain)}`);
     if (!brain.local.model) console.log('[mind] No local model set (LOCAL_MODEL / brain-map.json): when Claude rests, dreaming waits.');
-    console.log(`[mind] Nature: born knowing ${nature.bornKnowing ? 'on' : 'off'} · reflexes ${reflexes ? 'on' : 'off'} · world growth ${growth ? `on (${growth.state().size} blocks, grows on new advancements)` : 'off'} · plans ${planRunner ? 'on' : 'off'}`);
+    console.log(`[mind] Nature: born knowing ${nature.bornKnowing ? 'on' : 'off'} · reflexes ${reflexes ? 'on' : 'off'} · world growth ${growth ? (nature.fixedBorder ? `held at ${nature.fixedBorder} blocks (a controlled experiment)` : `on (${growth.state().size} blocks, grows on new advancements)`) : 'off'} · plans ${planRunner ? 'on' : 'off'}`);
     console.log(`[mind] Decision log: ${config.decisionLogDir || 'off'}`);
   }
 

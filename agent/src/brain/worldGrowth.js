@@ -13,6 +13,12 @@
 // and, if anything new is done, doubles the border: 128 → 256 → 512 → 1024 →
 // the whole world. It never shrinks. The mind only experiences the result, as a
 // memory ("The World Grew Wider"). State lives in State/World.md in the vault.
+//
+// A fixed world (brain-map.json nature.fixedBorder, 2026-11-20): for a controlled experiment
+// the border is held at one size. At start and at each dawn it is set back to that size if it
+// differs (shrinking over two minutes, so the body can walk inside), and advancements are
+// still credited but grow nothing. The learning (learn/experience.js) compares tries in like
+// moments; a world that doubles every few hours changes what "like" means under it.
 const fs = require('fs');
 const path = require('path');
 const fm = require('../vault/frontmatter');
@@ -87,9 +93,34 @@ function words(id) {
  * readEarned(): the earned advancement ids (or null if unknown). onNight never
  * throws; a failed RCON call keeps the new advancements uncredited so the next dawn retries.
  */
-function createWorldGrowth({ vaultPath, rcon, startSize = 128, readEarned, log = console, saveWaitMs = SAVE_WAIT_MS }) {
+function createWorldGrowth({ vaultPath, rcon, startSize = 128, readEarned, log = console, saveWaitMs = SAVE_WAIT_MS, fixed = null }) {
+  /** Fixed world: set the border to `fixed` if the state says otherwise. Never throws. */
+  async function hold(now = new Date()) {
+    if (!fixed) return false;
+    const s = readState(vaultPath, startSize);
+    if (s.size === fixed) return false;
+    try {
+      await rcon.command(`worldborder set ${fixed} ${fixed < s.size ? 120 : 0}`);
+      log.log(`[world] The world is held at ${fixed} blocks for a controlled experiment (it was ${s.size >= FULL ? 'the whole world' : s.size}).`);
+      s.grown.push({ on: now.toISOString(), from: s.size, to: fixed, for: ['fixed for the experiment'] });
+      s.size = fixed;
+      writeState(vaultPath, s, now);
+      return true;
+    } catch (err) {
+      log.error(`[world] could not set the border to ${fixed} yet (${err.message}); will try again next dawn.`);
+      return false;
+    }
+  }
   async function onNight(report, now = new Date()) {
     try {
+      if (fixed) { // credit what it earned, grow nothing
+        await hold(now);
+        const s = readState(vaultPath, startSize);
+        const earned = readEarned ? readEarned() : null;
+        if (earned) s.credited = [...new Set([...(s.credited || []), ...earned])].sort();
+        writeState(vaultPath, s, now);
+        return;
+      }
       const s = readState(vaultPath, startSize);
       try { await rcon.command('save-all'); } catch (_) { /* read what is on disk */ }
       if (saveWaitMs) await new Promise((r) => setTimeout(r, saveWaitMs));
@@ -133,7 +164,7 @@ function createWorldGrowth({ vaultPath, rcon, startSize = 128, readEarned, log =
       writeState(vaultPath, s, now);
     } catch (_) { /* never */ }
   }
-  return { onNight, state: () => readState(vaultPath, startSize) };
+  return { onNight, hold, state: () => readState(vaultPath, startSize) };
 }
 
 module.exports = { createWorldGrowth, earnedAdvancements, advancementsFile, FULL };

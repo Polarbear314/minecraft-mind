@@ -477,3 +477,24 @@ body's own record.
 
 **The limit.** Survival only watches, so the tries it learns from are the body's, not its own
 picks. Learning by its own trial and error starts when it acts.
+
+### Credit further back, fixed tests, a fixed world (2026-11-20, from the hide-and-seek paper)
+
+Reading Baker et al., "Emergent Tool Use From Multi-Agent Autocurricula" (ICLR 2020), against
+this design gave three changes:
+
+- **Credit further back.** A moment's value was what happened in the next minute or two. Hunger
+  kills slowly, so a dusk that went without food was never blamed for the starving night. Now
+  each tick after a moment adds what happened on it, weighed down with distance: half every ~3
+  minutes, up to ~10, and a death ends the try. With it, "look for food" by day fell to -8.6 and
+  -13.6 against hunting's +2.0 and +0.6: wandering after food tends to end in harm a few minutes
+  on.
+- **Fixed tests** (logs/layers/write/survival-tests.json). The held-out score changes with
+  whatever the last three days held (0.31, 0.57, 0.31). Six situations, made once from the
+  evidence, of moments where another act did better: the five commonest, and the commonest at
+  dusk or night. Eight moments each, never taught. Every write scores them before and after
+  (survival-tests-history.jsonl), and that is the progress line.
+- **A fixed world.** brain-map.json nature.fixedBorder: 128. The border is set back to 128 at
+  start and held there; advancements are credited but grow nothing. The learning compares tries
+  in like moments, and a world that doubled four times in three days (128 to 1024) kept changing
+  what "like" means. Delete the setting to let it grow again.

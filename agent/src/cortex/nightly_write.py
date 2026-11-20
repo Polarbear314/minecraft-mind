@@ -88,7 +88,12 @@ STEPS = 10  # steps per teacher example to find its target change (was 20)
 MARGIN = 0.03
 K = 256
 STATE = os.path.join(ROWS, f"{LAYER}-state.json")  # the last Minecraft day a write was gated on
-TARGETS = os.path.join(ROWS, f"{LAYER}-targets.json")  # per answer: targeted writes refused in a row, parked
+TARGETS = os.path.join(ROWS, f"{LAYER}-targets.json")
+# Fixed tests (learn/experience.js makes them once): the same situations every write, kept out of
+# teaching, scored before and after, one line each in <layer>-tests-history.jsonl. A progress line
+# that means the same thing from write to write (the held-out days change every time).
+TESTS = os.path.join(ROWS, f"{LAYER}-tests.json")
+TESTS_HISTORY = os.path.join(ROWS, f"{LAYER}-tests-history.jsonl")  # per answer: targeted writes refused in a row, parked
 # A targeted write (--only eat,hunt): teach only these answers (one lesson at a time, stacked
 # like Gather's patches); every answer is still validated and tested, so none may fall. It is
 # judged on its own answers, and it does not move the state on (the full write keeps its days).
@@ -355,6 +360,26 @@ def write_state(last_day):
         json.dump(st_, f)
 
 
+def load_tests():
+    """[(words, [cases])] from the fixed tests, or [] if there are none."""
+    try:
+        with open(TESTS, encoding="utf8") as f:
+            t = json.load(f)
+        return [(x["words"], [as_case(r, "test") for r in x["rows"]]) for x in t.get("situations", [])]
+    except Exception:
+        return []
+
+
+def test_scores(tests):
+    """Right picks per fixed situation, and their mean."""
+    by = {}
+    for words, cases in tests:
+        rs = score(cases)
+        by[words] = round(sum(r["ok"] for r in rs) / len(rs), 3) if rs else None
+    xs = [v for v in by.values() if v is not None]
+    return {"mean": round(sum(xs) / len(xs), 3) if xs else None, "bySituation": by}
+
+
 def score(cases):
     return [st.score_case(c) for c in cases]
 
@@ -549,6 +574,9 @@ def main():
     # gate on the days since (the days the last patch was live). First run: the last 3.
     rid = run_id("--dry" in sys.argv)
     rows = load_rows()
+    tests = load_tests() if MULTI else []
+    test_ids = {c["id"] for _, cases in tests for c in cases}
+    rows = [r for r in rows if r["id"] not in test_ids]  # the fixed tests are never taught
     days = sorted({r["mcDay"] for r in rows})
     if not days:
         print("[write] RESULT " + json.dumps({"layer": LAYER, "skipped": "no labelled rows with a Minecraft day yet"}))
@@ -612,6 +640,9 @@ def main():
             timing["heldLive"] = round(time.time() - t)
             report["heldLive"] = live
         base_valid = leaning(score(valid))
+        if tests:
+            report["tests"] = {"before": test_scores(tests)}
+            print(f"[write] fixed tests, the layer as it is: {report['tests']['before']}", flush=True)
         print(f"[write] {'live v' + str(report['liveVersion']) if live_parts else 'unedited'}: validation {base_valid}"
               + (f", held-out {live}" if live else ""), flush=True)
         if AUTO:  # pick the weak answers from how the layer does now, and teach only those
@@ -688,6 +719,9 @@ def main():
             with dw.Write(layer, cols, W):
                 after = balanced(score(held))
                 kl = dw.plain_kl(base_plain)
+                if tests:
+                    report["tests"]["after"] = test_scores(tests)
+                    print(f"[write] fixed tests, with the new part: {report['tests']['after']}", flush=True)
             timing["heldEdited"] = round(time.time() - t)
     if not best:
         report["passed"] = False
@@ -737,6 +771,13 @@ def main():
             report["targets"] = note_targets(ONLY, bool(report.get("passed")), learn)
         except Exception as err:
             print(f"[write] could not keep the targets: {err}", flush=True)
+    if tests and "--dry" not in sys.argv:
+        try:
+            with open(TESTS_HISTORY, "a", encoding="utf8") as f:
+                f.write(json.dumps({"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "version": report.get("version"), "passed": report.get("passed"),
+                                    "only": ONLY or None, **{k: v for k, v in report["tests"].items()}}) + "\n")
+        except Exception as err:
+            print(f"[write] could not keep the test scores: {err}", flush=True)
     report["timing"] = timing
     report["secs"] = round(time.time() - t0)
     os.makedirs(PATCHES, exist_ok=True)
@@ -759,7 +800,7 @@ def main():
             report["applied"] = True
         except Exception as err:  # the patch stays current on disk: the service applies it at its next start
             report["applied"], report["reloadError"] = False, str(err)
-    print("[write] RESULT " + json.dumps({k: report.get(k) for k in ("layer", "only", "picked", "version", "passed", "reason", "heldUnedited", "heldLive", "heldEdited",
+    print("[write] RESULT " + json.dumps({k: report.get(k) for k in ("layer", "only", "picked", "tests", "version", "passed", "reason", "heldUnedited", "heldLive", "heldEdited",
                                                                       "plainKL", "stack", "applied", "timing", "secs")}), flush=True)
 
 
