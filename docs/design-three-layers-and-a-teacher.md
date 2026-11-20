@@ -85,6 +85,16 @@
 - *It learned something real, but it is too weak to act.* It is not kept (dry run).
 - *It needs the GPU to itself.* Beside the live model service (about 6.8 GB of 12) the 3B write ran out of memory, so the service was stopped for it (about 16 minutes; the bot ran on its hand-written layers meanwhile). Until that changes, Survival's write is run by hand, not with `NIGHTLY_WRITE`.
 
+**Lessons from experience: teaching it by showing it (2026-11-19).** `learn/lessons.js`, run by the nightly teacher after the moments.
+- *The idea:* a person shows the creature something once, or tells it. That becomes a memory note. The larger model turns that one experience into the dozens of examples a small model needs, by finding the moments in the layer's own recent life where the lesson applies.
+- *Steps:*
+  1. **Read:** the Experience notes written since the last teaching (things watched through `src/observation/`, things people said in chat, its own experiences). Opus picks out those that carry a lesson, as "in situations like WHEN, choose SHOULD", where SHOULD is one of the layer's own acts. Most notes carry none.
+  2. **Find:** Survival's logged questions from the last three days whose menu had SHOULD, ranked by resemblance to WHEN (embeddings with `EMBED_MODEL`, else shared words). The top 24 are kept.
+  3. **Check:** Opus reads each candidate as the layer saw it and says whether the lesson applies there. It is asked twice, in a different order, and only the moments both passes agree on become rows. Each row names its lesson and its note.
+- *Output:* `logs/layers/teacher/lessons-<run>.jsonl`, the rows in the night's `survival-rows-<run>.jsonl`, and a "Lessons from notes" section in `Lab/Teacher`. Training on them waits on `TEACHER_TRAIN`, like the verdicts.
+- *Open:* how reliably watching a person becomes a clear note. Telling it in chat certainly does ("GiantAxe619 said: ..."). Showing it depends on what the observer can see: placed and broken blocks, held items, pickups.
+- `npm run sim`: 3 new checks.
+
 **Switching Survival on (decided 2026-11-19).** `SURVIVAL_MODE=on` only when a starter write reaches **about 70% agreement** with the hand-written layers on held-out days (balanced over the acts it is taught). That is separate from the gate's +0.03, which only says a write is better than none. Below 70%, Survival would make the bot worse at staying fed and sheltered, and Step 1a's comparison would measure that, not the loop.
 
 **Next, before Survival can act:**
