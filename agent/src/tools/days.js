@@ -20,11 +20,11 @@ const NIGHT = [13000, 23000];
 const DUSK = 12000; // the first tick of a day at or after this time of day is its dusk
 const EXPOSED_RANGE = 8; // a hostile this close at night, out in the open: exposed
 
-function readTicks() {
-  const files = fs.readdirSync(LOGS).filter((f) => /^ticks-\d{4}-\d{2}-\d{2}\.jsonl$/.test(f)).sort();
+function readTicks(dir = LOGS) {
+  const files = fs.readdirSync(dir).filter((f) => /^ticks-\d{4}-\d{2}-\d{2}\.jsonl$/.test(f)).sort();
   const out = [];
   for (const f of files) {
-    for (const line of fs.readFileSync(path.join(LOGS, f), 'utf8').split('\n')) {
+    for (const line of fs.readFileSync(path.join(dir, f), 'utf8').split('\n')) {
       if (!line.trim()) continue;
       try { const t = JSON.parse(line); if (t.ts && t.action) out.push(t); } catch (_) { /* skip */ }
     }

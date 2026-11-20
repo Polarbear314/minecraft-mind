@@ -2356,6 +2356,27 @@ async function main() {
   dreamCheck(pRes.length === 2 && pRes.every((r) => r.started && r.paused) && runners.length === 1 && runners[0].args.includes('--paused')
     && runners[0].args[runners[0].args.indexOf('--layers') + 1] === 'survival,gather',
     'with the models paused (WRITE_PAUSE on), one detached runner writes every due layer in turn');
+  dreamCheck(spawned.some((x) => /experience\.js$/.test(String(x.args[x.args.length - 1]))),
+    'before a Survival write, its rows are relabelled from what came of its own tries (learn/experience.js)');
+  {
+    // Learning from experience: in like moments, the act whose tries went better is the answer.
+    const ex = require('./learn/experience');
+    const q = { keys: ['dig below', 'stay', 'nothing'], acts: ['a', 'b', 'c'], job: 'j', situation: 's' };
+    const eps = [];
+    for (let k = 0; k < 6; k++) eps.push({ id: `d${k}`, ts: `2026-01-01T00:0${k}:00Z`, q, chose: 'dig below', fine: 'dusk|x', coarse: 'dusk', v: 2 });
+    for (let k = 0; k < 6; k++) eps.push({ id: `s${k}`, ts: `2026-01-01T00:1${k}:00Z`, q, chose: 'stay', fine: 'dusk|x', coarse: 'dusk', v: -6 });
+    const { rows } = ex.experienceRows({ eps });
+    const stayRow = rows.find((r) => r.id === 's0');
+    const digRow = rows.find((r) => r.id === 'd0');
+    dreamCheck(stayRow && stayRow.label === 'dig below' && /dig below/.test(stayRow.why) && digRow && digRow.label === 'dig below' && rows.every((r) => r.source === 'experience'),
+      'learning from experience: where digging in went better than staying put in like moments, a stay is relabelled "dig below" (no rule says so)');
+    const few = ex.experienceRows({ eps: eps.slice(0, 2).concat(eps.slice(6, 8)) });
+    dreamCheck(!few.rows.some((r) => r.chose === 'stay' && r.label === 'dig below'),
+      'learning from experience: two tries are not enough to call one act better');
+    const t0 = { ts: '2026-01-01T00:00:00Z', health: 20, food: 10, tod: 1000 };
+    const died = [t0, ...Array.from({ length: 40 }, (_, k) => ({ ts: `2026-01-01T00:00:${String(k + 1).padStart(2, '0')}Z`, health: k < 10 ? 5 : 20, food: 10, tod: 1000 }))];
+    dreamCheck(ex.value(died, 0).died && ex.value(died, 0).v <= -10, 'what followed a moment: dying counts as the worst outcome');
+  }
   {
     const pDir = fs.mkdtempSync(path.join(os.tmpdir(), 'minecraft-mind-paused-'));
     const steps = [];

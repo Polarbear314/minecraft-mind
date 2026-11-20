@@ -113,6 +113,17 @@ PARK_AFTER, PARK_MORE = 3, 10
 # the write tries holding at HOLDS strengths. It keeps the setting that lifts the targets most while
 # no other answer loses more than MAX_DROP of its probability or ACC_DROP of its right picks.
 HOLDS = (1.0, 4.0, 16.0)
+# Learning from its own experience (learn/experience.js, 2026-11-20). Once there are rows labelled
+# by what came of the body's own tries (source "experience"), they are what the layer is taught,
+# validated and tested on. The hand-written layers' starter rows are no longer taught (copying
+# them is not experience). The teacher's and lessons' rows (Opus) are a fading share of each
+# answer: TEACHER_START of it at the first such write, less each Minecraft day, none after
+# FADE_DAYS. --from others: the old mix (starter, teacher and lessons), as before.
+OWN = "experience"
+EXPERIENCE = MULTI and arg("from", "experience") != "others"
+TEACHER_START, FADE_DAYS = 0.5, 30
+HELD_MIN = 8  # tries of each answer to test on (borrowed from before the held days if needed)
+TEACHER_SHARE = None  # set in main from the state (None: the old mix)
 ONLY_SETTINGS = [(10.0, 0.5), (10.0, 1.0), (10.0, 2.0)]  # (lam, dose), each at every hold strength
 ACC_DROP = 0.08  # two of 25 validation moments
 
@@ -192,7 +203,7 @@ def fair_to_all(v, base):
 def too_few(teach, held):
     """Too few examples to teach or to test on: Gather needs 10 of each answer; any other
     layer needs at least two answers taught (MIN_CLASS rows) and tested (5 held-out rows)."""
-    taught = {c: n for c, n in teach.items() if c not in ("recent", "recentFrom", "voiced")}
+    taught = {c: n for c, n in teach.items() if c not in ("recent", "recentFrom", "voiced", "own")}
     if MULTI and ONLY:  # a targeted write: something to teach, and each taught answer tested
         return not taught or any(held.get(c, 0) < 5 for c in taught)
     if MULTI:
@@ -201,10 +212,10 @@ def too_few(teach, held):
 
 
 def voiced_count(rows):
-    """Per answer: rows the teacher or a lesson named right."""
+    """Per answer: rows that back it (from experience: its own tries; else the teacher's or a lesson's)."""
     out = {}
     for r in rows:
-        if r.get("source") in ("teacher", "lesson"):
+        if (own(r) if TEACHER_SHARE is not None else told(r)):
             out[cls(r)] = out.get(cls(r), 0) + 1
     return out
 
@@ -226,7 +237,7 @@ def pick_targets(valid_acc, learn, held, memo=None):
     for c, acc in sorted(by.items(), key=lambda kv: kv[1]):
         m = memo.get(c) or {}
         if m.get("parked") and told.get(c, 0) < m.get("voicedAt", 0) + PARK_MORE:
-            notes.append(f"{c} parked ({m.get('misses')} refused in a row; waits for {m.get('voicedAt', 0) + PARK_MORE - told.get(c, 0)} more teacher rows)")
+            notes.append(f"{c} parked ({m.get('misses')} refused in a row; waits for {m.get('voicedAt', 0) + PARK_MORE - told.get(c, 0)} more rows)")
             continue
         if acc >= PICK_BELOW or told.get(c, 0) < PICK_VOICED or len(hc.get(c, [])) < 5:
             continue
@@ -276,6 +287,72 @@ def look_alike(T, examples):
 def holding(T, near, h):
     """T with each held row counted h * nearness times in the solve (its key scaled by the root: no change wanted there)."""
     return {"rows": [dict(r, key=r["key"] * (h * near[i]) ** 0.5) if i in near else r for i, r in enumerate(T["rows"])], "plain": T["plain"]}
+
+
+def own(r):
+    return r.get("source") == OWN
+
+
+def told(r):
+    return r.get("source") in ("teacher", "lesson")
+
+
+def split_own(rows, last):
+    """As split_rows, from experience: taught on its own rows plus TEACHER_SHARE of the teacher's
+    per answer; validated and tested on its own rows only (did it pick what worked here)."""
+    train = [as_case(r, "train") for r in rows if r["mcDay"] <= last and (own(r) or told(r))]
+    held = [as_case(r, "held") for r in rows if r["mcDay"] > last and own(r)]
+    # A rare answer (digging in comes once a night) has few tries in three days. Each answer
+    # gets HELD_MIN to be tested on: its latest earlier tries, kept out of teaching.
+    have = by_class(held)
+    for c, xs in by_class([r for r in train if own(r)]).items():
+        short = HELD_MIN - len(have.get(c, []))
+        if short > 0 and len(xs) >= MIN_CLASS + short:
+            moved = {id(r) for r in sorted(xs, key=lambda r: r["ts"])[-short:]}
+            held += [dict(r, set="held", borrowed=True) for r in xs if id(r) in moved]
+            train = [r for r in train if id(r) not in moved]
+    mine = [r for r in train if own(r)]
+    learn = [r for i, r in enumerate(mine) if i % 4 != 3] + [r for r in train if told(r)]
+    valid = [r for i, r in enumerate(mine) if i % 4 == 3]
+    lc, vc, hc = by_class(learn), by_class(valid), by_class(held)
+    n_own = lambda xs: sum(1 for r in xs if own(r))
+    n_told = lambda xs: sum(1 for r in xs if told(r))
+    answers = sorted(c for c, xs in lc.items() if n_own(xs) >= MIN_CLASS or (TEACHER_SHARE > 0 and n_told(xs) >= 5))
+    tested = answers
+    if ONLY:
+        answers = [c for c in answers if c in ONLY]
+    per = max(MIN_CLASS, TEACH_TOTAL // max(1, len(answers)))
+    teach = []
+    for c in answers:
+        t = [r for r in lc.get(c, []) if told(r)][:round(per * TEACHER_SHARE)]
+        teach += t + spread([r for r in lc.get(c, []) if own(r)], per - len(t))
+    if ONLY:  # targeted: hold moments of every other answer where they are, its own first
+        for c in tested:
+            if c not in ONLY:
+                xs = lc.get(c, [])
+                mine_c = spread([r for r in xs if own(r)], HOLD_PER)
+                teach += [dict(r, hold=True) for r in mine_c + spread([r for r in xs if told(r)], HOLD_PER - len(mine_c))]
+    valid = [r for c in tested for r in spread(vc.get(c, []), VALID_PER_MULTI)]
+    held = [r for c in tested for r in spread(hc.get(c, []), HELD_PER_MULTI)]
+    for c in teach:
+        c["teacher"] = {k: (0.85 if k == c["right"] else 0.15 / (len(c["keys"]) - 1)) for k in c["keys"]}
+    return train, learn, valid, teach, held
+
+
+def read_state():
+    try:
+        with open(STATE, encoding="utf8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def write_state(last_day):
+    """The last Minecraft day gated on (kept: the day the teacher began to fade)."""
+    st_ = read_state()
+    st_.update({"lastMcDay": last_day, "ts": time.strftime("%Y-%m-%dT%H:%M:%S")})
+    with open(STATE, "w", encoding="utf8") as f:
+        json.dump(st_, f)
 
 
 def score(cases):
@@ -383,6 +460,8 @@ def load_rows():
 
 def split_rows(rows, last):
     """Learn from the days up to `last`, hold out the days after: (train, learn, valid, teach, held)."""
+    if TEACHER_SHARE is not None:  # from experience: its own rows, and a fading share of the teacher's
+        return split_own(rows, last)
     train = [as_case(r, "train") for r in rows if r["mcDay"] <= last]
     held = [as_case(r, "held") for r in rows if r["mcDay"] > last]
     # Validation: every 4th learning row (not the last quarter in time, which would take
@@ -474,14 +553,22 @@ def main():
     if not days:
         print("[write] RESULT " + json.dumps({"layer": LAYER, "skipped": "no labelled rows with a Minecraft day yet"}))
         return
-    last = None
-    if os.path.exists(STATE):
-        with open(STATE, encoding="utf8") as f:
-            last = json.load(f).get("lastMcDay")
+    global TEACHER_SHARE
+    state = read_state()
+    last = state.get("lastMcDay")
     if arg("last") and "--dry" in sys.argv:  # a dry run may replay an earlier write (--last <Minecraft day>)
         last = int(arg("last"))
     if last is None:
         last = days[-1] - 3 if len(days) > 3 else days[0]
+    if EXPERIENCE and any(own(r) for r in rows):
+        fade_from = state.get("fadeFrom")
+        if fade_from is None:  # the first write from experience: the teacher starts to fade from here
+            fade_from = last
+            if "--dry" not in sys.argv:
+                state["fadeFrom"] = last
+                with open(STATE, "w", encoding="utf8") as f:
+                    json.dump(state, f)
+        TEACHER_SHARE = round(max(0.0, TEACHER_START * (1 - (last - fade_from) / FADE_DAYS)), 3)
     held_days = [d for d in days if d > last]
     train_days = [d for d in days if d <= last]
     held_day = f"Minecraft days {held_days[0]}-{held_days[-1]}" if held_days else None
@@ -494,10 +581,10 @@ def main():
     st.load()
     timing["load"] = round(time.time() - t0)
     layer = st.model.config.num_hidden_layers - 2
-    report = {"layer": LAYER, "only": ONLY or None, "model": st.NAME, "writeLayer": layer, "trainDays": [train_days[0], train_days[-1]], "heldDays": held_days, "heldDay": held_day,
+    report = {"layer": LAYER, "only": ONLY or None, "from": "experience" if TEACHER_SHARE is not None else "others", "teacherShare": TEACHER_SHARE, "model": st.NAME, "writeLayer": layer, "trainDays": [train_days[0], train_days[-1]], "heldDays": held_days, "heldDay": held_day,
               "teach": {**{c: len(xs) for c, xs in by_class([c for c in teach if not c.get("hold")]).items()},
                         "recent": sum(c["mcDay"] >= RECENT_FROM for c in teach), "recentFrom": RECENT_FROM,
-                        "voiced": sum(c.get("source") in ("teacher", "lesson") for c in teach)},
+                        "voiced": sum(c.get("source") in ("teacher", "lesson") for c in teach), "own": sum(own(c) for c in teach)},
               "held": {c: len(xs) for c, xs in by_class(held).items()}}
     if too_few(report["teach"], report["held"]):
         report["skipped"] = "too few examples of one answer to teach or to test on (waiting for more days)"
@@ -530,14 +617,14 @@ def main():
         if AUTO:  # pick the weak answers from how the layer does now, and teach only those
             picked, notes = pick_targets(base_valid, learn, held)
             report["picked"] = {"answers": picked, "notes": notes}
-            print(f"[write] targets: {', '.join(picked) if picked else 'none weak enough with enough teacher rows: the full write'}"
+            print(f"[write] targets: {', '.join(picked) if picked else 'none weak enough with enough rows behind it: the full write'}"
                   + (f" ({'; '.join(notes)})" if notes else ""), flush=True)
             if picked:
                 ONLY[:] = picked
                 teach = split_rows(rows, last)[3]
                 report["only"] = picked
                 report["teach"] = {**{c: len(xs) for c, xs in by_class([c for c in teach if not c.get("hold")]).items()},
-                                   "voiced": sum(c.get("source") in ("teacher", "lesson") for c in teach if not c.get("hold"))}
+                                   "voiced": sum(c.get("source") in ("teacher", "lesson") for c in teach if not c.get("hold")), "own": sum(own(c) for c in teach if not c.get("hold"))}
                 report["hold"] = sum(1 for c in teach if c.get("hold"))
         examples = [(c, o) for c in teach for o in st.orders(c)]
         t = time.time()
@@ -609,13 +696,11 @@ def main():
         if ONLY:
             report["reason"] = f"targeted on {'/'.join(ONLY)}: " + report["reason"]
         if "--dry" not in sys.argv and (AUTO or not ONLY):  # still move on: the next write tests on the days after these
-            with open(STATE, "w", encoding="utf8") as f:
-                json.dump({"lastMcDay": held_days[-1], "ts": time.strftime("%Y-%m-%dT%H:%M:%S")}, f)
+            write_state(held_days[-1])
     else:
         report.update({"heldUnedited": before, "heldEdited": after, "plainKL": round(kl, 4)})
         if "--dry" not in sys.argv and (AUTO or not ONLY):  # the next write tests on the days after these
-            with open(STATE, "w", encoding="utf8") as f:
-                json.dump({"lastMcDay": held_days[-1], "ts": time.strftime("%Y-%m-%dT%H:%M:%S")}, f)
+            write_state(held_days[-1])
         # The bar is what's live now: the current patch, if one is served, else the model as downloaded.
         bar = max(before["balanced"], live["balanced"]) if live else before["balanced"]
         report["passed"] = after["balanced"] >= bar + MARGIN and kl <= 0.03
