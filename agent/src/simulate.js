@@ -2209,6 +2209,40 @@ async function main() {
       'a bed refused five times in a row is set aside for a while: Shelter digs in instead, and tries the bed again later');
   }
 
+  // ---- Lessons from notes (learn/lessons.js): one thing watched, applied to many moments
+  {
+    const { lessonsFromNotes, notesSince } = require('./learn/lessons');
+    const notes = [
+      { title: '2026-11-20T0300 - Watched GiantAxe619 Hunt A Pig', ts: '2026-11-20T03:00:00.000Z', involves: ['GiantAxe619'], text: 'I watched GiantAxe619 strike a pig until it dropped porkchop, and then eat it. I was starving.' },
+      { title: '2026-11-20T0301 - Came Through The Night', ts: '2026-11-20T03:01:00.000Z', involves: [], text: 'The night came and went.' },
+    ];
+    const lq = [];
+    for (let k = 0; k < 30; k++) {
+      const kind = k % 3; // 0: day, starving, pig near (hunt on menu); 1: night, closed in (hunt on menu); 2: no animal (no hunt)
+      const keys = kind === 2 ? ['look for food', 'nothing'] : ['hunt', 'look for food', 'stay', 'nothing'];
+      const situation = kind === 0 ? `It is day. Health 8/20, food 2/20. A pig 4 blocks away. Starving. (#${k})` : kind === 1 ? `It is night. I am closed in on every side. A pig 6 blocks away. (#${k})` : `It is day. Food 3/20. Nothing near. (#${k})`;
+      lq.push({ ts: `L${k}`, layer: 'survival', job: 'j', situation, memories: [], keys, acts: keys });
+    }
+    let calls = 0;
+    const fakeOpus = async (prompt) => {
+      calls += 1;
+      if (/Pick out only the notes/.test(prompt)) return { text: JSON.stringify([{ note: 'N1', when: 'day, starving, a pig or other food animal close', should: 'hunt', lesson: 'When starving by day with a food animal close, hunt it.' }, { note: 'N2', when: 'night', should: 'teleport', lesson: 'x' }]) };
+      const ids = [...prompt.matchAll(/^#(\d+) (.*)$/gm)].map((m) => ({ id: Number(m[1]), day: /It is day/.test(m[2]) && /pig/.test(m[2]) }));
+      return { text: JSON.stringify(ids.map((x) => ({ id: x.id, applies: x.day }))) };
+    };
+    const ls = await lessonsFromNotes({ layer: 'survival', notes, questions: lq, ask: fakeOpus, day: 'd' });
+    dreamCheck(ls.lessons.length === 1 && ls.lessons[0].should === 'hunt' && ls.rows.length === 10 && ls.rows.every((r) => /It is day/.test(r.situation) && r.label === 'hunt' && r.source === 'lesson' && /Hunt A Pig/.test(r.note)) && calls === 3,
+      'one watched lesson reaches many moments: only where its act was on the menu and both checks agree it applies (not at night, not off its acts)');
+    const split = await lessonsFromNotes({ layer: 'survival', notes, questions: lq, day: 'd', ask: async (prompt) => (/Pick out only the notes/.test(prompt) ? fakeOpus(prompt) : { text: JSON.stringify([...prompt.matchAll(/^#(\d+) /gm)].map((m, k) => ({ id: Number(m[1]), applies: /— reversed/.test(prompt) ? false : k % 2 === 0 }))) }) });
+    dreamCheck(split.rows.length < 10, 'a lesson the two checks disagree on is applied less, not more');
+    const ntVault = fs.mkdtempSync(path.join(require('os').tmpdir(), 'minecraft-mind-notes-'));
+    fs.mkdirSync(path.join(ntVault, 'Experiences'));
+    fs.writeFileSync(path.join(ntVault, 'Experiences', 'old.md'), '---\ntimestamp: "2026-11-19T10:00:00.000Z"\n---\nold');
+    fs.writeFileSync(path.join(ntVault, 'Experiences', 'new.md'), '---\ntimestamp: "2026-11-20T10:00:00.000Z"\ninvolves:\n  - "[[GiantAxe619]]"\n---\nGiantAxe619 said: "hunt when you are hungry"');
+    const ns = notesSince(ntVault, '2026-11-20T00:00:00.000Z');
+    dreamCheck(ns.length === 1 && ns[0].title === 'new' && ns[0].involves[0] === 'GiantAxe619' && /hunt when you are hungry/.test(ns[0].text), 'the teacher reads only the notes written since it last taught');
+  }
+
   // ---- The dig-in instinct doesn't sink forever (2026-11-18: dug a dozen blocks into stone and water)
   {
     const { createReflexes: mkRx } = require('./decision/reflexes');

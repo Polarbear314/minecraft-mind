@@ -237,7 +237,7 @@ const MIN_TICKS = 100; // fewer new ticks than this: nothing worth teaching yet
  * The moments since the last teaching (logs/layers/teacher/<layer>-state.json), judged
  * and kept. The last 2 minutes wait for next time: what followed them isn't in yet.
  */
-async function nightlyTeach({ layer = 'survival', logs = path.join(ROOT, 'logs'), ask, now = new Date(), train = false, vaultPath = null, mcDayOf = () => null }) {
+async function nightlyTeach({ layer = 'survival', logs = path.join(ROOT, 'logs'), ask, now = new Date(), train = false, vaultPath = null, mcDayOf = () => null, embed = null }) {
   const out = path.join(logs, 'layers', 'teacher');
   const stateFile = path.join(out, `${layer}-state.json`);
   let last = null;
@@ -254,11 +254,25 @@ async function nightlyTeach({ layer = 'survival', logs = path.join(ROOT, 'logs')
   if (r.moments.length && !r.verdicts.some((v) => v.passes.some((x) => x.verdict !== 'uncertain' || x.why))) {
     return { layer, skipped: 'the teacher gave no verdicts (not answering?): these moments wait for next time', tally: r.tally };
   }
+  // Lessons from the notes written since the last teaching (learn/lessons.js): one thing
+  // watched or told, applied by the teacher to similar moments of the last three days.
+  let L = { lessons: [], rows: [], tally: { notes: 0, lessons: 0, rows: 0 } };
+  try {
+    const { lessonsFromNotes, notesSince } = require('./lessons');
+    const notes = notesSince(vaultPath, last);
+    const pool = [];
+    for (let k = 2; k >= 0; k--) pool.push(...readJsonl(path.join(logs, `questions-${localDate(new Date(now.getTime() - k * 86400000))}.jsonl`)));
+    L = await lessonsFromNotes({ layer, notes, questions: pool, ask, embed, day: run, mcDayOf });
+  } catch (err) { L.error = err.message; }
+  r.rows = r.rows.concat(L.rows);
+  r.tally.lessons = L.tally.lessons;
+  r.tally.lessonRows = L.tally.rows;
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, `verdicts-${run}.jsonl`), r.verdicts.map((v) => JSON.stringify(v)).join('\n') + (r.verdicts.length ? '\n' : ''));
   const rowsFile = path.join(out, `${layer}-rows-${run}.jsonl`);
   fs.writeFileSync(rowsFile, r.rows.map((x) => JSON.stringify(x)).join('\n') + (r.rows.length ? '\n' : ''));
-  const md = report(layer, run, r);
+  const md = `${report(layer, run, r)}\n${require('./lessons').lessonsReport(L)}\n`;
+  if (L.lessons.length) fs.writeFileSync(path.join(out, `lessons-${run}.jsonl`), L.lessons.map((x) => JSON.stringify(x)).join('\n') + '\n');
   fs.appendFileSync(path.join(out, `${layer}-${localDate(now)}.md`), md + '\n');
   try { require('../vault/labNotes').appendLab(vaultPath, 'Teacher', md.replace(/^# /, '## ')); } catch (_) { /* no vault: logs/ has it */ }
   // Closing the loop (off until TEACHER_TRAIN=on): the agreed rows go where the nightly write reads them.
@@ -296,9 +310,11 @@ async function nightly({ layers, train, write, endpoint, logs = path.join(ROOT, 
     try { const { splitDays, readTicks } = require('../tools/days'); const mc = new Map(); splitDays(readTicks()).forEach((d, k) => { for (const t of d) mc.set(t.ts, k + 1); }); mcDayOf = (ts) => mc.get(ts) || null; } catch (_) { /* none */ }
     for (const layer of layers) {
       try {
-        const r = await nightlyTeach({ layer, logs, ask, train, vaultPath, now: now(), mcDayOf });
+        let embed = null;
+        try { const m = (process.env.EMBED_MODEL || '').trim(); if (m) embed = require('../vault/memory').ollamaEmbedder({ model: m }); } catch (_) { /* shared words instead */ }
+        const r = await nightlyTeach({ layer, logs, ask, train, vaultPath, now: now(), mcDayOf, embed });
         results.push(r);
-        console.log(`[teacher] ${r.skipped ? `${layer}: ${r.skipped}` : `${layer}: ${r.tally.moments} moments, ${r.tally.right} right, ${r.tally.shouldHave} corrected, ${r.tally.uncertain} uncertain${r.trained ? '; rows go to the weight write' : ' (not trained on: TEACHER_TRAIN is off)'}`}`);
+        console.log(`[teacher] ${r.skipped ? `${layer}: ${r.skipped}` : `${layer}: ${r.tally.moments} moments, ${r.tally.right} right, ${r.tally.shouldHave} corrected, ${r.tally.uncertain} uncertain; ${r.tally.lessons || 0} lesson(s) from notes, applied to ${r.tally.lessonRows || 0} moments${r.trained ? '; rows go to the weight write' : ' (not trained on: TEACHER_TRAIN is off)'}`}`);
       } catch (err) { results.push({ layer, error: err.message }); console.log(`[teacher] ${layer} failed: ${err.message}`); }
     }
     if (write && write.length) {
