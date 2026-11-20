@@ -2132,6 +2132,23 @@ async function main() {
     fs.unlinkSync(path.join(ntLogs, 'layers', 'teacher', 'survival-state.json'));
     const silent = await nightlyTeach({ layer: 'survival', logs: ntLogs, ask: async () => ({ by: 'fake', text: 'I cannot help with that' }), now });
     dreamCheck(silent.skipped && !fs.existsSync(path.join(ntLogs, 'layers', 'teacher', 'survival-state.json')), 'a teacher that gives no verdicts leaves those moments for next time');
+    // In its own process (teacher.js --nightly): a lock, the teaching first, then the write.
+    const { nightly: nightlyRun, startNightlyTeacher } = require('./learn/teacher');
+    const order = [];
+    const fakeWrite = async ({ layers }) => { order.push(`write ${layers.join(',')}`); return [{ layer: layers[0], log: 'x' }]; };
+    const askLogged = async (p) => { order.push('teach'); return fakeOpus(p); };
+    const lockFile = path.join(ntLogs, 'layers', 'teacher', 'nightly.lock');
+    fs.mkdirSync(path.dirname(lockFile), { recursive: true });
+    fs.writeFileSync(lockFile, JSON.stringify({ pid: 1, ts: now.toISOString() }));
+    const held = await nightlyRun({ layers: ['survival'], write: ['survival'], logs: ntLogs, ask: askLogged, runWrite: fakeWrite, now: () => now });
+    fs.unlinkSync(lockFile);
+    const ran = await nightlyRun({ layers: ['survival'], write: ['survival'], logs: ntLogs, ask: askLogged, runWrite: fakeWrite, now: () => now });
+    dreamCheck(held.skipped && /another teacher/.test(held.skipped) && order[0] === 'teach' && order[order.length - 1] === 'write survival' && !fs.existsSync(lockFile) && ran.results.length === 2,
+      'the nightly teaching runs one at a time (a lock), and the weight write starts only after it');
+    let spawned = null;
+    const st = startNightlyTeacher({ layers: ['survival'], write: ['survival'], train: false, endpoint: 'http://x', logs: ntLogs, spawnImpl: (cmd, args, opts) => { spawned = { args, opts }; return { pid: 42, unref() { spawned.unref = true; } }; } });
+    dreamCheck(st.pid === 42 && spawned.opts.detached && spawned.unref && spawned.args.includes('--nightly') && spawned.args.includes('--write') && !spawned.args.includes('--train'),
+      'the bot starts the teacher detached, so a reconnect cannot kill it mid-run');
     fs.rmSync(ntLogs, { recursive: true, force: true });
   }
 
