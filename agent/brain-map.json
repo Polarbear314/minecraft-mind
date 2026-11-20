@@ -6,5 +6,5 @@
   "amygdala": { "provider": "local", "everyMs": 3000 },
   "innerVoice": { "provider": "local", "everyMs": 4000 },
   "rumination": { "provider": "local", "everyMs": 120000 },
-  "nature": { "bornKnowing": true, "reflexes": true, "growth": true, "startBorder": 128, "fixedBorder": 75, "fixedCenter": [-192, 608], "restock": { "cows": 5, "pigs": 5, "cap": 30 }, "experiment": { "name": "village-75", "from": "2026-11-20T18:47:19Z" }, "plans": true }
+  "nature": { "bornKnowing": true, "reflexes": true, "growth": true, "startBorder": 128, "fixedBorder": 75, "fixedCenter": [-192, 608], "restock": { "cows": 5, "pigs": 5, "cap": 30 }, "hostileCap": 10, "experiment": { "name": "village-75", "from": "2026-11-20T18:47:19Z" }, "plans": true }
 }
