@@ -261,6 +261,12 @@ Opus helped where it was heard, but 27 corrections against about 450 outcome row
 - *The first version taught "look for food" 411 times at night, while closed in and starving.* That is exactly the lesson a script can get wrong and a reader wouldn't: the rule had to be patched by hand. Keep that in mind when comparing the arms.
 - `npm run sim`: 1 new check.
 
+**The Laya arms, built (2026-11-19).** `cortex/laya_survival.py`, run in the Laya venv on the CPU by default, so the live model layers keep the GPU.
+- *What it fits on:* `learn/survivalLabels.js --outcomes` writes one record per Survival question: what Survival effectively chose, and what came of it (went well, badly, or neither), with no label. A vega head fits on the moments that went well, labelled with that choice. That is outcomes only: none of the script's remedy rules, and nothing from a larger model.
+- *Which acts it can learn:* only those with at least 20 such rows, capped at 150 each. On the first afternoon: stay 553, nothing 57, hunt 49, look for food 35.
+- *Its output:* for every question, its probabilities over that question's own menu. The label is the top choice; `soft` keeps them all. Rows go to `logs/layers/arms/laya/`.
+- *`--with-opus`:* adds the teacher's agreed verdicts to the fit, weighted to about a third of the fit rows, so they are a real voice. Rows go to `logs/layers/arms/laya-opus/`.
+
 **What it needs before it runs:**
 - the shadow days (collecting since 2026-11-19 17:56);
 - a few nights of teacher verdicts (`TEACHER=survival`);

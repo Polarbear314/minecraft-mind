@@ -240,6 +240,8 @@ const dreamer = dreamProvider
     intervalMs: config.dreamIntervalMs,
     minNewExperiences: brain.hippocampus.minNewExperiences || 0,
     logDir: config.decisionLogDir,
+    // Day or night as last seen, kept across restarts: a reconnect at dawn still wakes it.
+    lightFile: config.decisionLogDir ? path.join(config.decisionLogDir, 'last-light.json') : null,
     nightly,
     onSleep: (s) => {
       if (s.replayed != null) {
