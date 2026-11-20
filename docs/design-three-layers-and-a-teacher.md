@@ -351,6 +351,21 @@ found two faults that kept lessons out of it. The changes:
   The write already gives each answer an equal share of rows, so a flood of "stay" lessons can't
   drown the others.
 
+## The write runs itself (2026-11-20)
+
+With `NIGHTLY_WRITE=survival`, after the teacher's dawn run, every `WRITE_EVERY` (3) Minecraft
+days: the day's starter rows are labelled, then a detached runner (`learn/nightlyWrite.js
+--paused`) stops the model service, runs the write, and starts the service again (even if the
+write failed), waiting until it answers. A patch that passed is current on disk and loads as the
+service starts; a refused one is kept in `patches/runs/` and set aside. The bot plays on its
+hand-written layers for those ~15 minutes. A lock keeps two writes from running at once. Its log:
+`logs/layers/write/nightly-runner-<date>.log`.
+
+Why 3 days: the gate tests on the days since the last write, and needs enough held-out moments
+of each answer to tell 0.03 apart from noise (40 per answer). Three Minecraft days give Survival
+about 2,000 questions and the teacher three dawn runs of verdicts and lessons; fewer would let the
+gate pass or refuse on chance, more would slow the loop (3 days is about an hour).
+
 ## What changes in the existing work
 
 - `learn/gatherLabels.js` no longer supplies targets; its outcome tally becomes part of the evidence the teacher reads.

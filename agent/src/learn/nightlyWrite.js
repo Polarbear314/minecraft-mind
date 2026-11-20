@@ -9,6 +9,14 @@
 // every version's report: logs/layers/patches/<layer>-v<N>.json.
 //
 // On with NIGHTLY_WRITE=gather (or survival) in agent/.env (off by default).
+//
+// The write needs the GPU to itself: a 3B write beside the live model service runs out of
+// memory (2026-11-19). So by default (WRITE_PAUSE=on) the write runs inside a small detached
+// runner (this file, --paused): it stops the model service, writes each layer in turn,
+// and starts the service again, even if the write failed, then waits until it answers.
+// A patch that passed is current on disk, so the service loads it as it starts; one that
+// was refused is kept in patches/runs/ and set aside. While the models are paused (~15
+// minutes) the bot plays on its hand-written layers, as whenever the service is down.
 const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
@@ -59,8 +67,10 @@ function lastResult(layer, dir = path.join(ROOT, 'logs', 'layers', 'patches')) {
  * runNightlyWrite({ layers, now, endpoint, spawnImpl, python }) -> Promise<[{ layer, started, log, pid } | { layer, error }]>
  * Labels in-process (seconds), then starts each layer's write detached and returns.
  */
-async function runNightlyWrite({ layers = ['gather'], now = new Date(), endpoint = 'http://127.0.0.1:3010', spawnImpl = spawn, python = path.join(ROOT, 'agent', '.venv-laya', 'Scripts', 'python.exe') } = {}) {
+async function runNightlyWrite({ layers = ['gather'], now = new Date(), endpoint = 'http://127.0.0.1:3010', spawnImpl = spawn, python = path.join(ROOT, 'agent', '.venv-laya', 'Scripts', 'python.exe'),
+  pause = (process.env.WRITE_PAUSE || 'on').trim().toLowerCase() !== 'off' } = {}) {
   const results = [];
+  const paused = [];
   // Label today, and yesterday only if it hasn't been (a finished day's labels don't change).
   const yesterday = localDate(new Date(now.getTime() - 86400000));
   for (const layer of layers) {
@@ -69,6 +79,7 @@ async function runNightlyWrite({ layers = ['gather'], now = new Date(), endpoint
     const lab = await run(process.execPath, [LABELLERS[layer], '--days', days.join(',')], { spawnImpl });
     if (lab.code !== 0) { results.push({ layer, error: `labelling failed: ${lab.out.slice(-300)}` }); continue; }
     const log = path.join(WRITE_LOGS, `nightly-${layer}-${localDate(now)}.log`);
+    if (pause) { paused.push(layer); results.push({ layer, started: true, paused: true, log }); continue; }
     let fd = 'ignore';
     try { fs.mkdirSync(WRITE_LOGS, { recursive: true }); fd = fs.openSync(log, 'a'); } catch (_) { /* no log file: still run */ }
     const env = { ...process.env, TRANSFORMERS_VERBOSITY: 'error', HF_HUB_DISABLE_PROGRESS_BARS: '1', PYTHONUNBUFFERED: '1' };
@@ -82,7 +93,93 @@ async function runNightlyWrite({ layers = ['gather'], now = new Date(), endpoint
     }
     if (typeof fd === 'number') { try { fs.closeSync(fd); } catch (_) { /* fine */ } }
   }
+  if (paused.length) { // one runner for all of them: they take the GPU in turn
+    const log = path.join(WRITE_LOGS, `nightly-runner-${localDate(now)}.log`);
+    for (const r of results) if (r.paused) r.log = log;
+    let fd = 'ignore';
+    try { fs.mkdirSync(WRITE_LOGS, { recursive: true }); fd = fs.openSync(log, 'a'); } catch (_) { /* no log file: still run */ }
+    try {
+      const p = spawnImpl(process.execPath, [__filename, '--paused', '--layers', paused.join(','), '--endpoint', endpoint],
+        { cwd: ROOT, env: process.env, detached: true, windowsHide: true, stdio: ['ignore', fd, fd] });
+      if (p && typeof p.unref === 'function') p.unref();
+      for (const r of results) if (r.paused) r.pid = p && p.pid;
+    } catch (err) {
+      for (const r of results) if (r.paused) { delete r.started; r.error = `could not start the write: ${err.message}`; }
+    }
+    if (typeof fd === 'number') { try { fs.closeSync(fd); } catch (_) { /* fine */ } }
+  }
   return results;
 }
 
-module.exports = { runNightlyWrite, lastResult, localDate, due };
+const LOCK_MS = 60 * 60 * 1000; // a runner older than this is taken to have died
+
+/** The model service's processes (python layer_service.py and the cmd window holding it), by PowerShell. */
+function serviceProcs() {
+  const { execFileSync } = require('child_process');
+  const ps = "$s = Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | Where-Object { $_.CommandLine -like '*layer_service*' }; "
+    + "$c = $s | ForEach-Object { Get-CimInstance Win32_Process -Filter \"ProcessId=$($_.ParentProcessId)\" } | Where-Object { $_.Name -eq 'cmd.exe' }; "
+    + '@($s) + @($c) | Where-Object { $_ } | ForEach-Object { $_.ProcessId }';
+  const out = execFileSync('powershell.exe', ['-NoProfile', '-Command', ps], { encoding: 'utf8', windowsHide: true });
+  return out.split(/\s+/).map(Number).filter((n) => n > 0);
+}
+
+const live = {
+  stop() { const ids = serviceProcs(); for (const id of ids) { try { process.kill(id); } catch (_) { /* gone */ } } return ids.length > 0; },
+  start() { const p = spawn('cmd.exe', ['/c', path.join(ROOT, 'windows', 'start-cortex.bat')], { cwd: ROOT, detached: true, windowsHide: true, stdio: 'ignore' }); p.unref(); },
+  async healthy(endpoint) { try { const r = await fetch(`${endpoint}/health`, { signal: AbortSignal.timeout(5000) }); return r.ok ? await r.json() : null; } catch (_) { return null; } },
+  write(layer, python) {
+    const env = { ...process.env, TRANSFORMERS_VERBOSITY: 'error', HF_HUB_DISABLE_PROGRESS_BARS: '1', PYTHONUNBUFFERED: '1' };
+    return run(python, [path.join(ROOT, 'agent', 'src', 'cortex', 'nightly_write.py'), '--layer', layer], { env });
+  },
+  sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
+};
+
+/**
+ * pausedWrite({ layers, endpoint, ops, log }) -> [{ layer, code, result }]
+ * Stops the model service, writes each layer, starts the service again (always, if it was
+ * running), and waits up to 5 minutes for it to answer. A lock keeps two from running.
+ */
+async function pausedWrite({ layers, endpoint = 'http://127.0.0.1:3010', ops = live, log = console.log, dir = WRITE_LOGS,
+  python = path.join(ROOT, 'agent', '.venv-laya', 'Scripts', 'python.exe'), now = () => new Date() }) {
+  const lock = path.join(dir, 'write.lock');
+  fs.mkdirSync(dir, { recursive: true });
+  try {
+    const held = JSON.parse(fs.readFileSync(lock, 'utf8'));
+    if (now().getTime() - Date.parse(held.ts) < LOCK_MS) { log(`[write] another write is running (pid ${held.pid}, since ${held.ts}): not starting`); return []; }
+  } catch (_) { /* no lock */ }
+  fs.writeFileSync(lock, JSON.stringify({ pid: process.pid, ts: now().toISOString() }));
+  const out = [];
+  let wasUp = false;
+  try {
+    wasUp = ops.stop();
+    log(`[write] ${now().toISOString()} ${wasUp ? 'models paused' : 'the model service was not running'}; writing ${layers.join(', ')}`);
+    await ops.sleep(5000);
+    for (const layer of layers) {
+      const r = await ops.write(layer, python);
+      const lines = String(r.out || '').split('\n').filter((l) => /^\[write\]/.test(l));
+      for (const l of lines) log(l.slice(0, 1500));
+      const res = lines.slice().reverse().find((l) => l.startsWith('[write] RESULT '));
+      let result = null; try { result = res ? JSON.parse(res.slice('[write] RESULT '.length)) : null; } catch (_) { /* unreadable */ }
+      out.push({ layer, code: r.code, result });
+      if (r.code !== 0 && !result) log(`[write] ${layer} failed (exit ${r.code}): ${String(r.out || '').slice(-600)}`);
+    }
+  } finally {
+    if (wasUp) {
+      ops.start();
+      let h = null;
+      for (let k = 0; k < 30 && !h; k++) { await ops.sleep(10000); h = await ops.healthy(endpoint); }
+      log(`[write] ${now().toISOString()} ${h ? `models back: patches ${JSON.stringify(h.patches || {})}` : 'models started but not answering after 5 minutes (see the CORTEX window)'}`);
+    }
+    try { fs.unlinkSync(lock); } catch (_) { /* gone */ }
+  }
+  return out;
+}
+
+if (require.main === module && process.argv.includes('--paused')) {
+  require('dotenv').config({ path: path.join(ROOT, 'agent', '.env') });
+  const arg = (n, d) => (process.argv.includes(`--${n}`) ? process.argv[process.argv.indexOf(`--${n}`) + 1] : d);
+  pausedWrite({ layers: arg('layers', '').split(',').filter(Boolean), endpoint: arg('endpoint', 'http://127.0.0.1:3010') })
+    .catch((err) => { console.log(`[write] runner failed: ${err.message}`); process.exitCode = 1; });
+}
+
+module.exports = { runNightlyWrite, pausedWrite, lastResult, localDate, due };
