@@ -2383,6 +2383,29 @@ async function main() {
   const mCow = await mem.retrieve('hungry, a cow nearby', { layer: 'forage', k: 2 });
   dreamCheck(mCow.some((h) => h.title === 'Cow'), 'a layer\'s question finds the things it is about');
 
+  // Lessons as notes (vault/lessonStore.js): the fast path, and one note per title.
+  const lsMod = require('./vault/lessonStore');
+  const lVault = fs.mkdtempSync(path.join(os.tmpdir(), 'minecraft-mind-lessons-'));
+  const lNote = (iso, title, body) => { fs.mkdirSync(path.join(lVault, 'Experiences'), { recursive: true });
+    fs.writeFileSync(path.join(lVault, 'Experiences', `${iso} - ${title}.md`), fmM.stringify({ is_a: '[[Event]]', timestamp: '2026-11-20T10:00:00Z' }, body)); };
+  for (let i = 0; i < 5; i++) lNote(`2026-11-20T0${i}55`, 'Seeking Food By Day Now Seems Mixed', 'Seeking food by day now seems mixed, hungry, night.');
+  lNote('2026-11-20T0600', 'Watched The Zombie At Night', 'A zombie at night, hungry, outside.');
+  const l1 = lsMod.writeLesson(lVault, { layer: 'survival', should: 'eat', when: 'night, hungry, food in hand', lesson: 'Eat the food I carry when hungry at night.', note: 'N1', applied: ['a', 'b'] });
+  const l2 = lsMod.writeLesson(lVault, { layer: 'survival', should: 'eat', when: 'hungry at night with food in hand', lesson: 'Eating what I carried fixed my hunger.', note: 'N2', applied: ['c'] });
+  const l3 = lsMod.writeLesson(lVault, { layer: 'survival', should: 'hunt', when: 'day, hungry, pig near', lesson: 'Hunt a pig when hungry.', note: 'N3', applied: [] });
+  lsMod.writeLesson(lVault, { layer: 'make', should: 'craft table', when: 'night, hungry, planks', lesson: 'Make a table at night when hungry.', note: 'N4', applied: ['d'] });
+  const lData = fmM.parse(fs.readFileSync(l1.file, 'utf8')).data;
+  dreamCheck(!l1.merged && l2 && l2.merged && l2.file === l1.file && lData.times === 2 && lData.weight > 0.8 && lData.moments === 3 && lData.from.length === 2,
+    'the same lesson drawn twice is one note, strengthened (times 2, more weight, both sources)');
+  dreamCheck(l3 === null, 'a lesson the teacher applied to no moment is not kept as a note (unchecked)');
+  const lMem = memMod.createMemory({ vaultPath: lVault, now: () => mNow.getTime() });
+  lMem.refresh();
+  const lHits = await lMem.retrieve('night, hungry, a zombie near', { layer: 'survival', k: 3 });
+  dreamCheck(lHits.filter((h) => /Seeking Food/.test(h.title)).length === 1, 'one note per title: the same thought stamped five times fills one place, not all three');
+  dreamCheck(lHits.some((h) => h.kind === 'lesson' && h.title === path.basename(l1.file, '.md')), 'a fitting lesson for this layer reaches its question');
+  dreamCheck(!lHits.some((h) => /Table/.test(h.title)) && !(await lMem.retrieve('night, hungry', { layer: 'survival', k: 5 })).some((h) => /Table/.test(h.title)),
+    'another layer\'s lesson never reaches this layer\'s question');
+
   const mForget = memMod.forget(mVault, { replay: new Set(['Cow']), now: mNow, budget: 5, maxArchive: 100 });
   const mLive = fs.readdirSync(path.join(mVault, 'Experiences'));
   const mArch = fs.existsSync(path.join(mVault, 'Archive', 'Experiences')) ? fs.readdirSync(path.join(mVault, 'Archive', 'Experiences')) : [];
