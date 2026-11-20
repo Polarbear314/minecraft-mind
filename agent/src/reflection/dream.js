@@ -403,7 +403,13 @@ function proposedCount(parsed) {
  *   neither       — `claude -p --model <model>` like the decision layer.
  * opts.logDir: write logs/dreams-YYYY-MM-DD.jsonl (prompt, reply, outcome).
  */
-function createDreamer({ vaultPath, model, intervalMs = 0, ask, provider, minNewExperiences = 0, logDir = null, onDream = null, onSleep = null, nightly = null }) {
+// Whether the body last saw day or night survives a restart (lightFile), for this long:
+// a reconnect at dawn still counts as waking up (2026-11-19: four reconnects in half an
+// hour, and the night's sleep, teacher and write were skipped every time).
+const RESUME_MS = 15 * 60 * 1000;
+const LIGHT_EVERY_MS = 20000;
+
+function createDreamer({ vaultPath, model, intervalMs = 0, ask, provider, minNewExperiences = 0, logDir = null, onDream = null, onSleep = null, nightly = null, lightFile = null, now = () => Date.now() }) {
   const think = provider
     ? (prompt) => provider.ask(prompt, { schema: DREAM_SCHEMA })
     : async (prompt) => ({
@@ -411,6 +417,13 @@ function createDreamer({ vaultPath, model, intervalMs = 0, ask, provider, minNew
       by: model ? `claude:${model}` : null,
     });
   let lastIsDay = null;
+  let lightSaved = 0;
+  if (lightFile) {
+    try {
+      const l = JSON.parse(fs.readFileSync(lightFile, 'utf8'));
+      if (typeof l.isDay === 'boolean' && now() - Date.parse(l.ts) < RESUME_MS) lastIsDay = l.isDay;
+    } catch (_) { /* first start, or none kept */ }
+  }
   let lastDream = Date.now(); // boot counts as a dream: no dreaming on wake-up
   let experiencesAtLastDream = experienceTitles(vaultPath).length;
   let busy = false;
@@ -477,6 +490,9 @@ function createDreamer({ vaultPath, model, intervalMs = 0, ask, provider, minNew
     /** Called every tick. Returns immediately; dreaming happens in the background. */
     maybe({ isDay }) {
       const dayBreak = lastIsDay === false && isDay === true;
+      if (lightFile && (isDay !== lastIsDay || now() - lightSaved >= LIGHT_EVERY_MS)) {
+        try { fs.writeFileSync(lightFile, JSON.stringify({ isDay, ts: new Date(now()).toISOString() })); lightSaved = now(); } catch (_) { /* next tick */ }
+      }
       lastIsDay = isDay;
       if (busy) return;
       const due = intervalMs > 0 && Date.now() - lastDream >= intervalMs;

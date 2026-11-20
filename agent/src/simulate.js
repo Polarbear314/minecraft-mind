@@ -306,6 +306,14 @@ async function main() {
   triggerDreamer.maybe({ isDay: true });
   await new Promise((r) => setTimeout(r, 50)); // let the background dream land
   console.log(`  day-break trigger fired ${triggered} time(s) (must be 1)`);
+  // A restart in the night: the night is remembered, so the first daylight still wakes it.
+  const lightFile = path.join(fs.mkdtempSync(path.join(require('os').tmpdir(), 'minecraft-mind-light-')), 'last-light.json');
+  let lightWoke = 0; let staleWoke = 0;
+  const lightAsk = async () => { lightWoke += 1; return '{}'; };
+  createDreamer({ vaultPath, ask: lightAsk, lightFile }).maybe({ isDay: false }); // night seen, then the bot drops
+  createDreamer({ vaultPath, ask: lightAsk, lightFile }).maybe({ isDay: true }); // a new process sees dawn
+  createDreamer({ vaultPath, ask: async () => { staleWoke += 1; return '{}'; }, lightFile, now: () => Date.now() + 60 * 60 * 1000 }).maybe({ isDay: true }); // an hour later: too old to trust
+  await new Promise((r) => setTimeout(r, 50));
 
   // ---------------------------------------------------------- verification
 
@@ -406,6 +414,7 @@ async function main() {
   dreamCheck(dream1.length === 3, 'first dream wrote exactly 3 notes (the cap)');
   dreamCheck(dream2.length === 0, 'repeat dream wrote nothing (never overwrite/duplicate)');
   dreamCheck(triggered === 1, 'day-break triggered exactly one background dream');
+  dreamCheck(lightWoke === 1 && staleWoke === 0, 'a restart in the night still wakes at dawn (the last light seen is kept), but not from an hour-old memory');
   const insightText = fs.readFileSync(path.join(vaultPath, 'Concepts/Abstract/Insight/The Dark Is When Harm Comes.md'), 'utf8');
   dreamCheck(!insightText.includes('Not A Real Experience'), 'bogus learned_from link was filtered out');
   dreamCheck(insightText.includes('is_a: "[[Insight]]"'), 'insight has is_a: [[Insight]]');
