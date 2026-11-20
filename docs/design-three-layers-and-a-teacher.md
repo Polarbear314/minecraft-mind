@@ -528,3 +528,8 @@ this design gave three changes:
   keeper in the agent (brain/thinMobs.js) counts the hostiles inside the border every 20
   seconds. It removes those beyond 10, furthest from the bot first, so the danger near it stays.
   The thinning is logged hourly in logs/world-events.jsonl.
+  Thinning alone could not hold it: the game refilled its quota within seconds (67, 16, 62, 71
+  over half a minute). So the game's own mob spawning is off (gamerule doMobSpawning false), and
+  at night the keeper brings the hostiles up to 10, two per pass, at random places inside the
+  border. A mix like the game's: zombies, skeletons, spiders, creepers. By day the zombies and
+  skeletons burn as ever. The animals come only from the top-up.
