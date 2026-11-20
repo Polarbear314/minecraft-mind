@@ -279,6 +279,14 @@ function scoreboard(ticks, mcDayOf) {
     hungryShare: Math.round((100 * D.hungry) / D.ticks) / 100, nightClosedIn: D.night ? Math.round((100 * D.closedIn) / D.night) / 100 : null }));
 }
 
+/** The running experiment (brain-map.json nature.experiment), or null. */
+function readExperiment() {
+  try {
+    const e = (JSON.parse(fs.readFileSync(path.join(ROOT, 'agent', 'brain-map.json'), 'utf8')).nature || {}).experiment;
+    return e && e.from ? { name: e.name || 'experiment', from: e.from } : null;
+  } catch (_) { return null; }
+}
+
 function main() {
   const arg = (n, d) => (process.argv.includes(`--${n}`) ? process.argv[process.argv.indexOf(`--${n}`) + 1] : d);
   try { require('dotenv').config({ path: path.join(ROOT, 'agent', '.env') }); } catch (_) { /* no dotenv */ }
@@ -291,6 +299,9 @@ function main() {
   const mcDayOf = (ts) => mc.get(ts) || null;
   const byDay = new Map();
   let all = []; let allTicks = [];
+  // An experiment (brain-map.json nature.experiment { name, from }): only tries since it began are
+  // compared. Tries in another world (a bigger one, one without the animals) say little about this
+  // one. The scoreboard keeps every day, so before and after can be set side by side.
   for (const day of days) {
     const ticks = readJsonl(path.join(logs, `ticks-${day}.jsonl`)).filter((t) => t.action);
     const eps = episodes({ ticks, questions: readJsonl(path.join(logs, `questions-${day}.jsonl`)) });
@@ -298,7 +309,10 @@ function main() {
     all = all.concat(eps);
     allTicks = allTicks.concat(ticks);
   }
+  const exp = readExperiment();
+  if (exp) all = all.filter((e) => e.ts >= exp.from);
   const { rows, tally, tab } = experienceRows({ eps: all, mcDayOf });
+  if (exp) console.log(`[experience] experiment "${exp.name}" since ${exp.from}: ${all.length} tries so far`);
   const board = scoreboard(allTicks, mcDayOf);
   console.log(`[experience] survival: ${JSON.stringify(tally)}`);
   for (const f of findings(tab)) console.log(`[experience] finding: ${words(f.group)} -> ${f.best.k} (${f.best.mean.toFixed(1)} over ${f.best.n}) vs ${f.others.map((a) => `${a.k} ${a.mean.toFixed(1)} over ${a.n}`).join(', ')}`);
@@ -313,11 +327,23 @@ function main() {
     if (!rs.length && !fs.existsSync(path.join(out, `survival-rows-experience-${day}.jsonl`))) continue;
     fs.writeFileSync(path.join(out, `survival-rows-experience-${day}.jsonl`), rs.map((r) => JSON.stringify(r)).join('\n') + (rs.length ? '\n' : ''));
   }
+  // The marker the write reads: which experiment its experience rows belong to.
+  fs.writeFileSync(path.join(out, 'survival-experience.json'), JSON.stringify({ experiment: exp ? exp.name : null, from: exp ? exp.from : null, tries: all.length, rows: rows.length, ts: new Date().toISOString() }));
+  // Fixed tests belong to one experiment: another's are set aside (kept), and new ones are made once
+  // the new world has shown at least three situations where another act did better.
   const testFile = path.join(out, 'survival-tests.json');
-  if (!fs.existsSync(testFile)) {
-    const tests = makeTests(rows.filter((r) => r.mcDay));
-    fs.writeFileSync(testFile, JSON.stringify(tests, null, 1));
-    console.log(`[experience] fixed tests made: ${tests.situations.map((x) => `${x.words} (${x.rows.length})`).join('; ')}`);
+  let tests = null; try { tests = JSON.parse(fs.readFileSync(testFile, 'utf8')); } catch (_) { /* none yet */ }
+  if (tests && exp && tests.experiment !== exp.name) {
+    fs.renameSync(testFile, path.join(out, `survival-tests-${tests.experiment || 'before'}.json`));
+    console.log(`[experience] the fixed tests from ${tests.experiment || 'before the experiment'} set aside`);
+    tests = null;
+  }
+  if (!tests) {
+    const made = { experiment: exp ? exp.name : null, ...makeTests(rows.filter((r) => r.mcDay)) };
+    if (made.situations.length >= 3) {
+      fs.writeFileSync(testFile, JSON.stringify(made, null, 1));
+      console.log(`[experience] fixed tests made: ${made.situations.map((x) => `${x.words} (${x.rows.length})`).join('; ')}`);
+    } else console.log(`[experience] no fixed tests yet (${made.situations.length} situation(s) with enough evidence; need 3)`);
   }
   fs.writeFileSync(path.join(logs, 'layers', 'scoreboard.jsonl'), board.map((d) => JSON.stringify(d)).join('\n') + '\n');
   try { console.log(`[experience] ${writeFindings(vault, findings, tab)} finding(s) kept as notes in Lessons/`); } catch (err) { console.log(`[experience] could not keep the findings: ${err.message}`); }
