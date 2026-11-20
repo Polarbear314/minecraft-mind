@@ -384,3 +384,26 @@ gate pass or refuse on chance, more would slow the loop (3 days is about an hour
 - **How many moments a night**, and whether the teacher reads every Minecraft night or every few.
 - **Survival's model:** keep Shelter's Qwen2.5-3B (a research licence), or move all three to the Qwen3 family.
 - **The reflex list:** whether eating when starving stays a reflex or becomes Survival's to learn.
+
+## The write aims at the weak answers (2026-11-20)
+
+Four automatic writes in a row were refused. Each pushed all of Survival's answers at once with
+an equal share, so a gain on a rare answer (dig below, place above) cost a common one, and the
+check refused it. The rare answers also had few examples: of 924 teacher rows, 669 were "stay",
+16 "dig below" and 27 "place above".
+
+Now each write picks its own targets (`--only auto`, `WRITE_TARGET=auto`, the default):
+
+1. It scores the layer as it acts now on validation, per answer.
+2. It takes the two weakest answers that score under 0.7, that the teacher or a lesson has
+   named right at least 5 times, and that have 5 held-out moments to be tested on.
+3. Only those are pushed. Ten moments of every other answer go into the solve with a zero
+   change, so the edit is held away from what already works.
+4. It passes if the targets rise by 0.03 on the held-out days and the layer as a whole falls
+   by no more than 0.02. Like a full write, it moves the held-out days on.
+5. An answer refused three times running is parked (logs/layers/write/survival-targets.json)
+   until the teacher has named it 10 more times: too few examples, or a question that does not
+   show what the answer needs. If nothing qualifies, the write is the full one.
+
+The teacher also takes up to four "settling in for the night" moments a night (after dusk,
+when dig below or place above is on the menu), so those answers gather rows faster.

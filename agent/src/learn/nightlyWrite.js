@@ -84,7 +84,7 @@ async function runNightlyWrite({ layers = ['gather'], now = new Date(), endpoint
     try { fs.mkdirSync(WRITE_LOGS, { recursive: true }); fd = fs.openSync(log, 'a'); } catch (_) { /* no log file: still run */ }
     const env = { ...process.env, TRANSFORMERS_VERBOSITY: 'error', HF_HUB_DISABLE_PROGRESS_BARS: '1', PYTHONUNBUFFERED: '1' };
     try {
-      const p = spawnImpl(python, [path.join(ROOT, 'agent', 'src', 'cortex', 'nightly_write.py'), '--layer', layer, '--reload', endpoint],
+      const p = spawnImpl(python, [path.join(ROOT, 'agent', 'src', 'cortex', 'nightly_write.py'), '--layer', layer, '--reload', endpoint, ...targetArgs()],
         { cwd: ROOT, env, detached: true, windowsHide: true, stdio: ['ignore', fd, fd] });
       if (p && typeof p.unref === 'function') p.unref(); // survives the agent restarting
       results.push({ layer, started: true, log, pid: p && p.pid });
@@ -111,6 +111,10 @@ async function runNightlyWrite({ layers = ['gather'], now = new Date(), endpoint
   return results;
 }
 
+// WRITE_TARGET=auto (the default): each write aims at the layer's weakest answers, picked by the
+// write itself (nightly_write.py, --only auto); off: every answer at once, as before.
+const targetArgs = () => ((process.env.WRITE_TARGET || 'auto').trim().toLowerCase() === 'off' ? [] : ['--only', 'auto']);
+
 const LOCK_MS = 60 * 60 * 1000; // a runner older than this is taken to have died
 
 /** The model service's processes (python layer_service.py and the cmd window holding it), by PowerShell. */
@@ -129,7 +133,7 @@ const live = {
   async healthy(endpoint) { try { const r = await fetch(`${endpoint}/health`, { signal: AbortSignal.timeout(5000) }); return r.ok ? await r.json() : null; } catch (_) { return null; } },
   write(layer, python) {
     const env = { ...process.env, TRANSFORMERS_VERBOSITY: 'error', HF_HUB_DISABLE_PROGRESS_BARS: '1', PYTHONUNBUFFERED: '1' };
-    return run(python, [path.join(ROOT, 'agent', 'src', 'cortex', 'nightly_write.py'), '--layer', layer], { env });
+    return run(python, [path.join(ROOT, 'agent', 'src', 'cortex', 'nightly_write.py'), '--layer', layer, ...targetArgs()], { env });
   },
   sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
 };

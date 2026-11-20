@@ -88,10 +88,24 @@ STEPS = 10  # steps per teacher example to find its target change (was 20)
 MARGIN = 0.03
 K = 256
 STATE = os.path.join(ROWS, f"{LAYER}-state.json")  # the last Minecraft day a write was gated on
+TARGETS = os.path.join(ROWS, f"{LAYER}-targets.json")  # per answer: targeted writes refused in a row, parked
 # A targeted write (--only eat,hunt): teach only these answers (one lesson at a time, stacked
 # like Gather's patches); every answer is still validated and tested, so none may fall. It is
 # judged on its own answers, and it does not move the state on (the full write keeps its days).
-ONLY = [a.strip() for a in arg("only", "").split(",") if a.strip()] if MULTI else []
+#
+# --only auto (the loop's default, WRITE_TARGET=auto): the write picks its own targets. It scores
+# the layer as it acts now on validation, and takes the PICK weakest answers that the teacher (or a
+# lesson) has named right at least PICK_VOICED times and that score under PICK_BELOW. Only those are
+# pushed; a few moments of every other answer are held where they are (a zero change in the solve),
+# so the edit goes at the weak spots and not past them. An auto write moves the state on like a full
+# one. An answer refused PARK_AFTER times running is parked (too few examples, or the question may not
+# show what it needs) until the teacher has named it PARK_MORE more times. If nothing qualifies, the
+# write is the full one, as before.
+AUTO = MULTI and arg("only", "") == "auto"
+ONLY = [a.strip() for a in arg("only", "").split(",") if a.strip()] if MULTI and not AUTO else []
+PICK, PICK_BELOW, PICK_VOICED = 2, 0.7, 5
+HOLD_PER = 10  # targeted: moments of each other answer held still in the solve
+PARK_AFTER, PARK_MORE = 3, 10
 
 
 def on_only(acc):
@@ -177,6 +191,60 @@ def too_few(teach, held):
     return min(taught.get("gather", 0), taught.get("nothing", 0)) < 10 or min(held.get("gather", 0), held.get("nothing", 0)) < 10
 
 
+def voiced_count(rows):
+    """Per answer: rows the teacher or a lesson named right."""
+    out = {}
+    for r in rows:
+        if r.get("source") in ("teacher", "lesson"):
+            out[cls(r)] = out.get(cls(r), 0) + 1
+    return out
+
+
+def read_targets():
+    try:
+        with open(TARGETS, encoding="utf8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def pick_targets(valid_acc, learn, held, memo=None):
+    """The weakest answers to aim at: (picked, notes). See AUTO above."""
+    memo = read_targets() if memo is None else memo
+    told, hc = voiced_count(learn), by_class(held)
+    by = valid_acc.get("byAnswer") or {}
+    notes, cands = [], []
+    for c, acc in sorted(by.items(), key=lambda kv: kv[1]):
+        m = memo.get(c) or {}
+        if m.get("parked") and told.get(c, 0) < m.get("voicedAt", 0) + PARK_MORE:
+            notes.append(f"{c} parked ({m.get('misses')} refused in a row; waits for {m.get('voicedAt', 0) + PARK_MORE - told.get(c, 0)} more teacher rows)")
+            continue
+        if acc >= PICK_BELOW or told.get(c, 0) < PICK_VOICED or len(hc.get(c, [])) < 5:
+            continue
+        cands.append(c)
+    return cands[:PICK], notes
+
+
+def note_targets(picked, passed, learn, memo=None):
+    """After an auto write: count a refusal against each picked answer, park one refused PARK_AFTER times."""
+    memo = read_targets() if memo is None else memo
+    told = voiced_count(learn)
+    for c in picked:
+        m = memo.get(c) or {}
+        if passed:
+            m = {"misses": 0}
+        else:
+            m["misses"] = (0 if m.get("parked") else m.get("misses", 0)) + 1
+            m.pop("parked", None)
+            if m["misses"] >= PARK_AFTER:
+                m.update({"parked": True, "voicedAt": told.get(c, 0)})
+        m["last"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+        memo[c] = m
+    with open(TARGETS, "w", encoding="utf8") as f:
+        json.dump(memo, f, indent=1)
+    return memo
+
+
 def score(cases):
     return [st.score_case(c) for c in cases]
 
@@ -208,6 +276,14 @@ def targets(layer, examples):
             delta = torch.zeros(st.model.config.hidden_size, device="cuda", requires_grad=True)
             opt = torch.optim.Adam([delta], lr=0.002 * size)
             state["delta"] = delta
+            if c.get("hold"):  # held still: no change wanted at its answer, only its key
+                state["delta"] = None
+                with torch.no_grad():
+                    st.model(**ids)
+                keys = state["keys"]
+                pos = random.Random(n).sample(range(keys.shape[0] - 1), min(16, keys.shape[0] - 1))
+                rows.append({"delta": torch.zeros(st.model.config.hidden_size), "key": keys[-1].clone(), "protect": keys[pos].half()})
+                continue
             for step in range(STEPS):
                 lp = dw.letter_logprobs(st.model(**ids).logits[0, -1], len(acts))
                 kl = (q * (torch.log(q) - lp)).sum()
@@ -299,6 +375,12 @@ def split_rows(rows, last):
         for c in answers:
             told = [r for r in lc.get(c, []) if voiced(r)][:per]
             teach += told + teacher_sample([r for r in lc.get(c, []) if not voiced(r)], per - len(told))
+        if ONLY:  # targeted: hold a few moments of every other answer where they are
+            for c in tested:
+                if c not in ONLY:
+                    xs = lc.get(c, [])
+                    told = [r for r in xs if voiced(r)][:HOLD_PER]
+                    teach += [dict(r, hold=True) for r in told + spread([r for r in xs if not voiced(r)], HOLD_PER - len(told))]
         valid = [r for c in tested for r in spread(vc.get(c, []), VALID_PER_MULTI)]
         held = [r for c in tested for r in spread(hc.get(c, []), HELD_PER_MULTI)]
     else:
@@ -380,7 +462,7 @@ def main():
     timing["load"] = round(time.time() - t0)
     layer = st.model.config.num_hidden_layers - 2
     report = {"layer": LAYER, "only": ONLY or None, "model": st.NAME, "writeLayer": layer, "trainDays": [train_days[0], train_days[-1]], "heldDays": held_days, "heldDay": held_day,
-              "teach": {**{c: len(xs) for c, xs in by_class(teach).items()},
+              "teach": {**{c: len(xs) for c, xs in by_class([c for c in teach if not c.get("hold")]).items()},
                         "recent": sum(c["mcDay"] >= RECENT_FROM for c in teach), "recentFrom": RECENT_FROM,
                         "voiced": sum(c.get("source") in ("teacher", "lesson") for c in teach)},
               "held": {c: len(xs) for c, xs in by_class(held).items()}}
@@ -412,6 +494,18 @@ def main():
         base_valid = leaning(score(valid))
         print(f"[write] {'live v' + str(report['liveVersion']) if live_parts else 'unedited'}: validation {base_valid}"
               + (f", held-out {live}" if live else ""), flush=True)
+        if AUTO:  # pick the weak answers from how the layer does now, and teach only those
+            picked, notes = pick_targets(base_valid, learn, held)
+            report["picked"] = {"answers": picked, "notes": notes}
+            print(f"[write] targets: {', '.join(picked) if picked else 'none weak enough with enough teacher rows: the full write'}"
+                  + (f" ({'; '.join(notes)})" if notes else ""), flush=True)
+            if picked:
+                ONLY[:] = picked
+                teach = split_rows(rows, last)[3]
+                report["only"] = picked
+                report["teach"] = {**{c: len(xs) for c, xs in by_class([c for c in teach if not c.get("hold")]).items()},
+                                   "voiced": sum(c.get("source") in ("teacher", "lesson") for c in teach if not c.get("hold"))}
+                report["hold"] = sum(1 for c in teach if c.get("hold"))
         examples = [(c, o) for c in teach for o in st.orders(c)]
         t = time.time()
         T = targets(layer, examples)
@@ -473,12 +567,14 @@ def main():
         report["passed"] = False
         report["reason"] = ("every setting changed plain text too much" if not ok else
                             "no setting did better on validation than the layer as it is, without lowering one answer (not tested on the held-out days)")
-        if "--dry" not in sys.argv and not ONLY:  # still move on: the next write tests on the days after these
+        if ONLY:
+            report["reason"] = f"targeted on {'/'.join(ONLY)}: " + report["reason"]
+        if "--dry" not in sys.argv and (AUTO or not ONLY):  # still move on: the next write tests on the days after these
             with open(STATE, "w", encoding="utf8") as f:
                 json.dump({"lastMcDay": held_days[-1], "ts": time.strftime("%Y-%m-%dT%H:%M:%S")}, f)
     else:
         report.update({"heldUnedited": before, "heldEdited": after, "plainKL": round(kl, 4)})
-        if "--dry" not in sys.argv and not ONLY:  # the next write tests on the days after these
+        if "--dry" not in sys.argv and (AUTO or not ONLY):  # the next write tests on the days after these
             with open(STATE, "w", encoding="utf8") as f:
                 json.dump({"lastMcDay": held_days[-1], "ts": time.strftime("%Y-%m-%dT%H:%M:%S")}, f)
         # The bar is what's live now: the current patch, if one is served, else the model as downloaded.
@@ -512,6 +608,11 @@ def main():
                 with open(os.path.join(PATCHES, f"{LAYER}-current.json"), "w", encoding="utf8") as f:
                     json.dump({"file": fname, "version": v, "ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "heldDays": held_days, "held": after,
                                "heldLive": live, "heldUnedited": before, "stack": report["stack"], "parts": report["parts"]}, f, indent=1)
+    if AUTO and ONLY and "--dry" not in sys.argv:
+        try:
+            report["targets"] = note_targets(ONLY, bool(report.get("passed")), learn)
+        except Exception as err:
+            print(f"[write] could not keep the targets: {err}", flush=True)
     report["timing"] = timing
     report["secs"] = round(time.time() - t0)
     os.makedirs(PATCHES, exist_ok=True)
@@ -534,7 +635,7 @@ def main():
             report["applied"] = True
         except Exception as err:  # the patch stays current on disk: the service applies it at its next start
             report["applied"], report["reloadError"] = False, str(err)
-    print("[write] RESULT " + json.dumps({k: report.get(k) for k in ("layer", "only", "version", "passed", "reason", "heldUnedited", "heldLive", "heldEdited",
+    print("[write] RESULT " + json.dumps({k: report.get(k) for k in ("layer", "only", "picked", "version", "passed", "reason", "heldUnedited", "heldLive", "heldEdited",
                                                                       "plainKL", "stack", "applied", "timing", "secs")}), flush=True)
 
 
