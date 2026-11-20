@@ -67,6 +67,7 @@ function sources(vaultPath) {
     { kind: 'skill', dir: paths.skillsDir(vaultPath) },
     { kind: 'strategy', dir: paths.strategiesDir(vaultPath) },
     { kind: 'insight', dir: paths.insightsDir(vaultPath) },
+    { kind: 'lesson', dir: path.join(vaultPath, 'Lessons') }, // checked lessons for one layer (vault/lessonStore.js)
     { kind: 'concept', dir: path.join(vaultPath, 'Concepts'), recursive: true },
   ];
 }
@@ -102,6 +103,7 @@ function initialWeight(kind, data, title = '') {
     case 'plan': return data.status === 'trying' ? 0.5 : data.status === 'dropped' ? 0.1 : 0.3;
     case 'skill': return data.status === 'withdrawn' ? 0.1 : 0.7;
     case 'gist': return 0.5;
+    case 'lesson': return 0.8;
     default: return 0.5;
   }
 }
@@ -208,7 +210,8 @@ function createMemory({ vaultPath, embed = null, cacheFile = null, now = () => D
   async function retrieve(question, { layer = null, k = 5, kinds = null } = {}) {
     if (!entries.size) refresh();
     const q = `${question} ${layer && LAYER_FOCUS[layer] ? LAYER_FOCUS[layer] : ''}`;
-    const pool = [...entries.values()].filter((e) => !kinds || kinds.includes(e.kind));
+    // A lesson is for its own layer only (vault/lessonStore.js).
+    const pool = [...entries.values()].filter((e) => (!kinds || kinds.includes(e.kind)) && (e.kind !== 'lesson' || !layer || e.data.layer === layer));
     let sims = null;
     if (embedOk) {
       for (let attempt = 0; attempt < 2 && !sims; attempt++) {
@@ -231,13 +234,31 @@ function createMemory({ vaultPath, embed = null, cacheFile = null, now = () => D
     const live = raw.filter((s) => s > 0);
     const lo = live.length ? Math.min(...live) : 0;
     const hi = live.length ? Math.max(...live) : 1;
-    return pool.map((e, i) => {
+    const ranked = pool.map((e, i) => {
       const sim = raw[i];
       const rel = hi > lo ? (sim - lo) / (hi - lo) : (sim > 0 ? 1 : 0);
       const recency = recencyOf(e);
-      return { title: e.title, kind: e.kind, sim: round3(sim), weight: round3(e.weight), recency: round3(recency),
+      return { title: e.title, kind: e.kind, rel, sim: round3(sim), weight: round3(e.weight), recency: round3(recency),
         score: round3(Math.pow(rel, 1.5) * (0.4 + 0.6 * e.weight) * recency), text: e.text.slice(0, 300) };
-    }).filter((r) => r.sim > 0).sort((a, b) => b.score - a.score).slice(0, k);
+    }).filter((r) => r.sim > 0).sort((a, b) => b.score - a.score);
+    // One note per title: the creature writes the same thought many times (2026-11-20:
+    // "Seeking Food By Day Now Seems Mixed", stamped eight times, filled whole questions).
+    const seen = new Set();
+    const top = [];
+    for (const r of ranked) {
+      const t = stripStamp(r.title).toLowerCase();
+      if (seen.has(t)) continue;
+      seen.add(t);
+      top.push(r);
+    }
+    const out = top.slice(0, k);
+    // A fitting lesson is always heard: if none made the top k, the best one that fits about
+    // as well as they do takes the last place (its relevance within 0.3 of the top note's).
+    if (k > 1 && !out.some((r) => r.kind === 'lesson')) {
+      const lesson = top.find((r) => r.kind === 'lesson' && r.rel >= (out[0] ? out[0].rel : 0) - 0.3);
+      if (lesson) out[out.length - 1] = lesson;
+    }
+    return out.map(({ rel, ...r }) => r);
   }
 
   function stats() {

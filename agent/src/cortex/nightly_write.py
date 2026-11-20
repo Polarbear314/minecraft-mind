@@ -88,6 +88,17 @@ STEPS = 10  # steps per teacher example to find its target change (was 20)
 MARGIN = 0.03
 K = 256
 STATE = os.path.join(ROWS, f"{LAYER}-state.json")  # the last Minecraft day a write was gated on
+# A targeted write (--only eat,hunt): teach only these answers (one lesson at a time, stacked
+# like Gather's patches); every answer is still validated and tested, so none may fall. It is
+# judged on its own answers, and it does not move the state on (the full write keeps its days).
+ONLY = [a.strip() for a in arg("only", "").split(",") if a.strip()] if MULTI else []
+
+
+def on_only(acc):
+    """Accuracy over the targeted answers (a balanced() or leaning() result)."""
+    by = acc.get("byAnswer") or {}
+    xs = [by[c] for c in ONLY if c in by]
+    return round(sum(xs) / len(xs), 3) if xs else 0
 
 
 def rows_for(day):
@@ -133,7 +144,9 @@ def balanced(rows):
 
 def p_right(r):
     """The probability the layer put on what the outcome says was right (any act, for a "gather" row)."""
-    if MULTI or r["right"] == "nothing":
+    if MULTI:  # (until 2026-11-20 this read "nothing" for every Survival row: the mean measured how much it leaned to "nothing")
+        return r["probs"].get(r["right"], 0.0)
+    if r["right"] == "nothing":
         return r["probs"].get("nothing", 0.0)
     return sum(v for k, v in r["probs"].items() if k != "nothing")
 
@@ -157,6 +170,8 @@ def too_few(teach, held):
     """Too few examples to teach or to test on: Gather needs 10 of each answer; any other
     layer needs at least two answers taught (MIN_CLASS rows) and tested (5 held-out rows)."""
     taught = {c: n for c, n in teach.items() if c not in ("recent", "recentFrom", "voiced")}
+    if MULTI and ONLY:  # a targeted write: something to teach, and each taught answer tested
+        return not taught or any(held.get(c, 0) < 5 for c in taught)
     if MULTI:
         return sum(n >= MIN_CLASS for n in taught.values()) < 2 or sum(n >= 5 for n in held.values()) < 2
     return min(taught.get("gather", 0), taught.get("nothing", 0)) < 10 or min(held.get("gather", 0), held.get("nothing", 0)) < 10
@@ -271,6 +286,9 @@ def split_rows(rows, last):
         # "eat the food you carry when hungry", 9 lesson rows, would otherwise be left out).
         told_n = lambda xs: sum(1 for r in xs if r.get("source") in ("teacher", "lesson"))
         answers = sorted(c for c, xs in by_class(learn).items() if len(xs) >= MIN_CLASS or told_n(xs) >= 5)
+        tested = answers
+        if ONLY:
+            answers = [c for c in answers if c in ONLY]
         per = max(MIN_CLASS, TEACH_TOTAL // max(1, len(answers)))
         lc, vc, hc = by_class(learn), by_class(valid), by_class(held)
         # The teacher's verdicts and a person's lessons first: they are few against thousands of
@@ -281,8 +299,8 @@ def split_rows(rows, last):
         for c in answers:
             told = [r for r in lc.get(c, []) if voiced(r)][:per]
             teach += told + teacher_sample([r for r in lc.get(c, []) if not voiced(r)], per - len(told))
-        valid = [r for c in answers for r in spread(vc.get(c, []), VALID_PER_MULTI)]
-        held = [r for c in answers for r in spread(hc.get(c, []), HELD_PER_MULTI)]
+        valid = [r for c in tested for r in spread(vc.get(c, []), VALID_PER_MULTI)]
+        held = [r for c in tested for r in spread(hc.get(c, []), HELD_PER_MULTI)]
     else:
         held = spread([r for r in held if r["right"] != "nothing"], 100) + spread([r for r in held if r["right"] == "nothing"], 100)
         valid = spread([r for r in valid if r["right"] != "nothing"], VALID_PER_LABEL) + spread([r for r in valid if r["right"] == "nothing"], VALID_PER_LABEL)
@@ -361,7 +379,7 @@ def main():
     st.load()
     timing["load"] = round(time.time() - t0)
     layer = st.model.config.num_hidden_layers - 2
-    report = {"layer": LAYER, "model": st.NAME, "writeLayer": layer, "trainDays": [train_days[0], train_days[-1]], "heldDays": held_days, "heldDay": held_day,
+    report = {"layer": LAYER, "only": ONLY or None, "model": st.NAME, "writeLayer": layer, "trainDays": [train_days[0], train_days[-1]], "heldDays": held_days, "heldDay": held_day,
               "teach": {**{c: len(xs) for c, xs in by_class(teach).items()},
                         "recent": sum(c["mcDay"] >= RECENT_FROM for c in teach), "recentFrom": RECENT_FROM,
                         "voiced": sum(c.get("source") in ("teacher", "lesson") for c in teach)},
@@ -428,7 +446,11 @@ def main():
         # Choose on the continuous score: better than the layer as it is (balanced), and not
         # buying one answer with the other (v4 bought "gather" 0.61 -> 0.72 with "nothing" 0.84 -> 0.71).
         ok = [r for r in tried if r["valid"]]
-        if MULTI:
+        if ONLY:
+            # Targeted: its answers picked right more often, and no answer's probability lowered.
+            better = [r for r in ok if on_only(r["valid"]) > on_only(base_valid) and fair_to_all(r["valid"], base_valid)]
+            best = max(better, key=lambda r: (on_only(r["valid"]), r["valid"]["balanced"], -r["plainKL"])) if better else None
+        elif MULTI:
             # Many answers: by right picks (as the gate judges), not the mean probability. With nine
             # answers a setting that spreads probability evenly raises that mean while picking worse:
             # Survival's first write chose it, and the gate refused it (2026-11-19: 0.587 -> 0.293).
@@ -451,22 +473,30 @@ def main():
         report["passed"] = False
         report["reason"] = ("every setting changed plain text too much" if not ok else
                             "no setting did better on validation than the layer as it is, without lowering one answer (not tested on the held-out days)")
-        if "--dry" not in sys.argv:  # still move on: the next write tests on the days after these
+        if "--dry" not in sys.argv and not ONLY:  # still move on: the next write tests on the days after these
             with open(STATE, "w", encoding="utf8") as f:
                 json.dump({"lastMcDay": held_days[-1], "ts": time.strftime("%Y-%m-%dT%H:%M:%S")}, f)
     else:
         report.update({"heldUnedited": before, "heldEdited": after, "plainKL": round(kl, 4)})
-        if "--dry" not in sys.argv:  # the next write tests on the days after these
+        if "--dry" not in sys.argv and not ONLY:  # the next write tests on the days after these
             with open(STATE, "w", encoding="utf8") as f:
                 json.dump({"lastMcDay": held_days[-1], "ts": time.strftime("%Y-%m-%dT%H:%M:%S")}, f)
         # The bar is what's live now: the current patch, if one is served, else the model as downloaded.
         bar = max(before["balanced"], live["balanced"]) if live else before["balanced"]
         report["passed"] = after["balanced"] >= bar + MARGIN and kl <= 0.03
+        if ONLY:  # its own answers up by the margin, and the layer as a whole no worse
+            ref = live if live else before
+            report["only"] = {"answers": ONLY, "before": on_only(ref), "after": on_only(after)}
+            report["passed"] = on_only(after) >= on_only(ref) + MARGIN and after["balanced"] >= bar - MAX_DROP and kl <= 0.03
         report["reason"] = (f"held-out {held_day}: balanced accuracy {before['balanced']} unedited"
                             + (f", {live['balanced']} with live v{report.get('liveVersion')}" if live else "")
                             + f" -> {after['balanced']} with " + (f"v{report.get('liveVersion')} + the new part" if live else "the new part")
                             + f" ({'beats' if report['passed'] else 'does not beat'} "
                             + ("the live layer" if live else "the unedited layer") + f" by {MARGIN})")
+        if ONLY:
+            report["reason"] = (f"held-out {held_day}, targeted on {'/'.join(ONLY)}: right {report['only']['before']} -> {report['only']['after']}"
+                                + f" ({'beats' if report['only']['after'] >= report['only']['before'] + MARGIN else 'does not beat'} it by {MARGIN});"
+                                + f" all answers {bar} -> {after['balanced']} (may fall by at most {MAX_DROP})")
         os.makedirs(PATCHES, exist_ok=True)
         versions = [int(os.path.basename(f).split("-v")[1].split(".")[0]) for f in glob.glob(os.path.join(PATCHES, f"{LAYER}-v*.pt"))]
         v = max(versions, default=0) + 1
@@ -504,7 +534,7 @@ def main():
             report["applied"] = True
         except Exception as err:  # the patch stays current on disk: the service applies it at its next start
             report["applied"], report["reloadError"] = False, str(err)
-    print("[write] RESULT " + json.dumps({k: report.get(k) for k in ("layer", "version", "passed", "reason", "heldUnedited", "heldLive", "heldEdited",
+    print("[write] RESULT " + json.dumps({k: report.get(k) for k in ("layer", "only", "version", "passed", "reason", "heldUnedited", "heldLive", "heldEdited",
                                                                       "plainKL", "stack", "applied", "timing", "secs")}), flush=True)
 
 

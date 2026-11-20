@@ -322,6 +322,35 @@ About a day of building.
 
 Try them one at a time.
 
+## Lessons in two speeds (2026-11-20)
+
+The first overnight run (Minecraft days 119-136) showed the weight write alone was too slow, and
+found two faults that kept lessons out of it. The changes:
+
+- **The fast path: lessons as notes.** Each lesson the teacher checks against real moments is
+  also kept in `Lessons/` in the vault (`vault/lessonStore.js`), for its own layer only. Memory
+  retrieval hands the best fitting one to the layer's question (it takes the last of the three
+  places if no lesson made the top three on its own). The same lesson drawn again strengthens the
+  old note instead of adding one: overnight "stay put once sealed in" was drawn 19 times. A
+  lesson the teacher applied to no moment is not kept. `node src/vault/lessonStore.js` fills
+  `Lessons/` from the lessons already drawn.
+- **One note per title in retrieval.** The creature writes the same thought many times ("Seeking
+  Food By Day Now Seems Mixed", stamped eight times overnight), and the copies filled whole
+  questions. Retrieval now keeps the best of each title.
+- **Lesson rows had no Minecraft day.** A lesson row carries its question's time, which no tick
+  has, so every lesson row the nightly teacher made (346 overnight) had no day, and the write,
+  which needs one, dropped them all. `mcDayIndex` (learn/teacher.js) now also knows each
+  question's time, and `node src/learn/teacher.js --fill-days` mends the rows already written.
+- **The write's "probability on the right answer" read "nothing".** For Survival it measured
+  how much the layer leaned to "nothing" on every row, so choosing a setting by it (and the
+  fairness check) was wrong. Fixed in `p_right`.
+- **The slow path, one lesson at a time.** `nightly_write.py --layer survival --only eat,hunt`
+  teaches only those answers (stacked on the live patch, like Gather's), still validates and
+  tests every answer, and passes only if its own answers are picked right 0.03 more often on the
+  held-out days and no answer falls by more than 0.02. It does not move the write's state on.
+  The write already gives each answer an equal share of rows, so a flood of "stay" lessons can't
+  drown the others.
+
 ## What changes in the existing work
 
 - `learn/gatherLabels.js` no longer supplies targets; its outcome tally becomes part of the evidence the teacher reads.

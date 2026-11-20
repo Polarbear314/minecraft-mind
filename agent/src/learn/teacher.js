@@ -283,6 +283,12 @@ async function nightlyTeach({ layer = 'survival', logs = path.join(ROOT, 'logs')
   if (L.lessons.length) fs.writeFileSync(path.join(out, `lessons-${run}.jsonl`), L.lessons.map((x) => JSON.stringify(x)).join('\n') + '\n');
   fs.appendFileSync(path.join(out, `${layer}-${localDate(now)}.md`), md + '\n');
   try { require('../vault/labNotes').appendLab(vaultPath, 'Teacher', md.replace(/^# /, '## ')); } catch (_) { /* no vault: logs/ has it */ }
+  // The fast path: each checked lesson also becomes a note the layer reads in its questions
+  // (vault/lessonStore.js), so it helps from now on, before any weight write.
+  r.tally.lessonNotes = 0;
+  for (const l of L.lessons) {
+    try { if (require('../vault/lessonStore').writeLesson(vaultPath, { layer, ...l }, { now })) r.tally.lessonNotes++; } catch (_) { /* the rows still carry it */ }
+  }
   // Closing the loop (off until TEACHER_TRAIN=on): the agreed rows go where the nightly write reads them.
   let trained = false;
   if (train && r.rows.length) {
@@ -293,6 +299,51 @@ async function nightlyTeach({ layer = 'survival', logs = path.join(ROOT, 'logs')
   }
   fs.writeFileSync(stateFile, JSON.stringify({ lastTs: ticks[endAt - 1].ts, ran: now.toISOString(), tally: r.tally }));
   return { layer, tally: r.tally, rowsFile, trained, by: r.verdicts[0] && r.verdicts[0].by };
+}
+
+/**
+ * mcDayIndex() -> (ts) => Minecraft day | null, for a tick's time OR a question's (q) time.
+ * A lesson row carries its question's time, which no tick has: until 2026-11-20 every lesson
+ * row the nightly teacher made had no day, and the write (which needs one) dropped them all.
+ * A question is on the day of the tick that used its answer, else of the last tick before it.
+ */
+function mcDayIndex(ticks = null) {
+  const { splitDays, readTicks } = require('../tools/days');
+  const mc = new Map();
+  const times = [];
+  splitDays(ticks || readTicks()).forEach((d, k) => {
+    for (const t of d) {
+      mc.set(t.ts, k + 1);
+      times.push([Date.parse(t.ts), k + 1]);
+      const sh = t.action && t.action.shadow;
+      for (const a of Object.values(sh || {})) if (a && a.q && !mc.has(a.q)) mc.set(a.q, k + 1);
+    }
+  });
+  times.sort((a, b) => a[0] - b[0]);
+  return (ts) => {
+    if (mc.has(ts)) return mc.get(ts);
+    const at = Date.parse(ts);
+    let lo = 0; let hi = times.length - 1; let found = null;
+    while (lo <= hi) { const m = (lo + hi) >> 1; if (times[m][0] <= at) { found = times[m]; lo = m + 1; } else hi = m - 1; }
+    return found && at - found[0] <= 5 * 60 * 1000 ? found[1] : null; // the bot was away longer: no day
+  };
+}
+
+/** Fill in the Minecraft day of rows written without one (logs/layers/write/<layer>-rows-teacher-*.jsonl). */
+function fillDays({ logs = path.join(ROOT, 'logs'), mcDayOf = mcDayIndex() } = {}) {
+  const dir = path.join(logs, 'layers', 'write');
+  const out = { files: 0, filled: 0, still: 0 };
+  for (const f of fs.readdirSync(dir).filter((x) => /-rows-teacher-.*\.jsonl$/.test(x))) {
+    const rows = readJsonl(path.join(dir, f));
+    let changed = 0;
+    for (const r of rows) {
+      if (r.mcDay) continue;
+      const d = mcDayOf(r.ts);
+      if (d) { r.mcDay = d; changed++; } else out.still++;
+    }
+    if (changed) { fs.writeFileSync(path.join(dir, f), rows.map((x) => JSON.stringify(x)).join('\n') + '\n'); out.files++; out.filled += changed; }
+  }
+  return out;
 }
 
 const LOCK_MS = 45 * 60 * 1000; // a teacher run older than this is taken to have died
@@ -315,7 +366,7 @@ async function nightly({ layers, train, write, endpoint, logs = path.join(ROOT, 
   const results = [];
   try {
     let mcDayOf = () => null;
-    try { const { splitDays, readTicks } = require('../tools/days'); const mc = new Map(); splitDays(readTicks()).forEach((d, k) => { for (const t of d) mc.set(t.ts, k + 1); }); mcDayOf = (ts) => mc.get(ts) || null; } catch (_) { /* none */ }
+    try { mcDayOf = mcDayIndex(); } catch (_) { /* none */ }
     for (const layer of layers) {
       try {
         let embed = null;
@@ -355,6 +406,7 @@ function startNightlyTeacher({ layers, train = false, write = [], endpoint, spaw
 async function main() {
   require('dotenv').config({ path: path.resolve(__dirname, '..', '..', '.env') });
   const arg = (n, d) => (process.argv.includes(`--${n}`) ? process.argv[process.argv.indexOf(`--${n}`) + 1] : d);
+  if (process.argv.includes('--fill-days')) { console.log(JSON.stringify(fillDays())); return; }
   if (process.argv.includes('--nightly')) {
     const { loadBrainMap } = require('../brain/brainMap');
     const { claudeProvider } = require('../brain/providers');
@@ -395,4 +447,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((err) => { console.error(err); process.exit(1); });
-module.exports = { teach, nightlyTeach, nightly, startNightlyTeacher, survivalMoments, followed, teacherPrompt, parseVerdicts, check, report, MIN_TICKS, AFTER };
+module.exports = { mcDayIndex, fillDays, teach, nightlyTeach, nightly, startNightlyTeacher, survivalMoments, followed, teacherPrompt, parseVerdicts, check, report, MIN_TICKS, AFTER };
