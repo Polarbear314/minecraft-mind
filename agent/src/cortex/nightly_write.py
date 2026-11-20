@@ -266,7 +266,11 @@ def split_rows(rows, last):
     learn = [r for i, r in enumerate(train) if i % 4 != 3]
     valid = [r for i, r in enumerate(train) if i % 4 == 3]
     if MULTI:  # each answer with enough learning rows, a share each
-        answers = sorted(c for c, xs in by_class(learn).items() if len(xs) >= MIN_CLASS)
+        # An answer is taught with MIN_CLASS learning rows, or with 5 from the teacher or a
+        # person's lessons: a lesson can be about something the creature rarely did (2026-11-19:
+        # "eat the food you carry when hungry", 9 lesson rows, would otherwise be left out).
+        told_n = lambda xs: sum(1 for r in xs if r.get("source") in ("teacher", "lesson"))
+        answers = sorted(c for c, xs in by_class(learn).items() if len(xs) >= MIN_CLASS or told_n(xs) >= 5)
         per = max(MIN_CLASS, TEACH_TOTAL // max(1, len(answers)))
         lc, vc, hc = by_class(learn), by_class(valid), by_class(held)
         # The teacher's verdicts and a person's lessons first: they are few against thousands of
