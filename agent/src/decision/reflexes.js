@@ -56,8 +56,10 @@ function createReflexes() {
     if (!a || !o.position) return null;
     if (a.enclosed) return { type: 'idle', reflex: 'shelter', reason: 'sheltered until morning' };
 
+    // Acts the stack has set aside after refusing them again and again (layers.js).
+    const avoid = new Set(o.avoid || []);
     // A bed close by, once it's late enough to sleep (beds work from ~12542).
-    if (a.bed && a.bed.distance <= 24 && (!o.isDay || (o.timeOfDay != null && o.timeOfDay >= 12542))) {
+    if (!avoid.has('use bed') && a.bed && a.bed.distance <= 24 && (!o.isDay || (o.timeOfDay != null && o.timeOfDay >= 12542))) {
       return { type: 'use', target: 'bed', reflex: 'shelter' };
     }
 
@@ -70,10 +72,10 @@ function createReflexes() {
     // and water (2026-11-18: two deaths). A normal dig-in is untouched: it starts
     // in the open, and at 1-2 blocks deep the spot over its head still sits above ground.
     // (A block goes over the head only where something holds it: canPlace says so.)
-    const canRoof = !!(a.placeable && a.placeable.length && (a.canPlace || []).includes('above'));
+    const canRoof = !avoid.has('place above') && !!(a.placeable && a.placeable.length && (a.canPlace || []).includes('above'));
     if (depth === 0 && a.walls >= 4 && !a.roof && canRoof) return { type: 'place', at: 'above', reflex: 'shelter' };
     if (depth < DIG_DEPTH) {
-      if (a.canDigBelow) return { type: 'dig', at: 'below', reflex: 'shelter' };
+      if (a.canDigBelow && !avoid.has('dig below')) return { type: 'dig', at: 'below', reflex: 'shelter' };
       dig = null; // can't dig here (water, air below...): let other instincts move us
       return null;
     }
@@ -82,10 +84,10 @@ function createReflexes() {
       if (canRoof) return { type: 'place', at: 'above', reflex: 'shelter' };
       // Dig for something to seal with (or deeper, until the spot over the head has
       // walls to hold a roof), but at most two blocks more.
-      if (a.canDigBelow && depth < DIG_DEPTH + 2) return { type: 'dig', at: 'below', reflex: 'shelter' };
+      if (a.canDigBelow && !avoid.has('dig below') && depth < DIG_DEPTH + 2) return { type: 'dig', at: 'below', reflex: 'shelter' };
       return { type: 'idle', reflex: 'shelter', reason: a.placeable && a.placeable.length ? 'nothing here to hold a roof; waiting here' : 'nothing to seal with; waiting here' };
     }
-    const open = (a.canPlace || []).filter((d) => SIDES.includes(d));
+    const open = (a.canPlace || []).filter((d) => SIDES.includes(d) && !avoid.has(`place ${d}`));
     if (open.length && a.placeable && a.placeable.length) return { type: 'place', at: open[0], reflex: 'shelter' };
     return { type: 'idle', reflex: 'shelter', reason: 'in my hole, waiting for morning' };
   }

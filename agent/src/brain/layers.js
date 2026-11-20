@@ -54,6 +54,11 @@ const RANK = { survive: 0, wander: 1, forage: 2, gather: 3, shelter: 4, make: 5 
 // STACK=three (docs/design-three-layers-and-a-teacher.md): the reflexes, then
 // Survival (one model layer in place of Shelter and Forage), then Make, Gather, Wander.
 const ORDER_THREE = ['survive', 'survival', 'make', 'gather', 'wander'];
+// An act refused this many times in a row is set aside for a while, and the layers choose
+// something else (2026-11-19: a bed refused as "occupied" 157 and 298 times, all night,
+// with the body out in the open; before that, digs at air and impossible placements).
+const REFUSALS = 5;
+const SET_ASIDE_MS = 2 * 60 * 1000;
 
 /** An act as a model layer's menu key (brain/modelLayers.js menuFor), or 'nothing'. */
 const keyOf = (p) => (!p ? 'nothing' : p.plan ? 'plan step' : p.type === 'idle' ? 'stay'
@@ -92,6 +97,25 @@ function createLayerStack({
 } = {}) {
   const ownReflexes = createReflexes();
   let lastMade = 0;
+  // Refusals: what the body said about the last act (loop.js puts it on the act as .result).
+  let lastAct = null;
+  const refused = new Map(); // act key -> { n, until, reason }
+  function noteRefusals() {
+    if (!lastAct || !lastAct.result || lastAct.layer === 'survive') return;
+    const k = keyOf(lastAct);
+    if (lastAct.result.ok !== false) { refused.delete(k); return; }
+    const r = refused.get(k) || { n: 0, until: 0 };
+    r.n += 1;
+    r.reason = lastAct.result.reason;
+    if (r.n >= REFUSALS && r.until <= now()) {
+      r.until = now() + SET_ASIDE_MS;
+      r.n = 0;
+      console.log(`[layers] set "${k}" aside for ${SET_ASIDE_MS / 60000} minutes after ${REFUSALS} refusals in a row: ${r.reason}`);
+      if (blackboard) blackboard.post('layers', 'set aside', { act: k, reason: r.reason }, `set aside "${k}": ${r.reason}`);
+    }
+    refused.set(k, r);
+  }
+  const setAside = () => [...refused].filter(([, r]) => r.until > now()).map(([k]) => k);
 
   // ------------------------------------------------------------ 0 Survive
   function survive(drives, o, rx) {
@@ -310,9 +334,11 @@ function createLayerStack({
   /** decide(drives, o): every layer proposes; the highest that speaks wins. */
   return function decideByLayers(drives, o) {
     const rx = o.reflexes || ownReflexes;
+    noteRefusals();
+    const avoid = setAside();
     const proposals = {};
     proposals.survive = survive(drives, o, rx);
-    proposals.shelter = shelter(drives, o, rx);
+    proposals.shelter = shelter(drives, avoid.length ? { ...o, avoid } : o, rx);
     proposals.forage = forage(drives, o, rx);
     const learnedOut = { shadow: {}, learnedBy: [] };
     const anyLearned = learnedMode !== 'off' && Object.keys(learned() || {}).length;
@@ -369,6 +395,8 @@ function createLayerStack({
       }
       modelLayers.tick(); // after asking: every layer is asked on the first tick
     }
+    // A set-aside act isn't proposed again until its time is up (the reflex floor excepted).
+    if (avoid.length) for (const n of Object.keys(proposals)) if (n !== 'survive' && proposals[n] && avoid.includes(keyOf(proposals[n]))) proposals[n] = null;
     const voices = (three ? ORDER_THREE : ORDER).filter((n) => proposals[n]);
     const layer = voices[0] || 'wander';
     const act = { ...(proposals[layer] || { type: 'idle' }) };
@@ -383,6 +411,8 @@ function createLayerStack({
       blackboard.post('layers', layer, { action: act.type, voices },
         `${layer} → ${act.type}${act.at ? ' ' + act.at : ''}${act.item ? ' ' + act.item : ''}${voices.length > 1 ? ` (over ${voices.slice(1).join(', ')})` : ''}`);
     }
+    if (avoid.length) act.setAside = avoid; // logged with the tick
+    lastAct = act; // its .result arrives from the body (loop.js); read at the next decision
     return act;
   };
 }

@@ -252,6 +252,15 @@ async function useBlock(bot, action) {
     await Promise.race([bot.activateBlock(block), new Promise((r) => setTimeout(r, 2500))]);
     return done(`worked the ${pretty(block.name)}`);
   } catch (err) {
+    // A bed refused as occupied with nobody in it (2026-11-19: two nights, 157 and 298
+    // refusals, no villager in sight): note what the bed and its neighbourhood were.
+    if (/occupied/.test(String(err && err.message))) {
+      try {
+        const near = Object.values(bot.entities || {}).filter((e) => e !== bot.entity && e.position && block.position && e.position.distanceTo(block.position) <= 2)
+          .map((e) => `${e.name || e.username || e.type}@${e.position.distanceTo(block.position).toFixed(1)}`);
+        console.log(`[bed] ${block.name} at ${block.position} refused as occupied: state ${block.stateId}, within 2 blocks: ${near.join(', ') || 'nothing'}`);
+      } catch (_) { /* a note only */ }
+    }
     return fail(`the ${pretty(block.name)} would not: ${String(err && err.message || err).slice(0, 80)}`);
   }
 }

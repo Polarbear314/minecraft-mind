@@ -2191,6 +2191,24 @@ async function main() {
       'the script arm: what worked is the label; a night in the open or still starving gets the remedy on that menu, by need (never going out after food in the dark)');
   }
 
+  // ---- An act refused again and again is set aside (2026-11-19: an "occupied" bed, all night)
+  {
+    let rClock = 5000000;
+    const bedStack = createLayerStack({ random: () => 0.99, now: () => rClock });
+    const bedNight = lObs({ isDay: false, timeOfDay: 14000, affordances: lAff({ enclosed: false, roof: false, walls: 0, canDigBelow: true, bed: { distance: 2 }, placeable: [], canPlace: [] }) });
+    const tries = [];
+    for (let k = 0; k < 7; k++) {
+      const a = bedStack(lDrives(), bedNight);
+      tries.push(`${a.type}${a.target === 'bed' ? ' bed' : a.at ? ` ${a.at}` : ''}`);
+      a.result = a.type === 'use' ? { ok: false, reason: 'the yellow bed would not: the bed is occupied' } : { ok: true, did: 'breaking the dirt below' };
+      rClock += 1500;
+    }
+    rClock += 3 * 60 * 1000;
+    const later = bedStack(lDrives(), bedNight);
+    dreamCheck(tries.slice(0, 5).every((t) => t === 'use bed') && tries[5] === 'dig below' && tries[6] === 'dig below' && later.type === 'use',
+      'a bed refused five times in a row is set aside for a while: Shelter digs in instead, and tries the bed again later');
+  }
+
   // ---- The dig-in instinct doesn't sink forever (2026-11-18: dug a dozen blocks into stone and water)
   {
     const { createReflexes: mkRx } = require('./decision/reflexes');
