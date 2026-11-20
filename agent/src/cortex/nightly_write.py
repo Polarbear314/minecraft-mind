@@ -112,6 +112,8 @@ def by_class(rows):
 
 
 def spread(items, n):
+    if n <= 0:
+        return []
     if len(items) <= n:
         return items
     step = len(items) / n
