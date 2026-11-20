@@ -62,6 +62,12 @@ const growth = nature.growth && config.rcon.password
   })
   : null;
 if (growth) growth.hold().catch(() => {});
+// A small held world gets the whole night's monsters inside it: keep them to nature.hostileCap.
+if (nature.fixedBorder && nature.hostileCap && config.rcon.password) {
+  require('./brain/thinMobs').startThinning({ rcon: createRcon({ port: config.rcon.port, password: config.rcon.password }),
+    center: nature.fixedCenter || [0, 0], size: nature.fixedBorder, cap: nature.hostileCap });
+  console.log(`[world] night kept to ${nature.hostileCap} hostiles inside the border`);
+}
 if (nature.growth && !growth) console.log('[mind] World growth is on but RCON_PASSWORD is not set in agent/.env: the border will not grow.');
 blackboard.start();
 onExperience((title) => blackboard.fire('temporal', `remembered: ${title}`));

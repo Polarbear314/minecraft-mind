@@ -1244,6 +1244,13 @@ async function main() {
     dreamCheck(res.added.cow === 2 && res.added.pig === 5 && rc.filter((c) => c.startsWith('summon minecraft:pig')).length === 5
       && rc.some((c) => c.startsWith('spreadplayers -192 608 2 33 false @e[tag=mm_new]')),
       'the held world is restocked: 5 pigs and only 2 cows (28 already, the cap is 30), spread inside the border');
+    const { thin } = require('./brain/thinMobs');
+    const tc = [];
+    const tr = await thin({ rcon: { command: async (c) => { tc.push(c); return /type=minecraft:zombie,/.test(c) ? 'Test passed, count: 24' : /type=minecraft:creeper,/.test(c) ? 'Test passed, count: 21' : /execute if/.test(c) ? 'Test failed' : ''; } },
+      center: [-192, 608], size: 75, cap: 10 });
+    const tps = tc.filter((c) => c.includes(' tp @e['));
+    dreamCheck(tr.total === 45 && tr.removed >= 33 && tr.removed <= 36 && tps.every((c) => c.includes('sort=furthest')),
+      'a small world\'s night is kept to 10 hostiles: the excess furthest from the bot are removed');
   }
 
   // ------------------------------- hunting at the edge (2026-11-16 fix)

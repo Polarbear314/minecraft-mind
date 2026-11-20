@@ -521,3 +521,10 @@ this design gave three changes:
 - **No pause for nothing.** Before the runner stops the live models, it asks each layer whether
   it has enough rows to write (nightly_write.py --check, no model loaded). A layer still waiting
   says so in the runner's log, and the models keep running.
+- **Night danger kept steady** (nature.hostileCap: 10). Minecraft spawns no mob outside the world
+  border, so the 75-block village got the whole night's monsters inside it: 71 hostiles on the
+  first night (24 zombies, 20 skeletons, 21 creepers, 6 spiders), about 13 times the 128-block
+  world's density. The bot respawned among them and died 10 times in Minecraft day 160. Now a
+  keeper in the agent (brain/thinMobs.js) counts the hostiles inside the border every 20
+  seconds. It removes those beyond 10, furthest from the bot first, so the danger near it stays.
+  The thinning is logged hourly in logs/world-events.jsonl.
