@@ -505,3 +505,10 @@ this design gave three changes:
   pigs, and with each weight write (every 3 Minecraft days) 5 more of each are added at random
   spots inside the border (brain/restock.js, nature.restock), never past 30 of either. Every
   top-up is a line in logs/world-events.jsonl, so a better hunt can be told from a fuller world.
+- **Fresh comparisons from the village experiment** (nature.experiment, from 2026-11-20 18:47 UTC,
+  when the animals were added). Tries in the 1024- and 128-block worlds say little about this
+  one, so only tries since then are compared. The write uses only rows since then, of every
+  source. It waits for enough of them, rather than going back to copying the hand-written
+  layers. The fixed tests from before were set aside (survival-tests-before.json), and new ones
+  are made once the village has shown three situations where another act did better. The
+  scoreboard keeps every day, so before and after can be compared.

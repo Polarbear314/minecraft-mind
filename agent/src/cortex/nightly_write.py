@@ -93,7 +93,20 @@ TARGETS = os.path.join(ROWS, f"{LAYER}-targets.json")
 # teaching, scored before and after, one line each in <layer>-tests-history.jsonl. A progress line
 # that means the same thing from write to write (the held-out days change every time).
 TESTS = os.path.join(ROWS, f"{LAYER}-tests.json")
-TESTS_HISTORY = os.path.join(ROWS, f"{LAYER}-tests-history.jsonl")  # per answer: targeted writes refused in a row, parked
+TESTS_HISTORY = os.path.join(ROWS, f"{LAYER}-tests-history.jsonl")
+# An experiment (learn/experience.js writes the marker from brain-map.json nature.experiment):
+# only rows since it began, of every source, are used, and the write stays on experience even
+# while its rows are few (it waits, rather than fall back to copying the hand-written layers).
+EXP_MARK = os.path.join(ROWS, f"{LAYER}-experience.json")
+
+
+def read_experiment():
+    try:
+        with open(EXP_MARK, encoding="utf8") as f:
+            m = json.load(f)
+        return m if m.get("from") else None
+    except Exception:
+        return None  # per answer: targeted writes refused in a row, parked
 # A targeted write (--only eat,hunt): teach only these answers (one lesson at a time, stacked
 # like Gather's patches); every answer is still validated and tested, so none may fall. It is
 # judged on its own answers, and it does not move the state on (the full write keeps its days).
@@ -583,6 +596,9 @@ def main():
     tests = load_tests() if MULTI else []
     test_ids = {c["id"] for _, cases in tests for c in cases}
     rows = [r for r in rows if r["id"] not in test_ids]  # the fixed tests are never taught
+    experiment = read_experiment() if EXPERIENCE else None
+    if experiment:
+        rows = [r for r in rows if r.get("ts", "") >= experiment["from"]]
     days = sorted({r["mcDay"] for r in rows})
     if not days:
         print("[write] RESULT " + json.dumps({"layer": LAYER, "skipped": "no labelled rows with a Minecraft day yet"}))
@@ -594,7 +610,9 @@ def main():
         last = int(arg("last"))
     if last is None:
         last = days[-1] - 3 if len(days) > 3 else days[0]
-    if EXPERIENCE and any(own(r) for r in rows):
+    if experiment and not [d for d in days if d <= last]:  # the experiment is newer than the last write
+        last = days[-1] - 3
+    if EXPERIENCE and (experiment or any(own(r) for r in rows)):
         fade_from = state.get("fadeFrom")
         if fade_from is None:  # the first write from experience: the teacher starts to fade from here
             fade_from = last
@@ -607,7 +625,8 @@ def main():
     train_days = [d for d in days if d <= last]
     held_day = f"Minecraft days {held_days[0]}-{held_days[-1]}" if held_days else None
     if not held_days or not train_days:
-        print("[write] RESULT " + json.dumps({"layer": LAYER, "skipped": "need days to learn from and days since the last write to test on"}))
+        print("[write] RESULT " + json.dumps({"layer": LAYER, "skipped": "need days to learn from and days since the last write to test on"
+                                              + (f" (experiment {experiment['experiment']}: Minecraft days {days[0]}-{days[-1]} so far)" if experiment else "")}))
         return
     train, learn, valid, teach, held = split_rows(rows, last)
     t0 = time.time()
