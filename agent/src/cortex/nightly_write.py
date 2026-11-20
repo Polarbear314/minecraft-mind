@@ -154,7 +154,7 @@ def fair_to_all(v, base):
 def too_few(teach, held):
     """Too few examples to teach or to test on: Gather needs 10 of each answer; any other
     layer needs at least two answers taught (MIN_CLASS rows) and tested (5 held-out rows)."""
-    taught = {c: n for c, n in teach.items() if c not in ("recent", "recentFrom")}
+    taught = {c: n for c, n in teach.items() if c not in ("recent", "recentFrom", "voiced")}
     if MULTI:
         return sum(n >= MIN_CLASS for n in taught.values()) < 2 or sum(n >= 5 for n in held.values()) < 2
     return min(taught.get("gather", 0), taught.get("nothing", 0)) < 10 or min(held.get("gather", 0), held.get("nothing", 0)) < 10
@@ -267,7 +267,14 @@ def split_rows(rows, last):
         answers = sorted(c for c, xs in by_class(learn).items() if len(xs) >= MIN_CLASS)
         per = max(MIN_CLASS, TEACH_TOTAL // max(1, len(answers)))
         lc, vc, hc = by_class(learn), by_class(valid), by_class(held)
-        teach = [r for c in answers for r in teacher_sample(lc.get(c, []), per)]
+        # The teacher's verdicts and a person's lessons first: they are few against thousands of
+        # starter rows, and spread evenly they would hardly be heard (the 7b trial: 27 corrections
+        # against ~450 rows went unheard). Starter rows fill the rest of each answer's share.
+        voiced = lambda r: r.get("source") in ("teacher", "lesson")
+        teach = []
+        for c in answers:
+            told = [r for r in lc.get(c, []) if voiced(r)][:per]
+            teach += told + teacher_sample([r for r in lc.get(c, []) if not voiced(r)], per - len(told))
         valid = [r for c in answers for r in spread(vc.get(c, []), VALID_PER_MULTI)]
         held = [r for c in answers for r in spread(hc.get(c, []), HELD_PER_MULTI)]
     else:
@@ -350,7 +357,8 @@ def main():
     layer = st.model.config.num_hidden_layers - 2
     report = {"layer": LAYER, "model": st.NAME, "writeLayer": layer, "trainDays": [train_days[0], train_days[-1]], "heldDays": held_days, "heldDay": held_day,
               "teach": {**{c: len(xs) for c, xs in by_class(teach).items()},
-                        "recent": sum(c["mcDay"] >= RECENT_FROM for c in teach), "recentFrom": RECENT_FROM},
+                        "recent": sum(c["mcDay"] >= RECENT_FROM for c in teach), "recentFrom": RECENT_FROM,
+                        "voiced": sum(c.get("source") in ("teacher", "lesson") for c in teach)},
               "held": {c: len(xs) for c, xs in by_class(held).items()}}
     if too_few(report["teach"], report["held"]):
         report["skipped"] = "too few examples of one answer to teach or to test on (waiting for more days)"
