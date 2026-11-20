@@ -2328,7 +2328,8 @@ async function main() {
     && gOutcome(gDig('grass block', 'dirt x3', 0), 0, true) === null
     && gOutcome([gTick({ action: { type: 'dig', at: 'ahead' }, result: { ok: false, reason: 'there was only air ahead' } }), ...gGood.slice(1)], 0, true) === 'refused',
     'Gather\'s labels credit only what the act yields (the dug block\'s drop), stop at a gap in the log, and a refused act teaches nothing');
-  const { runNightlyWrite, due: writeDue } = require('./learn/nightlyWrite');
+  const nightlyWriteMod = require('./learn/nightlyWrite');
+  const { runNightlyWrite, due: writeDue } = nightlyWriteMod;
   {
     const dueDir = fs.mkdtempSync(path.join(os.tmpdir(), 'minecraft-mind-write-'));
     const first = writeDue('gather', 70, 3, dueDir);
@@ -2345,10 +2346,37 @@ async function main() {
     spawned[spawned.length - 1].proc = p;
     return p;
   };
-  const wRes = await runNightlyWrite({ layers: ['gather'], spawnImpl: fakeSpawn });
+  const wRes = await runNightlyWrite({ layers: ['gather'], spawnImpl: fakeSpawn, pause: false });
   const writeSpawn = spawned.find((x) => x.opts && x.opts.detached);
   dreamCheck(wRes[0].started && writeSpawn && writeSpawn.proc.unrefed && writeSpawn.args.includes('--reload') && /nightly_write\.py$/.test(writeSpawn.args[0]),
     'the nightly weight write runs as its own detached process (an agent restart cannot kill it) and applies its own patch if it passes');
+  spawned.length = 0;
+  const pRes = await runNightlyWrite({ layers: ['survival', 'gather'], spawnImpl: fakeSpawn, pause: true });
+  const runners = spawned.filter((x) => x.opts && x.opts.detached);
+  dreamCheck(pRes.length === 2 && pRes.every((r) => r.started && r.paused) && runners.length === 1 && runners[0].args.includes('--paused')
+    && runners[0].args[runners[0].args.indexOf('--layers') + 1] === 'survival,gather',
+    'with the models paused (WRITE_PAUSE on), one detached runner writes every due layer in turn');
+  {
+    const pDir = fs.mkdtempSync(path.join(os.tmpdir(), 'minecraft-mind-paused-'));
+    const steps = [];
+    const ops = (writeCode) => ({ stop: () => { steps.push('stop'); return true; }, start: () => steps.push('start'), sleep: async () => {},
+      healthy: async () => (steps.includes('start') ? { patches: { survival: 'v3' } } : null),
+      write: async (layer) => { steps.push(`write ${layer}`); if (writeCode === 'throw') throw new Error('out of memory');
+        return { code: writeCode, out: writeCode === 0 ? `[write] noise\n[write] RESULT {"layer":"${layer}","passed":true}\n` : 'Traceback' }; } });
+    const logs = [];
+    const ok = await nightlyWriteMod.pausedWrite({ layers: ['survival'], ops: ops(0), dir: pDir, log: (l) => logs.push(l) });
+    dreamCheck(steps.join(',') === 'stop,write survival,start' && ok[0].result && ok[0].result.passed && logs.some((l) => /models back/.test(l)),
+      'the paused write stops the models, writes, starts them again and waits until they answer (a passed patch loads as they start)');
+    steps.length = 0;
+    let threw = false;
+    try { await nightlyWriteMod.pausedWrite({ layers: ['survival'], ops: ops('throw'), dir: pDir, log: () => {} }); } catch (_) { threw = true; }
+    dreamCheck(threw && steps.join(',') === 'stop,write survival,start' && !fs.existsSync(path.join(pDir, 'write.lock')),
+      'a write that fails still starts the models again and frees the lock');
+    fs.writeFileSync(path.join(pDir, 'write.lock'), JSON.stringify({ pid: 1, ts: new Date().toISOString() }));
+    steps.length = 0;
+    const locked = await nightlyWriteMod.pausedWrite({ layers: ['survival'], ops: ops(0), dir: pDir, log: () => {} });
+    dreamCheck(locked.length === 0 && steps.length === 0, 'a second write never starts while one is running (the lock)');
+  }
 
   // ---- Weighted memory and forgetting (docs/design-subsumption.md, stage 2)
   console.log('\n=== Weighted memory ===');
