@@ -428,9 +428,17 @@ def main():
         # Choose on the continuous score: better than the layer as it is (balanced), and not
         # buying one answer with the other (v4 bought "gather" 0.61 -> 0.72 with "nothing" 0.84 -> 0.71).
         ok = [r for r in tried if r["valid"]]
-        fair = [r for r in ok if fair_to_all(r["valid"], base_valid)]
-        better = [r for r in fair if r["valid"]["p"] > base_valid["p"]]
-        best = max(better, key=lambda r: (r["valid"]["p"], -r["plainKL"])) if better else None
+        if MULTI:
+            # Many answers: by right picks (as the gate judges), not the mean probability. With nine
+            # answers a setting that spreads probability evenly raises that mean while picking worse:
+            # Survival's first write chose it, and the gate refused it (2026-11-19: 0.587 -> 0.293).
+            # It must pick right more often than the layer as it is, without lowering the mean.
+            better = [r for r in ok if r["valid"]["balanced"] > base_valid["balanced"] and r["valid"]["p"] >= base_valid["p"]]
+            best = max(better, key=lambda r: (r["valid"]["balanced"], r["valid"]["p"], -r["plainKL"])) if better else None
+        else:
+            fair = [r for r in ok if fair_to_all(r["valid"], base_valid)]
+            better = [r for r in fair if r["valid"]["p"] > base_valid["p"]]
+            best = max(better, key=lambda r: (r["valid"]["p"], -r["plainKL"])) if better else None
         report.update({"validLive" if live_parts else "validUnedited": base_valid, "tried": tried, "chosen": best, "neurons": len(cols)})
         if best:
             W = dw.solve(samples[best["sample"]], cols, best["lam"]) * best["dose"]
