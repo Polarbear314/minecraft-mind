@@ -2101,6 +2101,21 @@ async function main() {
     const split = await teach({ layer: 'survival', ticks: tks, questions: qs, day: 'd', ask: answers((id, n) => ({ id, verdict: 'should have', should: n === 1 ? 'hunt' : 'dig below' })) });
     dreamCheck(asked === 2 && split.rows.length === 0 && split.verdicts.every((v) => v.verdict === 'uncertain' && /disagreed/.test(v.why)),
       'each moment is judged twice; where the two passes disagree it counts as uncertain and teaches nothing');
+    // A death: one moment per episode, and what followed ends at the death (2026-11-19: one
+    // death gave three moments, and the respawn read as "no harm").
+    const { survivalMoments, followed: followedText } = require('./learn/teacher');
+    const dq = []; const dt = [];
+    for (let k = 0; k < 200; k++) {
+      dq.push({ ts: `D${k}`, layer: 'survival', job: 'j', situation: `d${k}`, memories: [], keys, acts: keys });
+      const health = k < 150 ? Math.max(1, 20 - Math.max(0, k - 120)) : 20; // hurt from tick 121, dead at 150
+      dt.push({ ts: `2026-11-20T11:${String(Math.floor(k / 60)).padStart(2, '0')}:${String(k % 60).padStart(2, '0')}.000Z`, health, food: 2, isDay: true, tod: 11800 + k * 10, foodCarried: 0, aff: {}, hostiles: [],
+        action: { type: 'idle', layer: 'wander', shadow: { survival: { pick: 'stay', p: 0.5, hand: 'nothing', q: `D${k}` } } } });
+    }
+    const dm = survivalMoments(dt, new Map(dq.map((x) => [x.ts, x])));
+    const nearDeath = dm.filter((m) => m.i >= 110 && m.i < 150);
+    const txt = followedText(dt, 138);
+    dreamCheck(nearDeath.length === 1 && /DIED/.test(txt) && !/no harm/.test(txt) && !dm.some((m) => m.kind === 'hungry by day' && dt[m.i].tod >= 12000),
+      'teacher moments: one per episode around a death, what followed ends at the death, and dusk is not "by day"');
   }
 
   // ---- The teacher each night: since the last teaching, and only feeding the write when asked
