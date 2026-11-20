@@ -1224,6 +1224,19 @@ async function main() {
   fs.writeFileSync(path.join(vaultPath, 'State', 'World.md'), '---\nborder_size: 1024\ncredited: []\n---\nx');
   await late.onNight({ survived: true });
   dreamCheck(cmds[cmds.length - 1] === 'worldborder set 59999968', 'after 1024 blocks, the next growth lifts the border: the whole world');
+  {
+    // A controlled experiment: the world held at one size (nature.fixedBorder).
+    const held = createWorldGrowth({ vaultPath, startSize: 128, log: quietLog, saveWaitMs: 0, fixed: 128,
+      readEarned: () => [...earnedAdvancements(advFile), 'minecraft:story/smelt_iron', 'minecraft:story/enter_the_nether'], rcon: { command: async (c) => { cmds.push(c); return ''; } } });
+    fs.writeFileSync(path.join(vaultPath, 'State', 'World.md'), '---\nborder_size: 1024\ncredited: []\n---\nx');
+    const from = cmds.length;
+    await held.hold();
+    const shrunk = cmds[cmds.length - 1];
+    await held.onNight({ survived: true });
+    dreamCheck(shrunk === 'worldborder set 128 120' && held.state().size === 128 && !cmds.slice(from + 1).some((c) => c.startsWith('worldborder'))
+      && held.state().credited.includes('minecraft:story/enter_the_nether'),
+      'a fixed world: the border is set back to 128 (slowly, so the body can walk inside), and a new advancement grows nothing');
+  }
 
   // ------------------------------- hunting at the edge (2026-11-16 fix)
   // Live trace: the pigs and cows grazed at the terrarium's edge; every hunt

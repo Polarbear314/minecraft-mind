@@ -7,9 +7,10 @@
 // about:
 //
 //   1. WHAT HAPPENED. What the body did (the hand-written act, or "nothing" when other layers
-//      had it), and how life went over the next minute (two at dusk and at night), as one
-//      number: dying -10, each health point lost -1, each food point gained +0.5, food picked
-//      up +0.25 each (to 8), the night spent closed in +2 (in the open -2), ending starving -2.
+//      had it), and how life went after it, as one number: dying -10, each health point lost
+//      -1, each food point gained +0.5, food picked up +0.25 each, a night closed in +2 (in the
+//      open -2), time spent starving -2 a night's length. What follows soon counts most, and
+//      what follows later still counts (half every ~3 minutes, up to ~10): see value().
 //      These say what is good for a living thing, not which act brings it: there is no remedy
 //      list here (that is learn/survivalLabels.js, the script arm).
 //   2. LIKE MOMENTS. Moments are grouped by what the body could feel: day, dusk or night;
@@ -34,8 +35,10 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..', '..', '..');
-const WINDOW = 40;
-const NIGHT_WINDOW = 80;
+const HORIZON = 400; // ticks looked ahead (~10 minutes)
+const HALF_LIFE = 120; // ticks (~3 minutes): what follows this far ahead counts half
+const DECAY = Math.pow(0.5, 1 / HALF_LIFE);
+const MIN_AFTER = 40; // ticks that must follow a moment to judge it (unless it died first)
 const PRIOR = 3; // tries of weight on the group's mean
 const MIN_TRIES = 5; // (3 let 4 quiet daytime tries make "place above" the answer when badly hurt)
 const MARGIN = 1; // how much better another act must have done (about one health point)
@@ -57,30 +60,37 @@ function readJsonl(file) {
   return out;
 }
 
-/** How life went after tick i, as one number (see the top), with the parts. null: too little after it. */
+/**
+ * How life went after tick i, as one number, with the parts; null when too little follows it.
+ * Each tick after it adds what happened on it (dying -10 and the try ends there, each health
+ * point lost -1, food eaten +0.5 a point, food picked up +0.25 each, a night tick closed in
+ * +0.025 and in the open -0.025, a tick starving -0.025), weighed down the further it lies
+ * ahead (halving every HALF_LIFE ticks, up to HORIZON). So a death ten minutes on still blames
+ * the dusk that went without food, a little; the next minute's harm blames it most.
+ * (Until 2026-11-20 evening: a flat look one minute ahead, two at dusk and at night. Hunger,
+ * the bot's main trouble, comes too slowly for that to see.)
+ */
 function value(ticks, i) {
   const t = ticks[i];
-  const span = isDark(t) ? NIGHT_WINDOW : WINDOW;
-  const after = [];
-  for (let k = i + 1; k <= i + span && k < ticks.length; k++) {
-    if (Date.parse(ticks[k].ts) - Date.parse(ticks[k - 1].ts) > 30000) break; // a gap: the bot was off
-    after.push(ticks[k]);
-  }
-  if (after.length < span / 2) return null;
-  let lost = 0; let died = false; let end = after[after.length - 1];
-  for (let k = 0; k < after.length; k++) {
-    const p = k ? after[k - 1] : t; const c = after[k];
+  let v = 0; let lost = 0; let died = false; let fed = 0; let picked = 0; let n = 0; let w = 1;
+  let night = 0; let closed = 0;
+  for (let k = i + 1; k <= i + HORIZON && k < ticks.length; k++) {
+    const p = ticks[k - 1]; const c = ticks[k];
+    if (Date.parse(c.ts) - Date.parse(p.ts) > 30000) break; // a gap: the bot was off
+    w *= DECAY; n += 1;
     if (p.health != null && c.health != null) {
-      if (p.health <= 6 && c.health === 20) { died = true; end = p; break; }
-      if (c.health < p.health) lost += p.health - c.health;
+      if (p.health <= 6 && c.health === 20) { died = true; v -= 10 * w; break; } // dead: the try ends
+      if (c.health < p.health) { lost += p.health - c.health; v -= (p.health - c.health) * w; }
     }
+    if (p.food != null && c.food != null && c.food > p.food) { fed += c.food - p.food; v += 0.5 * (c.food - p.food) * w; }
+    if (p.foodCarried != null && c.foodCarried != null && c.foodCarried > p.foodCarried) {
+      const g = Math.min(8, c.foodCarried - p.foodCarried); picked += g; v += 0.25 * g * w;
+    }
+    if (phase(c) === 'night') { night += 1; const enc = !!(c.aff && c.aff.enclosed); if (enc) closed += 1; v += (enc ? 0.025 : -0.025) * w; }
+    if (c.food != null && c.food <= 3) v -= 0.025 * w;
   }
-  const night = after.filter((c) => phase(c) === 'night');
-  const enclosed = night.length >= 10 ? night.filter((c) => c.aff && c.aff.enclosed).length / night.length : null;
-  const fed = end.food != null && t.food != null ? end.food - t.food : 0;
-  const picked = end.foodCarried != null && t.foodCarried != null ? Math.min(8, Math.max(0, end.foodCarried - t.foodCarried)) : 0;
-  const v = (died ? -10 : 0) - lost + 0.5 * Math.max(0, fed) + 0.25 * picked + (enclosed == null ? 0 : 4 * (enclosed - 0.5)) - (end.food != null && end.food <= 3 ? 2 : 0);
-  return { v: Math.round(v * 100) / 100, died, lost, fed, picked, enclosed };
+  if (!died && n < MIN_AFTER) return null;
+  return { v: Math.round(v * 100) / 100, died, lost, fed, picked, enclosed: night >= 10 ? closed / night : null };
 }
 
 /** What the body could feel at tick t: the fine group, and a coarser one. */
@@ -185,7 +195,7 @@ function experienceRows({ eps, mcDayOf = () => null }) {
     tally[l.kind] += 1;
     const q = e.q;
     rows.push({ id: e.id, ts: e.ts, day: e.ts.slice(0, 10), mcDay: mcDayOf(e.ts), job: q.job, situation: q.situation, memories: q.memories || [],
-      keys: q.keys, acts: q.acts, label: l.label, why: l.why, chose: e.chose, outcome: e.v, source: 'experience' });
+      keys: q.keys, acts: q.acts, label: l.label, why: l.why, chose: e.chose, outcome: e.v, group: e.coarse, kind: l.kind, source: 'experience' });
   }
   tally.labels = rows.reduce((m, r) => { m[r.label] = (m[r.label] || 0) + 1; return m; }, {});
   return { rows, tally, tab };
@@ -226,6 +236,28 @@ function writeFindings(vaultPath, fs_ = findings, tab, now = new Date()) {
   // A finding the evidence no longer supports is taken down.
   for (const f of fs.readdirSync(dir)) if (f.startsWith('From Experience - ') && !keep.has(path.join(dir, f))) fs.unlinkSync(path.join(dir, f));
   return n;
+}
+
+/**
+ * The fixed tests (logs/layers/write/survival-tests.json), made once and then left alone, so
+ * every write is measured on the same situations (scores on the changing held-out days jumped
+ * 0.31 -> 0.57 -> 0.31). Each is a kind of moment where the body's own tries showed another act
+ * did better than what it did: up to TEST_PER moments of it, from different days, with that
+ * act as the answer. The situations with the most such moments, and the dusk or night one with
+ * the most, whatever its rank. The write keeps these moments out of teaching.
+ */
+const TEST_SITUATIONS = 6;
+const TEST_PER = 8;
+function makeTests(rows, now = new Date()) {
+  const by = new Map();
+  for (const r of rows) if (r.kind === 'better' && r.group) { if (!by.has(r.group)) by.set(r.group, []); by.get(r.group).push(r); }
+  const groups = [...by].filter(([, xs]) => xs.length >= 4).sort((a, b) => b[1].length - a[1].length);
+  const pick = groups.slice(0, TEST_SITUATIONS);
+  const dark = groups.find(([g]) => !g.startsWith('day|'));
+  if (dark && !pick.includes(dark)) pick[pick.length - 1] = dark;
+  const spreadOver = (xs) => { const step = Math.max(1, xs.length / TEST_PER); return Array.from({ length: Math.min(TEST_PER, xs.length) }, (_, k) => xs[Math.floor(k * step)]); };
+  return { made: now.toISOString(), note: 'Fixed: delete this file to make new tests from the evidence then.',
+    situations: pick.map(([g, xs]) => ({ group: g, words: words(g), rows: spreadOver(xs.sort((a, b) => (a.ts < b.ts ? -1 : 1))) })) };
 }
 
 /** Per Minecraft day: deaths, health lost, share of ticks hungry (food bar 6 or less), nights closed in. */
@@ -281,9 +313,15 @@ function main() {
     if (!rs.length && !fs.existsSync(path.join(out, `survival-rows-experience-${day}.jsonl`))) continue;
     fs.writeFileSync(path.join(out, `survival-rows-experience-${day}.jsonl`), rs.map((r) => JSON.stringify(r)).join('\n') + (rs.length ? '\n' : ''));
   }
+  const testFile = path.join(out, 'survival-tests.json');
+  if (!fs.existsSync(testFile)) {
+    const tests = makeTests(rows.filter((r) => r.mcDay));
+    fs.writeFileSync(testFile, JSON.stringify(tests, null, 1));
+    console.log(`[experience] fixed tests made: ${tests.situations.map((x) => `${x.words} (${x.rows.length})`).join('; ')}`);
+  }
   fs.writeFileSync(path.join(logs, 'layers', 'scoreboard.jsonl'), board.map((d) => JSON.stringify(d)).join('\n') + '\n');
   try { console.log(`[experience] ${writeFindings(vault, findings, tab)} finding(s) kept as notes in Lessons/`); } catch (err) { console.log(`[experience] could not keep the findings: ${err.message}`); }
 }
 
 if (require.main === module) main();
-module.exports = { value, groups, episodes, table, expect, label, experienceRows, findings, writeFindings, scoreboard, words };
+module.exports = { makeTests, value, groups, episodes, table, expect, label, experienceRows, findings, writeFindings, scoreboard, words };
