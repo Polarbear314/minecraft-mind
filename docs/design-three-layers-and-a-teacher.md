@@ -407,3 +407,20 @@ Now each write picks its own targets (`--only auto`, `WRITE_TARGET=auto`, the de
 
 The teacher also takes up to four "settling in for the night" moments a night (after dusk,
 when dig below or place above is on the menu), so those answers gather rows faster.
+
+### Learning without forgetting
+
+The first targeted write lifted dig below 0.04 -> 0.36 and hunt 0.12 -> 0.40 on validation, and
+took look for food 0.92 -> 0.12 and stay 0.64 -> 0.2 with it. Learning a new thing should not
+undo an old one, so a targeted write now:
+
+- holds 40 moments of every other answer still, each weighted by how much the layer's inner
+  state there looks like a target moment's (0.25 far .. 1 nearest). The dusk "stay" moments
+  that look like "dig below" are the ones the edit must tell apart, so they weigh most;
+- tries holding at three strengths (1, 4, 16), each at three doses, and keeps the setting that
+  lifts the targets most while no other answer loses more than 0.02 of its probability or
+  0.08 of its right picks on validation. A small edit that keeps everything passes, and the
+  next one builds on it.
+
+On a made-up problem where targets and look-alikes share most of their state, the change at the
+look-alikes fell from the same as the targets' (no holding) to a third of it (held at 16).
