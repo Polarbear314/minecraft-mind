@@ -116,7 +116,9 @@ function noteTime(kind, data, file, mtimeMs) {
 function readEntry(kind, file, st) {
   const title = path.basename(file, '.md');
   const { data, body } = fm.parse(fs.readFileSync(file, 'utf8'));
-  const text = [stripStamp(title), [].concat(data.tags || []).join(' '), [].concat(data.involves || []).map(unlink).join(' '),
+  // A lesson's words are what to do: its question shows them first, not its title and tags
+  // (2026-11-20: cut at 160 characters, "I should stay where I am" never reached the layer).
+  const text = kind === 'lesson' ? String(body || '').replace(/\s+/g, ' ').trim() : [stripStamp(title), [].concat(data.tags || []).join(' '), [].concat(data.involves || []).map(unlink).join(' '),
     data.serves ? unlink(data.serves) : '', String(body || '').slice(0, 500)].join(' ');
   return { title, kind, file, mtimeMs: st.mtimeMs, weight: initialWeight(kind, data, title), time: noteTime(kind, data, file, st.mtimeMs),
     text, words: words(text), data };
