@@ -74,6 +74,19 @@
 - *Also fixed:* the sleep now survives a restart, because the last day or night seen is kept in `logs/last-light.json` for 15 minutes.
 - *First complete nightly run* (the 19:30 dawn): 30 moments, 8 right, 11 corrected, 11 uncertain.
 
+**First starter write, dry run (2026-11-19).** From 6 Minecraft days of shadow (99–104): 2,969 starter rows, learning from days 99–101 and tested on days 102–104.
+- *Only four acts had enough rows to teach:* stay, nothing, look for food, hunt.
+- *It passed the gate,* agreeing with the hand-written layers' choices **38.8% → 43.1%** (balanced):
+  - hunt 2.5% → 40%;
+  - nothing 10% → 40%;
+  - stay 55% → 60%;
+  - look for food 87.5% → 32.5%.
+- *Side effect:* plain KL 0.017. The chosen setting was lam 1, dose 1. It took 13 minutes.
+- *It learned something real, but it is too weak to act.* It is not kept (dry run).
+- *It needs the GPU to itself.* Beside the live model service (about 6.8 GB of 12) the 3B write ran out of memory, so the service was stopped for it (about 16 minutes; the bot ran on its hand-written layers meanwhile). Until that changes, Survival's write is run by hand, not with `NIGHTLY_WRITE`.
+
+**Switching Survival on (decided 2026-11-19).** `SURVIVAL_MODE=on` only when a starter write reaches **about 70% agreement** with the hand-written layers on held-out days (balanced over the acts it is taught). That is separate from the gate's +0.03, which only says a write is better than none. Below 70%, Survival would make the bot worse at staying fed and sheltered, and Step 1a's comparison would measure that, not the loop.
+
 **Next, before Survival can act:**
 1. **Run in shadow:** `MIND=layers`, `STACK=three`, `SURVIVAL_MODE=shadow` for about 10 Minecraft days.
 2. **Build the starter rows:** `npm run starter -- --layer survival --days <dates>`.
