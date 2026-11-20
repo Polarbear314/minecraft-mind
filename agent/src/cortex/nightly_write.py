@@ -129,7 +129,11 @@ EXPERIENCE = MULTI and arg("from", "experience") != "others"
 TEACHER_START, FADE_DAYS = 0.5, 30
 HELD_MIN = 8  # tries of each answer to test on (borrowed from before the held days if needed)
 TEACHER_SHARE = None  # set in main from the state (None: the old mix)
-ONLY_SETTINGS = [(10.0, 0.5), (10.0, 1.0), (10.0, 2.0)]  # (lam, dose), each at every hold strength
+# (lam, dose) per hold strength: the harder the rest is held, the harder the targets may be pushed.
+# (Until 2026-11-20 13:00 the same three doses at every strength: held at 4 or 16 the others kept
+# still, but dose 2 lifted place above by one moment in eleven, too little to pass.)
+ONLY_SETTINGS = {1.0: [(10.0, 0.5), (10.0, 1.0)], 4.0: [(10.0, 1.0), (10.0, 2.0), (10.0, 4.0)], 16.0: [(10.0, 2.0), (10.0, 4.0), (10.0, 8.0)]}
+NOT_TARGETS = ("nothing",)  # "another layer had the body" is not a skill to get better at
 ACC_DROP = 0.08  # two of 25 validation moments
 
 
@@ -240,6 +244,8 @@ def pick_targets(valid_acc, learn, held, memo=None):
     by = valid_acc.get("byAnswer") or {}
     notes, cands = [], []
     for c, acc in sorted(by.items(), key=lambda kv: kv[1]):
+        if c in NOT_TARGETS:
+            continue
         m = memo.get(c) or {}
         if m.get("parked") and told.get(c, 0) < m.get("voicedAt", 0) + PARK_MORE:
             notes.append(f"{c} parked ({m.get('misses')} refused in a row; waits for {m.get('voicedAt', 0) + PARK_MORE - told.get(c, 0)} more rows)")
@@ -672,7 +678,7 @@ def main():
         if ONLY:  # targeted: the same rows, held at each strength, nearest look-alikes weighing most
             near = look_alike(T, examples)
             samples = {f"hold {h:g}": holding(T, near, h) for h in HOLDS} if near else samples
-            settings = ONLY_SETTINGS
+            settings = None if near else ONLY_SETTINGS[1.0]  # per hold strength, below (nothing held: as at 1)
         recent_rows = [r for r, (c, _) in zip(T["rows"], examples) if c["mcDay"] >= RECENT_FROM]
         # (off by default: in the first dry run, 2026-11-19, it lost at every setting and cost ~80 s)
         if "--recent-candidate" in sys.argv and 20 <= len(recent_rows) < len(T["rows"]):
@@ -682,7 +688,7 @@ def main():
         kept = {}  # the "all" sample's undosed solve per lam, kept with the run
         for sname, TS in samples.items():
             solved = {}
-            for lam, dose in settings:
+            for lam, dose in (settings if settings is not None else ONLY_SETTINGS[float(sname.split()[1])]):
                 if lam not in solved:
                     solved[lam] = dw.solve(TS, cols, lam)
                     if sname in ("all", f"hold {HOLDS[1]:g}"):
