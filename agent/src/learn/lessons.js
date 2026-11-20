@@ -151,7 +151,9 @@ function refusedIndex(ticks) {
   const by = new Map();
   for (const t of ticks || []) {
     if (!t.action || !t.result || t.result.ok !== false) continue;
-    const k = keyOf(t.action);
+    let k = keyOf(t.action);
+    // The tick log keeps a bed act as plain "use" (no target): the reason names the bed.
+    if (k === 'use' && /\bbed\b/.test(String(t.result.reason))) k = 'use bed';
     if (!by.has(k)) by.set(k, []);
     by.get(k).push(Date.parse(t.ts));
   }

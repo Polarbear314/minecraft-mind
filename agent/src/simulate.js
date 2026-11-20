@@ -2241,6 +2241,8 @@ async function main() {
     const ref = await lessonsFromNotes({ layer: 'survival', notes, questions: rq, ask: fakeOpus, day: 'd', refused: refusedAt });
     dreamCheck(ref.rows.length > 0 && ref.rows.every((r) => Math.abs(Date.parse(r.ts) - Date.parse('2026-11-20T10:00:00.000Z')) > 5 * 60000),
       'a lesson is not taught where its act was refused around that time');
+    const bedRefused = refusedIndex([{ ts: '2026-11-20T10:00:00.000Z', action: { type: 'use', at: null }, result: { ok: false, reason: 'the white bed would not: the bed is occupied' } }]);
+    dreamCheck(bedRefused('use bed', '2026-11-20T10:03:00.000Z') && !bedRefused('use bed', '2026-11-20T10:30:00.000Z'), 'a bed refused in the tick log (logged as plain "use") still counts as "use bed" refused');
     const ntVault = fs.mkdtempSync(path.join(require('os').tmpdir(), 'minecraft-mind-notes-'));
     fs.mkdirSync(path.join(ntVault, 'Experiences'));
     fs.writeFileSync(path.join(ntVault, 'Experiences', 'old.md'), '---\ntimestamp: "2026-11-19T10:00:00.000Z"\n---\nold');
