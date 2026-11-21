@@ -48,9 +48,8 @@ def main():
     t0 = time.time()
     mark = json.load(open(nw.EXP_MARK, encoding="utf8"))
     rows = [r for r in nw.load_rows() if nw.own(r) and mark["fromMcDay"] < r["mcDay"] <= LAST]
-    man = json.load(open(MANIFEST, encoding="utf8"))
-    byid = {r["id"]: r for r in nw.load_rows()}
-    frozen = [nw.as_case(byid[i], "eval") for i in man["ids"]]
+    man = ce.load_manifest(MANIFEST)
+    frozen = [nw.as_case(r, "eval") for r in man["cases"]]
     assert max(r["mcDay"] for r in rows) < min(c["mcDay"] for c in frozen), "teaching days overlap the frozen set"
     by = nw.by_class([nw.as_case(r, "train") for r in sorted(rows, key=lambda r: r["ts"])])
     teach, valid = [], []
