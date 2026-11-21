@@ -47,6 +47,11 @@ TAG = arg("tag", time.strftime("%Y%m%d-%H%M"))
 MANIFEST = arg("manifest", os.path.join(ce.EVAL, "survival-eval-218-227.json"))
 BASE = arg("base", "unedited")  # or "live": train on top of the live stack
 KL_MAX = 0.03
+# Mechanism test: every menu in the order the bot builds it (no shuffle), for teaching and scoring alike, so
+# an act's letter no longer changes at random between questions. Not the live scoring: compare within this run.
+ONE_ORDER = "--natural-order" in sys.argv
+if ONE_ORDER:
+    st.orders = lambda case: [list(range(len(case["acts"])))]
 
 
 class Trainable:
@@ -117,7 +122,7 @@ def main():
         cur = json.load(open(os.path.join(nw.PATCHES, "survival-current.json"), encoding="utf8"))
         base_parts = ce.parts_of(os.path.join(nw.PATCHES, cur["file"]))
     out = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "tag": TAG, "last": LAST, "cols": K, "epochs": EPOCHS, "lr": LR,
-           "beta": BETA, "base": BASE, "manifestSha": man["sha"], "teach": dict(counts), "valid": len(valid),
+           "beta": BETA, "base": BASE, "oneOrder": ONE_ORDER, "manifestSha": man["sha"], "teach": dict(counts), "valid": len(valid),
            "answers": answers, "checkpoints": []}
     results = {}
     with (dw.MultiWrite(base_parts) if base_parts else nw.Nothing()):

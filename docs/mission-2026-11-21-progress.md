@@ -147,7 +147,17 @@ node agent/src/tools/pausedEval.js -- linear_probe.py --tag first
 
 - **r4a was invalid because of my bug.** Three single-row answers (pickup, place ahead, place behind) got about 140 times the class weight and swamped the gradient, so it never fitted. The fix leaves out answers with fewer than 10 rows, as the write does.
 - **r4b underfits.** Its loss stays near chance for about 5 options (ln 5 ≈ 1.61), and its drift is tiny. At this learning rate the edit is too small to fit even the teaching rows.
-- **r4c** reruns at lr 1e-3 with the fix. It runs after the next live write, so the hourly loop is not starved; my evaluation runs had already skipped the 20:10 and 20:37 write attempts.
+| r4c (21:42–22:06) | lr 1e-3, with the fix | 1.82 / 1.66 / 1.66 | 0.0014–0.0018 | epoch 3 | 0.430 | **−0.045 (−0.098 to −0.003)** |
+
+- r4c ran after the 21:41 live write; the 20:10 and 20:37 write attempts had been skipped while my evaluations held the lock.
+
+**Conclusion (negative): fitting the patch by gradient descent does not rescue it.**
+- At both learning rates the class-balanced training loss stalls near chance for about 5 options (ln 5 ≈ 1.61). The patch cannot even fit the teaching rows.
+- R3 showed that the hidden state does carry the right *act* (a readout gets 0.56–0.64).
+- **The likely mechanism:** Survival answers with a *letter*, and the menu order is shuffled per question. An additive change at layer 34 has to turn "which act" into "which letter", and that binding is done afterwards by the last layer's attention over the menu. A patch at one layer, the same at every position, can move letter preferences in general, but it cannot carry out that question-specific binding.
+- This is consistent with R1 (the write's gains do not carry over) and R2 (broad edits make things worse).
+
+**Next justified change (not done tonight):** score each act directly, by the likelihood of the act's text or a yes/no per act, instead of a shuffled letter. Then an edit's job no longer depends on the menu order. This changes how Survival answers (`layer_service.prompt_for`), so it needs its own baseline and the user's approval before it goes live.
 
 ### Live checks after the 18:29 agent restart (yield and food-floor fixes)
 
