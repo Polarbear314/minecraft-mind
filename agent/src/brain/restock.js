@@ -31,19 +31,19 @@ async function count(rcon, type, center, size) {
  * Each animal is summoned at the centre with a tag, then spread to a random surface spot inside
  * the border (spreadplayers), then untagged.
  */
-async function restock({ rcon, center, size, add = { cow: 5, pig: 5 }, cap = 30, why = 'with the weight write', log = console, now = new Date() }) {
+async function restock({ rcon, center, size, add = { cow: 5, pig: 5 }, cap = 30, floor = 0, why = 'with the weight write', log = console, now = new Date() }) {
   const had = {}; const added = {};
   const reach = Math.max(4, Math.floor(size / 2) - 4);
   for (const [type, n] of Object.entries(add)) {
     had[type] = await count(rcon, type, center, size);
-    added[type] = Math.max(0, Math.min(n, cap - had[type]));
+    added[type] = Math.max(0, Math.min(Math.max(n, floor - had[type]), cap - had[type])); // at least back up to `floor`
     for (let k = 0; k < added[type]; k++) await rcon.command(`summon minecraft:${type} ${center[0]} 120 ${center[1]} {Tags:["mm_new"],NoAI:0b}`);
   }
   if (Object.values(added).some((n) => n > 0)) {
     await rcon.command(`spreadplayers ${center[0]} ${center[1]} 2 ${reach} false @e[tag=mm_new]`);
     await rcon.command('tag @e[tag=mm_new] remove mm_new');
   }
-  const ev = { ts: now.toISOString(), event: 'restock', why, added, had, cap, center, size };
+  const ev = { ts: now.toISOString(), event: 'restock', why, added, had, cap, floor, center, size };
   try { fs.mkdirSync(path.dirname(EVENTS), { recursive: true }); fs.appendFileSync(EVENTS, JSON.stringify(ev) + '\n'); } catch (_) { /* the top-up still happened */ }
   log.log(`[world] food added ${why}: ${Object.entries(added).map(([t, n]) => `${n} ${t}${n === 1 ? '' : 's'} (had ${had[t]})`).join(', ')}`);
   return { added, had };
@@ -61,7 +61,11 @@ async function scheduledRestock({ log = console, why, now = new Date() } = {}) {
   const add = adaptiveAmount(r, readHunger());
   const { createRcon } = require('./rcon');
   const rcon = createRcon({ port: Number(process.env.RCON_PORT || 25575), password: process.env.RCON_PASSWORD });
-  return restock({ rcon, center: nature.fixedCenter || [0, 0], size: nature.fixedBorder, add: { cow: add.n, pig: add.n }, cap: r.cap || 30, why: `${why}; ${add.why}`, log, now });
+  // A floor of each kind (2026-11-21): the hunger share comes from fully scored past days, so a
+  // top-up lags a famine (16:37 added 3 cows to the 3 left while the bot starved). Whatever the
+  // hunger says, each kind is brought back up to FLOOR. Scaffolding, logged with each top-up.
+  const floor = r.floor == null ? FLOOR : r.floor;
+  return restock({ rcon, center: nature.fixedCenter || [0, 0], size: nature.fixedBorder, add: { cow: add.n, pig: add.n }, cap: r.cap || 30, floor, why: `${why}; ${add.why}; at least ${floor} of each`, log, now });
 }
 
 // 50, not 57: the writes come about an hour apart but not exactly (04:36 came 56.9 minutes
@@ -72,6 +76,7 @@ const EVERY_MS = 50 * 60 * 1000;
 // every act ends well, nor so little that every act ends badly. The share of ticks hungry over the
 // experiment's last 3 Minecraft days (logs/layers/scoreboard.jsonl) sets the next top-up.
 const EASY = 0.2; const HARD = 0.6;
+const FLOOR = 8;
 function adaptiveAmount(r, hunger) {
   const base = r.cows || 5;
   if (hunger == null) return { n: base, why: 'no full day of the experiment scored yet: the usual amount' };
