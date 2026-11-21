@@ -653,6 +653,75 @@ def baselines(layer, cols, W, TS, examples, best, held):
     return out
 
 
+# Rollback (method v2, 2026-11-21). A patch that passed on its held-out days can stop helping as the
+# world changes: v8 passed on days 176-178, but on days 191-193 the unedited model scored 0.425 and v8
+# 0.316. At each write the live layer is scored on the new held-out days beside the unedited model and
+# each earlier version it was built on. If one of them beats the live layer by ROLLBACK_MARGIN, and the
+# same one beat it at the previous write too (two writes in a row, not one noisy stretch), the live
+# patch is set back to it before this write starts, and this write builds on that. Nothing is deleted:
+# going back to the unedited model sets <layer>-current.json aside as <layer>-current-rolledback-<time>.json.
+ROLLBACK = arg("rollback", "on") != "off"
+ROLLBACK_MARGIN = 0.03
+
+
+def last_report():
+    """The newest earlier non-dry run's report of this layer, or {}."""
+    fs = sorted(f for f in glob.glob(os.path.join(RUNS, f"{LAYER}-*.json")) if not f.endswith("-dry.json"))
+    try:
+        with open(fs[-1], encoding="utf8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def rollback_check(held, before, live_meta, live_parts):
+    """Score live, unedited and each earlier version in the live stack on the held-out days; pick where to go back to (or None)."""
+    stack = live_meta.get("stack") or [live_meta.get("version")]
+    with dw.MultiWrite(live_parts):
+        live = balanced(score(held))
+    scores = {"live": live, "unedited": before}
+    for v in stack[:-1]:
+        try:
+            p = torch.load(os.path.join(PATCHES, f"{LAYER}-v{v}.pt"))
+            with dw.MultiWrite([(pt["layer"], pt["cols"], pt["dW"].float()) for pt in p["parts"]]):
+                scores[f"v{v}"] = balanced(score(held))
+        except Exception:
+            pass
+    out = {"from": live_meta.get("version"), "to": None, "scores": {k: v["balanced"] for k, v in scores.items()}, "_full": scores}
+    alts = {k: v["balanced"] for k, v in scores.items() if k != "live"}
+    name = max(alts, key=alts.get)
+    if alts[name] < live["balanced"] + ROLLBACK_MARGIN:
+        out["why"] = f"live v{out['from']} holds ({live['balanced']} vs best other {name} {alts[name]})"
+        return out
+    prev = last_report()
+    prev_rb = (prev.get("rollback") or {}).get("scores") or {}
+    prev_live = prev_rb.get("live", (prev.get("heldLive") or {}).get("balanced"))
+    prev_alt = prev_rb.get(name, (prev.get("heldUnedited") or {}).get("balanced") if name == "unedited" else None)
+    same_live = prev.get("liveVersion") == out["from"]
+    if same_live and prev_live is not None and prev_alt is not None and prev_alt >= prev_live + ROLLBACK_MARGIN:
+        out["to"] = "unedited" if name == "unedited" else int(name[1:])
+        out["why"] = f"{name} beat live v{out['from']} two writes in a row ({prev_alt} vs {prev_live}, then {alts[name]} vs {live['balanced']})"
+    else:
+        out["why"] = f"{name} beat live v{out['from']} ({alts[name]} vs {live['balanced']}); waiting for a second write in a row"
+    return out
+
+
+def roll_back(to, live_meta):
+    """Make `to` ("unedited" or an earlier version) the live patch on disk; return live_patch() for it."""
+    cur = os.path.join(PATCHES, f"{LAYER}-current.json")
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    if to == "unedited":
+        os.replace(cur, os.path.join(PATCHES, f"{LAYER}-current-rolledback-{stamp}.json"))
+        return None, [], []
+    stack = live_meta.get("stack") or []
+    with open(os.path.join(PATCHES, f"{LAYER}-current-rolledback-{stamp}.json"), "w", encoding="utf8") as f:
+        json.dump(live_meta, f, indent=1)
+    with open(cur, "w", encoding="utf8") as f:
+        json.dump({"file": f"{LAYER}-v{to}.pt", "version": to, "ts": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                   "stack": stack[:stack.index(to) + 1] if to in stack else [to], "rolledBackFrom": live_meta.get("version")}, f, indent=1)
+    return live_patch()
+
+
 def zero_rows(T, mask):
     """T with the target change of the masked rows set to zero (their keys still constrain the solve)."""
     return {"rows": [dict(r, delta=torch.zeros_like(r["delta"])) if m else r for r, m in zip(T["rows"], mask.tolist())], "plain": T["plain"]}
@@ -729,6 +798,22 @@ def main():
         live_meta, live_saved, live_parts = live_patch()
     except Exception as err:  # a patch that won't load is no base and no bar
         report["liveError"] = str(err)
+    live_pre = None
+    if live_parts and METHOD == "v2" and ROLLBACK:  # is what's live still better than what it was built on?
+        try:
+            rb = rollback_check(held, before, live_meta, live_parts)
+            full = rb.pop("_full")
+            report["rollback"] = rb
+            print(f"[write] rollback check: {rb['scores']} ({rb['why']})", flush=True)
+            live_pre = full["live"]
+            if rb.get("to") is not None and "--dry" not in sys.argv:
+                live_meta, live_saved, live_parts = roll_back(rb["to"], live_meta)
+                rb["done"] = True
+                live_pre = None if rb["to"] == "unedited" else full[f"v{rb['to']}"]
+                print(f"[write] ROLLED BACK from v{rb['from']} to {'the unedited model' if rb['to'] == 'unedited' else 'v' + str(rb['to'])}", flush=True)
+        except Exception as err:  # the check must never cost the write
+            report["rollback"] = {"error": str(err)}
+            print(f"[write] rollback check failed: {err}", flush=True)
     if live_meta:
         report["liveVersion"], report["builtOn"] = live_meta.get("version"), live_meta.get("version")
     best, live, after, kl = None, None, None, None
@@ -737,7 +822,7 @@ def main():
         if live_parts:
             report["livePlainKL"] = round(dw.plain_kl(base_plain), 4)
             t = time.time()
-            live = balanced(score(held))
+            live = live_pre or balanced(score(held))
             timing["heldLive"] = round(time.time() - t)
             report["heldLive"] = live
         base_rs = score(valid)
@@ -916,7 +1001,7 @@ def main():
             ledger.rebuild(LAYER)
         except Exception as err:
             print(f"[write] could not rebuild the ledger: {err}", flush=True)
-    if report.get("passed") and arg("reload") and "--dry" not in sys.argv:  # apply it in the live model service
+    if (report.get("passed") or (report.get("rollback") or {}).get("done")) and arg("reload") and "--dry" not in sys.argv:  # apply it in the live model service
         try:
             import urllib.request
             req = urllib.request.Request(arg("reload").rstrip("/") + "/reload", data=json.dumps({"layers": [LAYER]}).encode(),
@@ -926,7 +1011,7 @@ def main():
         except Exception as err:  # the patch stays current on disk: the service applies it at its next start
             report["applied"], report["reloadError"] = False, str(err)
     print("[write] RESULT " + json.dumps({k: report.get(k) for k in ("layer", "only", "picked", "tests", "version", "passed", "reason", "heldUnedited", "heldLive", "heldEdited",
-                                                                      "plainKL", "stack", "baselines", "applied", "timing", "secs")}), flush=True)
+                                                                      "plainKL", "stack", "baselines", "rollback", "applied", "timing", "secs")}), flush=True)
 
 
 if __name__ == "__main__":

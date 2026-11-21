@@ -569,3 +569,8 @@ v2 (`--method v2`, the default; `--method v1` replays the old rule) makes three 
 - **Lighter holds.** A hold strength of 0.25 joins the menu (1, 4 and 16 remain), and the forgetting guard is unchanged.
 
 The gate on the held-out days is unchanged. Every report and ledger row records its method, and the chart marks the switch.
+- **Rollback.** A patch that passed can stop helping as the world changes. v8 passed on days 176–178, but on days 191–193 the unedited model scored 0.425 and v8 0.316. At each v2 write, the live patch is scored on the new held-out days beside the unedited model and each earlier version in its stack.
+  - **When it fires:** if one of them beats the live patch by 0.03, and the same one beat it at the previous write too, it becomes live again before the write starts. Two writes in a row are needed, so one noisy stretch can't trigger it.
+  - **What happens:** the write then builds on it, and the service is reloaded even if the write is refused.
+  - **Nothing is deleted:** the old `<layer>-current.json` is kept as `<layer>-current-rolledback-<time>.json`.
+  - **Control:** `--rollback off` turns it off.
