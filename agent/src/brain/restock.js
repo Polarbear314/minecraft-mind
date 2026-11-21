@@ -64,7 +64,10 @@ async function scheduledRestock({ log = console, why, now = new Date() } = {}) {
   return restock({ rcon, center: nature.fixedCenter || [0, 0], size: nature.fixedBorder, add: { cow: add.n, pig: add.n }, cap: r.cap || 30, why: `${why}; ${add.why}`, log, now });
 }
 
-const EVERY_MS = 57 * 60 * 1000;
+// 50, not 57: the writes come about an hour apart but not exactly (04:36 came 56.9 minutes
+// after 03:39 and the top-up was skipped, 2026-11-21); anything well under an hour still
+// means once per write, never twice.
+const EVERY_MS = 50 * 60 * 1000;
 // Food that follows the bot (2026-11-20): enough that choosing well matters, not so much that
 // every act ends well, nor so little that every act ends badly. The share of ticks hungry over the
 // experiment's last 3 Minecraft days (logs/layers/scoreboard.jsonl) sets the next top-up.
