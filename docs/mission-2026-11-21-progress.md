@@ -106,6 +106,34 @@ node agent/src/tools/pausedEval.js -- capacity_probe.py --last 217 --per 40 --co
 - The stronger the dose, the worse the score. The edit's targets (a change at the answer position, solved per example and menu order) do not combine into a weight change that generalises.
 - So the hourly write's near-zero net effect (R1) is not mainly a matter of it being too narrow. The way the edit is built is the bottleneck. R3 asks where the information is lost.
 
+### R3. Where is the table's information lost? (20:00–20:08 UTC, 7.1 GPU-minutes)
+
+**Method:** linear softmax classifiers, class-balanced, with L2 chosen on validation rows (every 4th teaching row). They are taught on 1,404 own rows from days 162–217 and predict the best act among those on the menu. Each is scored once on the frozen set.
+
+**Command:**
+
+```
+node agent/src/tools/pausedEval.js -- linear_probe.py --tag first
+```
+
+**Artifact:** `logs/layers/eval/survival-linear-first.json`
+
+| What the classifier sees | Validation | Frozen | 95% interval | Frozen by answer (dig below / eat / hunt / look for food / nothing / stay) |
+|---|---|---|---|---|
+| the situation group (39 one-hot features) | 0.813 | **0.868** | 0.72–0.94 | 0.86 / 1.0 / 1.0 / 0.85 / 0.5 / 1.0 |
+| words of the situation text (424) | 0.685 | **0.643** | 0.50–0.72 | 0.77 / 1.0 / 0.89 / 0.08 / 0.38 / 0.75 |
+| hidden state after layer 34, the edited layer (2048) | 0.635 | **0.558** | 0.45–0.63 | 0.49 / 0.67 / 0.83 / 0.38 / 0.44 / 0.54 |
+| final hidden state (2048) | 0.639 | **0.569** | 0.46–0.64 | 0.51 / 0.67 / 0.87 / 0.31 / 0.50 / 0.56 |
+| *(the unedited model's own answer, R1)* | | *0.472* | | |
+
+**Conclusion:**
+- The information is lost in two places.
+  1. *The prompt's wording:* the words score 0.24 below the group (interval −0.40 to −0.06). "look for food" falls to 0.08: the label depends on whether food is carried, and the text only lists the inventory item by item.
+  2. *The model's reading:* the hidden state at the answer position loses a further 0.08 or so.
+- Even a perfect linear readout at the edited layer reaches only about 0.56. So no edit at this layer and position, from this prompt, can be expected to reach the 0.7 handover bar.
+- It does leave room of about +0.09 over the unedited model. R4 tests whether a better-fitted edit can claim that room.
+- **Implication for step 4 (room to grow):** widening the edit will not raise this ceiling. What will raise it is the input (stating the situation's features plainly in the prompt) or a readout that is learned directly. Those are representation changes, and they must be labelled as such, not as learned skill.
+
 ### Live checks after the 18:29 agent restart (yield and food-floor fixes)
 
 - **Sleeps:** two route-B sleeps since the restart (agent log lines 31274 and 33226). Neither had a disconnect. Earlier today, 10 of the 17 sleeps logged before the restart were followed within 4 lines by `ECONNABORTED` or `disconnect.timeout`. Two clean sleeps out of two is encouraging but not conclusive: at the old rate it would happen by chance about 17% of the time. More sleeps will settle it.
