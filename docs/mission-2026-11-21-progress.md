@@ -159,6 +159,30 @@ node agent/src/tools/pausedEval.js -- linear_probe.py --tag first
 
 **Next justified change (not done tonight):** score each act directly, by the likelihood of the act's text or a yes/no per act, instead of a shuffled letter. Then an edit's job no longer depends on the menu order. This changes how Survival answers (`layer_service.prompt_for`), so it needs its own baseline and the user's approval before it goes live.
 
+### R5. Stating the situation plainly in the prompt (22:08–22:17 UTC, 8.6 GPU-minutes)
+
+**What changed:** every situation gets one more sentence, the coarse group in `learn/experience.js`'s own words, for example "In short: by day, hungry, out in the open, carrying no food." The group is built only from what the body could feel at that moment, so it is a change to the input, not leakage from outcomes.
+
+**Command:**
+
+```
+node agent/src/tools/pausedEval.js -- linear_probe.py --facts --tag facts
+```
+
+**Artifact:** `logs/layers/eval/survival-linear-facts.json`. The teaching set has 1,389 rows here, not 1,404, because the labeller rewrote some rows between runs. The frozen snapshot is unchanged.
+
+| Frozen balanced score | Without the line (R1/R3) | With the line |
+|---|---|---|
+| the unedited model's own answer | 0.472 | 0.436 |
+| readout of the hidden state after layer 34 | 0.558 | 0.553 |
+| readout of the final hidden state | 0.569 | 0.636 |
+| words of the situation | 0.643 | 0.661 |
+
+**Conclusion:**
+- Telling the model the situation plainly does not make it choose better.
+- The information does reach its final state: the final readout rises by 0.07, but not at layer 34.
+- **The gap is in the model's policy, not its perception.** Its prior about what to do when hungry or in the open at night differs from what the creature's own outcomes say. That is what learning from experience has to change. It also rules out a prompt-only fix that would be passed off as learning.
+
 ### Live checks after the 18:29 agent restart (yield and food-floor fixes)
 
 - **Sleeps:** two route-B sleeps since the restart (agent log lines 31274 and 33226). Neither had a disconnect. Earlier today, 10 of the 17 sleeps logged before the restart were followed within 4 lines by `ECONNABORTED` or `disconnect.timeout`. Two clean sleeps out of two is encouraging but not conclusive: at the old rate it would happen by chance about 17% of the time. More sleeps will settle it.
