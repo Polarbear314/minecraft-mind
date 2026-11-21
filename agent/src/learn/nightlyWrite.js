@@ -214,4 +214,4 @@ if (require.main === module && process.argv.includes('--paused')) {
     .catch((err) => { console.log(`[write] runner failed: ${err.message}`); process.exitCode = 1; });
 }
 
-module.exports = { runNightlyWrite, pausedWrite, lastResult, localDate, due };
+module.exports = { runNightlyWrite, pausedWrite, lastResult, localDate, due, live, run };
