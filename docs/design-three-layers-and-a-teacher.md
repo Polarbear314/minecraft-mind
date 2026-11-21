@@ -533,3 +533,27 @@ this design gave three changes:
   at night the keeper brings the hostiles up to 10, two per pass, at random places inside the
   border. A mix like the game's: zombies, skeletons, spiders, creepers. By day the zombies and
   skeletons burn as ever. The animals come only from the top-up.
+
+## The evidence ledger and the baselines (2026-11-21)
+
+For the paper the loop must show not only that a write passed, but that it passed *because of* its ideas, and how the layer moves over many writes.
+
+- **Ledger.** After every write `agent/src/cortex/ledger.py` rebuilds `logs/layers/write/<layer>-ledger.jsonl` from every write's own report (`logs/layers/patches/runs/`), current experiment only. It also rebuilds the vault note `Lab/<Layer> Evidence Ledger.md` with an SVG chart. Each row holds:
+  - the verdict;
+  - the targets' held-out score before and after;
+  - all answers' held-out score (unedited, live, edited);
+  - **served**: what the layer that serves afterwards scores, against the 0.7 handover bar;
+  - the fixed tests;
+  - the plain-English drift;
+  - the teacher's share;
+  - the baselines.
+- **Baselines.** When a setting is chosen, four more edits are scored on the same held-out days. They use the same columns and strength, on top of the live patch:
+  - *random*: noise of the same size;
+  - *shuffled*: the same moments, with their target changes shuffled between them;
+  - *no hold*: the targets taught without holding the other answers;
+  - *teacher*: Opus's rows only, needing at least 10 of them.
+
+  They cost about 2 minutes and decide nothing; the gate is unchanged. `--baselines off` turns them off.
+- **Still to come, when the ledger warrants it:**
+  - **Handover:** Survival acts once *served* holds at 0.7 or more over several writes, with the hand-written layers as a safety net. Days before and after the handover are logged apart.
+  - **Room:** if the ledger plateaus, widen the edit, with more columns or a second layer.

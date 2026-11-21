@@ -588,6 +588,47 @@ def save_run(rid, report, layer=None, cols=None, T=None, examples=None, solved=N
     return os.path.join(RUNS, f"{rid}.pt")
 
 
+# Baselines (2026-11-21, for the paper): is the chosen edit better than edits that lack one of its
+# ideas? Each is scored on the same held-out days, in the same columns, on top of the live patch,
+# beside the real edit; none of them decides anything (the gate is unchanged).
+#   random    noise of the same size as the chosen edit       (any change of this size)
+#   shuffled  the same moments, what worked shuffled between   (the moments without their outcomes)
+#   no hold   the targets taught without holding the others    (learning without the guard against forgetting)
+#   teacher   Opus's rows only, held as the chosen edit        (copying the teacher; needs TEACHER_MIN of its rows)
+BASELINES = arg("baselines", "on") != "off"
+TEACHER_MIN = 10
+
+
+def baselines(layer, cols, W, TS, examples, best, held):
+    lam, dose = best["lam"], best["dose"]
+    out = {}
+
+    def scored(dW):
+        with dw.Write(layer, cols, dW):
+            b = balanced(score(held))
+        return {"balanced": b["balanced"], "targets": on_only(b) if ONLY else None}
+
+    g = torch.Generator().manual_seed(0)
+    noise = torch.randn(W.shape, generator=g)
+    out["random"] = scored(noise * (W.norm() / (noise.norm() + 1e-9)))
+    taught = [i for i, (c, _) in enumerate(examples) if not c.get("hold")]
+    perm = torch.randperm(len(taught), generator=g).tolist()
+    rows = list(TS["rows"])
+    for i, j in zip(taught, perm):
+        rows[i] = dict(rows[i], delta=TS["rows"][taught[j]]["delta"])
+    out["shuffled"] = scored(dw.solve({"rows": rows, "plain": TS["plain"]}, cols, lam) * dose)
+    if ONLY:
+        free = {"rows": [TS["rows"][i] for i in taught], "plain": TS["plain"]}
+        out["no hold"] = scored(dw.solve(free, cols, lam) * dose)
+    told_i = [i for i in taught if told(examples[i][0])]
+    if len(told_i) >= TEACHER_MIN:
+        keep = set(told_i) | {i for i, (c, _) in enumerate(examples) if c.get("hold")}
+        out["teacher"] = scored(dw.solve({"rows": [r for i, r in enumerate(TS["rows"]) if i in keep], "plain": TS["plain"]}, cols, lam) * dose)
+    else:
+        out["teacher"] = f"too few of its rows ({len(told_i)})"
+    return out
+
+
 def zero_rows(T, mask):
     """T with the target change of the masked rows set to zero (their keys still constrain the solve)."""
     return {"rows": [dict(r, delta=torch.zeros_like(r["delta"])) if m else r for r, m in zip(T["rows"], mask.tolist())], "plain": T["plain"]}
@@ -759,6 +800,15 @@ def main():
                     report["tests"]["after"] = test_scores(tests)
                     print(f"[write] fixed tests, with the new part: {report['tests']['after']}", flush=True)
             timing["heldEdited"] = round(time.time() - t)
+            if BASELINES and "--check" not in sys.argv:
+                t = time.time()
+                try:
+                    report["baselines"] = baselines(layer, cols, W, samples[best["sample"]], examples, best, held)
+                    print(f"[write] baselines on the same held-out days: {report['baselines']}", flush=True)
+                except Exception as err:  # a control must never cost the write itself
+                    report["baselines"] = {"error": str(err)}
+                    print(f"[write] baselines failed: {err}", flush=True)
+                timing["baselines"] = round(time.time() - t)
     if not best:
         report["passed"] = False
         report["reason"] = ("every setting changed plain text too much" if not ok else
@@ -827,6 +877,12 @@ def main():
     except Exception as err:  # keeping the record must never cost the write itself
         print(f"[write] could not keep the run's weights: {err}", flush=True)
         save_run(rid, report)
+    if "--dry" not in sys.argv:  # the evidence ledger, rebuilt from every write's report (cortex/ledger.py)
+        try:
+            import ledger
+            ledger.rebuild(LAYER)
+        except Exception as err:
+            print(f"[write] could not rebuild the ledger: {err}", flush=True)
     if report.get("passed") and arg("reload") and "--dry" not in sys.argv:  # apply it in the live model service
         try:
             import urllib.request
@@ -837,7 +893,7 @@ def main():
         except Exception as err:  # the patch stays current on disk: the service applies it at its next start
             report["applied"], report["reloadError"] = False, str(err)
     print("[write] RESULT " + json.dumps({k: report.get(k) for k in ("layer", "only", "picked", "tests", "version", "passed", "reason", "heldUnedited", "heldLive", "heldEdited",
-                                                                      "plainKL", "stack", "applied", "timing", "secs")}), flush=True)
+                                                                      "plainKL", "stack", "baselines", "applied", "timing", "secs")}), flush=True)
 
 
 if __name__ == "__main__":
