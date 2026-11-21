@@ -135,6 +135,9 @@ HOLD_PER = 40  # targeted: moments of each other answer held still in the solve 
 #   targeted write, 2026-11-20, lifted dig below 0.04 -> 0.36 and hunt 0.12 -> 0.40 on validation, but
 #   took look for food 0.92 -> 0.12 and stay 0.64 -> 0.2 with it; holding costs only a forward pass each)
 PARK_AFTER, PARK_MORE = 3, 10
+PARK_HOURS = 3  # and a parked answer sits out at least this long (3 writes). Until 2026-11-21 PARK_MORE alone
+#   decided it, but its own rows grow ~10 an hour, so a parked answer came back the very next write
+#   (dig below and eat were picked 7 writes in 9 while hunt, stay and look for food got none)
 # Learning one thing without forgetting another. A held moment is weighted by how much the layer's
 # inner state there looks like a target moment (a dusk "stay" next to "dig below" weighs most), and
 # the write tries holding at HOLDS strengths. It keeps the setting that lifts the targets most while
@@ -273,8 +276,10 @@ def pick_targets(valid_acc, learn, held, memo=None):
         if c in NOT_TARGETS:
             continue
         m = memo.get(c) or {}
-        if m.get("parked") and told.get(c, 0) < m.get("voicedAt", 0) + PARK_MORE:
-            notes.append(f"{c} parked ({m.get('misses')} refused in a row; waits for {m.get('voicedAt', 0) + PARK_MORE - told.get(c, 0)} more rows)")
+        if m.get("parked") and (told.get(c, 0) < m.get("voicedAt", 0) + PARK_MORE
+                                or time.time() - m.get("parkedAt", 0) < PARK_HOURS * 3600):
+            notes.append(f"{c} parked ({m.get('misses')} refused in a row; waits for {max(0, m.get('voicedAt', 0) + PARK_MORE - told.get(c, 0))} more rows"
+                         f" and {max(0.0, PARK_HOURS - (time.time() - m.get('parkedAt', 0)) / 3600):.1f} h)")
             continue
         if acc >= PICK_BELOW or told.get(c, 0) < PICK_VOICED or len(hc.get(c, [])) < 5:
             continue
@@ -294,7 +299,7 @@ def note_targets(picked, passed, learn, memo=None):
             m["misses"] = (0 if m.get("parked") else m.get("misses", 0)) + 1
             m.pop("parked", None)
             if m["misses"] >= PARK_AFTER:
-                m.update({"parked": True, "voicedAt": told.get(c, 0)})
+                m.update({"parked": True, "voicedAt": told.get(c, 0), "parkedAt": time.time()})
         m["last"] = time.strftime("%Y-%m-%dT%H:%M:%S")
         memo[c] = m
     with open(TARGETS, "w", encoding="utf8") as f:
