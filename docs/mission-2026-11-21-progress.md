@@ -45,7 +45,39 @@ Brief: `C:/Users/hrisch/Documents/minecraft-agent-progress-brief-20261121.md`, r
 
 ## Results
 
-(filled in as they come)
+### R1. Every version on the same untouched cases (18:29–18:39 UTC, 9.6 GPU-minutes)
+
+**Command:**
+
+```
+node agent/src/tools/pausedEval.js -- cumulative_eval.py --from-day 218 --to-day 227 --seeds 3 --tag first
+```
+
+**Artifacts:**
+- frozen set `logs/layers/eval/survival-eval-218-227.json`: 183 cases from days 219–227, sha 9156a1081fe4e59d, every case snapshotted;
+- report `logs/layers/eval/survival-eval-218-227-first.{json,md}`, plus per-case picks.
+
+**The first frozen set kept ids only, and 5 of its 184 cases vanished within the hour.** The labeller rewrites its rows at every write. That set is kept as `-ids-only-v1.json` and was never scored. The frozen set now stores the cases themselves.
+
+**Scores:** balanced accuracy over 6 answers. The intervals come from a bootstrap that resamples clusters of day × situation group, paired against the unedited model.
+
+| Condition | Balanced | 95% interval | vs unedited | 95% interval of the difference |
+|---|---|---|---|---|
+| lookup table (group majority, days 162–217) | 0.711 | 0.61–0.77 | +0.198 | −0.002 to +0.356 |
+| body (what the hand-written layers did) | 0.389 | 0.31–0.52 | −0.086 | −0.29 to +0.11 |
+| **unedited** | **0.472** | 0.37–0.63 | — | — |
+| v6 | 0.472 | | +0.007 | −0.05 to +0.10 |
+| v8 | 0.465 | | −0.008 | −0.10 to +0.07 |
+| v14 | 0.455 | | −0.019 | −0.11 to +0.06 |
+| **v17 (live)** | **0.495** | 0.39–0.65 | +0.021 | −0.048 to +0.098 (P(better) 0.72) |
+| random noise of v17's size, 3 seeds | 0.462–0.481 | | −0.007 to +0.009 | |
+| v17 with its columns shuffled | 0.264 | | −0.228 | −0.36 to −0.12 |
+
+**Conclusion (negative): no net cumulative gain over the unedited model is shown.**
+- The lineage v6 → v8 → v14 → v17 stays within about ±0.02 of the unedited model on untouched days. v17 is the best, with +0.021, but its interval spans zero.
+- The per-write gate gains (+0.03 to +0.07, each on its own 3 days) do not carry over as net progress.
+- The edits are not inert: shuffling v17's columns drops it to 0.26. They are tuned so as not to move things much.
+- The lookup table, with no language model at all, is about 0.2 higher. So the data supports far more than the layer has learned.
 
 ## Changes (commits on `claude/blissful-herschel-b129a7`, merged into `mindbot-phase2`)
 
@@ -56,4 +88,7 @@ Brief: `C:/Users/hrisch/Documents/minecraft-agent-progress-brief-20261121.md`, r
 
 ## Jobs and watchers
 
-- `ba8rwvvf8` (started 17:33): waits for the 17:35 write to finish, then runs `node agent/src/tools/pausedEval.js -- cumulative_eval.py --from-day 218 --to-day 227 --seeds 3 --tag first`. It stops by about 19:35 at the latest.
+- `ba8rwvvf8` (started 17:33): waited for the 17:51 write. Its run at 18:25 stopped safely before scoring, because the frozen ids had vanished; it is finished.
+- **Agent restart, 18:28:49:** stopped node pid 44080. The start-agent.ps1 loop restarted it at 18:29:04 with the yield and food-floor fixes.
+- `bomfg69rj`: ran R1 (above) and is finished.
+- `bulmm9h40` (started 18:42): waits for the next write, then runs `node agent/src/tools/pausedEval.js -- capacity_probe.py --last 217 --per 40 --cols 256 --base unedited --tag full256`, about 20 GPU-minutes. It holds the write lock, so a write that falls due meanwhile is skipped and logged. It stops by about 20:45 at the latest.
