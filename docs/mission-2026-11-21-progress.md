@@ -186,6 +186,22 @@ node agent/src/tools/pausedEval.js -- linear_probe.py --facts --tag facts
 ### Live checks after the 18:29 agent restart (yield and food-floor fixes)
 
 - **Sleeps:** two route-B sleeps since the restart (agent log lines 31274 and 33226). Neither had a disconnect. Earlier today, 10 of the 17 sleeps logged before the restart were followed within 4 lines by `ECONNABORTED` or `disconnect.timeout`. Two clean sleeps out of two is encouraging but not conclusive: at the old rate it would happen by chance about 17% of the time. More sleeps will settle it.
+- **Update at 22:30 UTC:** all 4 route-B sleeps since the restart were clean (0 of 4, against 10 of 17 before). The sleep fix holds.
+- **A second kind of disconnect remains:** the agent restarted 4 times after 18:29. Each time the server logged "lost connection: Timed out" (local 14:36, 15:09, 16:28, 16:48 = 19:36, 20:09, 21:28, 21:48 UTC).
+  - All 4 fall in windows when the model service was paused: a write (21:13–21:41) or my evaluations (19:30–19:57, 20:00–20:10, 21:42–22:06). None came at a sleep.
+  - **Likely cause (supported, not proven):** memory pressure. The machine has 15.9 GB of RAM, with 2.2 GB free at 22:30. The Minecraft server's Java process was down to 0.78 GB resident, which means it was paged out. Each paused job loads its own copy of the model through system RAM.
+  - The server logged "Can't keep up! … 4145ms behind" 4 s after the 15:09 timeout.
+  - The morning's 9 timeouts also came about once an hour, in step with the writes.
+  - *Not fixed tonight.* Options: run writes and evaluations with less host RAM (load straight to the GPU, a smaller process), or pause the bot's connection for the duration of a pause. My evaluations added to these pauses, so I spaced the later runs after the live writes.
+- **Gameplay, before and after the restart** (agent log; counted from `[tick]` lines and `[mind] Died`):
+
+  | Period | Ticks | Hunger ≥ 60 | Deaths per 1,000 ticks |
+  |---|---|---|---|
+  | 2026-11-20 | 52,502 | 48% | 1.22 |
+  | 11-21, before the 18:29 restart | 29,784 | 25% | 1.14 |
+  | 11-21, after the restart (to 22:30) | 8,686 | 32% | 0.81 |
+
+  **The food floor has not measurably reduced hunger.** Animals have stayed at 5 or more of each kind since it began: restocks at 18:58 (+5/+5), 19:54 (+10/+10), 20:54 (+3/+3) and 22:10 (+3/+3). So the remaining hunger is a matter of the hand-written policy, for example "shelter: idle" while starving at night, not of food being scarce. The drop in deaths is too small to call. This is scaffolding in either case, not learned behaviour.
 - **Restock:** 18:58:47 `"floor":8`. The bot had 5 cows and 6 pigs and got 5 of each, logged as "at least 8 of each".
 
 ## Changes (commits on `claude/blissful-herschel-b129a7`, merged into `mindbot-phase2`)
