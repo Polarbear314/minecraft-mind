@@ -927,6 +927,7 @@ def main():
                     report["baselines"] = {"error": str(err)}
                     print(f"[write] baselines failed: {err}", flush=True)
                 timing["baselines"] = round(time.time() - t)
+    report["heldUnedited"] = before  # always kept (the rollback check reads it at the next write)
     if not best:
         report["passed"] = False
         report["reason"] = ("every setting changed plain text too much" if not ok else
