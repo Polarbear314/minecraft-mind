@@ -79,6 +79,15 @@ PER_LABEL = int(arg("per-label", 50))  # teacher rows per answer (was 40; 60 too
 VALID_PER_LABEL = 50  # validation rows per answer, to choose the setting
 TEACH_TOTAL = 120  # MULTI: teacher rows over all answers
 VALID_PER_MULTI, HELD_PER_MULTI = 25, 40  # MULTI: per answer
+# Method v2 (2026-11-21). Under v1 four writes in a row (v9-v12) were refused and the baselines showed
+# why: the setting chosen as best of ~8 on ~100 validation moments did no better on the new days than
+# noise of the same size. It was the luckiest fit, not a real one, and the world kept shifting between
+# hungry spells and plenty. So v2 validates on more of its own moments (VALID_OWN per answer) and
+# splits them in time: a setting must improve the targets over all of them and be worse in NEITHER the
+# older nor the newer half; among those, the one whose weaker half gains most is chosen. Lighter holds
+# (0.25) join the menu. Every report and ledger row says which method made it.
+METHOD = arg("method", "v2")
+VALID_OWN = 60
 MAX_DROP = 0.02  # a setting may not lower either answer's validation probability by more than this
 # The settings tried (lam, dose); lam 1 dose 1.5 was always refused (plain KL), lam 100 never won.
 SETTINGS = [(1.0, 0.5), (1.0, 1.0), (10.0, 0.5), (10.0, 1.0), (10.0, 1.5), (10.0, 2.0)]
@@ -130,7 +139,7 @@ PARK_AFTER, PARK_MORE = 3, 10
 # inner state there looks like a target moment (a dusk "stay" next to "dig below" weighs most), and
 # the write tries holding at HOLDS strengths. It keeps the setting that lifts the targets most while
 # no other answer loses more than MAX_DROP of its probability or ACC_DROP of its right picks.
-HOLDS = (1.0, 4.0, 16.0)
+HOLDS = (0.25, 1.0, 4.0, 16.0)  # 0.25 added with method v2 (2026-11-21: v10's no-hold edit lifted the food targets that full holds blocked)
 # Learning from its own experience (learn/experience.js, 2026-11-20). Once there are rows labelled
 # by what came of the body's own tries (source "experience"), they are what the layer is taught,
 # validated and tested on. The hand-written layers' starter rows are no longer taught (copying
@@ -145,7 +154,7 @@ TEACHER_SHARE = None  # set in main from the state (None: the old mix)
 # (lam, dose) per hold strength: the harder the rest is held, the harder the targets may be pushed.
 # (Until 2026-11-20 13:00 the same three doses at every strength: held at 4 or 16 the others kept
 # still, but dose 2 lifted place above by one moment in eleven, too little to pass.)
-ONLY_SETTINGS = {1.0: [(10.0, 0.5), (10.0, 1.0)], 4.0: [(10.0, 1.0), (10.0, 2.0), (10.0, 4.0)], 16.0: [(10.0, 2.0), (10.0, 4.0), (10.0, 8.0)]}
+ONLY_SETTINGS = {0.25: [(10.0, 1.0), (10.0, 2.0)], 1.0: [(10.0, 0.5), (10.0, 1.0)], 4.0: [(10.0, 1.0), (10.0, 2.0), (10.0, 4.0)], 16.0: [(10.0, 2.0), (10.0, 4.0), (10.0, 8.0)]}
 NOT_TARGETS = ("nothing",)  # "another layer had the body" is not a skill to get better at
 ACC_DROP = 0.08  # two of 25 validation moments
 # Probability another answer may lose in a targeted write. (0.02, as for a full write, refused the
@@ -361,11 +370,26 @@ def split_own(rows, last):
                 xs = lc.get(c, [])
                 mine_c = spread([r for r in xs if own(r)], HOLD_PER)
                 teach += [dict(r, hold=True) for r in mine_c + spread([r for r in xs if told(r)], HOLD_PER - len(mine_c))]
-    valid = [r for c in tested for r in spread(vc.get(c, []), VALID_PER_MULTI)]
+    valid = [r for c in tested for r in spread(vc.get(c, []), VALID_OWN if METHOD == "v2" else VALID_PER_MULTI)]
     held = [r for c in tested for r in spread(hc.get(c, []), HELD_PER_MULTI)]
     for c in teach:
         c["teacher"] = {k: (0.85 if k == c["right"] else 0.15 / (len(c["keys"]) - 1)) for k in c["keys"]}
     return train, learn, valid, teach, held
+
+
+def halves(valid, rs):
+    """Method v2: the scored validation moments split in time (older half, newer half), each as leaning()."""
+    order = sorted(range(len(valid)), key=lambda i: valid[i].get("ts", ""))
+    mid = len(order) // 2
+    return [leaning([rs[i] for i in order[:mid]]), leaning([rs[i] for i in order[mid:]])]
+
+
+def steady(r, base):
+    """Method v2: the targets up over all validation and down in neither half; the weaker half's gain (or None)."""
+    if not r.get("halves") or on_only(r["valid"]) <= on_only(base["valid"]):
+        return None
+    gains = [on_only(h) - on_only(b) for h, b in zip(r["halves"], base["halves"])]
+    return min(gains) if min(gains) >= 0 else None
 
 
 def read_state():
@@ -629,6 +653,75 @@ def baselines(layer, cols, W, TS, examples, best, held):
     return out
 
 
+# Rollback (method v2, 2026-11-21). A patch that passed on its held-out days can stop helping as the
+# world changes: v8 passed on days 176-178, but on days 191-193 the unedited model scored 0.425 and v8
+# 0.316. At each write the live layer is scored on the new held-out days beside the unedited model and
+# each earlier version it was built on. If one of them beats the live layer by ROLLBACK_MARGIN, and the
+# same one beat it at the previous write too (two writes in a row, not one noisy stretch), the live
+# patch is set back to it before this write starts, and this write builds on that. Nothing is deleted:
+# going back to the unedited model sets <layer>-current.json aside as <layer>-current-rolledback-<time>.json.
+ROLLBACK = arg("rollback", "on") != "off"
+ROLLBACK_MARGIN = 0.03
+
+
+def last_report():
+    """The newest earlier non-dry run's report of this layer, or {}."""
+    fs = sorted(f for f in glob.glob(os.path.join(RUNS, f"{LAYER}-*.json")) if not f.endswith("-dry.json"))
+    try:
+        with open(fs[-1], encoding="utf8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def rollback_check(held, before, live_meta, live_parts):
+    """Score live, unedited and each earlier version in the live stack on the held-out days; pick where to go back to (or None)."""
+    stack = live_meta.get("stack") or [live_meta.get("version")]
+    with dw.MultiWrite(live_parts):
+        live = balanced(score(held))
+    scores = {"live": live, "unedited": before}
+    for v in stack[:-1]:
+        try:
+            p = torch.load(os.path.join(PATCHES, f"{LAYER}-v{v}.pt"))
+            with dw.MultiWrite([(pt["layer"], pt["cols"], pt["dW"].float()) for pt in p["parts"]]):
+                scores[f"v{v}"] = balanced(score(held))
+        except Exception:
+            pass
+    out = {"from": live_meta.get("version"), "to": None, "scores": {k: v["balanced"] for k, v in scores.items()}, "_full": scores}
+    alts = {k: v["balanced"] for k, v in scores.items() if k != "live"}
+    name = max(alts, key=alts.get)
+    if alts[name] < live["balanced"] + ROLLBACK_MARGIN:
+        out["why"] = f"live v{out['from']} holds ({live['balanced']} vs best other {name} {alts[name]})"
+        return out
+    prev = last_report()
+    prev_rb = (prev.get("rollback") or {}).get("scores") or {}
+    prev_live = prev_rb.get("live", (prev.get("heldLive") or {}).get("balanced"))
+    prev_alt = prev_rb.get(name, (prev.get("heldUnedited") or {}).get("balanced") if name == "unedited" else None)
+    same_live = prev.get("liveVersion") == out["from"]
+    if same_live and prev_live is not None and prev_alt is not None and prev_alt >= prev_live + ROLLBACK_MARGIN:
+        out["to"] = "unedited" if name == "unedited" else int(name[1:])
+        out["why"] = f"{name} beat live v{out['from']} two writes in a row ({prev_alt} vs {prev_live}, then {alts[name]} vs {live['balanced']})"
+    else:
+        out["why"] = f"{name} beat live v{out['from']} ({alts[name]} vs {live['balanced']}); waiting for a second write in a row"
+    return out
+
+
+def roll_back(to, live_meta):
+    """Make `to` ("unedited" or an earlier version) the live patch on disk; return live_patch() for it."""
+    cur = os.path.join(PATCHES, f"{LAYER}-current.json")
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    if to == "unedited":
+        os.replace(cur, os.path.join(PATCHES, f"{LAYER}-current-rolledback-{stamp}.json"))
+        return None, [], []
+    stack = live_meta.get("stack") or []
+    with open(os.path.join(PATCHES, f"{LAYER}-current-rolledback-{stamp}.json"), "w", encoding="utf8") as f:
+        json.dump(live_meta, f, indent=1)
+    with open(cur, "w", encoding="utf8") as f:
+        json.dump({"file": f"{LAYER}-v{to}.pt", "version": to, "ts": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                   "stack": stack[:stack.index(to) + 1] if to in stack else [to], "rolledBackFrom": live_meta.get("version")}, f, indent=1)
+    return live_patch()
+
+
 def zero_rows(T, mask):
     """T with the target change of the masked rows set to zero (their keys still constrain the solve)."""
     return {"rows": [dict(r, delta=torch.zeros_like(r["delta"])) if m else r for r, m in zip(T["rows"], mask.tolist())], "plain": T["plain"]}
@@ -675,7 +768,7 @@ def main():
                                               + (f" (experiment {experiment['experiment']}: Minecraft days {days[0]}-{days[-1]} so far)" if experiment else "")}))
         return
     train, learn, valid, teach, held = split_rows(rows, last)
-    report = {"layer": LAYER, "only": ONLY or None, "from": "experience" if TEACHER_SHARE is not None else "others", "teacherShare": TEACHER_SHARE,
+    report = {"layer": LAYER, "only": ONLY or None, "from": "experience" if TEACHER_SHARE is not None else "others", "method": METHOD, "teacherShare": TEACHER_SHARE,
               "trainDays": [train_days[0], train_days[-1]], "heldDays": held_days, "heldDay": held_day,
               "teach": {**{c: len(xs) for c, xs in by_class([c for c in teach if not c.get("hold")]).items()},
                         "recent": sum(c["mcDay"] >= RECENT_FROM for c in teach), "recentFrom": RECENT_FROM,
@@ -705,6 +798,22 @@ def main():
         live_meta, live_saved, live_parts = live_patch()
     except Exception as err:  # a patch that won't load is no base and no bar
         report["liveError"] = str(err)
+    live_pre = None
+    if live_parts and METHOD == "v2" and ROLLBACK:  # is what's live still better than what it was built on?
+        try:
+            rb = rollback_check(held, before, live_meta, live_parts)
+            full = rb.pop("_full")
+            report["rollback"] = rb
+            print(f"[write] rollback check: {rb['scores']} ({rb['why']})", flush=True)
+            live_pre = full["live"]
+            if rb.get("to") is not None and "--dry" not in sys.argv:
+                live_meta, live_saved, live_parts = roll_back(rb["to"], live_meta)
+                rb["done"] = True
+                live_pre = None if rb["to"] == "unedited" else full[f"v{rb['to']}"]
+                print(f"[write] ROLLED BACK from v{rb['from']} to {'the unedited model' if rb['to'] == 'unedited' else 'v' + str(rb['to'])}", flush=True)
+        except Exception as err:  # the check must never cost the write
+            report["rollback"] = {"error": str(err)}
+            print(f"[write] rollback check failed: {err}", flush=True)
     if live_meta:
         report["liveVersion"], report["builtOn"] = live_meta.get("version"), live_meta.get("version")
     best, live, after, kl = None, None, None, None
@@ -713,10 +822,12 @@ def main():
         if live_parts:
             report["livePlainKL"] = round(dw.plain_kl(base_plain), 4)
             t = time.time()
-            live = balanced(score(held))
+            live = live_pre or balanced(score(held))
             timing["heldLive"] = round(time.time() - t)
             report["heldLive"] = live
-        base_valid = leaning(score(valid))
+        base_rs = score(valid)
+        base_valid = leaning(base_rs)
+        base_halves = halves(valid, base_rs) if METHOD == "v2" else None
         if tests:
             report["tests"] = {"before": test_scores(tests)}
             print(f"[write] fixed tests, the layer as it is: {report['tests']['before']}", flush=True)
@@ -766,8 +877,10 @@ def main():
                         kept[lam] = solved[lam]
                 with dw.Write(layer, cols, dose * solved[lam]):
                     k = dw.plain_kl(base_plain)
-                    b = leaning(score(valid)) if k <= 0.03 else None
-                tried.append({"sample": sname, "lam": lam, "dose": dose, "plainKL": round(k, 4), "valid": b})
+                    rs = score(valid) if k <= 0.03 else None
+                    b = leaning(rs) if rs else None
+                tried.append({"sample": sname, "lam": lam, "dose": dose, "plainKL": round(k, 4), "valid": b,
+                              "halves": halves(valid, rs) if rs and METHOD == "v2" else None})
                 print(f"[write] {sname} lam {lam} dose {dose}: plain KL {k:.4f}" + (f", validation {b}" if b else " (refused)"), flush=True)
         timing["candidates"] = round(time.time() - t)
         # Choose on the continuous score: better than the layer as it is (balanced), and not
@@ -775,8 +888,13 @@ def main():
         ok = [r for r in tried if r["valid"]]
         if ONLY:
             # Targeted: its answers picked right more often, and every other answer kept.
-            better = [r for r in ok if on_only(r["valid"]) > on_only(base_valid) and kept_all(r["valid"], base_valid)]
-            best = max(better, key=lambda r: (on_only(r["valid"]), r["valid"]["balanced"], -r["plainKL"])) if better else None
+            if METHOD == "v2":  # steady over time, and every other answer kept
+                base = {"valid": base_valid, "halves": base_halves}
+                better = [r for r in ok if steady(r, base) is not None and kept_all(r["valid"], base_valid)]
+                best = max(better, key=lambda r: (steady(r, base), on_only(r["valid"]), -r["plainKL"])) if better else None
+            else:
+                better = [r for r in ok if on_only(r["valid"]) > on_only(base_valid) and kept_all(r["valid"], base_valid)]
+                best = max(better, key=lambda r: (on_only(r["valid"]), r["valid"]["balanced"], -r["plainKL"])) if better else None
         elif MULTI:
             # Many answers: by right picks (as the gate judges), not the mean probability. With nine
             # answers a setting that spreads probability evenly raises that mean while picking worse:
@@ -809,6 +927,7 @@ def main():
                     report["baselines"] = {"error": str(err)}
                     print(f"[write] baselines failed: {err}", flush=True)
                 timing["baselines"] = round(time.time() - t)
+    report["heldUnedited"] = before  # always kept (the rollback check reads it at the next write)
     if not best:
         report["passed"] = False
         report["reason"] = ("every setting changed plain text too much" if not ok else
@@ -883,7 +1002,7 @@ def main():
             ledger.rebuild(LAYER)
         except Exception as err:
             print(f"[write] could not rebuild the ledger: {err}", flush=True)
-    if report.get("passed") and arg("reload") and "--dry" not in sys.argv:  # apply it in the live model service
+    if (report.get("passed") or (report.get("rollback") or {}).get("done")) and arg("reload") and "--dry" not in sys.argv:  # apply it in the live model service
         try:
             import urllib.request
             req = urllib.request.Request(arg("reload").rstrip("/") + "/reload", data=json.dumps({"layers": [LAYER]}).encode(),
@@ -893,7 +1012,7 @@ def main():
         except Exception as err:  # the patch stays current on disk: the service applies it at its next start
             report["applied"], report["reloadError"] = False, str(err)
     print("[write] RESULT " + json.dumps({k: report.get(k) for k in ("layer", "only", "picked", "tests", "version", "passed", "reason", "heldUnedited", "heldLive", "heldEdited",
-                                                                      "plainKL", "stack", "baselines", "applied", "timing", "secs")}), flush=True)
+                                                                      "plainKL", "stack", "baselines", "rollback", "applied", "timing", "secs")}), flush=True)
 
 
 if __name__ == "__main__":
