@@ -79,6 +79,38 @@ node agent/src/tools/pausedEval.js -- cumulative_eval.py --from-day 218 --to-day
 - The edits are not inert: shuffling v17's columns drops it to 0.26. They are tuned so as not to move things much.
 - The lookup table, with no language model at all, is about 0.2 higher. So the data supports far more than the layer has learned.
 
+### R2. One edit taught on every answer at once (19:31–19:57 UTC, 25.7 GPU-minutes)
+
+**Question:** is the hourly write's narrow regime the bottleneck (H1), or the edit itself (H2)? Everything else stayed the same: layer, 256 columns, solver and KL guard. Only the regime changed: own rows from days 162–217, 40 per answer (26 for "place above"), all 7 answers in one edit, teacher target 0.85 on the right answer. Every 4th row was held out as validation (177 rows) to choose the setting.
+
+**Command:**
+
+```
+node agent/src/tools/pausedEval.js -- capacity_probe.py --last 217 --per 40 --cols 256 --base unedited --tag full256
+```
+
+**Artifact:** `logs/layers/eval/survival-probe-full256.json`
+
+| Setting | Plain KL | Validation | Frozen (183) | vs unedited (95%) |
+|---|---|---|---|---|
+| unedited | — | 0.343 | 0.472 | — |
+| lam 10, dose 1 (chosen on validation) | 0.0007 | 0.306 | 0.322 | −0.157 (−0.311 to −0.012) |
+| lam 10, dose 2 | 0.0028 | 0.210 | 0.101 | −0.385 |
+| lam 10, dose 4 | 0.0137 | 0.219 | 0.177 | −0.311 |
+| lam 1, dose 1 | 0.0114 | 0.196 | 0.196 | −0.274 |
+| lam 1 dose 2, lam 10 dose 8 | over the 0.03 guard | | | refused |
+
+**Conclusion (negative): H1 is falsified in this form.**
+- Teaching every answer at once with this edit makes Survival worse, significantly so on the frozen set.
+- It is also worse on its own validation rows from the teaching days, so the failure is not a shift between days.
+- The stronger the dose, the worse the score. The edit's targets (a change at the answer position, solved per example and menu order) do not combine into a weight change that generalises.
+- So the hourly write's near-zero net effect (R1) is not mainly a matter of it being too narrow. The way the edit is built is the bottleneck. R3 asks where the information is lost.
+
+### Live checks after the 18:29 agent restart (yield and food-floor fixes)
+
+- **Sleeps:** two route-B sleeps since the restart (agent log lines 31274 and 33226). Neither had a disconnect. Earlier today, 10 of the 17 sleeps logged before the restart were followed within 4 lines by `ECONNABORTED` or `disconnect.timeout`. Two clean sleeps out of two is encouraging but not conclusive: at the old rate it would happen by chance about 17% of the time. More sleeps will settle it.
+- **Restock:** 18:58:47 `"floor":8`. The bot had 5 cows and 6 pigs and got 5 of each, logged as "at least 8 of each".
+
 ## Changes (commits on `claude/blissful-herschel-b129a7`, merged into `mindbot-phase2`)
 
 - `nightly.js`: yield between fits.
