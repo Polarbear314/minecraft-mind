@@ -67,7 +67,7 @@ def row_of(r, when):
     tests = r.get("tests") or {}
     chosen = r.get("chosen") or {}
     return {
-        "ts": when, "run": r.get("run"), "version": r.get("version"), "passed": bool(r.get("passed")),
+        "ts": when, "run": r.get("run"), "method": r.get("method") or "v1", "version": r.get("version"), "passed": bool(r.get("passed")),
         "liveBefore": r.get("liveVersion"), "reason": r.get("reason") or r.get("skipped"),
         "targets": targets, "targetsBefore": only.get("before") if isinstance(only, dict) else None,
         "targetsAfter": only.get("after") if isinstance(only, dict) else None,
@@ -133,15 +133,18 @@ def note(rows, layer, name, title):
            "*random* = noise of the same size; *shuffled* = the same moments with what worked shuffled between them; "
            "*no hold* = without holding the other answers still; *teacher* = Opus's rows only. "
            "Each shows all answers / the targets.", "",
-           "| # | When (UTC) | Version | Verdict | Targets | Targets before → after | All answers: live → edited | Served | Fixed tests | Teacher share | Baselines |",
-           "|---|---|---|---|---|---|---|---|---|---|---|"]
+           "**Method** v1: the setting is the best of ~8 on ~100 validation moments. v2 (from 2026-11-21): more validation "
+           "moments, and a setting must gain on the targets and be worse in neither the older nor the newer half of them; "
+           "lighter holds (0.25) were added. The dashed grey line on the chart marks the switch.", "",
+           "| # | When (UTC) | Method | Version | Verdict | Targets | Targets before → after | All answers: live → edited | Served | Fixed tests | Teacher share | Baselines |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for i, r in enumerate(rows, 1):
         b = r.get("baselines") or {}
         bs = "; ".join(f"{k} {f2(v.get('balanced'))}/{f2(v.get('targets'))}" if isinstance(v, dict) else f"{k}: {v}"
                        for k, v in b.items()) or "—"
         verdict = f"**passed** v{r['version']}" if r["passed"] else "refused"
         live = r["heldLive"] if r["heldLive"] is not None else r["heldUnedited"]
-        out.append(f"| {i} | {r['ts'][5:16].replace('T', ' ')} | {('v' + str(r['liveBefore'])) if r['liveBefore'] else 'unedited'} → "
+        out.append(f"| {i} | {r['ts'][5:16].replace('T', ' ')} | {r['method']} | {('v' + str(r['liveBefore'])) if r['liveBefore'] else 'unedited'} → "
                    f"{('v' + str(r['version'])) if r['passed'] else 'same'} | {verdict} | {', '.join(r['targets'] or []) or 'all'} | "
                    f"{f2(r['targetsBefore'])} → {f2(r['targetsAfter'])} | {f2(live)} → {f2(r['heldEdited'])} | {f2(r['served'])} | "
                    f"{f2(r['testsBefore'])} → {f2(r['testsAfter'])} | {f2(r['teacherShare'])} | {bs} |")
@@ -174,6 +177,11 @@ def chart(rows, layer):
             s.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="3" fill="{col}"/>')
         s.append(f'<line x1="{W - R + 6}" x2="{W - R + 22}" y1="{T + 40 + 16 * j}" y2="{T + 40 + 16 * j}" stroke="{col}" stroke-width="2"/>'
                  f'<text x="{W - R + 26}" y="{T + 44 + 16 * j}" fill="#333">{label}</text>')
+    for i in range(1, len(rows)):
+        if rows[i]["method"] != rows[i - 1]["method"]:
+            xm = (x(i) + x(i - 1)) / 2
+            s.append(f'<line x1="{xm:.1f}" x2="{xm:.1f}" y1="{T}" y2="{H - B}" stroke="#999" stroke-dasharray="3 3"/>'
+                     f'<text x="{xm + 3:.1f}" y="{T + 10}" fill="#666">method {rows[i]['method']}</text>')
     for i, r in enumerate(rows):
         lab = f"v{r['version']}" if r["passed"] else "×"
         s.append(f'<text x="{x(i):.1f}" y="{H - B + 16}" text-anchor="middle" fill="{"#1f6feb" if r["passed"] else "#999"}">{lab}</text>')

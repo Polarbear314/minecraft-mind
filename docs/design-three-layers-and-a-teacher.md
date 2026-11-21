@@ -557,3 +557,15 @@ For the paper the loop must show not only that a write passed, but that it passe
 - **Still to come, when the ledger warrants it:**
   - **Handover:** Survival acts once *served* holds at 0.7 or more over several writes, with the hand-written layers as a safety net. Days before and after the handover are logged apart.
   - **Room:** if the ledger plateaus, widen the edit, with more columns or a second layer.
+
+## Method v2: choosing an edit that holds up over time (2026-11-21)
+
+Under v1, the four writes after v8 (v9–v12) were all refused, and the baselines showed why. The setting chosen as best of about 8, on about 100 validation moments, did no better on the new days than noise of the same size. It was the luckiest fit to those moments, and the world kept shifting between hungry spells and plenty. In v10 the edit *without* holds lifted the food targets most.
+
+v2 (`--method v2`, the default; `--method v1` replays the old rule) makes three changes:
+
+- **More validation moments.** Validation uses 60 of the creature's own moments per answer, not 25.
+- **Steady over time.** The validation moments are split in time into an older and a newer half. A setting must raise the targets over all of them and be worse in **neither** half. Of those, the one whose weaker half gains most is chosen.
+- **Lighter holds.** A hold strength of 0.25 joins the menu (1, 4 and 16 remain), and the forgetting guard is unchanged.
+
+The gate on the held-out days is unchanged. Every report and ledger row records its method, and the chart marks the switch.
