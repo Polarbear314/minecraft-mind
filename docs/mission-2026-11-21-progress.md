@@ -157,6 +157,18 @@ node agent/src/tools/pausedEval.js -- linear_probe.py --tag first
 - **The likely mechanism:** Survival answers with a *letter*, and the menu order is shuffled per question. An additive change at layer 34 has to turn "which act" into "which letter", and that binding is done afterwards by the last layer's attention over the menu. A patch at one layer, the same at every position, can move letter preferences in general, but it cannot carry out that question-specific binding.
 - This is consistent with R1 (the write's gains do not carry over) and R2 (broad edits make things worse).
 
+**r4d, the mechanism test (23:02–23:22 UTC, 20.4 GPU-minutes):** `grad_edit.py --natural-order --epochs 3 --lr 1e-3 --tag r4d`. Every menu is shown in the order the bot builds it, for teaching and scoring alike, so "dig below" is always A.
+
+| | Train loss by epoch | Validation | Frozen | vs unedited, same order (95%) |
+|---|---|---|---|---|
+| unedited, natural order | — | 0.456 | 0.501 | — |
+| epoch 1 / 2 / 3 | 1.63 / 1.47 / 1.42 | 0.497 / 0.494 / **0.514** | 0.494 / 0.443 / **0.579** | epoch 3 (chosen): +0.053 (−0.121 to +0.167), P(better) 0.82 |
+
+- **The binding hypothesis is supported.** With fixed letters the same patch fits: the loss falls well below the 1.66 plateau of the shuffled runs.
+- **The frozen gain is not established.** The interval spans zero, and the score swings from epoch to epoch (0.494, then 0.443, then 0.579).
+- **Caveat:** this does not match the live service, which averages two shuffled orders. Natural-order scoring would be a change to how Survival answers, and needs approval.
+- **r4e** (queued after the 00:0x write): the same run for 6 epochs, to see whether the fit keeps improving.
+
 **Next justified change (not done tonight):** score each act directly, by the likelihood of the act's text or a yes/no per act, instead of a shuffled letter. Then an edit's job no longer depends on the menu order. This changes how Survival answers (`layer_service.prompt_for`), so it needs its own baseline and the user's approval before it goes live.
 
 ### R5. Stating the situation plainly in the prompt (22:08–22:17 UTC, 8.6 GPU-minutes)
