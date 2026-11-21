@@ -79,6 +79,115 @@ node agent/src/tools/pausedEval.js -- cumulative_eval.py --from-day 218 --to-day
 - The edits are not inert: shuffling v17's columns drops it to 0.26. They are tuned so as not to move things much.
 - The lookup table, with no language model at all, is about 0.2 higher. So the data supports far more than the layer has learned.
 
+### R2. One edit taught on every answer at once (19:31–19:57 UTC, 25.7 GPU-minutes)
+
+**Question:** is the hourly write's narrow regime the bottleneck (H1), or the edit itself (H2)? Everything else stayed the same: layer, 256 columns, solver and KL guard. Only the regime changed: own rows from days 162–217, 40 per answer (26 for "place above"), all 7 answers in one edit, teacher target 0.85 on the right answer. Every 4th row was held out as validation (177 rows) to choose the setting.
+
+**Command:**
+
+```
+node agent/src/tools/pausedEval.js -- capacity_probe.py --last 217 --per 40 --cols 256 --base unedited --tag full256
+```
+
+**Artifact:** `logs/layers/eval/survival-probe-full256.json`
+
+| Setting | Plain KL | Validation | Frozen (183) | vs unedited (95%) |
+|---|---|---|---|---|
+| unedited | — | 0.343 | 0.472 | — |
+| lam 10, dose 1 (chosen on validation) | 0.0007 | 0.306 | 0.322 | −0.157 (−0.311 to −0.012) |
+| lam 10, dose 2 | 0.0028 | 0.210 | 0.101 | −0.385 |
+| lam 10, dose 4 | 0.0137 | 0.219 | 0.177 | −0.311 |
+| lam 1, dose 1 | 0.0114 | 0.196 | 0.196 | −0.274 |
+| lam 1 dose 2, lam 10 dose 8 | over the 0.03 guard | | | refused |
+
+**Conclusion (negative): H1 is falsified in this form.**
+- Teaching every answer at once with this edit makes Survival worse, significantly so on the frozen set.
+- It is also worse on its own validation rows from the teaching days, so the failure is not a shift between days.
+- The stronger the dose, the worse the score. The edit's targets (a change at the answer position, solved per example and menu order) do not combine into a weight change that generalises.
+- So the hourly write's near-zero net effect (R1) is not mainly a matter of it being too narrow. The way the edit is built is the bottleneck. R3 asks where the information is lost.
+
+### R3. Where is the table's information lost? (20:00–20:08 UTC, 7.1 GPU-minutes)
+
+**Method:** linear softmax classifiers, class-balanced, with L2 chosen on validation rows (every 4th teaching row). They are taught on 1,404 own rows from days 162–217 and predict the best act among those on the menu. Each is scored once on the frozen set.
+
+**Command:**
+
+```
+node agent/src/tools/pausedEval.js -- linear_probe.py --tag first
+```
+
+**Artifact:** `logs/layers/eval/survival-linear-first.json`
+
+| What the classifier sees | Validation | Frozen | 95% interval | Frozen by answer (dig below / eat / hunt / look for food / nothing / stay) |
+|---|---|---|---|---|
+| the situation group (39 one-hot features) | 0.813 | **0.868** | 0.72–0.94 | 0.86 / 1.0 / 1.0 / 0.85 / 0.5 / 1.0 |
+| words of the situation text (424) | 0.685 | **0.643** | 0.50–0.72 | 0.77 / 1.0 / 0.89 / 0.08 / 0.38 / 0.75 |
+| hidden state after layer 34, the edited layer (2048) | 0.635 | **0.558** | 0.45–0.63 | 0.49 / 0.67 / 0.83 / 0.38 / 0.44 / 0.54 |
+| final hidden state (2048) | 0.639 | **0.569** | 0.46–0.64 | 0.51 / 0.67 / 0.87 / 0.31 / 0.50 / 0.56 |
+| *(the unedited model's own answer, R1)* | | *0.472* | | |
+
+**Conclusion:**
+- The information is lost in two places.
+  1. *The prompt's wording:* the words score 0.24 below the group (interval −0.40 to −0.06). "look for food" falls to 0.08: the label depends on whether food is carried, and the text only lists the inventory item by item.
+  2. *The model's reading:* the hidden state at the answer position loses a further 0.08 or so.
+- Even a perfect linear readout at the edited layer reaches only about 0.56. So no edit at this layer and position, from this prompt, can be expected to reach the 0.7 handover bar.
+- It does leave room of about +0.09 over the unedited model. R4 tests whether a better-fitted edit can claim that room.
+- **Implication for step 4 (room to grow):** widening the edit will not raise this ceiling. What will raise it is the input (stating the situation's features plainly in the prompt) or a readout that is learned directly. Those are representation changes, and they must be labelled as such, not as learned skill.
+
+### R4. The same patch, fitted by gradient descent (in progress)
+
+**What changed:** only how dW is found. The patch format is the same as the write's (layer 34 down_proj, 256 columns, applied at every position), and so is the plain-English KL guard. dW is now fitted by Adam on the class-balanced cross-entropy of the right act's letter, plus a drift penalty (β = 1). The epoch is chosen on validation, and every epoch is scored on the frozen set.
+
+**Script:** `agent/src/cortex/grad_edit.py`. **Artifacts:** `logs/layers/eval/survival-grad-<tag>.{json,pt}`. The `.pt` files are candidates only and are not deployed.
+
+| Run | Change | Train loss by epoch | Plain KL | Chosen (validation) | Frozen | vs unedited (95%) |
+|---|---|---|---|---|---|---|
+| r4a | lr 1e-3 | 1.94 / 2.14 / 1.89 | 0.006–0.010 | epoch 3 | 0.444 | −0.025 (−0.109 to +0.059) |
+| r4b | lr 1e-4; answers with fewer than 10 rows left out | 1.88 / 1.64 / 1.61 | 0.0003 | epoch 2 | 0.451 | −0.023 (−0.074 to +0.027) |
+
+- **r4a was invalid because of my bug.** Three single-row answers (pickup, place ahead, place behind) got about 140 times the class weight and swamped the gradient, so it never fitted. The fix leaves out answers with fewer than 10 rows, as the write does.
+- **r4b underfits.** Its loss stays near chance for about 5 options (ln 5 ≈ 1.61), and its drift is tiny. At this learning rate the edit is too small to fit even the teaching rows.
+| r4c (21:42–22:06) | lr 1e-3, with the fix | 1.82 / 1.66 / 1.66 | 0.0014–0.0018 | epoch 3 | 0.430 | **−0.045 (−0.098 to −0.003)** |
+
+- r4c ran after the 21:41 live write; the 20:10 and 20:37 write attempts had been skipped while my evaluations held the lock.
+
+**Conclusion (negative): fitting the patch by gradient descent does not rescue it.**
+- At both learning rates the class-balanced training loss stalls near chance for about 5 options (ln 5 ≈ 1.61). The patch cannot even fit the teaching rows.
+- R3 showed that the hidden state does carry the right *act* (a readout gets 0.56–0.64).
+- **The likely mechanism:** Survival answers with a *letter*, and the menu order is shuffled per question. An additive change at layer 34 has to turn "which act" into "which letter", and that binding is done afterwards by the last layer's attention over the menu. A patch at one layer, the same at every position, can move letter preferences in general, but it cannot carry out that question-specific binding.
+- This is consistent with R1 (the write's gains do not carry over) and R2 (broad edits make things worse).
+
+**Next justified change (not done tonight):** score each act directly, by the likelihood of the act's text or a yes/no per act, instead of a shuffled letter. Then an edit's job no longer depends on the menu order. This changes how Survival answers (`layer_service.prompt_for`), so it needs its own baseline and the user's approval before it goes live.
+
+### R5. Stating the situation plainly in the prompt (22:08–22:17 UTC, 8.6 GPU-minutes)
+
+**What changed:** every situation gets one more sentence, the coarse group in `learn/experience.js`'s own words, for example "In short: by day, hungry, out in the open, carrying no food." The group is built only from what the body could feel at that moment, so it is a change to the input, not leakage from outcomes.
+
+**Command:**
+
+```
+node agent/src/tools/pausedEval.js -- linear_probe.py --facts --tag facts
+```
+
+**Artifact:** `logs/layers/eval/survival-linear-facts.json`. The teaching set has 1,389 rows here, not 1,404, because the labeller rewrote some rows between runs. The frozen snapshot is unchanged.
+
+| Frozen balanced score | Without the line (R1/R3) | With the line |
+|---|---|---|
+| the unedited model's own answer | 0.472 | 0.436 |
+| readout of the hidden state after layer 34 | 0.558 | 0.553 |
+| readout of the final hidden state | 0.569 | 0.636 |
+| words of the situation | 0.643 | 0.661 |
+
+**Conclusion:**
+- Telling the model the situation plainly does not make it choose better.
+- The information does reach its final state: the final readout rises by 0.07, but not at layer 34.
+- **The gap is in the model's policy, not its perception.** Its prior about what to do when hungry or in the open at night differs from what the creature's own outcomes say. That is what learning from experience has to change. It also rules out a prompt-only fix that would be passed off as learning.
+
+### Live checks after the 18:29 agent restart (yield and food-floor fixes)
+
+- **Sleeps:** two route-B sleeps since the restart (agent log lines 31274 and 33226). Neither had a disconnect. Earlier today, 10 of the 17 sleeps logged before the restart were followed within 4 lines by `ECONNABORTED` or `disconnect.timeout`. Two clean sleeps out of two is encouraging but not conclusive: at the old rate it would happen by chance about 17% of the time. More sleeps will settle it.
+- **Restock:** 18:58:47 `"floor":8`. The bot had 5 cows and 6 pigs and got 5 of each, logged as "at least 8 of each".
+
 ## Changes (commits on `claude/blissful-herschel-b129a7`, merged into `mindbot-phase2`)
 
 - `nightly.js`: yield between fits.
