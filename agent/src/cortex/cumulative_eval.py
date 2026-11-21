@@ -57,12 +57,14 @@ def frozen_cases(rows, to):
     path = os.path.join(EVAL, f"survival-eval-{FROM}-{to}.json")
     byid = {r["id"]: r for r in rows}
     if os.path.exists(path):
-        with open(path, encoding="utf8") as f:
-            man = json.load(f)
-        missing = [i for i in man["ids"] if i not in byid]
-        if missing:
-            raise SystemExit(f"{len(missing)} frozen cases are gone from the rows (e.g. {missing[:3]})")
-        return [byid[i] for i in man["ids"]], man, path
+        man = load_manifest(path)
+        if "cases" not in man:  # the first manifest kept ids only; the labeller rewrites its rows each write
+            raise SystemExit(f"{path} keeps ids only: set it aside and freeze again (cases are snapshotted now)")
+        now = [byid.get(c["id"]) for c in man["cases"]]
+        man["drift"] = {"gone": sum(r is None for r in now),
+                        "relabelled": sum(1 for r, c in zip(now, man["cases"]) if r is not None and r["label"] != c["label"])}
+        print(f"[eval] frozen cases vs the labeller's rows today: {man['drift']} (the snapshot is what is scored)", flush=True)
+        return man["cases"], man, path
     seen, picked, dups = set(), [], 0
     for r in sorted(rows, key=lambda r: r["ts"]):
         if not FROM <= r["mcDay"] <= to:
@@ -77,13 +79,18 @@ def frozen_cases(rows, to):
     man = {"made": time.strftime("%Y-%m-%dT%H:%M:%S"), "fromDay": FROM, "toDay": to, "n": len(ids),
            "droppedDuplicates": dups, "labels": dict(collections.Counter(r["label"] for r in picked)),
            "days": dict(collections.Counter(r["mcDay"] for r in picked)),
-           "sha": hashlib.sha256("\n".join(ids).encode()).hexdigest()[:16], "ids": ids,
+           "sha": hashlib.sha256("\n".join(ids).encode()).hexdigest()[:16], "ids": ids, "cases": picked,
            "provenance": "labels from learn/experience.js (outcomes of the creature's own tries); no version "
                          "of Survival was taught, validated or gated on these days when the set was frozen"}
     os.makedirs(EVAL, exist_ok=True)
     with open(path, "w", encoding="utf8") as f:
         json.dump(man, f, indent=1)
     return picked, man, path
+
+
+def load_manifest(path):
+    with open(path, encoding="utf8") as f:
+        return json.load(f)
 
 
 def balanced_of(oks, labels, answers):
