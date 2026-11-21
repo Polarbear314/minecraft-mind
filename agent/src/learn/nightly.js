@@ -145,6 +145,9 @@ function readCorrections(dir) {
  * the last review. provider: Opus (provider.ask). fit/save: from trainLayers.
  * Returns a summary for the dream log.
  */
+/** A turn of the event loop (keep-alives, physics) before the next long synchronous step. */
+const yieldToLoop = () => new Promise((resolve) => setTimeout(resolve, 50));
+
 async function nightlyLearning({ ticks, since, provider, dir, vaultPath = null, fitLayer, save, gate = null, learned = () => ({}), now = new Date(), route = 'train', embed = null }) {
   const day = ticks.filter((t) => !since || Date.parse(t.ts) > since.getTime());
   const summary = { route, reviewedTicks: day.length, reviewed: false, corrections: {}, diagnoses: {}, results: [], edits: {} };
@@ -208,6 +211,10 @@ async function nightlyLearning({ ticks, since, provider, dir, vaultPath = null, 
   for (const layer of Object.keys(MENUS)) {
     if (editedLayers.has(layer)) continue; // edited tonight instead
     const extra = corrections.filter((c) => c.layer === layer).map((c) => ({ x: c.x, y: c.y, ts: c.ts, actual: c.actual, weight: CORRECTION_WEIGHT }));
+    // Let the bot answer the server between fits. Each fit is synchronous (forage ~16 s, wander
+    // ~6 s on 2026-11-21's 137k ticks); back to back they held the event loop past the server's
+    // 30 s keep-alive, and the bot was kicked at most sleeps (disconnect.timeout / ECONNABORTED).
+    await yieldToLoop();
     const r = fitLayer(layer, ticks, { now, extra });
     r.version = save(r);
     summary.results.push({ layer, route: 'train', version: r.version || null, passed: r.passed, score: r.score ?? null, baseline: r.baseline ?? null, reason: r.reason || null, corrections: extra.length });
