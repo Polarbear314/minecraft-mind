@@ -39,6 +39,18 @@ LAST = int(arg("last", 217))
 TAG = arg("tag", time.strftime("%Y%m%d-%H%M"))
 MANIFEST = arg("manifest", os.path.join(ce.EVAL, "survival-eval-218-227.json"))
 L2S = [1e-4, 1e-3, 1e-2, 1e-1, 1.0]
+FACTS = "--facts" in sys.argv
+# learn/experience.js WORDS: the coarse group in the project's own words (what the body could feel then).
+WORDS = {"day": "by day", "dusk": "at dusk", "night": "at night", "hungry": "hungry", "peckish": "a little hungry",
+         "fed": "fed", "sealed": "closed in on every side", "roofed": "under a roof but open at the sides",
+         "open": "out in the open", "food": "carrying food", "nofood": "carrying no food"}
+
+
+def with_facts(c):
+    """--facts: the situation ends with its coarse group stated plainly (a representation change, not learning)."""
+    if not FACTS or not c.get("group"):
+        return c
+    return {**c, "situation": c["situation"] + " In short: " + ", ".join(WORDS.get(x, x) for x in c["group"].split("|")) + "."}
 
 
 def fit(X, y, mask, w, l2, steps=300):
@@ -100,9 +112,9 @@ def main():
     mark = json.load(open(nw.EXP_MARK, encoding="utf8"))
     rows = sorted([r for r in nw.load_rows() if nw.own(r) and mark["fromMcDay"] < r["mcDay"] <= LAST], key=lambda r: r["ts"])
     man = ce.load_manifest(MANIFEST)
-    frozen = [nw.as_case(r, "eval") for r in man["cases"]]
+    frozen = [with_facts(nw.as_case(r, "eval")) for r in man["cases"]]
     assert max(r["mcDay"] for r in rows) < min(c["mcDay"] for c in frozen), "teaching days overlap the frozen set"
-    cases = [nw.as_case(r, "train") for r in rows]
+    cases = [with_facts(nw.as_case(r, "train")) for r in rows]
     tr = [c for i, c in enumerate(cases) if i % 4 != 3]
     va = [c for i, c in enumerate(cases) if i % 4 == 3]
     classes = sorted({c["right"] for c in cases + frozen} | {k for c in cases + frozen for k in c["keys"]})
@@ -118,7 +130,7 @@ def main():
         return y, m
 
     data = (lab(tr), lab(va), lab(frozen), classes, answers)
-    out = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "tag": TAG, "last": LAST, "manifestSha": man["sha"],
+    out = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "tag": TAG, "last": LAST, "facts": FACTS, "manifestSha": man["sha"],
            "n": {"teach": len(tr), "valid": len(va), "frozen": len(frozen)}, "answers": answers, "probes": {}}
     print(f"[lin] teach {len(tr)}, valid {len(va)}, frozen {len(frozen)}; answers {answers}", flush=True)
     results = {}
@@ -145,6 +157,12 @@ def main():
     st.load()
     L = st.model.config.num_hidden_layers
     layer = L - 2
+    zs = [r["ok"] for r in nw.score(frozen)]
+    results["the model's own answer"] = zs
+    zb, za = ce.balanced_of(zs, [c["right"] for c in frozen], answers)
+    out["probes"]["the model's own answer"] = {"frozen": round(zb, 3), "frozenByAnswer": {a: round(x, 3) for a, x in za.items()}}
+    print(f"[lin] the model's own answer (unedited{', with the facts line' if FACTS else ''}): frozen {zb:.3f} "
+          f"{({a: round(x, 2) for a, x in za.items()})}", flush=True)
     t = time.time()
 
     def H(cs):

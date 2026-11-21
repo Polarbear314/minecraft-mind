@@ -134,6 +134,21 @@ node agent/src/tools/pausedEval.js -- linear_probe.py --tag first
 - It does leave room of about +0.09 over the unedited model. R4 tests whether a better-fitted edit can claim that room.
 - **Implication for step 4 (room to grow):** widening the edit will not raise this ceiling. What will raise it is the input (stating the situation's features plainly in the prompt) or a readout that is learned directly. Those are representation changes, and they must be labelled as such, not as learned skill.
 
+### R4. The same patch, fitted by gradient descent (in progress)
+
+**What changed:** only how dW is found. The patch format is the same as the write's (layer 34 down_proj, 256 columns, applied at every position), and so is the plain-English KL guard. dW is now fitted by Adam on the class-balanced cross-entropy of the right act's letter, plus a drift penalty (β = 1). The epoch is chosen on validation, and every epoch is scored on the frozen set.
+
+**Script:** `agent/src/cortex/grad_edit.py`. **Artifacts:** `logs/layers/eval/survival-grad-<tag>.{json,pt}`. The `.pt` files are candidates only and are not deployed.
+
+| Run | Change | Train loss by epoch | Plain KL | Chosen (validation) | Frozen | vs unedited (95%) |
+|---|---|---|---|---|---|---|
+| r4a | lr 1e-3 | 1.94 / 2.14 / 1.89 | 0.006–0.010 | epoch 3 | 0.444 | −0.025 (−0.109 to +0.059) |
+| r4b | lr 1e-4; answers with fewer than 10 rows left out | 1.88 / 1.64 / 1.61 | 0.0003 | epoch 2 | 0.451 | −0.023 (−0.074 to +0.027) |
+
+- **r4a was invalid because of my bug.** Three single-row answers (pickup, place ahead, place behind) got about 140 times the class weight and swamped the gradient, so it never fitted. The fix leaves out answers with fewer than 10 rows, as the write does.
+- **r4b underfits.** Its loss stays near chance for about 5 options (ln 5 ≈ 1.61), and its drift is tiny. At this learning rate the edit is too small to fit even the teaching rows.
+- **r4c** reruns at lr 1e-3 with the fix. It runs after the next live write, so the hourly loop is not starved; my evaluation runs had already skipped the 20:10 and 20:37 write attempts.
+
 ### Live checks after the 18:29 agent restart (yield and food-floor fixes)
 
 - **Sleeps:** two route-B sleeps since the restart (agent log lines 31274 and 33226). Neither had a disconnect. Earlier today, 10 of the 17 sleeps logged before the restart were followed within 4 lines by `ECONNABORTED` or `disconnect.timeout`. Two clean sleeps out of two is encouraging but not conclusive: at the old rate it would happen by chance about 17% of the time. More sleeps will settle it.

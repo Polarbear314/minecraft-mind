@@ -40,7 +40,7 @@ arg = nw.arg
 LAST = int(arg("last", 217))
 K = int(arg("cols", 256))
 EPOCHS = int(arg("epochs", 3))
-LR = float(arg("lr", 1e-3))
+LR = float(arg("lr", 1e-4))
 BETA = float(arg("beta", 1.0))
 ACCUM = int(arg("accum", 8))
 TAG = arg("tag", time.strftime("%Y%m%d-%H%M"))
@@ -92,6 +92,9 @@ def main():
     assert max(r["mcDay"] for r in rows) < min(c["mcDay"] for c in frozen), "teaching days overlap the frozen set"
     cases = [nw.as_case(r, "train") for r in rows]
     teach = [c for i, c in enumerate(cases) if i % 4 != 3 and c["right"] in c["keys"]]
+    # Answers with too few rows are left out (r4a weighted three single-row answers ~140x and did not learn).
+    n_of = collections.Counter(c["right"] for c in teach)
+    teach = [c for c in teach if n_of[c["right"]] >= nw.MIN_CLASS]
     vby = nw.by_class([c for i, c in enumerate(cases) if i % 4 == 3])
     valid = [x for k, xs in sorted(vby.items()) if len(xs) >= nw.MIN_CLASS for x in nw.spread(xs, 30)]
     counts = collections.Counter(c["right"] for c in teach)
