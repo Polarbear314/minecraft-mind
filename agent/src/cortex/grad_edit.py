@@ -52,6 +52,11 @@ KL_MAX = 0.03
 ONE_ORDER = "--natural-order" in sys.argv
 if ONE_ORDER:
     st.orders = lambda case: [list(range(len(case["acts"])))]
+# --act: score each act by its own words (act_scoring.py), for teaching and scoring alike; no letters.
+ACT = "--act" in sys.argv
+if ACT:
+    import act_scoring as acts  # noqa: E402
+    acts.install()
 
 
 class Trainable:
@@ -73,6 +78,8 @@ class Trainable:
 
 
 def letter_loss(c, order):
+    if ACT:
+        return acts.act_loss(c)
     acts = [c["acts"][j] for j in order]
     ids = st.tok(st.prompt(c, acts), return_tensors="pt").to("cuda")
     logits = st.model(**ids).logits[0, -1].float()
@@ -122,9 +129,12 @@ def main():
         cur = json.load(open(os.path.join(nw.PATCHES, "survival-current.json"), encoding="utf8"))
         base_parts = ce.parts_of(os.path.join(nw.PATCHES, cur["file"]))
     out = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "tag": TAG, "last": LAST, "cols": K, "epochs": EPOCHS, "lr": LR,
-           "beta": BETA, "base": BASE, "oneOrder": ONE_ORDER, "manifestSha": man["sha"], "teach": dict(counts), "valid": len(valid),
+           "beta": BETA, "base": BASE, "oneOrder": ONE_ORDER, "actScoring": ACT, "manifestSha": man["sha"], "teach": dict(counts), "valid": len(valid),
            "answers": answers, "checkpoints": []}
     results = {}
+    if ACT:
+        for c in valid[:2]:
+            acts.selftest(c)
     with (dw.MultiWrite(base_parts) if base_parts else nw.Nothing()):
         base_plain = dw.plain_logprobs()
         v0 = nw.leaning(nw.score(valid))
@@ -178,6 +188,22 @@ def main():
     if best:
         ck, W = best
         out["chosenOnValidation"] = {"epoch": ck["epoch"], "frozen": ck["frozen"], "plainKL": ck["plainKL"]}
+        # Controls of the chosen edit's size on the frozen set: random noise (2 seeds), columns shuffled.
+        with (dw.MultiWrite(base_parts) if base_parts else nw.Nothing()):
+            ctrl = {}
+            for sd in range(2):
+                g = torch.Generator().manual_seed(sd)
+                n = torch.randn(W.shape, generator=g).cuda()
+                ctrl[f"random (same norm, seed {sd})"] = n * (W.norm() / n.norm())
+            g = torch.Generator().manual_seed(0)
+            ctrl["chosen, columns shuffled"] = W[:, torch.randperm(W.shape[1], generator=g).cuda()]
+            out["controls"] = {}
+            for name, M in ctrl.items():
+                with torch.no_grad(), dw.Write(layer, cols, M):
+                    f = [r["ok"] for r in nw.score(frozen)]
+                results[name] = f
+                out["controls"][name] = round(ce.balanced_of(f, flab, answers)[0], 3)
+                print(f"[grad] control {name}: frozen {out['controls'][name]}", flush=True)
         out["vsBase"] = ce.bootstrap(results, flab, clusters, answers, ref="base")
         s = out["vsBase"][f"epoch {ck['epoch']}"]
         cand = os.path.join(ce.EVAL, f"survival-grad-{TAG}.pt")

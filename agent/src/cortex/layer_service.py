@@ -143,6 +143,8 @@ def choose(req):
     view = req.get("view") or layer
     if base_of(view) != layer:
         view = layer  # a view of another model: answer as the model's own layer
+    if req.get("scoring") == "act" or layer in ACT_LAYERS:
+        return choose_by_act(req, layer, L, view)
     text, n = prompt_for(layer, req)
     t0 = time.time()
     with lock:
@@ -153,6 +155,25 @@ def choose(req):
     probs = torch.softmax(letter_logits, dim=-1).tolist()
     pick = max(range(n), key=lambda i: probs[i])
     return {"probs": [round(p, 4) for p in probs], "pick": pick, "p": round(probs[pick], 4), "ms": int((time.time() - t0) * 1000), "model": L["name"], "patch": L.get("views", {}).get(view, {}).get("patch"), "view": view}
+
+
+# Act scoring (agent/src/cortex/act_scoring.py): each act scored by its own words, no letters.
+# Off unless a request asks ("scoring": "act") or the layer is listed in ACT_SCORING (comma-separated).
+ACT_LAYERS = {x for x in os.environ.get("ACT_SCORING", "").split(",") if x}
+
+
+@torch.no_grad()
+def choose_by_act(req, layer, L, view):
+    import act_scoring
+    acts = req["acts"][: len(LETTERS)]
+    t0 = time.time()
+    with lock:
+        L["active"] = view
+        s = act_scoring.act_logits({**req, "acts": acts}, L["tok"], L["model"])
+    probs = torch.softmax(s, -1).tolist()
+    pick = max(range(len(acts)), key=lambda i: probs[i])
+    return {"probs": [round(p, 4) for p in probs], "pick": pick, "p": round(probs[pick], 4), "ms": int((time.time() - t0) * 1000),
+            "model": L["name"], "patch": L.get("views", {}).get(view, {}).get("patch"), "view": view, "scoring": "act"}
 
 
 @torch.no_grad()
