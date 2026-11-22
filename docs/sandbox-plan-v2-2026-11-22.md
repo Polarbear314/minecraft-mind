@@ -51,3 +51,14 @@ Everything else is the same as v1:
 - **One fixed start.** One place, one hunger state and one model candidate. A pass means "better from this start", not better everywhere.
 - **Not all randomness is controlled.** Mob spawns and animal wandering differ between episodes. That is what the 8 episodes per arm are for.
 - **L also loses the hand-written Shelter and Forage** while Survival has a fresh answer. The comparison is the learned layer against the two hand-written layers it replaces, which is the decision a deployment would face.
+
+## Log
+
+- **07:28–07:39 UTC, smoke test (not counted), 5 minutes per arm.**
+  - **The teleport landed.** The creature appeared at (-160.6, 72, 635.5) in the morning, with pigs 3 blocks away and a cow 9 blocks away. There were no errors.
+  - **L:** 181 ticks, 0 deaths, 6 eats, first eat at 3.6 min, fedAlive 4.26.
+    - Survival answered on 88% of ticks with patch `r8replay` (mean p 0.73) and acted on 74%.
+    - Picks: hunt ("swing") 127, look for food 3, place above 3.
+  - **H:** 180 ticks, 0 deaths, 7 eats, first eat at 0.7 min, fedAlive 10.33.
+  - **Food really is in reach now,** and both arms eat. H was faster in the smoke test. As decided above, that does not change the plan.
+- **About 07:40 UTC, the counted run started:** `--v2 --run --restore-real`, 16 episodes of 20 minutes. Expected to end about 14:00 UTC, after which the real creature restarts.
