@@ -13,8 +13,10 @@ References on the same cases: the unedited model; one JOINT edit taught on all b
 with the same total number of steps (the non-sequential upper bound). Cumulative learning
 means the frozen score rises over writes, beats unedited, and earlier blocks' scores do not
 fall back after later writes. --act scores each act by its own words (act_scoring.py).
+--replay F mixes into each later night a random sample of earlier nights' teaching rows,
+F times that night's own size (F=0: no replay). Held-out rows are never replayed.
 
-    python sequential_edit.py --act [--blocks 3] [--epochs 2] [--lr 1e-3] [--cols 256] [--tag name]
+    python sequential_edit.py --act [--blocks 3] [--epochs 2] [--lr 1e-3] [--cols 256] [--replay 0.25] [--tag name]
 """
 import collections
 import json
@@ -36,6 +38,7 @@ import torch  # noqa: E402
 arg = nw.arg
 BLOCKS = int(arg("blocks", 3))
 EPOCHS = int(arg("epochs", 2))
+REPLAY = float(arg("replay", 0))
 TAG = arg("tag", time.strftime("%Y%m%d-%H%M"))
 
 
@@ -64,7 +67,7 @@ def main():
     counts = collections.Counter(c["right"] for b in blocks for c in b["teach"])
     weight = {k: sum(counts.values()) / (len(counts) * n) for k, n in counts.items()}
     print(f"[seq] blocks {[(b['days'], len(b['teach']), len(b['held'])) for b in blocks]}, frozen {len(frozen)}, "
-          f"act scoring {ge.ACT}, epochs per block {EPOCHS}, lr {ge.LR}, cols {ge.K}", flush=True)
+          f"act scoring {ge.ACT}, epochs per block {EPOCHS}, lr {ge.LR}, cols {ge.K}, replay {REPLAY}", flush=True)
 
     st.load()
     for p in st.model.parameters():
@@ -114,7 +117,7 @@ def main():
     torch.cuda.empty_cache()
 
     out = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "tag": TAG, "act": ge.ACT, "blocks": [{"days": b["days"], "teach": len(b["teach"]),
-           "held": len(b["held"])} for b in blocks], "epochs": EPOCHS, "lr": ge.LR, "cols": ge.K, "manifestSha": man["sha"], "stages": []}
+           "held": len(b["held"])} for b in blocks], "epochs": EPOCHS, "replay": REPLAY, "lr": ge.LR, "cols": ge.K, "manifestSha": man["sha"], "stages": []}
     results = {}
     m = measure("unedited", None, cols)
     results["unedited"] = m.pop("frozenOk")
@@ -123,10 +126,15 @@ def main():
     W = torch.zeros(hidden, ge.K, device="cuda", requires_grad=True)
     for b, blk in enumerate(blocks):
         t = time.time()
-        teach(W, cols, blk["teach"], EPOCHS)
+        xs = list(blk["teach"])
+        earlier = [c for e in blocks[:b] for c in e["teach"]]
+        if REPLAY > 0 and earlier:
+            xs += rng.sample(earlier, min(len(earlier), round(REPLAY * len(blk["teach"]))))
+        teach(W, cols, xs, EPOCHS)
         name = f"after write {b + 1} (days {blk['days'][0]}-{blk['days'][1]})"
         m = measure(name, W.detach(), cols)
         m["minutes"] = round((time.time() - t) / 60, 1)
+        m["replayed"] = len(xs) - len(blk["teach"])
         results[name] = m.pop("frozenOk")
         out["stages"].append(m)
     seqW = W.detach().clone()
@@ -144,7 +152,7 @@ def main():
         print(f"[seq] {k}: 95% {s['ci']}, vs unedited {s['diffFromRef']:+.3f} {s['diffCi']} P(better) {s['pBetter']}", flush=True)
     cand = os.path.join(ce.EVAL, f"survival-seq-{TAG}.pt")
     torch.save({"parts": [{"layer": layer, "cols": cols, "dW": seqW.half().cpu()}], "act": ge.ACT,
-                "note": "R7 candidate (not deployed): sequential act-scored writes"}, cand)
+                "replay": REPLAY, "note": "R7/R8 candidate (not deployed): sequential act-scored writes"}, cand)
     out["candidate"] = os.path.relpath(cand, nw.ROOT)
     out["minutes"] = round((time.time() - t0) / 60, 1)
     path = os.path.join(ce.EVAL, f"survival-seq-{TAG}.json")
