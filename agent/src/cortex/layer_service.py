@@ -42,7 +42,10 @@ MODELS = {
 # Views: a layer asked on another layer's model, with patches of its own
 # (docs/design-three-layers-and-a-teacher.md). A request names the model's layer
 # ("layer") and the view ("view", default the same); only the view's patch acts.
-VIEWS = {"survival": "shelter"}
+VIEWS = {"survival": "shelter",
+         # docs/sandbox-plan-2026-11-22.md: a sandbox-only Survival with its own patch (sandbox-current.json);
+         # asked only by the sandbox bot (SURVIVAL_VIEW=sandbox), never by the real creature.
+         "sandbox": "shelter"}
 LETTERS = "ABCDEFGHIJKL"
 PORT = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 3010
 WANT = sys.argv[sys.argv.index("--layers") + 1].split(",") if "--layers" in sys.argv else list(MODELS)

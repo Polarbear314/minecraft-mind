@@ -23,6 +23,11 @@ const EVERY = { make: 5, shelter: 2, gather: 1, survival: 1 }; // ticks between 
 // Which model in the service answers for a layer (docs/design-three-layers-and-a-teacher.md):
 // Survival (STACK=three) is asked on Shelter's model; every other layer on its own.
 const SERVICE = { survival: 'shelter' };
+// The sandbox trial (docs/sandbox-plan-2026-11-22.md): SURVIVAL_VIEW names the service view Survival is asked
+// on (default its own, 'survival'); SURVIVAL_SCORING=act scores each act by its own words (cortex/act_scoring.py).
+// Unset in the real creature's .env, so it is asked exactly as before.
+const VIEW = { survival: (process.env.SURVIVAL_VIEW || '').trim() || 'survival' };
+const SCORING = { survival: (process.env.SURVIVAL_SCORING || '').trim() || null };
 const FRESH_MS = 15000; // an answer older than this no longer stands
 const SURE = 0.35; // in 'on' mode, below this the layer stays quiet
 const MEMORIES = 3;
@@ -149,7 +154,7 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
         for (let i = order.length - 1; i > 0; i--) { const k = Math.floor(random() * (i + 1)); [order[i], order[k]] = [order[k], order[i]]; }
         const res = await fetchImpl(`${endpoint}/choose`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(10000),
-          body: JSON.stringify({ layer: SERVICE[layer] || layer, view: layer, job: JOB[layer], situation, memories, acts: order.map((m) => m.text) }),
+          body: JSON.stringify({ layer: SERVICE[layer] || layer, view: VIEW[layer] || layer, ...(SCORING[layer] ? { scoring: SCORING[layer] } : {}), job: JOB[layer], situation, memories, acts: order.map((m) => m.text) }),
         });
         if (!res.ok) throw new Error(`service ${res.status}`);
         const j = await res.json();
