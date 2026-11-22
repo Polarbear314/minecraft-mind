@@ -23,7 +23,7 @@
 // Stage 1 layers are hand-written, taken from today's reflexes (reflexes.js)
 // and instinct (decide.js). Later stages swap each learned layer's propose()
 // for a model, with the same shape: (drives, o) -> action | null.
-const { createReflexes, isOverriding, isEvening } = require('../decision/reflexes');
+const { createReflexes, isOverriding, isEvening, DUSK } = require('../decision/reflexes');
 const { lookup } = require('../vault/ontologyMap');
 const { FEAR_THRESHOLD, HUNGER_THRESHOLD, BORDER_MARGIN } = require('../decision/decide');
 const { FOOD_DROPS, FOOD_ANIMALS } = require('../vault/inheritance');
@@ -55,6 +55,11 @@ const RANK = { survive: 0, wander: 1, forage: 2, gather: 3, shelter: 4, make: 5 
 // Survival (one model layer in place of Shelter and Forage), then Make, Gather, Wander.
 const ORDER_THREE = ['survive', 'survival', 'make', 'gather', 'wander'];
 const NIGHT_HAND = (process.env.SURVIVAL_NIGHT || '').trim().toLowerCase() === 'hand';
+// SURVIVAL_DUSKPREP=hand (sandbox trial v4, docs/sandbox-plan-v4-2026-11-22.md): in the last
+// stretch of the afternoon, hand-written rules get it ready for the night before Shelter takes over.
+const DUSK_PREP = (process.env.SURVIVAL_DUSKPREP || '').trim().toLowerCase() === 'hand';
+const PREP_TICKS = 2400; // game ticks before DUSK (2 minutes of game time)
+const PREP_FOOD = 18; // eat up to this before dark, if carrying food
 // An act refused this many times in a row is set aside for a while, and the layers choose
 // something else (2026-11-19: a bed refused as "occupied" 157 and 298 times, all night,
 // with the body out in the open; before that, digs at air and impossible placements).
@@ -189,6 +194,21 @@ function createLayerStack({
     if (!m || now() - lastMade < MAKE_COOLDOWN_MS) return null;
     lastMade = now();
     return m.act;
+  }
+
+  // ------------------------------------------------------------ dusk prep (v4 switch only)
+  /** Just before dusk: dig for blocks while under ENOUGH_BLOCKS (Gather's own rule), then eat to PREP_FOOD. */
+  function duskPrep(o) {
+    if (!o.isDay || o.timeOfDay == null || o.timeOfDay < DUSK - PREP_TICKS || o.timeOfDay >= DUSK) return null;
+    const a = o.affordances;
+    const blocks = a && a.placeable ? count(o, (n) => a.placeable.includes(n)) : 0;
+    const safe = !hostileWithin(o, GATHER_SAFE) && !(o.health != null && o.health <= HEALTH_SAFE);
+    if (safe && a && blocks < ENOUGH_BLOCKS) {
+      const side = (a.canDig || []).find((d) => d !== 'below' && d !== 'above');
+      if (side) return { type: 'dig', at: side, reason: 'dusk prep: blocks' };
+    }
+    if (o.food != null && o.food < PREP_FOOD && foodCarried(o)) return { type: 'eat', item: o.inventoryFood[0].name, reason: 'dusk prep: eat' };
+    return null;
   }
 
   // ------------------------------------------------------------ 3 Gather
@@ -348,6 +368,7 @@ function createLayerStack({
     // Survival (STACK=three). Its hand-written counterpart is Shelter, else Forage.
     // No answer yet, or in shadow mode: the six-layer stack acts as it did.
     let survival; // undefined = no say this tick
+    let prepped = false; // survival is a hand-written dusk-prep act, not a learned one
     if (modelLayers && stack === 'three') {
       const ans = modelLayers.consider('survival', o, drives);
       if (ans) {
@@ -361,6 +382,8 @@ function createLayerStack({
         // (Shelter's own isEvening) Survival has no say, so the hand-written Shelter and Forage keep the
         // night exactly as today. Unset (the real creature): unchanged.
         if (NIGHT_HAND && isEvening(o)) { learnedOut.shadow.survival.nightHand = true; survival = undefined; }
+        // SURVIVAL_DUSKPREP=hand (v4): just before dusk, top blocks up (Gather's rule) then eat up.
+        else if (DUSK_PREP) { const prep = duskPrep(o); if (prep) { learnedOut.shadow.survival.duskPrep = prep.type; survival = prep; prepped = true; } }
       }
     }
     const three = survival !== undefined;
@@ -368,7 +391,7 @@ function createLayerStack({
       proposals.survival = survival; // null: it chose "nothing", and the layers above it act
       proposals.shelter = null;
       proposals.forage = null;
-      if (survival) learnedOut.learnedBy.push('survival');
+      if (survival && !prepped) learnedOut.learnedBy.push('survival');
     }
     // Food right here (a concrete act, not just "go looking") while carrying
     // little: Make and Gather give way to it.

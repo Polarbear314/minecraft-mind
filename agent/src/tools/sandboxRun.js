@@ -28,10 +28,11 @@ const AGENT = path.join(SB, 'agent');
 const EPISODES = path.join(SB, 'episodes');
 // --v3 (docs/sandbox-plan-v3-2026-11-22.md): v2's start and measures; arm L becomes the split handover
 // (learned Survival by day, the hand-written Shelter and Forage from dusk to dawn), 24 episodes.
-const V3 = process.argv.includes('--v3');
+const V4 = process.argv.includes('--v4');
+const V3 = V4 || process.argv.includes('--v3');
 const V2 = V3 || process.argv.includes('--v2');
-const TAG = V3 ? 'v3' : 'v2';
-const LOG = path.join(SB, V3 ? 'episodes-v3.jsonl' : V2 ? 'episodes-v2.jsonl' : 'episodes.jsonl');
+const TAG = V4 ? 'v4' : V3 ? 'v3' : 'v2';
+const LOG = path.join(SB, V4 ? 'episodes-v4.jsonl' : V3 ? 'episodes-v3.jsonl' : V2 ? 'episodes-v2.jsonl' : 'episodes.jsonl');
 const PORT = 25566;
 const RCON_PORT = 25576;
 const START_TIME = process.argv.includes('--time') ? Number(process.argv[process.argv.indexOf('--time') + 1]) : (V2 ? 1000 : 11000); // --time: smoke tests only
@@ -39,7 +40,7 @@ const START_POS = V2 ? '-157.6 71 634.4' : null; // v2: the grass by its bed, wh
 const BOT = 'MindBot';
 const ARMS = {
   H: { SURVIVAL_MODE: 'shadow' },
-  L: { SURVIVAL_MODE: 'on', SURVIVAL_VIEW: 'sandbox', SURVIVAL_SCORING: 'act', ...(V3 ? { SURVIVAL_NIGHT: 'hand' } : {}) },
+  L: { SURVIVAL_MODE: 'on', SURVIVAL_VIEW: 'sandbox', SURVIVAL_SCORING: 'act', ...(V3 ? { SURVIVAL_NIGHT: 'hand' } : {}), ...(V4 ? { SURVIVAL_DUSKPREP: 'hand' } : {}) },
 };
 const ORDER = (V3 ? 'HLLH'.repeat(6) : 'HLLHHLLHHLLHHLLH').split('');
 const has = (f) => process.argv.includes(`--${f}`);
@@ -246,7 +247,9 @@ function measure(rec) {
     eats, minutesToFirstEat: r(firstEat, 1),
     nightTicks: night.length, nightShelteredShare: night.length ? r(night.filter((t) => t.aff && (t.aff.roof || t.aff.enclosed)).length / night.length) : null,
     survivalAnswered: r(surv.length / ts.length),
-    survivalActed: r(ts.filter((t) => t.action && t.action.layer === 'survival').length / ts.length),
+    // v4: a hand-written dusk-prep act wins as the survival layer but is not the model acting.
+    survivalActed: r(ts.filter((t) => t.action && t.action.layer === 'survival' && !(t.action.shadow && t.action.shadow.survival && t.action.shadow.survival.duskPrep)).length / ts.length),
+    duskPrepTicks: ts.filter((t) => t.action && t.action.layer === 'survival' && t.action.shadow && t.action.shadow.survival && t.action.shadow.survival.duskPrep).length,
     survivalPatch: [...new Set(surv.map((t) => t.action.shadow.survival.patch).filter(Boolean))],
     survivalMeanP: r(mean(surv.map((t) => t.action.shadow.survival.p))),
   };
