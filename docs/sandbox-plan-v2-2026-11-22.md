@@ -62,3 +62,9 @@ Everything else is the same as v1:
   - **H:** 180 ticks, 0 deaths, 7 eats, first eat at 0.7 min, fedAlive 10.33.
   - **Food really is in reach now,** and both arms eat. H was faster in the smoke test. As decided above, that does not change the plan.
 - **About 07:40 UTC, the counted run started:** `--v2 --run --restore-real`, 16 episodes of 20 minutes. Expected to end about 14:00 UTC, after which the real creature restarts.
+- **07:55 UTC, exploratory measures added** after the smoke test and before any counted result was seen (only episode 1 was running). These are not part of the verdict.
+  - **Why:** in the smoke test, L ate every time it carried meat, but it took longer to pick meat up. It never chose "pickup", and the survive reflex interrupted it with "return inside" 18 times, against once in H.
+  - **What is counted, per arm, over all 16 episodes, from the logs after the run:**
+    - pickups;
+    - "return inside" interruptions;
+    - ticks spent hungry while carrying food.
