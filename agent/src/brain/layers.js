@@ -54,6 +54,7 @@ const RANK = { survive: 0, wander: 1, forage: 2, gather: 3, shelter: 4, make: 5 
 // STACK=three (docs/design-three-layers-and-a-teacher.md): the reflexes, then
 // Survival (one model layer in place of Shelter and Forage), then Make, Gather, Wander.
 const ORDER_THREE = ['survive', 'survival', 'make', 'gather', 'wander'];
+const NIGHT_HAND = (process.env.SURVIVAL_NIGHT || '').trim().toLowerCase() === 'hand';
 // An act refused this many times in a row is set aside for a while, and the layers choose
 // something else (2026-11-19: a bed refused as "occupied" 157 and 298 times, all night,
 // with the body out in the open; before that, digs at air and impossible placements).
@@ -356,6 +357,10 @@ function createLayerStack({
         if (ans.explored) learnedOut.shadow.survival.explored = true;
         if (modelLayers.gone && modelLayers.gone(ans)) learnedOut.shadow.survival.gone = true;
         survival = swap;
+        // SURVIVAL_NIGHT=hand (sandbox trial v3, docs/sandbox-plan-v3-2026-11-22.md): from dusk to dawn
+        // (Shelter's own isEvening) Survival has no say, so the hand-written Shelter and Forage keep the
+        // night exactly as today. Unset (the real creature): unchanged.
+        if (NIGHT_HAND && isEvening(o)) { learnedOut.shadow.survival.nightHand = true; survival = undefined; }
       }
     }
     const three = survival !== undefined;

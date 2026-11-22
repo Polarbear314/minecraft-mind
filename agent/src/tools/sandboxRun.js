@@ -26,18 +26,22 @@ const SERVER = path.join(SB, 'server');
 const SNAP = path.join(SB, 'snapshot', 'terrarium');
 const AGENT = path.join(SB, 'agent');
 const EPISODES = path.join(SB, 'episodes');
-const V2 = process.argv.includes('--v2');
-const LOG = path.join(SB, V2 ? 'episodes-v2.jsonl' : 'episodes.jsonl');
+// --v3 (docs/sandbox-plan-v3-2026-11-22.md): v2's start and measures; arm L becomes the split handover
+// (learned Survival by day, the hand-written Shelter and Forage from dusk to dawn), 24 episodes.
+const V3 = process.argv.includes('--v3');
+const V2 = V3 || process.argv.includes('--v2');
+const TAG = V3 ? 'v3' : 'v2';
+const LOG = path.join(SB, V3 ? 'episodes-v3.jsonl' : V2 ? 'episodes-v2.jsonl' : 'episodes.jsonl');
 const PORT = 25566;
 const RCON_PORT = 25576;
-const START_TIME = V2 ? 1000 : 11000;
+const START_TIME = process.argv.includes('--time') ? Number(process.argv[process.argv.indexOf('--time') + 1]) : (V2 ? 1000 : 11000); // --time: smoke tests only
 const START_POS = V2 ? '-157.6 71 634.4' : null; // v2: the grass by its bed, where pigs and cows graze (seen in v1 episode 1)
 const BOT = 'MindBot';
 const ARMS = {
   H: { SURVIVAL_MODE: 'shadow' },
-  L: { SURVIVAL_MODE: 'on', SURVIVAL_VIEW: 'sandbox', SURVIVAL_SCORING: 'act' },
+  L: { SURVIVAL_MODE: 'on', SURVIVAL_VIEW: 'sandbox', SURVIVAL_SCORING: 'act', ...(V3 ? { SURVIVAL_NIGHT: 'hand' } : {}) },
 };
-const ORDER = 'HLLHHLLHHLLHHLLH'.split('');
+const ORDER = (V3 ? 'HLLH'.repeat(6) : 'HLLHHLLHHLLHHLLH').split('');
 const has = (f) => process.argv.includes(`--${f}`);
 const arg = (f, d) => { const i = process.argv.indexOf(`--${f}`); return i >= 0 ? process.argv[i + 1] : d; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -284,14 +288,14 @@ function report() {
   const pDeathsWorse = dh.length && dl.length ? permWorse(dh, dl) : null;
   const verdict = food && food.ci ? (food.ci[0] > 0 && (pDeathsWorse == null || pDeathsWorse >= 0.05) ? 'PASSED' : 'NOT PASSED') : 'no data';
   const f = (x, k = 3) => (x == null ? '-' : Number(x).toFixed(k));
-  const lines = [`# Sandbox trial ${V2 ? 'v2 ' : ''}results (${stamp()})`, '', `Counted episodes: H ${by.H.length}, L ${by.L.length}. Excluded: ${excluded.length}${excluded.length ? ` (${excluded.map((r) => `#${r.n} ${r.arm}: ${r.errors.join('; ') || 'no ticks'}`).join(' | ')})` : ''}.`, '',
+  const lines = [`# Sandbox trial ${V2 ? TAG + ' ' : ''}results (${stamp()})`, '', `Counted episodes: H ${by.H.length}, L ${by.L.length}. Excluded: ${excluded.length}${excluded.length ? ` (${excluded.map((r) => `#${r.n} ${r.arm}: ${r.errors.join('; ') || 'no ticks'}`).join(' | ')})` : ''}.`, '',
     '| Measure (per episode) | H (hand-written) | L (learned) | L - H | 95% interval |', '|---|---|---|---|---|',
     ...rows.map((x) => `| ${x.k} | ${f(x.h)} | ${f(x.l)} | ${x.d == null ? '-' : (x.d >= 0 ? '+' : '') + f(x.d)} | ${x.ci ? `${f(x.ci[0])} to ${f(x.ci[1])}` : '-'} |`), '',
     `Deaths, one-sided permutation test that L dies more: p = ${f(pDeathsWorse)}.`, '',
     `**Pre-registered verdict: ${verdict}** (primary: the L - H ${V2 ? 'food bar counted 0 after the first death (fedAlive)' : 'mean food bar'} interval above zero, and L not dying significantly more).`, '',
     '| # | Arm | Ticks | Deaths | fedAlive | Eats alive | Min alive | Mean food | Mean health | Survival acted | Patch | Errors |', '|---|---|---|---|---|---|---|---|---|---|---|---|',
     ...recs.map((r) => `| ${r.n} | ${r.arm} | ${r.ticks} | ${r.deaths} | ${f(r.fedAlive, 2)} | ${r.eatsAlive ?? '-'} | ${f(r.minutesAlive, 1)} | ${f(r.meanFood, 2)} | ${f(r.meanHealth, 2)} | ${f(r.survivalActed, 2)} | ${(r.survivalPatch || []).join(',')} | ${(r.errors || []).join('; ')} |`)];
-  const out = path.join(SB, V2 ? 'report-v2.md' : 'report.md');
+  const out = path.join(SB, V2 ? `report-${TAG}.md` : 'report.md');
   fs.writeFileSync(out, lines.join('\n') + '\n');
   console.log(lines.join('\n'));
   return { verdict, out };
@@ -305,7 +309,7 @@ async function main() {
   if (has('smoke')) {
     const mins = Number(arg('minutes', 4));
     for (const arm of ['L', 'H']) {
-      const r = await episode(0, arm, mins, path.join(EPISODES, `${V2 ? 'v2-' : ''}smoke-${arm}-${Date.now()}`));
+      const r = await episode(0, arm, mins, path.join(EPISODES, `${V2 ? TAG + '-' : ''}smoke-${arm}-${Date.now()}`));
       const lines = fs.readFileSync(LOG, 'utf8').trim().split('\n');
       lines[lines.length - 1] = JSON.stringify({ ...r, smoke: true });
       fs.writeFileSync(LOG, lines.join('\n') + '\n');
@@ -316,10 +320,11 @@ async function main() {
     const mins = Number(arg('minutes', V2 ? 20 : 25));
     const done = fs.existsSync(LOG) ? fs.readFileSync(LOG, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((r) => !r.smoke).length : 0;
     for (let i = done; i < ORDER.length; i++) { // resumable: continues after the last finished episode
-      await episode(i + 1, ORDER[i], mins, path.join(EPISODES, `${V2 ? 'v2-' : ''}${String(i + 1).padStart(2, '0')}-${ORDER[i]}`));
+      await episode(i + 1, ORDER[i], mins, path.join(EPISODES, `${V2 ? TAG + '-' : ''}${String(i + 1).padStart(2, '0')}-${ORDER[i]}`));
     }
     const { verdict } = report();
     say(`all ${ORDER.length} episodes done; verdict ${verdict}`);
+    if (has('restore-real')) say('restore-real: note that windows started from a background shell can close with it; check the real creature');
     if (has('restore-real')) {
       const w = path.join(ROOT, 'windows');
       spawn('powershell', ['-NoProfile', '-Command', `Start-Process powershell -ArgumentList '-NoExit','-NoProfile','-ExecutionPolicy','Bypass','-File','${path.join(w, 'start-server.ps1')}'`], { detached: true, stdio: 'ignore' }).unref();
