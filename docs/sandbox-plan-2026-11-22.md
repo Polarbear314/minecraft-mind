@@ -68,3 +68,23 @@ Only then does the counted run start.
   - Neither ate in 4 minutes.
   - The real `logs/ticks-*.jsonl` ends at 05:29, the real stop: nothing leaked.
 - **Counted run started at about 06:08 UTC:** `--run --restore-real`, 16 episodes of 25 minutes. It ends about 13:50 UTC, then the real creature is restarted.
+- **v1 stopped at 07:27 UTC, after 3 counted episodes, and not concluded.** Agreed with the user after episode 2. **Reason:** a flaw in the design, not the scores.
+  - The primary measure (mean food bar) rewards dying, because a respawn refills the bar to 20.
+  - From this starting point (starving, underground, no food in reach), neither arm could eat without first dying.
+  - That holds whichever arm is ahead, so more episodes could not make the measure mean "fed better".
+
+  **Episodes, all reported:**
+
+  | # | Arm | Mean food | Deaths | Eats | Survival acted | What happened |
+  |---|---|---|---|---|---|---|
+  | 1 | H | 10.33 | 1 | 4 | – | Dug down. A mob killed it at minute 4. It respawned at its bed with a full bar, hunted pigs and ate. All 4 eats came after the respawn. |
+  | 2 | L | 0.00 | 0 | 0 | 0.96 | Stayed alive all 25 min, starving at health 9.5. Picks: dig below, look for food, stay, roughly a third each. |
+  | 3 | L | 0.00 | 0 | 0 | 0.95 | The same. |
+  | 4 | H | – | – | – | – | Stopped about 3 minutes in. Not counted. Its world was not saved and is kept as `episodes/04-H/world-stopped-unsaved`. |
+
+  **Rescored with the death-proof measure written for v2** (exploratory, decided after seeing v1): every arm's food bar counted while alive is 0. Neither arm ate while alive. Minutes alive: H 4; L 25 and 25.
+- **What v1 does and does not show.**
+  - It shows the learned Survival does act in the body and keeps it alive while starving underground: 0 deaths in 50 minutes, against 1 death in 25 minutes for H.
+  - It does not show better feeding. The starting point left no food to find.
+  - The death difference is one death, far too few to test.
+- **Next:** v2 (`docs/sandbox-plan-v2-2026-11-22.md`) fixes both flaws. It was written before v2 ran.
