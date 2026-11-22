@@ -311,6 +311,38 @@ Block sizes (teach/held): 658/88, 361/74, 389/73. Frozen n = 183.
 
 **Command:** `node agent/src/tools/pausedEval.js -- confirm_eval.py --from-day 228 --tag r9`
 
+**Result (05:02–05:13 UTC, 10.6 GPU-minutes; run once):**
+- **Fresh set:** 210 cases from days 228–253, frozen as `logs/layers/eval/survival-eval-228-253.json` (sha 27b155ef0e46a3c1).
+- **Report:** `survival-confirm-228-253-r9.json`.
+- **Selftest:** worst gap 0.0075.
+
+| Condition | Balanced (7 answers) | 95% interval | vs unedited, act (95%) | P(better) | Balanced without "place above" (6) |
+|---|---|---|---|---|---|
+| no model: lookup table (days < 228) | 0.614 | 0.46–0.78 | +0.194 (0.017, 0.38) | 0.99 | 0.692 |
+| no model: body (hand-written layers) | 0.390 | | +0.016 | 0.53 | 0.431 |
+| unedited, letters | 0.338 | | −0.074 | | 0.394 |
+| live v17, letters | 0.372 | | −0.056 | | 0.387 |
+| **unedited, act scoring** | **0.409** | 0.35–0.52 | — | — | 0.477 |
+| r6act (one edit) | 0.699 | 0.56–0.75 | +0.250 (0.074, 0.344) | 0.99 | 0.648 |
+| r7act (sequential, no replay) | 0.648 | 0.51–0.70 | +0.202 (0.034, 0.291) | 0.98 | 0.589 |
+| **r8replay (sequential + replay), PRIMARY** | **0.720** | 0.53–0.78 | **+0.255 (0.059, 0.375)** | **0.993** | **0.698** |
+| control: random of r8's norm, seed 0 / 1 | 0.400 / 0.391 | | −0.013 / −0.022 | | 0.467 / 0.456 |
+| control: r8 columns shuffled | 0.278 | | −0.169 (−0.30, −0.07) | | 0.324 |
+
+**r8 per answer:** dig below 0.50, eat 1.00, hunt 0.86, look for food 0.87, nothing 0.00, place above 0.86, stay 0.96. Unedited with act scoring: 0.03, 0.00, 0.82, 0.60, 0.41, 0.00, 1.00.
+
+**Verdict on the pre-registered test: PASSED.** On 210 fresh moments no version had seen, r8replay beats the unedited model by +0.255, and the 95% interval (+0.059, +0.375) lies above zero. All three learned edits clear zero, and the controls sit at or below unedited. The ordering from R7/R8 replicates: replay > one edit > no replay.
+
+**Honest limits:**
+- **"Nothing" is never chosen** by any edit (0.00). The edits learn to act, not to wait.
+- **Small classes:** "eat" (8 cases) and "place above" (7) carry full weight in the balanced score. Without "place above" the gain is still about +0.22 (0.698 vs 0.477), but r8 sits right at 0.70 instead of above it.
+- **0.70 is reached once, on one evaluation.** The mission's bar for letting Survival act is 0.70 *held over several writes*, so this opens the sandbox step, not live control.
+- These are offline choices scored against labels from the creature's own outcomes. Whether better choices mean better survival in play is mission point 3, still to test.
+
+**Status:**
+- **Mission point 1 (learns from its own experience): confirmed out of sample**, with intervals and controls.
+- **Point 2 (accumulates and retains):** sequential writes with replay are the best of the three on fresh days, and R8 showed retention per block. The confirmation covers the end state, not each intermediate write.
+
 ### Live checks after the 18:29 agent restart (yield and food-floor fixes)
 
 - **Sleeps:** two route-B sleeps since the restart (agent log lines 31274 and 33226). Neither had a disconnect. Earlier today, 10 of the 17 sleeps logged before the restart were followed within 4 lines by `ECONNABORTED` or `disconnect.timeout`. Two clean sleeps out of two is encouraging but not conclusive: at the old rate it would happen by chance about 17% of the time. More sleeps will settle it.
@@ -347,3 +379,4 @@ Block sizes (teach/held): 658/88, 361/74, 389/73. Frozen n = 183.
 - `bulmm9h40` (started 18:42): waits for the next write, then runs `node agent/src/tools/pausedEval.js -- capacity_probe.py --last 217 --per 40 --cols 256 --base unedited --tag full256`, about 20 GPU-minutes. It holds the write lock, so a write that falls due meanwhile is skipped and logged. It stops by about 20:45 at the latest.
 - `bg1eb34s5` (2026-11-22 00:45–02:02 UTC): ran R6 and then R7 under `pausedEval.js`. Both finished with exit 0. Writes that fell due in those windows were skipped by the write lock.
 - `b1pgo35rn` (02:06–02:52 UTC): ran R8 under `pausedEval.js`, exit 0. All jobs, the agent and the server were then stopped at the user's request (about 02:55 UTC).
+- **Restart 2026-11-22 ~04:57 UTC** (user: "continue where we left off"): server, model service and agent restarted from `windows/`. `br3d3kebd` (05:02–05:13 UTC) ran R9, exit 0.
