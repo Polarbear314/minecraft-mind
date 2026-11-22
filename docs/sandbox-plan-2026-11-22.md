@@ -53,3 +53,18 @@ One short episode of each arm, 4 minutes each, checks that:
 - ticks are written to the sandbox logs, not the real ones.
 
 Only then does the counted run start.
+
+## Log
+
+- **05:24–05:57 UTC:** a real nightly write (old method, refused as usual) was left to finish. The real agent and server were then stopped cleanly; the world is saved. The model service came back from the write's pause with the new `sandbox` view (patch r8replay).
+- **Direct check of the service:** the same "very hungry, carrying cooked beef" question gave:
+  - the real creature's view (v17, letters) "eat" 0.74, unchanged;
+  - the sandbox view (r8replay, act scoring) "eat" 0.61;
+  - v17 with act scoring and no r8 "stay" 0.37.
+- **Setup (05:30):** `node agent/src/tools/sandboxRun.js --setup`. The snapshot is the real creature at food 0, health 9.5, underground at y −24, carrying no food.
+- **Smoke test (05:58–06:07, not counted), 4 minutes per arm:**
+  - L: 148 ticks; Survival answered with patch `r8replay` and acted on 79% of ticks (picks: stay 60, dig below 57, look for food 6).
+  - H: 149 ticks; Survival in shadow (v17); the hand-written Shelter dug on 130 ticks.
+  - Neither ate in 4 minutes.
+  - The real `logs/ticks-*.jsonl` ends at 05:29, the real stop: nothing leaked.
+- **Counted run started at about 06:08 UTC:** `--run --restore-real`, 16 episodes of 25 minutes. It ends about 13:50 UTC, then the real creature is restarted.
