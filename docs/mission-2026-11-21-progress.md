@@ -294,6 +294,23 @@ Block sizes (teach/held): 658/88, 361/74, 389/73. Frozen n = 183.
 
 **Status of mission point 2:** this is the first run in which successive edits stack gains without forgetting. On this frozen set the evidence is suggestive, not established. Next: confirm on fresh days ≥ 228, scored once, before any claim or deployment.
 
+### R9. Confirmation on fresh days, pre-registered (written before the run, 2026-11-22)
+
+**Why:** R6–R8 were all scored on days 219–227, and act scoring and replay were chosen after seeing those scores. A fair final exam has to use days no version was taught, chosen or looked at on.
+
+**Fresh set:** days 228 to the newest day with experience rows (253 at writing), about 211 rows before deduplication. It is frozen with every case snapshotted, the same way as the 219–227 set (`cumulative_eval.frozen_cases`). Candidates are scored exactly as saved, and nothing is fitted.
+
+**Decided before the run:**
+- **Primary test:** r8replay's final sequential write vs the unedited model, both with act scoring. **Success means the 95% interval of the paired difference lies above zero.** The clustered bootstrap is the same as before (day × group, 2,000 resamples).
+- **Secondary:**
+  - whether r8replay reaches 0.70 balanced;
+  - r6act and r7act vs unedited;
+  - controls of r8replay's size (random, 2 seeds; columns shuffled), which should stay near unedited;
+  - the legacy letter read-out (unedited and live v17) and the no-model references, for context.
+- **Run once.** Whatever the result, it is reported as is. If the primary test fails, the claim stays "suggestive"; it is not rescued by re-picking days or candidates.
+
+**Command:** `node agent/src/tools/pausedEval.js -- confirm_eval.py --from-day 228 --tag r9`
+
 ### Live checks after the 18:29 agent restart (yield and food-floor fixes)
 
 - **Sleeps:** two route-B sleeps since the restart (agent log lines 31274 and 33226). Neither had a disconnect. Earlier today, 10 of the 17 sleeps logged before the restart were followed within 4 lines by `ECONNABORTED` or `disconnect.timeout`. Two clean sleeps out of two is encouraging but not conclusive: at the old rate it would happen by chance about 17% of the time. More sleeps will settle it.
