@@ -70,7 +70,7 @@ def main():
     for p in st.model.parameters():
         p.requires_grad_(False)
     if ge.ACT:
-        ge.acts.selftest(blocks[0]["held"][0])
+        ge.act_sc.selftest(blocks[0]["held"][0])
     layer = st.model.config.num_hidden_layers - 2
     hidden, inter = st.model.config.hidden_size, st.model.model.layers[layer].mlp.down_proj.in_features
     base_plain = dw.plain_logprobs()

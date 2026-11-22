@@ -55,8 +55,8 @@ if ONE_ORDER:
 # --act: score each act by its own words (act_scoring.py), for teaching and scoring alike; no letters.
 ACT = "--act" in sys.argv
 if ACT:
-    import act_scoring as acts  # noqa: E402
-    acts.install()
+    import act_scoring as act_sc  # noqa: E402
+    act_sc.install()
 
 
 class Trainable:
@@ -79,7 +79,7 @@ class Trainable:
 
 def letter_loss(c, order):
     if ACT:
-        return acts.act_loss(c)
+        return act_sc.act_loss(c)
     acts = [c["acts"][j] for j in order]
     ids = st.tok(st.prompt(c, acts), return_tensors="pt").to("cuda")
     logits = st.model(**ids).logits[0, -1].float()
@@ -134,7 +134,7 @@ def main():
     results = {}
     if ACT:
         for c in valid[:2]:
-            acts.selftest(c)
+            act_sc.selftest(c)
     with (dw.MultiWrite(base_parts) if base_parts else nw.Nothing()):
         base_plain = dw.plain_logprobs()
         v0 = nw.leaning(nw.score(valid))
