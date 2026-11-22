@@ -269,6 +269,31 @@ Block sizes (teach/held): 658/88, 361/74, 389/73. Frozen n = 183.
 2. **Close the sequential–joint gap** with a small replay of earlier blocks' rows each night. Also a lower learning rate for later writes, since block 3 barely moved.
 3. **Live shadow:** `layer_service.py` has an `ACT_SCORING=survival` switch, committed but not deployed. Turning it on changes only the shadow answer and the logs. It needs the matching write path (act-scored `grad_edit`) before the live pointer can use these patches.
 
+### R8. The same sequential writes, with a small replay (02:06–02:52 UTC, 45 GPU-minutes)
+
+**One change from R7:** each later night also re-teaches a random sample of earlier nights' teaching rows, half the size of that night's own rows: 180 rows at write 2 and 194 at write 3. Held-out rows are never replayed. The command is the R7 command plus `--replay 0.5 --tag r8replay`.
+
+**Artifacts:** `logs/layers/eval/survival-seq-r8replay.{json,pt}` (a candidate, not deployed).
+
+**Check:** write 1 has nothing earlier to replay, and it reproduced R7's write 1 exactly (frozen 0.565, held-out 0.603/0.485/0.498). So the two runs differ only after write 1.
+
+| Stage | Frozen | vs unedited (95%), P(better) | Block 1 held-out | Block 2 | Block 3 | KL |
+|---|---|---|---|---|---|---|
+| Unedited | 0.449 | — | 0.395 | 0.357 | 0.352 | 0 |
+| After write 1 | 0.565 | +0.077 (−0.116, 0.216), 0.79 | 0.603 | 0.485 | 0.498 | 0.016 |
+| After write 2 | 0.626 | +0.121 (−0.089, 0.272), 0.85 | 0.625 | 0.583 | 0.488 | 0.003 |
+| After write 3 | **0.661** | +0.155 (−0.063, 0.308), 0.92 | 0.659 | 0.555 | 0.590 | 0.019 |
+| Joint (all blocks, same epochs) | 0.647 | +0.145 (−0.072, 0.304), 0.90 | 0.647 | 0.605 | 0.517 | 0.003 |
+
+**Reading:**
+- **With replay, the gains now stack.** The frozen score rises at every write (0.565, then 0.626, then 0.661), against R7's rise and slip (0.565, 0.606, 0.582).
+- **The sequential edit matches teaching everything at once** (0.661 vs 0.647), so the R7 gap was the lack of replay.
+- **Each night now learns from its own write.** Block 2 rises at write 2 (0.469 in R7, 0.583 here), and block 3 rises at write 3 (0.505 in R7, 0.590 here).
+- **Forgetting stays small.** Block 1 rises over every write. Block 2 drops 0.03 at write 3, which is within noise for 74 rows.
+- **It is not yet significant.** The final write has an 0.92 chance of beating unedited, but its interval still spans zero (−0.063, +0.308). It is still below 0.7 on the frozen days. Plain KL at write 3 is 0.019, higher than the other stages but under the 0.03 limit.
+
+**Status of mission point 2:** this is the first run in which successive edits stack gains without forgetting. On this frozen set the evidence is suggestive, not established. Next: confirm on fresh days ≥ 228, scored once, before any claim or deployment.
+
 ### Live checks after the 18:29 agent restart (yield and food-floor fixes)
 
 - **Sleeps:** two route-B sleeps since the restart (agent log lines 31274 and 33226). Neither had a disconnect. Earlier today, 10 of the 17 sleeps logged before the restart were followed within 4 lines by `ECONNABORTED` or `disconnect.timeout`. Two clean sleeps out of two is encouraging but not conclusive: at the old rate it would happen by chance about 17% of the time. More sleeps will settle it.
@@ -304,3 +329,4 @@ Block sizes (teach/held): 658/88, 361/74, 389/73. Frozen n = 183.
 - `bomfg69rj`: ran R1 (above) and is finished.
 - `bulmm9h40` (started 18:42): waits for the next write, then runs `node agent/src/tools/pausedEval.js -- capacity_probe.py --last 217 --per 40 --cols 256 --base unedited --tag full256`, about 20 GPU-minutes. It holds the write lock, so a write that falls due meanwhile is skipped and logged. It stops by about 20:45 at the latest.
 - `bg1eb34s5` (2026-11-22 00:45–02:02 UTC): ran R6 and then R7 under `pausedEval.js`. Both finished with exit 0. Writes that fell due in those windows were skipped by the write lock.
+- `b1pgo35rn` (02:06–02:52 UTC): ran R8 under `pausedEval.js`, exit 0. All jobs, the agent and the server were then stopped at the user's request (about 02:55 UTC).
