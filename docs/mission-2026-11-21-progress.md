@@ -167,7 +167,13 @@ node agent/src/tools/pausedEval.js -- linear_probe.py --tag first
 - **The binding hypothesis is supported.** With fixed letters the same patch fits: the loss falls well below the 1.66 plateau of the shuffled runs.
 - **The frozen gain is not established.** The interval spans zero, and the score swings from epoch to epoch (0.494, then 0.443, then 0.579).
 - **Caveat:** this does not match the live service, which averages two shuffled orders. Natural-order scoring would be a change to how Survival answers, and needs approval.
-- **r4e** (queued after the 00:0x write): the same run for 6 epochs, to see whether the fit keeps improving.
+- **r4e (00:01–00:38 UTC, 37.5 GPU-minutes):** the same run for 6 epochs.
+  - Train loss by epoch: 1.70 / 1.45 / 1.40 / 1.40 / 1.29 / 1.24.
+  - Validation by epoch: 0.456 / 0.476 / 0.386 / 0.470 / **0.528** / 0.467.
+  - Frozen by epoch: 0.527 / 0.542 / 0.427 / 0.474 / **0.641** / 0.526.
+  - **Chosen on validation:** epoch 5, frozen 0.641 against 0.501 for the unedited model in the same order. The difference is +0.105 (95% interval −0.081 to +0.228, P(better) 0.90). Plain KL is 0.003.
+  - **Reading:** the fit keeps improving with more steps. Six of the seven validation-chosen-or-later points sit above the unedited model. But the scores are unstable from epoch to epoch ("dig below" swings between 0.0 and 0.51), and the interval still spans zero.
+  - So the binding diagnosis holds, and the gain is suggestive, not established.
 
 **Next justified change (not done tonight):** score each act directly, by the likelihood of the act's text or a yes/no per act, instead of a shuffled letter. Then an edit's job no longer depends on the menu order. This changes how Survival answers (`layer_service.prompt_for`), so it needs its own baseline and the user's approval before it goes live.
 
