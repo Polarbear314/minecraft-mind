@@ -134,7 +134,7 @@ node agent/src/tools/pausedEval.js -- linear_probe.py --tag first
 - It does leave room of about +0.09 over the unedited model. R4 tests whether a better-fitted edit can claim that room.
 - **Implication for step 4 (room to grow):** widening the edit will not raise this ceiling. What will raise it is the input (stating the situation's features plainly in the prompt) or a readout that is learned directly. Those are representation changes, and they must be labelled as such, not as learned skill.
 
-### R4. The same patch, fitted by gradient descent (in progress)
+### R4. The same patch, fitted by gradient descent (letter read-out)
 
 **What changed:** only how dW is found. The patch format is the same as the write's (layer 34 down_proj, 256 columns, applied at every position), and so is the plain-English KL guard. dW is now fitted by Adam on the class-balanced cross-entropy of the right act's letter, plus a drift penalty (β = 1). The epoch is chosen on validation, and every epoch is scored on the frozen set.
 
@@ -156,6 +156,24 @@ node agent/src/tools/pausedEval.js -- linear_probe.py --tag first
 - R3 showed that the hidden state does carry the right *act* (a readout gets 0.56–0.64).
 - **The likely mechanism:** Survival answers with a *letter*, and the menu order is shuffled per question. An additive change at layer 34 has to turn "which act" into "which letter", and that binding is done afterwards by the last layer's attention over the menu. A patch at one layer, the same at every position, can move letter preferences in general, but it cannot carry out that question-specific binding.
 - This is consistent with R1 (the write's gains do not carry over) and R2 (broad edits make things worse).
+
+**r4d, the mechanism test (23:02–23:22 UTC, 20.4 GPU-minutes):** `grad_edit.py --natural-order --epochs 3 --lr 1e-3 --tag r4d`. Every menu is shown in the order the bot builds it, for teaching and scoring alike, so "dig below" is always A.
+
+| | Train loss by epoch | Validation | Frozen | vs unedited, same order (95%) |
+|---|---|---|---|---|
+| unedited, natural order | — | 0.456 | 0.501 | — |
+| epoch 1 / 2 / 3 | 1.63 / 1.47 / 1.42 | 0.497 / 0.494 / **0.514** | 0.494 / 0.443 / **0.579** | epoch 3 (chosen): +0.053 (−0.121 to +0.167), P(better) 0.82 |
+
+- **The binding hypothesis is supported.** With fixed letters the same patch fits: the loss falls well below the 1.66 plateau of the shuffled runs.
+- **The frozen gain is not established.** The interval spans zero, and the score swings from epoch to epoch (0.494, then 0.443, then 0.579).
+- **Caveat:** this does not match the live service, which averages two shuffled orders. Natural-order scoring would be a change to how Survival answers, and needs approval.
+- **r4e (00:01–00:38 UTC, 37.5 GPU-minutes):** the same run for 6 epochs.
+  - Train loss by epoch: 1.70 / 1.45 / 1.40 / 1.40 / 1.29 / 1.24.
+  - Validation by epoch: 0.456 / 0.476 / 0.386 / 0.470 / **0.528** / 0.467.
+  - Frozen by epoch: 0.527 / 0.542 / 0.427 / 0.474 / **0.641** / 0.526.
+  - **Chosen on validation:** epoch 5, frozen 0.641 against 0.501 for the unedited model in the same order. The difference is +0.105 (95% interval −0.081 to +0.228, P(better) 0.90). Plain KL is 0.003.
+  - **Reading:** the fit keeps improving with more steps. Six of the seven validation-chosen-or-later points sit above the unedited model. But the scores are unstable from epoch to epoch ("dig below" swings between 0.0 and 0.51), and the interval still spans zero.
+  - So the binding diagnosis holds, and the gain is suggestive, not established.
 
 **Next justified change (not done tonight):** score each act directly, by the likelihood of the act's text or a yes/no per act, instead of a shuffled letter. Then an edit's job no longer depends on the menu order. This changes how Survival answers (`layer_service.prompt_for`), so it needs its own baseline and the user's approval before it goes live.
 
@@ -183,9 +201,93 @@ node agent/src/tools/pausedEval.js -- linear_probe.py --facts --tag facts
 - The information does reach its final state: the final readout rises by 0.07, but not at layer 34.
 - **The gap is in the model's policy, not its perception.** Its prior about what to do when hungry or in the open at night differs from what the creature's own outcomes say. That is what learning from experience has to change. It also rules out a prompt-only fix that would be passed off as learning.
 
+### R6. Act scoring, then the same patch fitted by gradient descent (2026-11-22 00:45–01:19 UTC, 33 GPU-minutes)
+
+**What changed:** each act is scored by the mean log-probability of its own words as the answer, after a prompt that lists the acts as plain bullets (`act_scoring.py`). There are no letters, so an edit that favours "eat when hungry" carries over between menus. A selftest runs before every job and compares the cached batch with full-sequence scoring; the worst gap was 0.0006. The patch has the deployed form (layer 34 `down_proj`, 256 columns), is fitted with Adam (lr 1e-3, β·KL with β = 1) on days 162–217, and the epoch is chosen on validation.
+
+**Command:** `node agent/src/tools/pausedEval.js -- grad_edit.py --act --epochs 3 --lr 1e-3 --beta 1.0 --tag r6act`
+
+**Artifacts:** `logs/layers/eval/survival-grad-r6act.{json,pt}` (a candidate, not deployed).
+
+| Version | Validation | Frozen days 219–227 |
+|---|---|---|
+| Unedited, act scoring | 0.373 | 0.449 (with letters: 0.472) |
+| Epoch 1 | 0.686 | 0.625 |
+| **Epoch 2 (chosen on validation)** | **0.705** | **0.638** |
+| Epoch 3 | 0.652 | 0.539 |
+| Control: random edit of the same norm (seeds 0 and 1) | — | 0.462 / 0.462 |
+| Control: chosen edit with its columns shuffled | — | 0.508 |
+
+- **Chosen edit vs unedited:** +0.135, 95% interval (−0.091, +0.305), P(better) 0.87. Plain KL 0.005.
+- **Frozen score per answer at epoch 2:** eat 1.0, hunt 0.89, look for food 0.77, dig below 0.65, stay 0.52, nothing 0.0.
+
+**Reading:**
+- The largest gain yet, and the controls point the right way: a random edit of the same size does nothing, and shuffling the columns loses most of the gain.
+- The interval still spans zero, epoch 3 overfits, and "nothing" is never chosen.
+- **Suggestive, not established.** Validation passed 0.7, but the frozen days did not.
+
+### R7. Do successive writes accumulate? (01:21–02:02 UTC, 41 GPU-minutes)
+
+**Design:** teaching days 162–217 are split into 3 consecutive blocks, taken as successive nights. One edit with act scoring is taught block after block, 2 epochs each, with no replay of earlier blocks. Columns are chosen on block 1 only.
+
+After every write the script measures:
+- the frozen days 219–227;
+- each block's own held-out rows (every 4th row, never taught, spread over answers);
+- plain KL.
+
+A joint edit taught on all blocks with the same number of epochs is the non-sequential reference.
+
+**Command:** `node agent/src/tools/pausedEval.js -- sequential_edit.py --act --blocks 3 --epochs 2 --lr 1e-3 --beta 1.0 --tag r7act`
+
+**Artifacts:** `logs/layers/eval/survival-seq-r7act.{json,pt}` (a candidate, not deployed).
+
+| Stage | Frozen | vs unedited (95%), P(better) | Block 1 held-out (162–180) | Block 2 (181–198) | Block 3 (199–217) | KL |
+|---|---|---|---|---|---|---|
+| Unedited | 0.449 | — | 0.395 | 0.357 | 0.352 | 0 |
+| After write 1 | 0.565 | +0.077 (−0.116, 0.216), 0.79 | 0.603 | 0.485 | 0.498 | 0.015 |
+| After write 2 | 0.606 | +0.099 (−0.095, 0.238), 0.80 | 0.632 | 0.469 | 0.517 | 0.004 |
+| After write 3 | 0.582 | +0.083 (−0.116, 0.227), 0.78 | 0.632 | 0.551 | 0.505 | 0.005 |
+| Joint (all blocks, same epochs) | 0.650 | +0.142 (−0.059, 0.279), 0.91 | 0.636 | 0.583 | 0.543 | 0.003 |
+
+Block sizes (teach/held): 658/88, 361/74, 389/73. Frozen n = 183.
+
+**Reading:**
+- **Retention holds.** Block 1's held-out score never falls after later writes (0.603, then 0.632, then 0.632). Block 2 rises after write 3. There is no sign of forgetting.
+- **Accumulation is partial.**
+  - The frozen score rises from write 1 to write 2 (0.565 to 0.606), then slips at write 3 (0.582).
+  - Every stage is above unedited, but every interval spans zero.
+  - The block taught last (block 3) gains least from its own write (0.517 to 0.505).
+- **Sequential trails joint by 0.07 on the frozen days** (0.582 vs 0.650). Learning night by night without replay costs part of the gain, even though it does not forget.
+- **Honest status of mission points 1–2:**
+  - every learned edit beats unedited by point estimate on untouched days, with controls flat;
+  - no stage has an interval that excludes zero;
+  - none reaches 0.7 on the frozen days.
+  - Point 3 (letting Survival act) stays closed.
+
+**Next justified steps:**
+1. **Power.** The frozen set (183 cases, clustered by day × group) is the bottleneck for the intervals. Confirm r6act/r7act on fresh future days ≥ 228 as they arrive, scored once, without choosing on them.
+2. **Close the sequential–joint gap** with a small replay of earlier blocks' rows each night. Also a lower learning rate for later writes, since block 3 barely moved.
+3. **Live shadow:** `layer_service.py` has an `ACT_SCORING=survival` switch, committed but not deployed. Turning it on changes only the shadow answer and the logs. It needs the matching write path (act-scored `grad_edit`) before the live pointer can use these patches.
+
 ### Live checks after the 18:29 agent restart (yield and food-floor fixes)
 
 - **Sleeps:** two route-B sleeps since the restart (agent log lines 31274 and 33226). Neither had a disconnect. Earlier today, 10 of the 17 sleeps logged before the restart were followed within 4 lines by `ECONNABORTED` or `disconnect.timeout`. Two clean sleeps out of two is encouraging but not conclusive: at the old rate it would happen by chance about 17% of the time. More sleeps will settle it.
+- **Update at 22:30 UTC:** all 4 route-B sleeps since the restart were clean (0 of 4, against 10 of 17 before). The sleep fix holds.
+- **A second kind of disconnect remains:** the agent restarted 4 times after 18:29. Each time the server logged "lost connection: Timed out" (local 14:36, 15:09, 16:28, 16:48 = 19:36, 20:09, 21:28, 21:48 UTC).
+  - All 4 fall in windows when the model service was paused: a write (21:13–21:41) or my evaluations (19:30–19:57, 20:00–20:10, 21:42–22:06). None came at a sleep.
+  - **Likely cause (supported, not proven):** memory pressure. The machine has 15.9 GB of RAM, with 2.2 GB free at 22:30. The Minecraft server's Java process was down to 0.78 GB resident, which means it was paged out. Each paused job loads its own copy of the model through system RAM.
+  - The server logged "Can't keep up! … 4145ms behind" 4 s after the 15:09 timeout.
+  - The morning's 9 timeouts also came about once an hour, in step with the writes.
+  - *Not fixed tonight.* Options: run writes and evaluations with less host RAM (load straight to the GPU, a smaller process), or pause the bot's connection for the duration of a pause. My evaluations added to these pauses, so I spaced the later runs after the live writes.
+- **Gameplay, before and after the restart** (agent log; counted from `[tick]` lines and `[mind] Died`):
+
+  | Period | Ticks | Hunger ≥ 60 | Deaths per 1,000 ticks |
+  |---|---|---|---|
+  | 2026-11-20 | 52,502 | 48% | 1.22 |
+  | 11-21, before the 18:29 restart | 29,784 | 25% | 1.14 |
+  | 11-21, after the restart (to 22:30) | 8,686 | 32% | 0.81 |
+
+  **The food floor has not measurably reduced hunger.** Animals have stayed at 5 or more of each kind since it began: restocks at 18:58 (+5/+5), 19:54 (+10/+10), 20:54 (+3/+3) and 22:10 (+3/+3). So the remaining hunger is a matter of the hand-written policy, for example "shelter: idle" while starving at night, not of food being scarce. The drop in deaths is too small to call. This is scaffolding in either case, not learned behaviour.
 - **Restock:** 18:58:47 `"floor":8`. The bot had 5 cows and 6 pigs and got 5 of each, logged as "at least 8 of each".
 
 ## Changes (commits on `claude/blissful-herschel-b129a7`, merged into `mindbot-phase2`)
@@ -201,3 +303,4 @@ node agent/src/tools/pausedEval.js -- linear_probe.py --facts --tag facts
 - **Agent restart, 18:28:49:** stopped node pid 44080. The start-agent.ps1 loop restarted it at 18:29:04 with the yield and food-floor fixes.
 - `bomfg69rj`: ran R1 (above) and is finished.
 - `bulmm9h40` (started 18:42): waits for the next write, then runs `node agent/src/tools/pausedEval.js -- capacity_probe.py --last 217 --per 40 --cols 256 --base unedited --tag full256`, about 20 GPU-minutes. It holds the write lock, so a write that falls due meanwhile is skipped and logged. It stops by about 20:45 at the latest.
+- `bg1eb34s5` (2026-11-22 00:45–02:02 UTC): ran R6 and then R7 under `pausedEval.js`. Both finished with exit 0. Writes that fell due in those windows were skipped by the write lock.
