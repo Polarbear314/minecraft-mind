@@ -68,3 +68,66 @@ Everything else is the same as v1:
     - pickups;
     - "return inside" interruptions;
     - ticks spent hungry while carrying food.
+
+## Results (07:39–13:06 UTC, 16 of 16 episodes, 0 excluded)
+
+**Pre-registered verdict: NOT PASSED.** On the primary measure the learned Survival is no better than the hand-written layers. On deaths it is not significantly worse.
+
+| Measure (mean per 20-min episode) | H, hand-written (8) | L, learned r8replay (8) | L − H | 95% interval |
+|---|---|---|---|---|
+| **fedAlive (primary)** | 11.15 | 10.42 | −0.73 | −3.44 to 2.06 |
+| deaths | 0.25 (2 in all) | 0.63 (5 in all) | +0.38 | one-sided permutation p = 0.26 |
+| eats while alive | 10.1 | 13.0 | +2.9 | 0.1 to 5.6 |
+| hunting ticks | 176 | 280 | +104 | 60 to 147 |
+| minutes to first eat | 1.4 | 1.4 | 0.0 | −0.6 to 0.7 |
+| share of night ticks sheltered | 0.78 | 0.46 | −0.32 | −0.62 to −0.00 |
+| episodes survived whole | 6 of 8 | 4 of 8 | −0.25 | −0.63 to 0.25 |
+| minutes alive | 19.1 | 17.9 | −1.2 | −3.3 to 1.0 |
+| mean health while alive | 13.4 | 12.3 | −1.2 | −3.8 to 1.6 |
+| mean food bar (v1's measure, rewards dying) | 11.90 | 12.40 | +0.49 | −1.45 to 2.32 |
+| Survival's pick acted (L) | – | 0.72 | | |
+
+Per-episode figures are in `sandbox/report-v2.md` and `sandbox/episodes-v2.jsonl`.
+
+**Exploratory** (named at 07:55 UTC, before any counted result was seen; not part of the verdict):
+
+| Per episode | H | L |
+|---|---|---|
+| pickups | 61.0 | 10.0 |
+| "return inside" reflex interruptions | 22.4 | 77.0 |
+| ticks hungry (food ≤ 14) while carrying food | 312 | 20 |
+
+**After the results** (not pre-registered): what each arm did at night, as a share of night ticks.
+- **H:** shelter idle (stays in its dug shelter) 90%, flee 5%.
+- **L:** Survival "stay" 53%, Survival "dig" 19%, flee 12%, wander 4%, Survival "place above" 4%.
+
+All 7 deaths came while the creature was fleeing a mob, and all but one at night.
+
+### What it means
+
+- **The learned Survival is a better forager.**
+  - It hunts more and eats more often while alive (+2.9 eats; the interval just clears zero).
+  - It almost never stays hungry while carrying food: 20 ticks against 312.
+  - These are the behaviours its training moments rewarded (R9: "eat" and "hunt" right).
+- **It is a worse shelterer.**
+  - It spends less of the night enclosed (0.46 against 0.78; the interval just clears zero).
+  - It flees more at night, and it died 5 times to H's 2. The deaths difference is not significant (p = 0.26), but it points the same way.
+  - **The cause:** in L, Survival replaces the hand-written Shelter. The hand-written Shelter's night routine (dig in, then stay) is something r8replay does only part of the time. R9 already flagged this: without "place above", r8 scores 0.698, and "nothing" is never chosen.
+- **The net effect on the primary measure is about zero.** The extra meals are offset by more deaths.
+- **This is the honest answer to point 3 for now.** A layer that chooses better on logged moments (R9) does not yet play better overall when it takes the body over. It helps where its teaching was strong (food) and hurts where the hand-written layer it replaced was strong (night shelter).
+
+### Limits
+
+- One start, one model candidate, 8 episodes per arm. Deaths are few, so the deaths test has little power.
+- Night shelter was a secondary measure among several. Its interval only just excludes zero, so it should be confirmed, not taken as settled.
+- None of the shelter and night readings in this section are corrected for multiple comparisons.
+
+### Next, suggested (not run)
+
+1. **A split handover.** The learned Survival chooses food acts, and the hand-written Shelter keeps the night (dig in and stay).
+   - This is the natural "hand-written layers as a safety net" step from the mission's handover plan.
+   - It would get its own pre-registration, with fedAlive as the primary measure and deaths as before.
+2. **Teach the night.** The next sequential write should include night-shelter moments ("place above", "stay" when enclosed at night), with replay. Then re-confirm on fresh days, then sandbox again.
+3. **Nothing goes to the real creature.** Point 3 has not passed, so per the plan r8replay stays sandbox-only.
+
+**13:06 UTC:** the runner's automatic restart of the real creature did not stick. Its windows closed along with the runner's shell. At 13:07–13:08 the server and agent were started by hand from `windows/start-server.ps1` and `start-agent.ps1`. Confirmed ticking at 13:08 in its real saved state (underground, food 0) with the hand-written layers acting. The model service still shows `sandbox: r8replay`, which the real creature never asks.
