@@ -68,3 +68,15 @@ Even then, the real creature would get it only:
 
 - One start and one model candidate.
 - The split uses a hand-written rule (Shelter's dusk-to-dawn definition), not anything learned. It shows what the learned layer adds by day, not that it can run a whole day.
+
+## Log
+
+- **13:20–17:13 UTC:** the real creature ran, and its own hourly writes reached live pointer v21 (shadow only). The last write, 16:42–17:12, was allowed to finish.
+- **17:14 UTC, the real creature paused.** The supervisor windows (`start-server.ps1` and `start-agent.ps1` restart in a loop) were stopped first. The bot was then stopped, followed by RCON `save-all flush` and `stop`. Port 25565 was confirmed closed.
+- **17:15–17:35 UTC, smoke test (not counted):**
+  - **Time 12500:**
+    - In L, the hand-written Shelter acted from dusk, used the bed and slept through the night. Then Survival (r8replay) acted by day on 137 ticks.
+    - H stayed in its shelter all 184 night ticks.
+  - **Time 1000:** in L the switch never fired, and Survival acted on 105 of 143 ticks. H's hand-written Forage acted.
+  - No errors. H's shadow model is now v21, which has no effect on behaviour.
+- **About 17:36 UTC, the counted run started:** `--v3 --run`, 24 episodes of 20 minutes, expected to end about 01:50 UTC. The runner no longer restarts the real creature itself, because that failed in v2. It is restarted by hand afterwards.
