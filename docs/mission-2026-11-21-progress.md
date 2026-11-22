@@ -343,6 +343,32 @@ Block sizes (teach/held): 658/88, 361/74, 389/73. Frozen n = 183.
 - **Mission point 1 (learns from its own experience): confirmed out of sample**, with intervals and controls.
 - **Point 2 (accumulates and retains):** sequential writes with replay are the best of the three on fresh days, and R8 showed retention per block. The confirmation covers the end state, not each intermediate write.
 
+### R10. Sandbox: does the learned Survival play better? (mission point 3, 2026-11-22)
+
+Plans and full results: `docs/sandbox-plan-2026-11-22.md` (v1) and `docs/sandbox-plan-v2-2026-11-22.md` (v2). Both were pre-registered before they ran.
+
+- **v1 was stopped after 3 episodes and not concluded.**
+  - Its primary measure (mean food bar) rewarded dying, because a respawn refills the bar.
+  - Its start (starving, underground) left no food in reach.
+  - Learned episodes: alive 25 of 25 minutes, never ate. Hand-written episode: died at minute 4, then ate after respawning.
+- **v2.** Start on the surface by the bed in the morning, with animals in reach. 16 episodes of 20 minutes, H L L H ×4. Primary measure: fedAlive (the food bar, counted as 0 after the first death).
+- **Result: NOT PASSED.**
+  - fedAlive: L 10.42 vs H 11.15, −0.73 (−3.44 to 2.06).
+  - Deaths: L 5 vs H 2, p = 0.26, so not significantly worse.
+- **The learned layer forages better:**
+  - eats +2.9 (0.1 to 5.6);
+  - hunting +104 ticks;
+  - hungry while carrying food: 20 ticks vs 312 (exploratory).
+- **It shelters worse:**
+  - night share enclosed 0.46 vs 0.78 (−0.62 to −0.00);
+  - all 7 deaths came while fleeing a mob, nearly all at night.
+- **Why:** it replaces the hand-written Shelter, whose dig-in-and-stay night routine r8replay only partly learned.
+- **Verdict for point 3:** better choices on logged moments (R9) did not yet become better play overall.
+- **Next, not run:**
+  - a split handover (learned food choices, hand-written night shelter), pre-registered;
+  - teach night-shelter moments in the next sequential write.
+- **r8replay stays sandbox-only.**
+
 ### Live checks after the 18:29 agent restart (yield and food-floor fixes)
 
 - **Sleeps:** two route-B sleeps since the restart (agent log lines 31274 and 33226). Neither had a disconnect. Earlier today, 10 of the 17 sleeps logged before the restart were followed within 4 lines by `ECONNABORTED` or `disconnect.timeout`. Two clean sleeps out of two is encouraging but not conclusive: at the old rate it would happen by chance about 17% of the time. More sleeps will settle it.

@@ -6,6 +6,11 @@
 //   node src/tools/sandboxRun.js --run [--restore-real]  the counted episodes (H L L H x 4, 25 min each)
 //   node src/tools/sandboxRun.js --report                per-arm results, intervals, the pre-registered verdict
 //
+// Add --v2 to smoke/run/report for trial v2 (docs/sandbox-plan-v2-2026-11-22.md): the same snapshot, but the
+// creature is moved to the surface by its bed in the morning (pigs and cows in reach), 20-minute episodes, and
+// the primary measure counts every tick after the first death as an empty food bar (a respawn refills the
+// bar, which made v1's primary measure reward dying). v2 writes its own episodes-v2.jsonl and report-v2.md.
+//
 // Nothing here touches the real world, logs or vault: the sandbox bot runs from sandbox/agent (its own
 // logs/ and vault copy), on its own server (port 25566, RCON 25576), restored from the snapshot each episode.
 // The world after each episode is kept in its episode folder (nothing is deleted).
@@ -21,10 +26,13 @@ const SERVER = path.join(SB, 'server');
 const SNAP = path.join(SB, 'snapshot', 'terrarium');
 const AGENT = path.join(SB, 'agent');
 const EPISODES = path.join(SB, 'episodes');
-const LOG = path.join(SB, 'episodes.jsonl');
+const V2 = process.argv.includes('--v2');
+const LOG = path.join(SB, V2 ? 'episodes-v2.jsonl' : 'episodes.jsonl');
 const PORT = 25566;
 const RCON_PORT = 25576;
-const START_TIME = 11000;
+const START_TIME = V2 ? 1000 : 11000;
+const START_POS = V2 ? '-157.6 71 634.4' : null; // v2: the grass by its bed, where pigs and cows graze (seen in v1 episode 1)
+const BOT = 'MindBot';
 const ARMS = {
   H: { SURVIVAL_MODE: 'shadow' },
   L: { SURVIVAL_MODE: 'on', SURVIVAL_VIEW: 'sandbox', SURVIVAL_SCORING: 'act' },
@@ -135,11 +143,23 @@ async function episode(n, arm, minutes, dir) {
     startAgent();
     const ticked = await waitFor(async () => fs.existsSync(agentLog) && /\[tick\]/.test(fs.readFileSync(agentLog, 'utf8')), 180000);
     if (!ticked) throw new Error('the bot did not start ticking in 3 minutes');
+    if (START_POS) {
+      for (const c of [`tp ${BOT} ${START_POS}`, `time set ${START_TIME}`]) {
+        const out = await rcon.command(c).catch((e) => { rec.errors.push(`rcon ${c}: ${e.message}`); return ''; });
+        if (c.startsWith('tp') && !/Teleported/i.test(String(out))) rec.errors.push(`tp not confirmed: ${String(out).slice(0, 80)}`);
+      }
+      await sleep(3000);
+    }
     rec.playStart = stamp();
+    rec.deathTimes = [];
+    const deathsSoFar = () => { try { return (fs.readFileSync(agentLog, 'utf8').match(/\[mind\] Died\./g) || []).length; } catch (_) { return 0; } };
+    let seenDeaths = deathsSoFar();
     say(`episode ${n} (${arm}) playing for ${minutes} min`);
     const end = Date.now() + minutes * 60000;
     while (Date.now() < end) {
       await sleep(5000);
+      const d = deathsSoFar();
+      while (seenDeaths < d) { rec.deathTimes.push(stamp()); seenDeaths += 1; }
       if (agent.exitCode !== null) { rec.restarts += 1; await sleep(5000); startAgent(); }
     }
     rec.playEnd = stamp();
@@ -192,11 +212,31 @@ function measure(rec) {
       if (firstEat === null) firstEat = (Date.parse(ts[i].ts) - Date.parse(ts[0].ts)) / 60000;
     }
   }
+  // v2 primary: the food bar with every tick from the first death on counted as 0 (a dead creature is not fed;
+  // the respawn's full bar is not food it found). The first death is the runner's timestamp of the bot's
+  // death event (5 s resolution); failing that, the project's own respawn rule (health <= 6, then 20).
+  let firstDeath = (rec.deathTimes || [])[0] || null;
+  if (!firstDeath) { // the tick of the death itself has no health: compare with the last tick that had one
+    let last = null;
+    for (const t of ts) {
+      if (typeof t.health !== 'number') { if (last !== null && last <= 6 && !firstDeath) firstDeath = t.ts; continue; }
+      if (last !== null && last <= 6 && t.health === 20 && !firstDeath) firstDeath = t.ts;
+      last = t.health;
+    }
+  }
+  const alive = firstDeath ? ts.filter((t) => t.ts < firstDeath) : ts;
+  const fedAlive = ts.map((t) => (firstDeath && t.ts >= firstDeath ? 0 : (typeof t.food === 'number' ? t.food : 0)));
+  let eatsAlive = 0;
+  for (let i = 1; i < alive.length; i++) if (typeof alive[i].food === 'number' && typeof alive[i - 1].food === 'number' && alive[i].food > alive[i - 1].food) eatsAlive += 1;
+  const hunts = ts.filter((t) => t.action && t.action.type === 'swingAt').length;
   const night = ts.filter((t) => t.isDay === false);
   const surv = ts.filter((t) => t.action && t.action.shadow && t.action.shadow.survival);
   const r = (x, k = 3) => (x == null ? null : Math.round(x * 10 ** k) / 10 ** k);
   return {
     ticks: ts.length, deaths,
+    fedAlive: r(mean(fedAlive)), minutesAlive: r(firstDeath ? (Date.parse(firstDeath) - Date.parse(ts[0].ts)) / 60000 : (Date.parse(ts[ts.length - 1].ts) - Date.parse(ts[0].ts)) / 60000, 1),
+    eatsAlive, survivedAll: firstDeath ? 0 : 1, huntTicks: hunts,
+    meanHealthAlive: r(mean(alive.map((t) => t.health).filter((x) => typeof x === 'number'))),
     meanFood: r(mean(food)), meanHealth: r(mean(ts.map((t) => t.health).filter((x) => typeof x === 'number'))),
     starvingShare: r(food.filter((x) => x === 0).length / (food.length || 1)),
     eats, minutesToFirstEat: r(firstEat, 1),
@@ -208,7 +248,7 @@ function measure(rec) {
   };
 }
 
-const summaryOf = (r) => ({ ticks: r.ticks, deaths: r.deaths, meanFood: r.meanFood, eats: r.eats, acted: r.survivalActed, patch: r.survivalPatch, errors: r.errors });
+const summaryOf = (r) => ({ ticks: r.ticks, deaths: r.deaths, fedAlive: r.fedAlive, eatsAlive: r.eatsAlive, meanFood: r.meanFood, eats: r.eats, acted: r.survivalActed, patch: r.survivalPatch, errors: r.errors });
 
 // ---------------------------------------------------------------- report
 function report() {
@@ -217,7 +257,8 @@ function report() {
   const excluded = recs.filter((r) => !counted.includes(r));
   const by = { H: counted.filter((r) => r.arm === 'H'), L: counted.filter((r) => r.arm === 'L') };
   const mean = (xs) => xs.reduce((s, x) => s + x, 0) / (xs.length || 1);
-  const keys = ['meanFood', 'deaths', 'meanHealth', 'starvingShare', 'eats', 'minutesToFirstEat', 'nightShelteredShare', 'survivalActed', 'survivalMeanP'];
+  const PRIMARY = V2 ? 'fedAlive' : 'meanFood';
+  const keys = [...(V2 ? ['fedAlive', 'eatsAlive', 'minutesAlive', 'survivedAll', 'meanHealthAlive', 'huntTicks'] : []), 'meanFood', 'deaths', 'meanHealth', 'starvingShare', 'eats', 'minutesToFirstEat', 'nightShelteredShare', 'survivalActed', 'survivalMeanP'];
   let seed = 7; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
   const boot = (h, l) => {
     const ds = [];
@@ -238,19 +279,19 @@ function report() {
     if (!h.length || !l.length) return { k, h: h.length ? mean(h) : null, l: l.length ? mean(l) : null };
     return { k, h: mean(h), l: mean(l), d: mean(l) - mean(h), ci: boot(h, l) };
   });
-  const food = rows.find((x) => x.k === 'meanFood');
+  const food = rows.find((x) => x.k === PRIMARY);
   const dh = by.H.map((r) => r.deaths); const dl = by.L.map((r) => r.deaths);
   const pDeathsWorse = dh.length && dl.length ? permWorse(dh, dl) : null;
   const verdict = food && food.ci ? (food.ci[0] > 0 && (pDeathsWorse == null || pDeathsWorse >= 0.05) ? 'PASSED' : 'NOT PASSED') : 'no data';
   const f = (x, k = 3) => (x == null ? '-' : Number(x).toFixed(k));
-  const lines = [`# Sandbox trial results (${stamp()})`, '', `Counted episodes: H ${by.H.length}, L ${by.L.length}. Excluded: ${excluded.length}${excluded.length ? ` (${excluded.map((r) => `#${r.n} ${r.arm}: ${r.errors.join('; ') || 'no ticks'}`).join(' | ')})` : ''}.`, '',
+  const lines = [`# Sandbox trial ${V2 ? 'v2 ' : ''}results (${stamp()})`, '', `Counted episodes: H ${by.H.length}, L ${by.L.length}. Excluded: ${excluded.length}${excluded.length ? ` (${excluded.map((r) => `#${r.n} ${r.arm}: ${r.errors.join('; ') || 'no ticks'}`).join(' | ')})` : ''}.`, '',
     '| Measure (per episode) | H (hand-written) | L (learned) | L - H | 95% interval |', '|---|---|---|---|---|',
     ...rows.map((x) => `| ${x.k} | ${f(x.h)} | ${f(x.l)} | ${x.d == null ? '-' : (x.d >= 0 ? '+' : '') + f(x.d)} | ${x.ci ? `${f(x.ci[0])} to ${f(x.ci[1])}` : '-'} |`), '',
     `Deaths, one-sided permutation test that L dies more: p = ${f(pDeathsWorse)}.`, '',
-    `**Pre-registered verdict: ${verdict}** (primary: the L - H mean food bar interval above zero, and L not dying significantly more).`, '',
-    '| # | Arm | Ticks | Deaths | Mean food | Mean health | Eats | Survival acted | Patch | Errors |', '|---|---|---|---|---|---|---|---|---|---|',
-    ...recs.map((r) => `| ${r.n} | ${r.arm} | ${r.ticks} | ${r.deaths} | ${f(r.meanFood, 2)} | ${f(r.meanHealth, 2)} | ${r.eats ?? '-'} | ${f(r.survivalActed, 2)} | ${(r.survivalPatch || []).join(',')} | ${(r.errors || []).join('; ')} |`)];
-  const out = path.join(SB, 'report.md');
+    `**Pre-registered verdict: ${verdict}** (primary: the L - H ${V2 ? 'food bar counted 0 after the first death (fedAlive)' : 'mean food bar'} interval above zero, and L not dying significantly more).`, '',
+    '| # | Arm | Ticks | Deaths | fedAlive | Eats alive | Min alive | Mean food | Mean health | Survival acted | Patch | Errors |', '|---|---|---|---|---|---|---|---|---|---|---|---|',
+    ...recs.map((r) => `| ${r.n} | ${r.arm} | ${r.ticks} | ${r.deaths} | ${f(r.fedAlive, 2)} | ${r.eatsAlive ?? '-'} | ${f(r.minutesAlive, 1)} | ${f(r.meanFood, 2)} | ${f(r.meanHealth, 2)} | ${f(r.survivalActed, 2)} | ${(r.survivalPatch || []).join(',')} | ${(r.errors || []).join('; ')} |`)];
+  const out = path.join(SB, V2 ? 'report-v2.md' : 'report.md');
   fs.writeFileSync(out, lines.join('\n') + '\n');
   console.log(lines.join('\n'));
   return { verdict, out };
@@ -264,7 +305,7 @@ async function main() {
   if (has('smoke')) {
     const mins = Number(arg('minutes', 4));
     for (const arm of ['L', 'H']) {
-      const r = await episode(0, arm, mins, path.join(EPISODES, `smoke-${arm}-${Date.now()}`));
+      const r = await episode(0, arm, mins, path.join(EPISODES, `${V2 ? 'v2-' : ''}smoke-${arm}-${Date.now()}`));
       const lines = fs.readFileSync(LOG, 'utf8').trim().split('\n');
       lines[lines.length - 1] = JSON.stringify({ ...r, smoke: true });
       fs.writeFileSync(LOG, lines.join('\n') + '\n');
@@ -272,10 +313,10 @@ async function main() {
     return;
   }
   if (has('run')) {
-    const mins = Number(arg('minutes', 25));
+    const mins = Number(arg('minutes', V2 ? 20 : 25));
     const done = fs.existsSync(LOG) ? fs.readFileSync(LOG, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((r) => !r.smoke).length : 0;
     for (let i = done; i < ORDER.length; i++) { // resumable: continues after the last finished episode
-      await episode(i + 1, ORDER[i], mins, path.join(EPISODES, `${String(i + 1).padStart(2, '0')}-${ORDER[i]}`));
+      await episode(i + 1, ORDER[i], mins, path.join(EPISODES, `${V2 ? 'v2-' : ''}${String(i + 1).padStart(2, '0')}-${ORDER[i]}`));
     }
     const { verdict } = report();
     say(`all ${ORDER.length} episodes done; verdict ${verdict}`);
