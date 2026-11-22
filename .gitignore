@@ -18,3 +18,6 @@ logs/
 # Python environment for the Laya fast-cortex experiments (B1)
 agent/.venv-laya/
 logs/training/
+
+# The sandbox trial (docs/sandbox-plan-2026-11-22.md): copied server, world, agent and logs
+sandbox/

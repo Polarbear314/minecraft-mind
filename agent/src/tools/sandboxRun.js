@@ -1,0 +1,292 @@
+// The sandbox trial (docs/sandbox-plan-2026-11-22.md): does the learned Survival play better than the
+// hand-written layers, in a COPY of the world? Run from the main checkout:
+//
+//   node src/tools/sandboxRun.js --setup                 copy server, world snapshot, agent, vault, .env into sandbox/
+//   node src/tools/sandboxRun.js --smoke                 one 4-minute episode per arm (not counted)
+//   node src/tools/sandboxRun.js --run [--restore-real]  the counted episodes (H L L H x 4, 25 min each)
+//   node src/tools/sandboxRun.js --report                per-arm results, intervals, the pre-registered verdict
+//
+// Nothing here touches the real world, logs or vault: the sandbox bot runs from sandbox/agent (its own
+// logs/ and vault copy), on its own server (port 25566, RCON 25576), restored from the snapshot each episode.
+// The world after each episode is kept in its episode folder (nothing is deleted).
+const fs = require('fs');
+const path = require('path');
+const net = require('net');
+const { spawn, execSync } = require('child_process');
+const { createRcon } = require('../brain/rcon');
+
+const ROOT = path.resolve(__dirname, '..', '..', '..');
+const SB = path.join(ROOT, 'sandbox');
+const SERVER = path.join(SB, 'server');
+const SNAP = path.join(SB, 'snapshot', 'terrarium');
+const AGENT = path.join(SB, 'agent');
+const EPISODES = path.join(SB, 'episodes');
+const LOG = path.join(SB, 'episodes.jsonl');
+const PORT = 25566;
+const RCON_PORT = 25576;
+const START_TIME = 11000;
+const ARMS = {
+  H: { SURVIVAL_MODE: 'shadow' },
+  L: { SURVIVAL_MODE: 'on', SURVIVAL_VIEW: 'sandbox', SURVIVAL_SCORING: 'act' },
+};
+const ORDER = 'HLLHHLLHHLLHHLLH'.split('');
+const has = (f) => process.argv.includes(`--${f}`);
+const arg = (f, d) => { const i = process.argv.indexOf(`--${f}`); return i >= 0 ? process.argv[i + 1] : d; };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const stamp = () => new Date().toISOString();
+const say = (...a) => console.log(`[sandbox] ${stamp()}`, ...a);
+
+function rconPassword() {
+  const p = fs.readFileSync(path.join(SERVER, 'server.properties'), 'utf8').match(/^rcon\.password=(.*)$/m);
+  return p ? p[1].trim() : null;
+}
+
+function copyDir(src, dst, skip = () => false) {
+  fs.mkdirSync(dst, { recursive: true });
+  for (const e of fs.readdirSync(src, { withFileTypes: true })) {
+    if (skip(e.name)) continue;
+    const s = path.join(src, e.name); const d = path.join(dst, e.name);
+    if (e.isDirectory()) copyDir(s, d); else fs.copyFileSync(s, d);
+  }
+}
+
+function portOpen(port) {
+  return new Promise((res) => {
+    const c = net.connect(port, '127.0.0.1');
+    c.on('connect', () => { c.destroy(); res(true); });
+    c.on('error', () => res(false));
+  });
+}
+
+// ---------------------------------------------------------------- setup
+async function setup() {
+  if (await portOpen(25565)) throw new Error('the real server is running: stop it cleanly first, so the snapshot is a saved world');
+  if (fs.existsSync(SNAP)) throw new Error(`${SNAP} exists already: setup runs once (set the sandbox folder aside to redo it)`);
+  const real = path.join(ROOT, 'server');
+  copyDir(real, SERVER, (n) => ['terrarium', 'world', 'logs', 'crash-reports'].includes(n) || /^(hs_err|replay)_pid/.test(n));
+  let props = fs.readFileSync(path.join(SERVER, 'server.properties'), 'utf8');
+  props = props.replace(/^server-port=.*$/m, `server-port=${PORT}`).replace(/^query\.port=.*$/m, `query.port=${PORT}`)
+    .replace(/^rcon\.port=.*$/m, `rcon.port=${RCON_PORT}`).replace(/^motd=.*$/m, 'motd=Minecraft Mind SANDBOX');
+  fs.writeFileSync(path.join(SERVER, 'server.properties'), props);
+  copyDir(path.join(real, 'terrarium'), SNAP);
+  say('server and world snapshot copied');
+
+  copyDir(path.join(ROOT, 'agent', 'src'), path.join(AGENT, 'src'));
+  for (const f of ['package.json', 'brain-map.json']) fs.copyFileSync(path.join(ROOT, 'agent', f), path.join(AGENT, f));
+  execSync(`cmd /c mklink /J "${path.join(AGENT, 'node_modules')}" "${path.join(ROOT, 'agent', 'node_modules')}"`);
+  const vault = path.join(SB, 'vault');
+  const env = fs.readFileSync(path.join(ROOT, 'agent', '.env'), 'utf8').split(/\r?\n/);
+  const realVault = (env.find((l) => l.startsWith('VAULT_PATH=')) || '').slice('VAULT_PATH='.length).trim();
+  copyDir(realVault, vault);
+  // The sandbox .env: the real one, minus everything that reaches outside the sandbox or costs usage.
+  const drop = /^(MC_PORT|RCON_PORT|RCON_PASSWORD|VAULT_PATH|DECISION_MODE|VIEWER_PORT|NIGHTLY_WRITE|TEACHER|TEACHER_TRAIN|WRITE_[A-Z]+|EXPLORE|SURVIVAL_[A-Z]+|DREAM_INTERVAL_MS|CONVERSE|SERVER_DIR)=/;
+  const kept = env.filter((l) => !drop.test(l));
+  kept.push('', '# sandbox trial (docs/sandbox-plan-2026-11-22.md)', `MC_PORT=${PORT}`, `RCON_PORT=${RCON_PORT}`, `RCON_PASSWORD=${rconPassword()}`,
+    `VAULT_PATH=${vault}`, 'DECISION_MODE=rules', 'VIEWER_PORT=0', 'EXPLORE=0', 'CONVERSE=off', `SERVER_DIR=${SERVER}`);
+  fs.writeFileSync(path.join(AGENT, '.env'), kept.join('\n') + '\n');
+  // The learned forage/wander files (shadow only) and the memory embedding cache, so retrieval matches the real bot's.
+  const layers = path.join(SB, 'logs', 'layers');
+  fs.mkdirSync(layers, { recursive: true });
+  for (const f of fs.readdirSync(path.join(ROOT, 'logs', 'layers'))) {
+    const s = path.join(ROOT, 'logs', 'layers', f);
+    if (f.endsWith('.json') && f !== 'moment-embeddings.json' && fs.statSync(s).isFile()) fs.copyFileSync(s, path.join(layers, f));
+  }
+  const cache = path.join(ROOT, 'logs', 'memory-embeddings.json');
+  if (fs.existsSync(cache)) fs.copyFileSync(cache, path.join(SB, 'logs', 'memory-embeddings.json'));
+  // The sandbox view's patch on the model service: the r8replay candidate, unchanged.
+  const patches = path.join(ROOT, 'logs', 'layers', 'patches');
+  fs.copyFileSync(path.join(ROOT, 'logs', 'layers', 'eval', 'survival-seq-r8replay.pt'), path.join(patches, 'sandbox-r8replay.pt'));
+  fs.writeFileSync(path.join(patches, 'sandbox-current.json'), JSON.stringify({ file: 'sandbox-r8replay.pt', version: 'r8replay',
+    note: 'sandbox trial only (docs/sandbox-plan-2026-11-22.md); never the real creature' }, null, 1));
+  say('agent, vault, .env, layer files and the sandbox patch in place');
+}
+
+// ---------------------------------------------------------------- one episode
+function killTree(pid) { try { execSync(`taskkill /PID ${pid} /T /F`, { stdio: 'ignore' }); } catch (_) { /* gone */ } }
+
+async function waitFor(fn, ms, every = 2000) {
+  const end = Date.now() + ms;
+  while (Date.now() < end) { if (await fn()) return true; await sleep(every); }
+  return false;
+}
+
+async function episode(n, arm, minutes, dir) {
+  fs.mkdirSync(dir, { recursive: true });
+  const world = path.join(SERVER, 'terrarium');
+  if (fs.existsSync(world)) fs.renameSync(world, path.join(dir, 'world-left-before'));
+  copyDir(SNAP, world);
+  const rec = { n, arm, minutes, dir: path.relative(ROOT, dir), start: stamp(), restarts: 0, errors: [] };
+  const srvOut = fs.openSync(path.join(dir, 'server.log'), 'a');
+  const java = spawn('java', ['-Xms1G', '-Xmx2G', '-jar', 'server.jar', 'nogui'], { cwd: SERVER, stdio: ['pipe', srvOut, srvOut] });
+  let agent = null;
+  try {
+    const up = await waitFor(async () => /Done \(/.test(fs.readFileSync(path.join(dir, 'server.log'), 'utf8')) && portOpen(RCON_PORT), 240000);
+    if (!up) throw new Error('server did not start in 4 minutes');
+    const rcon = createRcon({ port: RCON_PORT, password: rconPassword() });
+    for (const c of ['gamerule doWeatherCycle false', 'weather clear', `time set ${START_TIME}`]) await rcon.command(c).catch((e) => rec.errors.push(`rcon ${c}: ${e.message}`));
+    const env = { ...process.env };
+    for (const k of Object.keys(env)) if (/^(SURVIVAL_|NIGHTLY_WRITE|TEACHER|DECISION_MODE|MC_|RCON_|VAULT_PATH|EXPLORE|GATHER_|STACK|MIND)/.test(k)) delete env[k];
+    Object.assign(env, ARMS[arm]);
+    const agentLog = path.join(dir, 'agent.log');
+    const startAgent = () => {
+      const out = fs.openSync(agentLog, 'a');
+      agent = spawn(process.execPath, ['src/index.js'], { cwd: AGENT, env, stdio: ['ignore', out, out] });
+    };
+    startAgent();
+    const ticked = await waitFor(async () => fs.existsSync(agentLog) && /\[tick\]/.test(fs.readFileSync(agentLog, 'utf8')), 180000);
+    if (!ticked) throw new Error('the bot did not start ticking in 3 minutes');
+    rec.playStart = stamp();
+    say(`episode ${n} (${arm}) playing for ${minutes} min`);
+    const end = Date.now() + minutes * 60000;
+    while (Date.now() < end) {
+      await sleep(5000);
+      if (agent.exitCode !== null) { rec.restarts += 1; await sleep(5000); startAgent(); }
+    }
+    rec.playEnd = stamp();
+    killTree(agent.pid);
+    agent = null;
+    await rcon.command('save-all flush').catch(() => {});
+    await rcon.command('stop').catch(() => {});
+  } catch (err) {
+    rec.errors.push(err.message);
+    say(`episode ${n} failed: ${err.message}`);
+  } finally {
+    if (agent) killTree(agent.pid);
+    try { java.stdin.write('stop\n'); } catch (_) { /* closed */ }
+    if (!(await waitFor(async () => java.exitCode !== null, 90000, 1000))) { killTree(java.pid); rec.errors.push('server killed after 90 s'); }
+    await sleep(2000);
+    try { fs.renameSync(world, path.join(dir, 'world-after')); } catch (e) { rec.errors.push(`world not moved: ${e.message}`); }
+  }
+  rec.end = stamp();
+  Object.assign(rec, measure(rec));
+  fs.appendFileSync(LOG, JSON.stringify(rec) + '\n');
+  say(`episode ${n} (${arm}) done: ${JSON.stringify(summaryOf(rec))}`);
+  return rec;
+}
+
+// ---------------------------------------------------------------- measures
+function ticksBetween(a, b) {
+  const dir = path.join(SB, 'logs');
+  const out = [];
+  if (!a || !b) return out;
+  for (const f of fs.readdirSync(dir).filter((x) => /^ticks-.*\.jsonl$/.test(x)).sort()) {
+    for (const line of fs.readFileSync(path.join(dir, f), 'utf8').split('\n')) {
+      if (!line) continue;
+      try { const t = JSON.parse(line); if (t.ts >= a && t.ts <= b) out.push(t); } catch (_) { /* partial line */ }
+    }
+  }
+  return out.sort((x, y) => (x.ts < y.ts ? -1 : 1));
+}
+
+function measure(rec) {
+  const ts = ticksBetween(rec.playStart, rec.playEnd);
+  let deaths = 0;
+  try { deaths = (fs.readFileSync(path.join(ROOT, rec.dir, 'agent.log'), 'utf8').match(/\[mind\] Died\./g) || []).length; } catch (_) { /* none */ }
+  if (!ts.length) return { ticks: 0, deaths };
+  const mean = (xs) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : null);
+  const food = ts.map((t) => t.food).filter((x) => typeof x === 'number');
+  let eats = 0; let firstEat = null;
+  for (let i = 1; i < ts.length; i++) {
+    if (typeof ts[i].food === 'number' && typeof ts[i - 1].food === 'number' && ts[i].food > ts[i - 1].food) {
+      eats += 1;
+      if (firstEat === null) firstEat = (Date.parse(ts[i].ts) - Date.parse(ts[0].ts)) / 60000;
+    }
+  }
+  const night = ts.filter((t) => t.isDay === false);
+  const surv = ts.filter((t) => t.action && t.action.shadow && t.action.shadow.survival);
+  const r = (x, k = 3) => (x == null ? null : Math.round(x * 10 ** k) / 10 ** k);
+  return {
+    ticks: ts.length, deaths,
+    meanFood: r(mean(food)), meanHealth: r(mean(ts.map((t) => t.health).filter((x) => typeof x === 'number'))),
+    starvingShare: r(food.filter((x) => x === 0).length / (food.length || 1)),
+    eats, minutesToFirstEat: r(firstEat, 1),
+    nightTicks: night.length, nightShelteredShare: night.length ? r(night.filter((t) => t.aff && (t.aff.roof || t.aff.enclosed)).length / night.length) : null,
+    survivalAnswered: r(surv.length / ts.length),
+    survivalActed: r(ts.filter((t) => t.action && t.action.layer === 'survival').length / ts.length),
+    survivalPatch: [...new Set(surv.map((t) => t.action.shadow.survival.patch).filter(Boolean))],
+    survivalMeanP: r(mean(surv.map((t) => t.action.shadow.survival.p))),
+  };
+}
+
+const summaryOf = (r) => ({ ticks: r.ticks, deaths: r.deaths, meanFood: r.meanFood, eats: r.eats, acted: r.survivalActed, patch: r.survivalPatch, errors: r.errors });
+
+// ---------------------------------------------------------------- report
+function report() {
+  const recs = fs.readFileSync(LOG, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((r) => !r.smoke);
+  const counted = recs.filter((r) => r.ticks > 0 && !r.errors.some((e) => /did not start/.test(e)));
+  const excluded = recs.filter((r) => !counted.includes(r));
+  const by = { H: counted.filter((r) => r.arm === 'H'), L: counted.filter((r) => r.arm === 'L') };
+  const mean = (xs) => xs.reduce((s, x) => s + x, 0) / (xs.length || 1);
+  const keys = ['meanFood', 'deaths', 'meanHealth', 'starvingShare', 'eats', 'minutesToFirstEat', 'nightShelteredShare', 'survivalActed', 'survivalMeanP'];
+  let seed = 7; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const boot = (h, l) => {
+    const ds = [];
+    for (let i = 0; i < 10000; i++) ds.push(mean(l.map(() => l[Math.floor(rnd() * l.length)])) - mean(h.map(() => h[Math.floor(rnd() * h.length)])));
+    ds.sort((a, b) => a - b);
+    return [ds[249], ds[9749]];
+  };
+  const permWorse = (h, l) => { // one-sided: P(L - H >= observed) under shuffled arms
+    const all = h.concat(l); const obs = mean(l) - mean(h); let k = 0;
+    for (let i = 0; i < 10000; i++) {
+      const s = all.slice().sort(() => rnd() - 0.5);
+      if (mean(s.slice(h.length)) - mean(s.slice(0, h.length)) >= obs) k += 1;
+    }
+    return k / 10000;
+  };
+  const rows = keys.map((k) => {
+    const h = by.H.map((r) => r[k]).filter((x) => x != null); const l = by.L.map((r) => r[k]).filter((x) => x != null);
+    if (!h.length || !l.length) return { k, h: h.length ? mean(h) : null, l: l.length ? mean(l) : null };
+    return { k, h: mean(h), l: mean(l), d: mean(l) - mean(h), ci: boot(h, l) };
+  });
+  const food = rows.find((x) => x.k === 'meanFood');
+  const dh = by.H.map((r) => r.deaths); const dl = by.L.map((r) => r.deaths);
+  const pDeathsWorse = dh.length && dl.length ? permWorse(dh, dl) : null;
+  const verdict = food && food.ci ? (food.ci[0] > 0 && (pDeathsWorse == null || pDeathsWorse >= 0.05) ? 'PASSED' : 'NOT PASSED') : 'no data';
+  const f = (x, k = 3) => (x == null ? '-' : Number(x).toFixed(k));
+  const lines = [`# Sandbox trial results (${stamp()})`, '', `Counted episodes: H ${by.H.length}, L ${by.L.length}. Excluded: ${excluded.length}${excluded.length ? ` (${excluded.map((r) => `#${r.n} ${r.arm}: ${r.errors.join('; ') || 'no ticks'}`).join(' | ')})` : ''}.`, '',
+    '| Measure (per episode) | H (hand-written) | L (learned) | L - H | 95% interval |', '|---|---|---|---|---|',
+    ...rows.map((x) => `| ${x.k} | ${f(x.h)} | ${f(x.l)} | ${x.d == null ? '-' : (x.d >= 0 ? '+' : '') + f(x.d)} | ${x.ci ? `${f(x.ci[0])} to ${f(x.ci[1])}` : '-'} |`), '',
+    `Deaths, one-sided permutation test that L dies more: p = ${f(pDeathsWorse)}.`, '',
+    `**Pre-registered verdict: ${verdict}** (primary: the L - H mean food bar interval above zero, and L not dying significantly more).`, '',
+    '| # | Arm | Ticks | Deaths | Mean food | Mean health | Eats | Survival acted | Patch | Errors |', '|---|---|---|---|---|---|---|---|---|---|',
+    ...recs.map((r) => `| ${r.n} | ${r.arm} | ${r.ticks} | ${r.deaths} | ${f(r.meanFood, 2)} | ${f(r.meanHealth, 2)} | ${r.eats ?? '-'} | ${f(r.survivalActed, 2)} | ${(r.survivalPatch || []).join(',')} | ${(r.errors || []).join('; ')} |`)];
+  const out = path.join(SB, 'report.md');
+  fs.writeFileSync(out, lines.join('\n') + '\n');
+  console.log(lines.join('\n'));
+  return { verdict, out };
+}
+
+// ---------------------------------------------------------------- main
+async function main() {
+  if (has('setup')) return setup();
+  if (has('report')) return report();
+  fs.mkdirSync(EPISODES, { recursive: true });
+  if (has('smoke')) {
+    const mins = Number(arg('minutes', 4));
+    for (const arm of ['L', 'H']) {
+      const r = await episode(0, arm, mins, path.join(EPISODES, `smoke-${arm}-${Date.now()}`));
+      const lines = fs.readFileSync(LOG, 'utf8').trim().split('\n');
+      lines[lines.length - 1] = JSON.stringify({ ...r, smoke: true });
+      fs.writeFileSync(LOG, lines.join('\n') + '\n');
+    }
+    return;
+  }
+  if (has('run')) {
+    const mins = Number(arg('minutes', 25));
+    const done = fs.existsSync(LOG) ? fs.readFileSync(LOG, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((r) => !r.smoke).length : 0;
+    for (let i = done; i < ORDER.length; i++) { // resumable: continues after the last finished episode
+      await episode(i + 1, ORDER[i], mins, path.join(EPISODES, `${String(i + 1).padStart(2, '0')}-${ORDER[i]}`));
+    }
+    const { verdict } = report();
+    say(`all ${ORDER.length} episodes done; verdict ${verdict}`);
+    if (has('restore-real')) {
+      const w = path.join(ROOT, 'windows');
+      spawn('powershell', ['-NoProfile', '-Command', `Start-Process powershell -ArgumentList '-NoExit','-NoProfile','-ExecutionPolicy','Bypass','-File','${path.join(w, 'start-server.ps1')}'`], { detached: true, stdio: 'ignore' }).unref();
+      await sleep(45000);
+      spawn('powershell', ['-NoProfile', '-Command', `Start-Process powershell -ArgumentList '-NoExit','-NoProfile','-ExecutionPolicy','Bypass','-File','${path.join(w, 'start-agent.ps1')}'`], { detached: true, stdio: 'ignore' }).unref();
+      say('the real creature restarted (server, then agent)');
+    }
+  }
+}
+
+main().catch((err) => { console.error(`[sandbox] ${err.stack || err}`); process.exit(1); });
