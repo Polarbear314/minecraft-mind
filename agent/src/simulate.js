@@ -2336,6 +2336,28 @@ async function main() {
     let climbsSeen = 0;
     for (let k = 0; k < 80; k++) if ((rx4.shelter(morning({})) || {}).type === 'climb') climbsSeen += 1;
     dreamCheck(climbsSeen === 60, 'climbing out is bounded per day, so a narrow cave can\'t keep it pillaring');
+    // Sandbox v4 (2026-11-23): the dig-in drowned the body twice, digging beside water; and Shelter set a
+    // carried ladder down as a "wall" all night (a ladder closes nothing).
+    const wetBase = { isDay: true, timeOfDay: 12100, position: { y: 63 }, affordances: { roof: false, walls: 2, enclosed: false, canDigBelow: true, placeable: [], canPlace: [], bed: null } };
+    const besideWater = mkRx().shelter({ ...wetBase, affordances: { ...wetBase.affordances, waterBeside: true } });
+    const inWater = mkRx().shelter({ ...wetBase, affordances: { ...wetBase.affordances, wet: true } });
+    const dry = mkRx().shelter(wetBase);
+    dreamCheck(besideWater === null && inWater === null && dry && dry.type === 'dig',
+      'the dig-in instinct does not dig down beside water or while in it (it would flood the hole); on dry ground it still digs');
+    const lb = makeWorldBot();
+    lb.registry = { ...(lb.registry || {}), blocksByName: { ladder: { boundingBox: 'block', transparent: true }, dirt: { boundingBox: 'block', transparent: false }, torch: { boundingBox: 'empty', transparent: true } } };
+    lb._inventory = [{ name: 'ladder', count: 1 }, { name: 'torch', count: 2 }];
+    const ladderOnly = senseAffordances(lb);
+    lb._inventory = [{ name: 'ladder', count: 1 }, { name: 'dirt', count: 4 }];
+    const withDirt = senseAffordances(lb);
+    dreamCheck(ladderOnly.placeable.length === 0 && ladderOnly.canPlace.length === 0 && withDirt.placeable.join() === 'dirt',
+      'a ladder or torch is not a wall: only solid full blocks count as something to seal a shelter with');
+    const wb7 = makeWorldBot();
+    const plainAt = wb7.blockAt;
+    wb7.blockAt = (p) => { const b = plainAt(p); return Math.floor(p.x) === 1 && Math.floor(p.y) === 63 && Math.floor(p.z) === 0 ? { ...b, name: 'water' } : b; };
+    const sea = senseAffordances(wb7);
+    dreamCheck(sea.waterBeside === true && sea.wet === false && senseAffordances(makeWorldBot()).waterBeside === false,
+      'the body senses water beside its feet or the block under them');
   }
 
   // ---- Nightly weight writes for the model layers (learn/nightlyWrite.js, gatherLabels.js)
