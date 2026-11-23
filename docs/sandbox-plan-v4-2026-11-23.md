@@ -65,11 +65,11 @@ Nothing reaches the real creature without the user's approval, a watched trial a
 
 ## If it fails
 
-Report it plainly with the mechanism measures. If the loop is gone but feeding does not improve, the learned picks themselves are the limit, not the options. The next step is then more and better experience (the R11 write with fresh days), not more rules.
+Report it plainly with the mechanism measures. If the loop is gone but feeding does not improve, the learned picks themselves are the limit, not the options. The next step is then more and better experience (the night-teaching write with fresh days), not more rules.
 
 ## The long-term goal, unchanged
 
-Cumulative learning from experience, retention, and better play **without permanent added assistance**. The hand-written night is a scaffold for this test. It comes off once a write teaches night shelter from the creature's own days and a retention test shows the day skills are kept (R11).
+Cumulative learning from experience, retention, and better play **without permanent added assistance**. The hand-written night is a scaffold for this test. It comes off once a write teaches night shelter from the creature's own days and a retention test shows the day skills are kept (the night-teaching write).
 
 ## Log
 
