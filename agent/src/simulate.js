@@ -2309,6 +2309,13 @@ async function main() {
     const shaft = { isDay: true, timeOfDay: 12100, position: { y: 48 }, affordances: { roof: false, walls: 4, enclosed: false, canDigBelow: true, placeable: ['dirt'], canPlace: ['above'], bed: null } };
     const fresh = mkRx().shelter(shaft); // a fresh dig count (as when it was lost live)
     dreamCheck(fresh && fresh.type === 'place' && fresh.at === 'above', 'in a shaft with no roof, the dig-in instinct seals overhead instead of digging deeper');
+    // 2026-11-22/23: in a shaft with no blocks, each night dug a few blocks deeper (stone by hand drops nothing,
+    // so it never had blocks to climb out), down to bedrock, where it starved.
+    const emptyShaft = { ...shaft, affordances: { ...shaft.affordances, placeable: [], canPlace: [] } };
+    const rxE = mkRx();
+    const e1 = rxE.shelter(emptyShaft); const e2 = rxE.shelter({ ...emptyShaft, timeOfDay: 14000, isDay: false });
+    dreamCheck(e1 && e1.type === 'idle' && e2 && e2.type === 'idle' && /not digging deeper/.test(e1.reason || ''),
+      'in a closed shaft with nothing to roof it, the dig-in instinct waits instead of digging deeper each night');
     const rx2 = mkRx();
     const bare = (y) => ({ isDay: true, timeOfDay: 12100, position: { y }, affordances: { roof: false, walls: 2, enclosed: false, canDigBelow: true, placeable: [], canPlace: [], bed: null } });
     const acts = [60, 60, 59, 58, 57, 56, 55, 54].map((y) => rx2.shelter(bare(y)).type);

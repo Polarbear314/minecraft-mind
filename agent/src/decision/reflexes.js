@@ -74,6 +74,10 @@ function createReflexes() {
     // (A block goes over the head only where something holds it: canPlace says so.)
     const canRoof = !avoid.has('place above') && !!(a.placeable && a.placeable.length && (a.canPlace || []).includes('above'));
     if (depth === 0 && a.walls >= 4 && !a.roof && canRoof) return { type: 'place', at: 'above', reflex: 'shelter' };
+    // Already in a closed shaft with nothing to roof it: digging deeper gains nothing (no roof, and stone
+    // mined by hand drops nothing to climb out on), and climbOut needs blocks by day. Live, this ratcheted
+    // the body down a few blocks every night to bedrock (y -61) where it starved for days (2026-11-22/23).
+    if (depth === 0 && a.walls >= 4 && !a.roof && !canRoof) return { type: 'idle', reflex: 'shelter', reason: 'in a shaft with nothing to seal it; not digging deeper' };
     if (depth < DIG_DEPTH) {
       if (a.canDigBelow && !avoid.has('dig below')) return { type: 'dig', at: 'below', reflex: 'shelter' };
       dig = null; // can't dig here (water, air below...): let other instincts move us
