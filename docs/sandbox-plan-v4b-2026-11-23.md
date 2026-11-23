@@ -87,3 +87,11 @@ Two defects in the hand-written Shelter account for the L-only deaths.
   - **H:** no errors, no deaths, 5 meals. Night sheltered 1.00.
   - Neither arm had a drowning or a ladder placement. Proceed.
 - **About 17:47 UTC, R15 (a separate pre-registration) runs on the GPU first**, about 15 minutes. The counted v4b run starts after it, so the two never overlap.
+- **About 18:30 UTC, the user's direction for after v4b, relayed by a peer session:**
+  - finish v4b as pre-registered;
+  - then, whatever it shows: no v5, no more sandbox runs, and no hand-written fixes around the learned layer;
+  - report the result plainly; a pass is labelled "learned day + hand-written night";
+  - deploying the night fixes to the real creature needs the user's explicit approval.
+- **Done accordingly:**
+  - The night fixes were taken back out of the live code (commit on `mindbot-phase2`, merge 9b8ab11). They stay on branch `night-fixes-v4b` and in `sandbox/agent`, so the running v4b is unchanged.
+  - The "proposed for the real creature whatever v4b shows" line above is superseded: they wait for the user's approval.
