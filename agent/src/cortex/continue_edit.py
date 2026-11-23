@@ -45,6 +45,8 @@ FIRST = int(arg("first", 228))
 UPTO = int(arg("upto", 253))
 START = arg("from", "survival-seq-r8replay.pt")
 TAG = arg("tag", time.strftime("%Y%m%d-%H%M"))
+# R15: optional extra days the edit is never taught (e.g. "228-253", R9's fresh days), scored at every stage.
+TEST = arg("test", None)
 
 
 def split(xs):
@@ -83,6 +85,12 @@ def main():
     ncases = [nw.as_case(r, "train") for r in new if r["label"] in r["keys"] and r["label"] in known]
     teach4, held4 = split(ncases)
     blocks.append({"days": [FIRST, UPTO], "teach": teach4, "held": held4})
+    test = []
+    if TEST:
+        t0d, t1d = (int(x) for x in TEST.split("-"))
+        assert t1d < FIRST and not ({d for d in range(t0d, t1d + 1)} & fdays), "test days overlap block 4 or the frozen set"
+        test = [nw.as_case(r, "eval") for r in allrows if t0d <= r["mcDay"] <= t1d and r["label"] in r["keys"] and r["label"] in known]
+        print(f"[cont] test days {TEST}: {len(test)} rows, never taught here", flush=True)
 
     # Sanity stop 1: blocks 1-3 must rebuild exactly as the starting run's (its saved .json).
     ref = json.load(open(os.path.join(ce.EVAL, START.replace(".pt", ".json")), encoding="utf8"))
@@ -129,13 +137,16 @@ def main():
         with torch.no_grad(), ctx:
             f = [r["ok"] for r in nw.score(frozen)]
             held_ok = [[r["ok"] for r in nw.score(b["held"])] for b in blocks]
+            test_ok = [r["ok"] for r in nw.score(test)] if test else []
             kl = dw.plain_kl(base_plain) if W is not None else 0.0
         fb = round(ce.balanced_of(f, flab, answers)[0], 3)
         ret = [balanced(b["held"], ok) for b, ok in zip(blocks, held_ok)]
         pa4 = per_answer(blocks[3]["held"], held_ok[3])
-        print(f"[cont] {name}: frozen {fb}, blocks held-out {ret}, block-4 per answer {pa4}, plain KL {kl:.4f}", flush=True)
-        return {"name": name, "frozen": fb, "blocksHeld": ret, "block4PerAnswer": pa4,
-                "frozenPerAnswer": per_answer(frozen, f), "plainKL": round(kl, 4), "frozenOk": f}
+        tb = balanced(test, test_ok) if test else None
+        print(f"[cont] {name}: frozen {fb}, blocks held-out {ret}, block-4 per answer {pa4}, test {tb}, plain KL {kl:.4f}", flush=True)
+        return {"name": name, "frozen": fb, "blocksHeld": ret, "block4PerAnswer": pa4, "test": tb,
+                "testPerAnswer": per_answer(test, test_ok) if test else None,
+                "frozenPerAnswer": per_answer(frozen, f), "plainKL": round(kl, 4), "frozenOk": f, "testOk": test_ok}
 
     def teach(W, xs, epochs):
         opt = torch.optim.Adam([W], lr=ge.LR)
@@ -153,11 +164,13 @@ def main():
 
     out = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "tag": TAG, "act": ge.ACT, "from": START,
            "blocks": [{"days": b["days"], "teach": len(b["teach"]), "held": len(b["held"])} for b in blocks],
-           "epochs": EPOCHS, "replay": REPLAY, "lr": ge.LR, "cols": ge.K, "manifestSha": man["sha"], "stages": []}
+           "epochs": EPOCHS, "replay": REPLAY, "lr": ge.LR, "cols": ge.K, "manifestSha": man["sha"], "test": TEST, "testRows": len(test), "stages": []}
     results = {}
+    tresults = {}
     for name, W in [("unedited", None), (f"start ({START})", part["dW"].float().cuda())]:
         m = measure(name, W)
         results[name] = m.pop("frozenOk")
+        tresults[name] = m.pop("testOk")
         out["stages"].append(m)
         if W is not None:  # Sanity stop 2: the starting candidate reproduces its own final frozen score
             want = ref["stages"][-2]["frozen"] if "joint" in ref["stages"][-1]["name"] else ref["stages"][-1]["frozen"]
@@ -175,6 +188,7 @@ def main():
     m["minutes"] = round((time.time() - t) / 60, 1)
     m["replayed"] = len(xs) - len(teach4)
     results[name] = m.pop("frozenOk")
+    tresults[name] = m.pop("testOk")
     out["stages"].append(m)
 
     clusters = [(c["mcDay"], c.get("group")) for c in frozen]
@@ -182,9 +196,19 @@ def main():
     out["vsStart"] = ce.bootstrap(results, flab, clusters, answers, ref=f"start ({START})")
     for k, s in out["vsStart"].items():
         print(f"[cont] {k}: frozen vs start {s['diffFromRef']:+.3f} {s['diffCi']} P(better) {s['pBetter']}", flush=True)
+    if test:
+        tlab = [c["right"] for c in test]
+        tans = sorted(a for a, n in collections.Counter(tlab).items() if n >= 3)
+        tclu = [(c["mcDay"], c.get("group")) for c in test]
+        out["testVsUnedited"] = ce.bootstrap(tresults, tlab, tclu, tans, ref="unedited")
+        out["testVsStart"] = ce.bootstrap(tresults, tlab, tclu, tans, ref=f"start ({START})")
+        for k, s in out["testVsStart"].items():
+            print(f"[cont] {k}: test vs start {s['diffFromRef']:+.3f} {s['diffCi']} P(better) {s['pBetter']}", flush=True)
+        for k, s in out["testVsUnedited"].items():
+            print(f"[cont] {k}: test vs unedited {s['diffFromRef']:+.3f} {s['diffCi']} P(better) {s['pBetter']}", flush=True)
     cand = os.path.join(ce.EVAL, f"survival-seq-{TAG}.pt")
     torch.save({"parts": [{"layer": layer, "cols": cols, "dW": W.detach().half().cpu()}], "act": ge.ACT, "replay": REPLAY,
-                "note": f"R13 candidate (not deployed): write 4 on days {FIRST}-{UPTO}, continued from {START}"}, cand)
+                "note": f"{TAG} candidate (not deployed): write 4 on days {FIRST}-{UPTO}, continued from {START}"}, cand)
     out["candidate"] = os.path.relpath(cand, nw.ROOT)
     out["minutes"] = round((time.time() - t0) / 60, 1)
     path = os.path.join(ce.EVAL, f"survival-seq-{TAG}.json")
