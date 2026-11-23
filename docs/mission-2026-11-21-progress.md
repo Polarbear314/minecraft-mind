@@ -383,7 +383,7 @@ Plan and results: `docs/sandbox-plan-v3-2026-11-22.md`; raw outputs preserved in
   - D3: night starvation only in one episode; L's extra starvation came by day after failed hunts.
 - **Classification:** an engineering defect in the options offered, not a learning failure and not a reason for added hand-written help.
 
-### R12. Sandbox v4: the reach fix (mission point 3, 2026-11-23, running)
+### R12. Sandbox v4: the reach fix (mission point 3, 2026-11-23)
 
 Plan: `docs/sandbox-plan-v4-2026-11-23.md`, pre-registered and committed before running.
 
@@ -392,6 +392,21 @@ Plan: `docs/sandbox-plan-v4-2026-11-23.md`, pre-registered and committed before 
 - **Wiring check (not counted), 01:55–02:20 UTC:** L chase/pull-back 16 in 12 minutes (stop threshold 20; v3 L about 41). No errors.
 - **Counted run:** started 02:21 UTC, 24 episodes, expected to end about 10:30 UTC. Real creature paused (saved and stopped cleanly at about 01:54 UTC).
 - **Long-term path, unchanged:** remove the hand-written night by teaching it from the creature's own days (a sequential write with replay), and show retention of the day skill. Added assistance is a test scaffold, not the goal.
+- **Pause:** 04:23–07:38 UTC, at the user's request, between episodes 6 and 7. No episode was cut, and conditions are identical per episode. Ended 13:46 UTC.
+- **Result: NOT PASSED** (all 24 episodes, 0 excluded, no lag or kicks).
+  - fedAlive: L 9.24 vs H 10.19, −0.95 (−3.17 to +1.57).
+  - Deaths: 8 vs 5, p = 0.20.
+- **The fix worked:**
+  - the border loop is gone (swing then return-inside 11 vs 18 per episode; v3 was 68 vs 24);
+  - starving is equal (+0.006);
+  - **the learned day now out-feeds the hand-written one:** eats +3.4 (1.3 to 5.5), mean food +1.7 (0.4 to 3.0), food at dusk 15.3 vs 11.8.
+- **The loss is at night, under the same hand-written night rules:**
+  - all 13 deaths were at night, and L's came earlier;
+  - night sheltered 0.74 vs 0.92 (−0.37 to −0.03);
+  - 3 L episodes were never enclosed, against 0 for H;
+  - flee share 11% vs 3%.
+  - The cause of the bad handover after a learned day is not established (position at dusk is the likeliest candidate).
+- **Verdict for point 3:** the learned day is better at the skill it was taught (feeding), but the whole day isn't better yet. The next step is to teach the night (R13) and test without the hand-written night, rather than add more dusk rules.
 
 ### Live checks after the 18:29 agent restart (yield and food-floor fixes)
 
