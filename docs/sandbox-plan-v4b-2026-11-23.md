@@ -77,3 +77,13 @@ Two defects in the hand-written Shelter account for the L-only deaths.
 ## Log
 
 - **About 17:30 UTC:** pre-registration written. The fixes, tests and runner flag are committed with it.
+- **17:21 UTC, the real creature paused**, as before v3 and v4:
+  - the supervisor windows were stopped first, then the bot;
+  - then RCON `save-all flush` and `stop`;
+  - port 25565 was confirmed closed.
+- **The code was copied into `sandbox/agent`**: `reflexes.js` and `affordances.js`. After that, the only differences from the main checkout's `agent/src` are the test file and runner (unused there) and two Python tools.
+- **17:21–17:46 UTC, wiring check (not counted)**, 12 minutes per arm from time 1000:
+  - **L:** no errors, no deaths, 9 meals. Night sheltered 1.00. Survival answered 0.94 and acted 0.46.
+  - **H:** no errors, no deaths, 5 meals. Night sheltered 1.00.
+  - Neither arm had a drowning or a ladder placement. Proceed.
+- **About 17:47 UTC, R15 (a separate pre-registration) runs on the GPU first**, about 15 minutes. The counted v4b run starts after it, so the two never overlap.

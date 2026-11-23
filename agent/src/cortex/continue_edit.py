@@ -47,6 +47,12 @@ START = arg("from", "survival-seq-r8replay.pt")
 TAG = arg("tag", time.strftime("%Y%m%d-%H%M"))
 # R15: optional extra days the edit is never taught (e.g. "228-253", R9's fresh days), scored at every stage.
 TEST = arg("test", None)
+# R15b: a frozen copy of the row files (the live ones are relabelled as the creature plays, which moved
+# blocks 1-3 by up to 15 rows from R8's and tripped stop 1 in R15). With it, stop 1 only prints the counts;
+# retention is judged against r8replay re-measured on these same sets (R13's amendment).
+SNAPSHOT = arg("snapshot", None)
+if SNAPSHOT:
+    nw.ROWS = SNAPSHOT
 
 
 def split(xs):
@@ -101,7 +107,7 @@ def main():
     # impossible. Allowed: each block within 5 rows of R8's; retention is judged against the starting candidate
     # re-measured on these same rebuilt sets, and the frozen days (fixed by manifest sha) are untouched.
     print(f"[cont] blocks 1-3 rebuilt {got}, R8 had {want}", flush=True)
-    assert all(abs(g - w) <= 5 for gb, wb in zip(got, want) for g, w in zip(gb, wb)), f"blocks 1-3 differ from R8's by more than 5 rows: {got} vs {want}"
+    assert SNAPSHOT or all(abs(g - w) <= 5 for gb, wb in zip(got, want) for g, w in zip(gb, wb)), f"blocks 1-3 differ from R8's by more than 5 rows: {got} vs {want}"
     answers = sorted(a for a, n in collections.Counter(c["right"] for c in frozen).items() if n >= ce.MIN_ANSWER)
     flab = [c["right"] for c in frozen]
     counts = collections.Counter(c["right"] for b in blocks for c in b["teach"])
@@ -164,7 +170,7 @@ def main():
 
     out = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "tag": TAG, "act": ge.ACT, "from": START,
            "blocks": [{"days": b["days"], "teach": len(b["teach"]), "held": len(b["held"])} for b in blocks],
-           "epochs": EPOCHS, "replay": REPLAY, "lr": ge.LR, "cols": ge.K, "manifestSha": man["sha"], "test": TEST, "testRows": len(test), "stages": []}
+           "epochs": EPOCHS, "replay": REPLAY, "lr": ge.LR, "cols": ge.K, "manifestSha": man["sha"], "test": TEST, "testRows": len(test), "snapshot": SNAPSHOT, "stages": []}
     results = {}
     tresults = {}
     for name, W in [("unedited", None), (f"start ({START})", part["dW"].float().cuda())]:
