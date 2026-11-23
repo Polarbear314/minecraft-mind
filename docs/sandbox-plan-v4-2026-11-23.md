@@ -1,6 +1,6 @@
 # Sandbox trial v4: the reach fix (pre-registration)
 
-Written 2026-11-23 about 02:30 UTC, after v3 finished and was diagnosed, before any v4 episode ran. It replaces the dusk-prep draft (`docs/sandbox-plan-v4-2026-11-22.md`), which failed its own check 0 (see "Why not dusk prep").
+Written 2026-11-23 about 01:53 UTC, after v3 finished and was diagnosed, before any v4 episode ran. It replaces the dusk-prep draft (`docs/sandbox-plan-v4-2026-11-22.md`), which failed its own check 0 (see "Why not dusk prep").
 
 **What v4 tests:** v3's split (learned Survival by day, hand-written Shelter and Forage from dusk to dawn), with **one change**. The learned layer is offered only prey and food drops the body can actually reach inside the world border, as the hand-written hunt already is.
 
@@ -73,5 +73,9 @@ Cumulative learning from experience, retention, and better play **without perman
 
 ## Log
 
-- **About 02:30 UTC:** pre-registration written; the code change and runner are committed with it before the wiring check.
+- **About 01:53 UTC:** pre-registration written; the code change and runner are committed with it before the wiring check.
 - **Before the wiring check:** `node src/simulate.js` in `sandbox/agent` has one failure ("skill feeds back into the decision prompt"). The v3 code gives the same single failure, so it predates this change and is unrelated to it. The code is copied into `sandbox/agent` (`layers.js`, `modelLayers.js`, `reflexes.js`) and the runner into the main checkout's `agent/src/tools/sandboxRun.js`, the copy that runs the sandbox.
+- **01:55–02:20 UTC, wiring check (not counted), 12 minutes per arm from time 1000:**
+  - **L:** 16 chase-then-pull-back events (below the stop threshold of 20; v3 L averaged about 41 per 12 minutes). Swings landing 0.47. Survival answered 0.95 and acted 0.44. 13 meals, no deaths, no errors, no lag or kicks.
+  - **H:** ran normally (1 death, 7 meals), no errors.
+  - **Verdict:** the switch is wired. Proceed to the counted run. These numbers are never counted.
