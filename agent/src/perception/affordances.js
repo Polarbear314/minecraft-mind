@@ -6,8 +6,7 @@
 //
 // Nothing here says what any of it is FOR. "No sky overhead" is a fact of
 // perception; whether it matters is for experience to teach.
-const { isSolid, isDiggable, isOpen, feetOf, DIRECTIONS, resolve, LIQUID } = require('../actions/bodyFrame');
-const isLiquid = (b) => !!b && LIQUID.has(b.name);
+const { isSolid, isDiggable, isOpen, feetOf, DIRECTIONS, resolve } = require('../actions/bodyFrame');
 
 const SKY_SCAN = 24; // blocks above the head checked for any cover
 const NEARBY_RANGE = 8; // blocks: how far doors/beds are noticed
@@ -67,7 +66,7 @@ function hasSupport(bot, p) {
 /**
  * The body's affordances, or null without a body. Shape:
  * { skyOverhead, roof, walls (0-4 sides closed at both feet and head height),
- *   enclosed, standingOn, canDigBelow, wet, waterBeside, canDig: [dirs], canPlace: [dirs],
+ *   enclosed, standingOn, canDigBelow, canDig: [dirs], canPlace: [dirs],
  *   placeable (carried block kinds), door, bed, trapdoor, gate }
  */
 function senseAffordances(bot) {
@@ -88,14 +87,6 @@ function senseAffordances(bot) {
     if (closed(low) && closed(high)) walls += 1;
   }
   const below = at(bot, feet.x, feet.y - 1, feet.z);
-  // Water (or lava) at the body's feet or head, or beside the feet or the block under them. Digging
-  // down there lets it flow into the hole: in sandbox v4 the dig-in drowned the body twice, hand-breaking
-  // stone underwater while its health ran out (2026-11-23, episodes 3 and 7).
-  const wet = isLiquid(at(bot, feet.x, feet.y, feet.z)) || isLiquid(at(bot, feet.x, feet.y + 1, feet.z));
-  let waterBeside = false;
-  for (const dy of [0, -1]) for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-    if (isLiquid(at(bot, feet.x + dx, feet.y + dy, feet.z + dz))) waterBeside = true;
-  }
 
   const canDig = [];
   const canPlace = [];
@@ -110,16 +101,9 @@ function senseAffordances(bot) {
   }
 
   const items = bot.inventory && typeof bot.inventory.items === 'function' ? bot.inventory.items() : [];
-  // Only full, solid blocks can wall or roof a shelter. A ladder, glass or leaves are "blocks" in the
-  // registry but don't close a side: in sandbox v4 Shelter set a ladder down "ahead" ~50 times in one
-  // night, never sealing, and the body died unsheltered (2026-11-23, episodes 10 and 11).
-  const wallBlock = (name) => {
-    const reg = bot.registry && bot.registry.blocksByName;
-    if (!reg) return true; // mock bot: no registry
-    const b = reg[name];
-    return !!b && (b.boundingBox == null || b.boundingBox === 'block') && b.transparent !== true;
-  };
-  const placeable = items.filter((i) => wallBlock(i.name)).map((i) => i.name);
+  const placeable = items
+    .filter((i) => (bot.registry && bot.registry.blocksByName ? !!bot.registry.blocksByName[i.name] : true))
+    .map((i) => i.name);
 
   return {
     skyOverhead,
@@ -128,8 +112,6 @@ function senseAffordances(bot) {
     enclosed: roof && walls === 4,
     standingOn: below ? below.name : null,
     canDigBelow: isDiggable(below),
-    wet,
-    waterBeside,
     canDig,
     canPlace: placeable.length ? canPlace : [],
     placeable: [...new Set(placeable)],
