@@ -30,11 +30,15 @@ const EPISODES = path.join(SB, 'episodes');
 // (learned Survival by day, the hand-written Shelter and Forage from dusk to dawn), 24 episodes.
 // --v4 (docs/sandbox-plan-v4-2026-11-23.md): v3's arms, plus SURVIVAL_REACH=border in L (the learned layer is
 // offered only prey and food drops the body can reach inside the border, as the hand-written hunt already is).
-const V4 = process.argv.includes('--v4');
+// --v4b (docs/sandbox-plan-v4b-2026-11-23.md): v4 exactly, rerun after three fixes to the hand-written night that
+// both arms share (no digging down beside water; only solid full blocks count as walls; no deeper digging in an
+// unroofable shaft). Arms, start, size and rules are v4's; only the tag and files differ.
+const V4B = process.argv.includes('--v4b');
+const V4 = V4B || process.argv.includes('--v4');
 const V3 = V4 || process.argv.includes('--v3');
 const V2 = V3 || process.argv.includes('--v2');
-const TAG = V4 ? 'v4' : V3 ? 'v3' : 'v2';
-const LOG = path.join(SB, V4 ? 'episodes-v4.jsonl' : V3 ? 'episodes-v3.jsonl' : V2 ? 'episodes-v2.jsonl' : 'episodes.jsonl');
+const TAG = V4B ? 'v4b' : V4 ? 'v4' : V3 ? 'v3' : 'v2';
+const LOG = path.join(SB, V4B ? 'episodes-v4b.jsonl' : V4 ? 'episodes-v4.jsonl' : V3 ? 'episodes-v3.jsonl' : V2 ? 'episodes-v2.jsonl' : 'episodes.jsonl');
 const PORT = 25566;
 const RCON_PORT = 25576;
 const START_TIME = process.argv.includes('--time') ? Number(process.argv[process.argv.indexOf('--time') + 1]) : (V2 ? 1000 : 11000); // --time: smoke tests only
