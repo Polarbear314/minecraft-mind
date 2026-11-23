@@ -501,6 +501,42 @@ Plan: `docs/sandbox-plan-v4b-2026-11-23.md`.
   **The food floor has not measurably reduced hunger.** Animals have stayed at 5 or more of each kind since it began: restocks at 18:58 (+5/+5), 19:54 (+10/+10), 20:54 (+3/+3) and 22:10 (+3/+3). So the remaining hunger is a matter of the hand-written policy, for example "shelter: idle" while starving at night, not of food being scarce. The drop in deaths is too small to call. This is scaffolding in either case, not learned behaviour.
 - **Restock:** 18:58:47 `"floor":8`. The bot had 5 cows and 6 pigs and got 5 of each, logged as "at least 8 of each".
 
+### R15b. Fresh-day score (point 2's deciding test) (run once, 22:51–23:00 UTC)
+
+**The run:**
+- One run, exit 0, 7.2 minutes.
+- Frozen set: `logs/layers/eval/survival-eval-287-302.json`, ids sha 0fb7b37299cf6105. It holds 157 cases from days 287–302, all from the restarted creature, with the poor periods left out.
+  - Answers: hunt 46, stay 34, eat 25, nothing 22, dig below 18, look for food 7, pickup 3, place above 2.
+  - "Balanced" covers the six answers with 5 or more cases.
+- Report: `logs/layers/eval/survival-confirm-287-302-r15b-fresh.json`. Log: `logs/layers/eval/r15b-fresh.out`. Both are copied into `docs/results/r15b/`.
+
+| | Balanced (95% CI) | vs unedited (act) |
+|---|---|---|
+| unedited (act scoring) | 0.325 (0.28–0.40) | — |
+| r8replay (3 writes) | 0.498 (0.36–0.67) | +0.161 (+0.023 to +0.302) |
+| **R15b (4th write)** | **0.447 (0.36–0.58)** | **+0.118 (+0.029 to +0.215), P(better) 0.993** |
+| random control, seed 0 / seed 1 | 0.325 / 0.318 | +0.000 / −0.008 |
+| r8replay with columns shuffled | 0.359 | +0.026 (−0.089 to +0.123) |
+| group-majority table (no model) | 0.730 | +0.408 |
+| what the body did | 0.367 | +0.056 |
+
+- **PRIMARY, R15b − unedited: +0.118 (95% CI +0.029 to +0.215). The interval lies above 0, so it PASSES the pre-registered rule.** The learning written into the model held on days no version had seen, and the controls stay near the unedited model.
+- **SECONDARY, R15b − r8replay: −0.043 (−0.099 to +0.021), P(better) 0.12.** The point estimate is more than 0.03 below r8replay, so retention is **not clean** by the rule written beforehand, and the fourth write added nothing over the third on fresh days. The interval includes 0, so it is not clear forgetting either.
+  - Where it lost: "dig below" 0.67 → 0.33 (as on days 228–253: 7/8 → 5/8) and "hunt" 0.83 → 0.76. Where it gained: "stay" 0.62 → 0.71.
+  - "Look for food" and "nothing" are 0 for both.
+- **Plainly:**
+  - Point 2's "accumulate" holds in the sense that learning from the creature's own experience, written in over four writes with replay, beats the unedited model on fresh days.
+  - The fourth write did not add to the third, and retention by the 0.03 rule was missed by its point estimate.
+  - Both learned versions sit far below 0.70 and far below a plain lookup of what worked by situation (0.730).
+- **Caveats:**
+  - This was R15b's third attempt (R13 and R14 failed; R15 stopped).
+  - Six poor periods were removed before scoring, all listed above beforehand.
+  - The night was not taught.
+- **Nothing deployed.** The model service came back as before (live Survival v25, sandbox view r8replay). The night fixes are still on branch `night-fixes-v4b`, waiting for the user's decision.
+
+- v4b (sandbox) was stopped at 18:25 UTC by the user's decision (learning only), not because of any outcome; see `docs/sandbox-plan-v4b-2026-11-23.md`.
+
+
 ## Changes (commits on `claude/blissful-herschel-b129a7`, merged into `mindbot-phase2`)
 
 - `nightly.js`: yield between fits.
