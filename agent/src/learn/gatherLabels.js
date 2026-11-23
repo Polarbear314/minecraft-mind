@@ -27,9 +27,12 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..', '..', '..');
-const LOGS = path.join(ROOT, 'logs');
-const OUT = path.join(LOGS, 'layers', 'write');
+const cli = (n) => (process.argv.includes(`--${n}`) ? process.argv[process.argv.indexOf(`--${n}`) + 1] : null);
+// --logs / --out: read another log folder, write the rows elsewhere (a sandbox write never touches the live rows).
+const LOGS = cli('logs') ? path.resolve(cli('logs')) : path.join(ROOT, 'logs');
+const OUT = cli('out') ? path.resolve(cli('out')) : path.join(LOGS, 'layers', 'write');
 const WINDOW = 20; // ticks (30 s)
+const DEATH_WINDOW = 80; // ticks (2 min): a death this soon after also makes the act "bad"
 const QUIET_SAMPLE = 5;
 
 function readJsonl(file) {
@@ -89,6 +92,17 @@ function outcome(ticks, i, gathered) {
     }
   }
   if (died || hurt >= 4) return 'bad';
+  // A death soon after the 30 s window counts too (2026-11-24 label audit, analysis/whole-agent/
+  // label_validity.js): water let in by a dig drowns the body a minute later, and good-labelled
+  // gathers at night were followed by death within 2 minutes 41% of the time (3% by day). The
+  // 30 s window called the 2026-11-23 22:00 drowning-loop digs "good".
+  if (end === i + WINDOW) { // the 30 s window ran whole (no gap): look on to DEATH_WINDOW, stopping at a gap
+    for (let k = end + 1; k <= Math.min(ticks.length - 1, i + DEATH_WINDOW); k++) {
+      const p = ticks[k - 1]; const c = ticks[k];
+      if (Date.parse(c.ts) - Date.parse(p.ts) > 30000) break;
+      if (p.health != null && c.health != null && p.health <= 6 && c.health === 20) return 'bad';
+    }
+  }
   if (!gathered) return 'good';
   // Gathering went well if the pack grew in what this act yields, before any gap.
   const want = yields(t);
@@ -129,7 +143,7 @@ function mcDays() {
   if (!mcDayOf) {
     const { splitDays, readTicks } = require('../tools/days');
     mcDayOf = new Map();
-    splitDays(readTicks()).forEach((d, i) => { for (const t of d) mcDayOf.set(t.ts, i + 1); });
+    splitDays(readTicks(LOGS)).forEach((d, i) => { for (const t of d) mcDayOf.set(t.ts, i + 1); });
   }
   return mcDayOf;
 }

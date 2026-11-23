@@ -1,0 +1,437 @@
+{
+ "n": 1376,
+ "grades": {
+  "interrupted": 190,
+  "broke": 778,
+  "passed": 386,
+  "failed": 22
+ },
+ "byAuthor": {
+  "habit:interrupted": 190,
+  "cortex:broke": 5,
+  "habit:broke": 773,
+  "habit:passed": 378,
+  "cortex:passed": 8,
+  "habit:failed": 17,
+  "cortex:failed": 5
+ },
+ "perDay": {
+  "2026-11-17": {
+   "interrupted": 27,
+   "broke": 50,
+   "passed": 33,
+   "failed": 7
+  },
+  "2026-11-18": {
+   "passed": 42,
+   "broke": 56,
+   "interrupted": 8,
+   "failed": 7
+  },
+  "2026-11-19": {
+   "broke": 138,
+   "interrupted": 30,
+   "passed": 57
+  },
+  "2026-11-20": {
+   "broke": 187,
+   "interrupted": 42,
+   "passed": 99,
+   "failed": 3
+  },
+  "2026-11-21": {
+   "broke": 258,
+   "passed": 102,
+   "interrupted": 64,
+   "failed": 5
+  },
+  "2026-11-22": {
+   "passed": 1,
+   "broke": 10
+  },
+  "2026-11-23": {
+   "broke": 79,
+   "passed": 52,
+   "interrupted": 19
+  }
+ },
+ "perPlan": {
+  "Wander To The Herd": {
+   "n": 222,
+   "passRate": 0.171,
+   "grades": {
+    "interrupted": 51,
+    "broke": 133,
+    "passed": 38
+   },
+   "meanStepsDone": 0.17,
+   "medianSec": 99.446
+  },
+  "Learn Where The Bed Is": {
+   "n": 202,
+   "passRate": 0.391,
+   "grades": {
+    "passed": 79,
+    "interrupted": 37,
+    "broke": 86
+   },
+   "meanStepsDone": 0.39,
+   "medianSec": 91.214
+  },
+  "Wall Up And Heal": {
+   "n": 199,
+   "passRate": 0.08,
+   "grades": {
+    "broke": 179,
+    "passed": 16,
+    "interrupted": 4
+   },
+   "meanStepsDone": 0.51,
+   "medianSec": 9.043
+  },
+  "Climb Out Onto Grass": {
+   "n": 116,
+   "passRate": 0.776,
+   "grades": {
+    "passed": 90,
+    "interrupted": 12,
+    "broke": 14
+   },
+   "meanStepsDone": 0.92,
+   "medianSec": 7.474
+  },
+  "Gather Logs While It Is Light": {
+   "n": 112,
+   "passRate": 0.384,
+   "grades": {
+    "interrupted": 5,
+    "broke": 64,
+    "passed": 43
+   },
+   "meanStepsDone": 0.61,
+   "medianSec": 16.545
+  },
+  "Strike A Cow And Eat": {
+   "n": 101,
+   "passRate": 0.168,
+   "grades": {
+    "interrupted": 17,
+    "broke": 67,
+    "passed": 17
+   },
+   "meanStepsDone": 0.23,
+   "medianSec": 102.251
+  },
+  "Rise And Reach The Bank": {
+   "n": 97,
+   "passRate": 0.701,
+   "grades": {
+    "passed": 68,
+    "broke": 14,
+    "interrupted": 15
+   },
+   "meanStepsDone": 0.92,
+   "medianSec": 12.654
+  },
+  "Eat Inside At Dawn": {
+   "n": 55,
+   "passRate": 0.218,
+   "grades": {
+    "passed": 12,
+    "broke": 43
+   },
+   "meanStepsDone": 0.22,
+   "medianSec": 0.003
+  },
+  "Logs To A Table On The Ground": {
+   "n": 43,
+   "passRate": 0.419,
+   "grades": {
+    "broke": 19,
+    "passed": 18,
+    "failed": 6
+   },
+   "meanStepsDone": 0.84,
+   "medianSec": 6.031
+  },
+  "Stand By The Bed And Lie Down": {
+   "n": 19,
+   "passRate": 0.0,
+   "grades": {
+    "broke": 9,
+    "interrupted": 10
+   },
+   "meanStepsDone": 0.04,
+   "medianSec": 63.066
+  },
+  "Wall Where I Wake": {
+   "n": 15,
+   "passRate": 0.133,
+   "grades": {
+    "passed": 2,
+    "failed": 1,
+    "interrupted": 4,
+    "broke": 8
+   },
+   "meanStepsDone": 0.15,
+   "medianSec": 15.117
+  },
+  "Take Meat From A Cow": {
+   "n": 14,
+   "passRate": 0.0,
+   "grades": {
+    "interrupted": 5,
+    "broke": 8,
+    "failed": 1
+   },
+   "meanStepsDone": 0.2,
+   "medianSec": 90.272
+  },
+  "Stop And Sink At Dusk": {
+   "n": 13,
+   "passRate": 0.0,
+   "grades": {
+    "failed": 5,
+    "broke": 7,
+    "interrupted": 1
+   },
+   "meanStepsDone": 0.31,
+   "medianSec": 55.673
+  },
+  "Sink Deeper And Hold Still": {
+   "n": 13,
+   "passRate": 0.0,
+   "grades": {
+    "interrupted": 4,
+    "broke": 7,
+    "failed": 2
+   },
+   "meanStepsDone": 0.38,
+   "medianSec": 52.732
+  },
+  "Refill Every Side After The Blast": {
+   "n": 13,
+   "passRate": 0.0,
+   "grades": {
+    "interrupted": 8,
+    "broke": 5
+   },
+   "meanStepsDone": 0.06,
+   "medianSec": 39.104
+  },
+  "Sink Where I Stand": {
+   "n": 12,
+   "passRate": 0.0,
+   "grades": {
+    "broke": 9,
+    "interrupted": 3
+   },
+   "meanStepsDone": 0.11,
+   "medianSec": 9.045
+  },
+  "Bake Bread From Wheat": {
+   "n": 12,
+   "passRate": 0.083,
+   "grades": {
+    "broke": 7,
+    "interrupted": 4,
+    "passed": 1
+   },
+   "meanStepsDone": 0.23,
+   "medianSec": 27.121
+  },
+  "Logs To Planks To Axe": {
+   "n": 12,
+   "passRate": 0.083,
+   "grades": {
+    "broke": 11,
+    "passed": 1
+   },
+   "meanStepsDone": 0.62,
+   "medianSec": 20.031
+  },
+  "Go To My Teacher": {
+   "n": 11,
+   "passRate": 0.0,
+   "grades": {
+    "broke": 9,
+    "interrupted": 2
+   },
+   "meanStepsDone": 0.09,
+   "medianSec": 91.76
+  },
+  "Sink One And Wall The Top": {
+   "n": 10,
+   "passRate": 0.0,
+   "grades": {
+    "broke": 7,
+    "interrupted": 1,
+    "failed": 2
+   },
+   "meanStepsDone": 0.5,
+   "medianSec": 8.577
+  },
+  "Step Then Sink": {
+   "n": 10,
+   "passRate": 0.0,
+   "grades": {
+    "broke": 9,
+    "interrupted": 1
+   },
+   "meanStepsDone": 0.32,
+   "medianSec": 6.021
+  },
+  "Sink Two And Lay A Plank": {
+   "n": 10,
+   "passRate": 0.0,
+   "grades": {
+    "broke": 7,
+    "failed": 2,
+    "interrupted": 1
+   },
+   "meanStepsDone": 0.74,
+   "medianSec": 45.145
+  },
+  "Dig Down And Cap Myself": {
+   "n": 9,
+   "passRate": 0.0,
+   "grades": {
+    "broke": 8,
+    "failed": 1
+   },
+   "meanStepsDone": 0.54,
+   "medianSec": 11.478
+  },
+  "Hole Up And Eat": {
+   "n": 9,
+   "passRate": 0.0,
+   "grades": {
+    "broke": 9
+   },
+   "meanStepsDone": 0.43,
+   "medianSec": 7.515
+  },
+  "Fill Each Open Side": {
+   "n": 9,
+   "passRate": 0.0,
+   "grades": {
+    "broke": 7,
+    "failed": 2
+   },
+   "meanStepsDone": 0.26,
+   "medianSec": 6.018
+  },
+  "Sand On Every Side": {
+   "n": 9,
+   "passRate": 0.0,
+   "grades": {
+    "broke": 8,
+    "interrupted": 1
+   },
+   "meanStepsDone": 0.22,
+   "medianSec": 7.513
+  },
+  "Break Wood And Make A Table": {
+   "n": 9,
+   "passRate": 0.0,
+   "grades": {
+    "broke": 9
+   },
+   "meanStepsDone": 0.21,
+   "medianSec": 12.407
+  },
+  "Stone Ring Low Then High": {
+   "n": 5,
+   "passRate": 0.2,
+   "grades": {
+    "broke": 4,
+    "passed": 1
+   },
+   "meanStepsDone": 0.35,
+   "medianSec": 6.008
+  },
+  "Block The Zombie Early": {
+   "n": 4,
+   "passRate": 0.0,
+   "grades": {
+    "interrupted": 3,
+    "broke": 1
+   },
+   "meanStepsDone": 0.18,
+   "medianSec": 25.438
+  },
+  "Step Back And Eat": {
+   "n": 3,
+   "passRate": 0.0,
+   "grades": {
+    "broke": 3
+   },
+   "meanStepsDone": 0.67,
+   "medianSec": 3.008
+  },
+  "Eat And Wait Inside At Morning": {
+   "n": 3,
+   "passRate": 0.0,
+   "grades": {
+    "broke": 3
+   },
+   "meanStepsDone": 0.0,
+   "medianSec": 0.001
+  },
+  "Gravel Ring On Firm Grass": {
+   "n": 2,
+   "passRate": 0.0,
+   "grades": {
+    "interrupted": 1,
+    "broke": 1
+   },
+   "meanStepsDone": 0.19,
+   "medianSec": 10.059
+  },
+  "Apple When Hurt": {
+   "n": 2,
+   "passRate": 0.0,
+   "grades": {
+    "broke": 2
+   },
+   "meanStepsDone": 0.0,
+   "medianSec": 10.824
+  },
+  "Three Walls And A Door": {
+   "n": 1,
+   "passRate": 0.0,
+   "grades": {
+    "broke": 1
+   },
+   "meanStepsDone": 0.0,
+   "medianSec": 2.969
+  }
+ },
+ "failReasons": {
+  "I could not get near cow in time": 169,
+  "danger kept me from it too long": 122,
+  "there was nothing beside that spot to set a block against": 94,
+  "I could not get near white_bed in time": 71,
+  "I had nothing to eat": 66,
+  "there was only air under me": 55,
+  "the time for it passed before I finished": 55,
+  "the dirt was already there": 54,
+  "I died": 50,
+  "there was only air ahead-down": 48,
+  "I could not get near grass_block in time": 28,
+  "the oak planks was already there": 15,
+  "I was not enclosed when night fell": 14,
+  "I chose to let it go": 11,
+  "\"approach white_bed\" never finished": 11,
+  "there was only air ahead": 9,
+  "the grass block was already there": 9,
+  "\"approach grass_block\" never finished": 8,
+  "I could not get day in time": 7,
+  "I carried nothing that could be set down as a block": 6,
+  "the water was already there": 6,
+  "I could not get near giantaxe619 in time": 6,
+  "it did not come true that I was near crafting_table": 6,
+  "\"swingAt cow\" never finished": 6,
+  "the crafting table was already there": 4
+ }
+}
