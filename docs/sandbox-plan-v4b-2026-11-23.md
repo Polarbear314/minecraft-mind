@@ -95,3 +95,14 @@ Two defects in the hand-written Shelter account for the L-only deaths.
 - **Done accordingly:**
   - The night fixes were taken back out of the live code (commit on `mindbot-phase2`, merge 9b8ab11). They stay on branch `night-fixes-v4b` and in `sandbox/agent`, so the running v4b is unchanged.
   - The "proposed for the real creature whatever v4b shows" line above is superseded: they wait for the user's approval.
+
+## Stopped (2026-11-23, 18:25 UTC)
+
+**v4b was stopped before results by the user's decision, because the mission was clarified (learning only), not because of any outcome.** The direction was relayed by a peer session. It replaces "let v4b finish".
+
+- **How it was stopped:**
+  - The runner was stopped during episode 1 (H), about 17 minutes in; no counted episode had finished. Then the sandbox bot was stopped.
+  - The sandbox server exited with the runner before an RCON save could reach it, so its world (`sandbox/server/terrarium`) is as of its last autosave.
+- **Kept on disk, nothing deleted:** `sandbox/episodes/v4b-01-H`, `sandbox/server/logs`, `sandbox/run-v4b.log`, and the wiring-check episodes.
+- **Not reported.** As directed, the partial episode and the wiring check aren't analysed or reported as results.
+- **From here:** no more sandbox runs and no hand-written fixes. The night fixes stay off the real creature (branch `night-fixes-v4b`) unless the user explicitly approves them.
