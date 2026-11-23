@@ -425,6 +425,48 @@ Plan and results: `docs/write-r13-plan-2026-11-23.md`, pre-registered before eac
   - continuing accumulation is not shown.
 - **Next:** a larger fresh block (350 rows or more) from the restarted creature, then score once on days ≥ 254. No sandbox test of a learned night until a write passes.
 
+### R15b. A fourth write that met its rules (mission point 2, 2026-11-23 evening)
+
+Plan and results: `docs/write-r13-plan-2026-11-23.md` (R15 and R15b sections). Outputs are in `docs/results/r15b/`.
+
+- **Why it could run tonight.** After the rescue, the creature logged about 400 own rows in three hours (days 279–286).
+- **R15 stopped at sanity stop 1 before any score.** Live relabelling had moved blocks 1–3 by up to 15 rows.
+- **R15b: the same run on a frozen copy of the row files.**
+  - **Settings:** block 4 is days 279–286 (298 teaching rows, 53 held out), replay 1.0, lr 1e-4.
+- **R15b result: PASSED all four pre-registered rules.**
+
+  | Rule | Result |
+  |---|---|
+  | Frozen days | +0.011 (−0.037 to +0.079) |
+  | Blocks 1–3 | −0.004 |
+  | Block 4 held-out | +0.163 |
+  | KL | 0.003 |
+
+- **Caveats, stated with it:**
+  - **Third attempt.** R13 and R14 failed first.
+  - **Narrow gain.** The block-4 gain is mostly "pickup" (4 rows); without it, +0.017.
+  - **Night not taught.** Night answers didn't move.
+  - **Days 228–253, which neither edit was taught:**
+    - vs unedited: +0.258 (+0.069 to +0.375);
+    - vs r8replay: −0.038 (−0.131 to +0.011), with "dig below" 7/8 → 5/8.
+- **Point 2 now reads:** four sequential writes. The fourth kept the old skill on the frozen days and added a little; this was shown once. Night-after-night accumulation of the night skill is still not shown.
+- **Next:** the fresh-day test on days ≥ 287, scored once, after the creature plays again. Nothing is deployed.
+
+### Sandbox v4b: v4 with the hand-written night's bugs fixed (mission point 3, running)
+
+Plan: `docs/sandbox-plan-v4b-2026-11-23.md`.
+
+- **Reading v4's 13 night deaths tick by tick** found two bugs in the hand-written Shelter that killed only the learned arm. The learned day ends where it was hunting:
+  - **Drownings:** 3 L, 0 H. The dig-in dug down beside water, and the body hand-broke stone underwater until it died.
+  - **The ladder loop:** a carried ladder counted as a wall, placed 54 times in one night, and the body was never enclosed.
+- **Fix (commit efd3209):**
+  - New affordances `wet` and `waterBeside`.
+  - Shelter won't dig down beside water.
+  - Only solid, full blocks count as walls.
+  - Simulate tests were added; only the pre-existing failure remains.
+- **The run.** The real creature was paused at 17:21 UTC. The wiring check was clean. The counted run started at 18:07 UTC: 24 episodes with v4's rules, ending about 02:20 UTC.
+- **Honest label:** the third run of this question, after fixes aimed at v4's failures.
+
 ### Live: the real creature was stuck at bedrock (found and fixed 2026-11-23)
 
 - **Found** when restarting the real creature at 14:04 UTC after v4. It sat at y −61 (bedrock), with food 0 and health 9.5. "seekFood" did nothing in a one-block shaft.
