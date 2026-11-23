@@ -39,13 +39,26 @@ CANDIDATES = [("r6act (one edit, act scoring)", "survival-grad-r6act.pt"),
               ("r7act (3 sequential writes, no replay)", "survival-seq-r7act.pt"),
               ("r8replay (3 sequential writes, replay)", "survival-seq-r8replay.pt")]
 PRIMARY = "r8replay (3 sequential writes, replay)"
+# --r15b (docs/write-r13-plan-2026-11-23.md, R15b): the fourth write's single fresh-day score. Primary: R15b vs
+# unedited (act scoring); secondary: R15b vs r8replay. Rows must come from the creature as restarted at --min-ts
+# (one consistent creature, no hand-written change); --exclude-ts "a/b,c/d" drops rescue periods marked poor.
+R15B = "--r15b" in sys.argv
+MIN_TS = nw.arg("min-ts", None)
+EXCLUDE = [tuple(x.split("/")) for x in nw.arg("exclude-ts", "").split(",") if x]
+if R15B:
+    CANDIDATES = [("r8replay (3 sequential writes, replay)", "survival-seq-r8replay.pt"),
+                  ("r15b (4th sequential write, replay 1.0)", "survival-seq-r15b.pt")]
+    PRIMARY = "r15b (4th sequential write, replay 1.0)"
 
 
 def main():
     t0 = time.time()
     rows = ce.own_rows()
     to = int(nw.arg("to-day", max(r["mcDay"] for r in rows)))
-    picked, man, man_path = ce.frozen_cases(rows, to)
+    fresh_ok = lambda r: (MIN_TS is None or r["ts"] >= MIN_TS) and not any(a <= r["ts"] <= b for a, b in EXCLUDE)
+    picked, man, man_path = ce.frozen_cases([r for r in rows if r["mcDay"] < ce.FROM or fresh_ok(r)], to)
+    if R15B:
+        assert MIN_TS and all(c["ts"] >= MIN_TS for c in picked), "R15b's fresh set must come from the restarted creature"
     cases = [nw.as_case(r, "eval") for r in picked]
     labels = [c["right"] for c in cases]
     counts = collections.Counter(labels)
@@ -107,6 +120,11 @@ def main():
     p = vs_act[PRIMARY]
     report["primaryResult"] = {"balanced": report["conditions"][PRIMARY]["balanced"], **p,
                                "success": p["diffCi"][0] > 0, "reaches0.70": report["conditions"][PRIMARY]["balanced"] >= 0.70}
+    if R15B:
+        vs_r8 = ce.bootstrap(results, labels, clusters, answers, ref="r8replay (3 sequential writes, replay)")
+        report["secondaryVsR8replay"] = vs_r8[PRIMARY]
+        report["minTs"], report["excludeTs"] = MIN_TS, EXCLUDE
+        print(f"[confirm] SECONDARY r15b vs r8replay: {vs_r8[PRIMARY]}", flush=True)
     report["minutes"] = round((time.time() - t0) / 60, 1)
     path = os.path.join(ce.EVAL, f"survival-confirm-{ce.FROM}-{to}-{TAG}.json")
     with open(path, "w", encoding="utf8") as f:
