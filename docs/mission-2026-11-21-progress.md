@@ -369,6 +369,30 @@ Plans and full results: `docs/sandbox-plan-2026-11-22.md` (v1) and `docs/sandbox
   - teach night-shelter moments in the next sequential write.
 - **r8replay stays sandbox-only.**
 
+### R11. Sandbox v3: split handover (mission point 3, 2026-11-22/23)
+
+Plan and results: `docs/sandbox-plan-v3-2026-11-22.md`; raw outputs preserved in `docs/results/v3/`.
+
+- **Design:** learned Survival (r8replay) by day, hand-written Shelter and Forage from dusk to dawn (`SURVIVAL_NIGHT=hand`). 24 episodes, H L L H ×6, 17:36–01:45 UTC.
+- **Result: NOT PASSED** (primary, all 24 episodes): fedAlive L 8.45 vs H 10.05, −1.61 (−4.22 to +1.05). Deaths 0.58 vs 0.83 per episode, p = 0.61 (L not worse).
+- **Fault, flagged not excluded:** episode 7 (L) had server lag and two timeout kicks; the only faulty episode. Without it (secondary), L − H is about −1.0, interval still includes 0.
+- **The split did what it was built for at night** (night sheltered 0.74 vs 0.73; deaths fewer), **but L no longer fed better by day:** eats while alive −0.83, starving share +0.093 (interval above 0), hunting +79 ticks.
+- **Diagnosis D1–D3** (`agent/src/tools/v3Diagnose.js`):
+  - D1: dusk readiness was not L-specific (blocks at dusk 0–2 in all 24 episodes). The dusk-prep idea was dropped.
+  - D2: L's hunts were cut by the border reflex 68 times per episode vs 24; half its swing ticks were within 8 blocks of the border (H 32%). Cause in the code: the learned layer's options lacked the hand-written hunt's `reachable` filter (2026-11-16 fix).
+  - D3: night starvation only in one episode; L's extra starvation came by day after failed hunts.
+- **Classification:** an engineering defect in the options offered, not a learning failure and not a reason for added hand-written help.
+
+### R12. Sandbox v4: the reach fix (mission point 3, 2026-11-23, running)
+
+Plan: `docs/sandbox-plan-v4-2026-11-23.md`, pre-registered and committed before running.
+
+- **One change from v3:** `SURVIVAL_REACH=border` offers the learned layer only prey and food drops reachable inside the border, the same filter the hand-written hunt has. Engineering parity, not assistance. The hand-written night remains (assistance, labelled).
+- **Same primary rule as v2 and v3**, all episodes primary; lag and kicks flagged with a separate sensitivity check, never excluded.
+- **Wiring check (not counted), 01:55–02:20 UTC:** L chase/pull-back 16 in 12 minutes (stop threshold 20; v3 L about 41). No errors.
+- **Counted run:** started 02:21 UTC, 24 episodes, expected to end about 10:30 UTC. Real creature paused (saved and stopped cleanly at about 01:54 UTC).
+- **Long-term path, unchanged:** remove the hand-written night by teaching it from the creature's own days (a sequential write with replay), and show retention of the day skill. Added assistance is a test scaffold, not the goal.
+
 ### Live checks after the 18:29 agent restart (yield and food-floor fixes)
 
 - **Sleeps:** two route-B sleeps since the restart (agent log lines 31274 and 33226). Neither had a disconnect. Earlier today, 10 of the 17 sleeps logged before the restart were followed within 4 lines by `ECONNABORTED` or `disconnect.timeout`. Two clean sleeps out of two is encouraging but not conclusive: at the old rate it would happen by chance about 17% of the time. More sleeps will settle it.
