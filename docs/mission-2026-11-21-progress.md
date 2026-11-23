@@ -425,6 +425,19 @@ Plan and results: `docs/write-r13-plan-2026-11-23.md`, pre-registered before eac
   - continuing accumulation is not shown.
 - **Next:** a larger fresh block (350 rows or more) from the restarted creature, then score once on days ≥ 254. No sandbox test of a learned night until a write passes.
 
+### Live: the real creature was stuck at bedrock (found and fixed 2026-11-23)
+
+- **Found** when restarting the real creature at 14:04 UTC after v4. It sat at y −61 (bedrock), with food 0 and health 9.5. "seekFood" did nothing in a one-block shaft.
+- **The logs show it was stuck since about 13:00 UTC on 2026-11-22,** before the v3 pause.
+  - The hand-written Shelter dug in a few blocks deeper each night (850 "dig below" acts that afternoon, y −24 to −61).
+  - Stone mined by hand drops nothing, so it never had blocks, and the day's climb-out needs blocks.
+- **Consequence for data:** days ≥ 254 so far come mostly from a stuck, starving body (21 rows: 13 "look for food", 8 "dig below"). They are poor material for the fresh-day test until it plays normally again.
+- **Rescue (operator, logged):** RCON teleport to the bed area `-157.6 71 634.4` at in-game morning, 14:22 UTC (`logs/rescue-2026-11-23.js`). It went straight to hunting.
+- **Fix** (`decision/reflexes.js`, commit be0d890, merged; agent restarted at 14:23 UTC):
+  - In a closed shaft with no roof and nothing to roof it, Shelter now waits instead of digging deeper.
+  - A simulate.js test was added. The suite has only its pre-existing failure ("skill feeds back into the decision prompt").
+  - Hand-written code only; no model change.
+
 ### Live checks after the 18:29 agent restart (yield and food-floor fixes)
 
 - **Sleeps:** two route-B sleeps since the restart (agent log lines 31274 and 33226). Neither had a disconnect. Earlier today, 10 of the 17 sleeps logged before the restart were followed within 4 lines by `ECONNABORTED` or `disconnect.timeout`. Two clean sleeps out of two is encouraging but not conclusive: at the old rate it would happen by chance about 17% of the time. More sleeps will settle it.
