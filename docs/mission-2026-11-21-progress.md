@@ -369,6 +369,62 @@ Plans and full results: `docs/sandbox-plan-2026-11-22.md` (v1) and `docs/sandbox
   - teach night-shelter moments in the next sequential write.
 - **r8replay stays sandbox-only.**
 
+### R11. Sandbox v3: split handover (mission point 3, 2026-11-22/23)
+
+Plan and results: `docs/sandbox-plan-v3-2026-11-22.md`; raw outputs preserved in `docs/results/v3/`.
+
+- **Design:** learned Survival (r8replay) by day, hand-written Shelter and Forage from dusk to dawn (`SURVIVAL_NIGHT=hand`). 24 episodes, H L L H ×6, 17:36–01:45 UTC.
+- **Result: NOT PASSED** (primary, all 24 episodes): fedAlive L 8.45 vs H 10.05, −1.61 (−4.22 to +1.05). Deaths 0.58 vs 0.83 per episode, p = 0.61 (L not worse).
+- **Fault, flagged not excluded:** episode 7 (L) had server lag and two timeout kicks; the only faulty episode. Without it (secondary), L − H is about −1.0, interval still includes 0.
+- **The split did what it was built for at night** (night sheltered 0.74 vs 0.73; deaths fewer), **but L no longer fed better by day:** eats while alive −0.83, starving share +0.093 (interval above 0), hunting +79 ticks.
+- **Diagnosis D1–D3** (`agent/src/tools/v3Diagnose.js`):
+  - D1: dusk readiness was not L-specific (blocks at dusk 0–2 in all 24 episodes). The dusk-prep idea was dropped.
+  - D2: L's hunts were cut by the border reflex 68 times per episode vs 24; half its swing ticks were within 8 blocks of the border (H 32%). Cause in the code: the learned layer's options lacked the hand-written hunt's `reachable` filter (2026-11-16 fix).
+  - D3: night starvation only in one episode; L's extra starvation came by day after failed hunts.
+- **Classification:** an engineering defect in the options offered, not a learning failure and not a reason for added hand-written help.
+
+### R12. Sandbox v4: the reach fix (mission point 3, 2026-11-23)
+
+Plan: `docs/sandbox-plan-v4-2026-11-23.md`, pre-registered and committed before running.
+
+- **One change from v3:** `SURVIVAL_REACH=border` offers the learned layer only prey and food drops reachable inside the border, the same filter the hand-written hunt has. Engineering parity, not assistance. The hand-written night remains (assistance, labelled).
+- **Same primary rule as v2 and v3**, all episodes primary; lag and kicks flagged with a separate sensitivity check, never excluded.
+- **Wiring check (not counted), 01:55–02:20 UTC:** L chase/pull-back 16 in 12 minutes (stop threshold 20; v3 L about 41). No errors.
+- **Counted run:** started 02:21 UTC, 24 episodes, expected to end about 10:30 UTC. Real creature paused (saved and stopped cleanly at about 01:54 UTC).
+- **Long-term path, unchanged:** remove the hand-written night by teaching it from the creature's own days (a sequential write with replay), and show retention of the day skill. Added assistance is a test scaffold, not the goal.
+- **Pause:** 04:23–07:38 UTC, at the user's request, between episodes 6 and 7. No episode was cut, and conditions are identical per episode. Ended 13:46 UTC.
+- **Result: NOT PASSED** (all 24 episodes, 0 excluded, no lag or kicks).
+  - fedAlive: L 9.24 vs H 10.19, −0.95 (−3.17 to +1.57).
+  - Deaths: 8 vs 5, p = 0.20.
+- **The fix worked:**
+  - the border loop is gone (swing then return-inside 11 vs 18 per episode; v3 was 68 vs 24);
+  - starving is equal (+0.006);
+  - **the learned day now out-feeds the hand-written one:** eats +3.4 (1.3 to 5.5), mean food +1.7 (0.4 to 3.0), food at dusk 15.3 vs 11.8.
+- **The loss is at night, under the same hand-written night rules:**
+  - all 13 deaths were at night, and L's came earlier;
+  - night sheltered 0.74 vs 0.92 (−0.37 to −0.03);
+  - 3 L episodes were never enclosed, against 0 for H;
+  - flee share 11% vs 3%.
+  - The cause of the bad handover after a learned day is not established (position at dusk is the likeliest candidate).
+- **Verdict for point 3:** the learned day is better at the skill it was taught (feeding), but the whole day isn't better yet. The next step is to teach the night (R13) and test without the hand-written night, rather than add more dusk rules.
+
+### R13–R14. A fourth write on new days (mission point 2, 2026-11-23)
+
+Plan and results: `docs/write-r13-plan-2026-11-23.md`, pre-registered before each run, each run once. Outputs are in `docs/results/r13/` and `docs/results/r14/`. Script: `agent/src/cortex/continue_edit.py`.
+
+- **Design.** Continue r8replay's edit with a fourth write on the creature's own days 228–253: 153 teaching rows, 41 held out, replay 0.5. Measure retention on the frozen days 219–227 and on blocks 1–3's held-out rows, and learning on block 4's held-out rows.
+- **R13 (lr 1e-3, R8's settings): FAILED.**
+  - Frozen 0.661 → 0.547, −0.121 (−0.175 to −0.061).
+  - Blocks 1–3 −0.052. The new days were not learned (0.619 → 0.597).
+- **R14 (lr 1e-4, the one change named beforehand): FAILED.**
+  - Frozen −0.056 (−0.104 to −0.006).
+  - Blocks 1–3 kept (+0.026). The new days were still not learned (0.602).
+- **Point 2, stated honestly:**
+  - three sequential writes with replay accumulate without forgetting (R8, R9);
+  - a fourth, small, lopsided block did not add the night skill and cost some old skill, at both rates;
+  - continuing accumulation is not shown.
+- **Next:** a larger fresh block (350 rows or more) from the restarted creature, then score once on days ≥ 254. No sandbox test of a learned night until a write passes.
+
 ### Live checks after the 18:29 agent restart (yield and food-floor fixes)
 
 - **Sleeps:** two route-B sleeps since the restart (agent log lines 31274 and 33226). Neither had a disconnect. Earlier today, 10 of the 17 sleeps logged before the restart were followed within 4 lines by `ECONNABORTED` or `disconnect.timeout`. Two clean sleeps out of two is encouraging but not conclusive: at the old rate it would happen by chance about 17% of the time. More sleeps will settle it.

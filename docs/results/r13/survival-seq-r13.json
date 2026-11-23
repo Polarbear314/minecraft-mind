@@ -1,0 +1,340 @@
+{
+ "ts": "2026-11-23T08:51:42",
+ "tag": "r13",
+ "act": true,
+ "from": "survival-seq-r8replay.pt",
+ "blocks": [
+  {
+   "days": [
+    162,
+    180
+   ],
+   "teach": 659,
+   "held": 91
+  },
+  {
+   "days": [
+    181,
+    198
+   ],
+   "teach": 364,
+   "held": 78
+  },
+  {
+   "days": [
+    199,
+    217
+   ],
+   "teach": 389,
+   "held": 74
+  },
+  {
+   "days": [
+    228,
+    253
+   ],
+   "teach": 153,
+   "held": 41
+  }
+ ],
+ "epochs": 2,
+ "replay": 0.5,
+ "lr": 0.001,
+ "cols": 256,
+ "manifestSha": "9156a1081fe4e59d",
+ "stages": [
+  {
+   "name": "unedited",
+   "frozen": 0.449,
+   "blocksHeld": [
+    0.439,
+    0.34,
+    0.305,
+    0.478
+   ],
+   "block4PerAnswer": {
+    "dig below": [
+     0.0,
+     7
+    ],
+    "eat": [
+     0.0,
+     2
+    ],
+    "hunt": [
+     0.867,
+     15
+    ],
+    "look for food": [
+     0.5,
+     4
+    ],
+    "nothing": [
+     0.5,
+     4
+    ],
+    "place above": [
+     0.0,
+     3
+    ],
+    "stay": [
+     1.0,
+     6
+    ]
+   },
+   "frozenPerAnswer": {
+    "dig below": [
+     0.233,
+     43
+    ],
+    "eat": [
+     0.0,
+     9
+    ],
+    "hunt": [
+     1.0,
+     53
+    ],
+    "look for food": [
+     0.231,
+     13
+    ],
+    "nothing": [
+     0.312,
+     16
+    ],
+    "place above": [
+     0.0,
+     1
+    ],
+    "stay": [
+     0.917,
+     48
+    ]
+   },
+   "plainKL": 0.0
+  },
+  {
+   "name": "start (survival-seq-r8replay.pt)",
+   "frozen": 0.661,
+   "blocksHeld": [
+    0.651,
+    0.689,
+    0.578,
+    0.619
+   ],
+   "block4PerAnswer": {
+    "dig below": [
+     0.714,
+     7
+    ],
+    "eat": [
+     1.0,
+     2
+    ],
+    "hunt": [
+     1.0,
+     15
+    ],
+    "look for food": [
+     0.5,
+     4
+    ],
+    "nothing": [
+     0.0,
+     4
+    ],
+    "place above": [
+     0.667,
+     3
+    ],
+    "stay": [
+     0.833,
+     6
+    ]
+   },
+   "frozenPerAnswer": {
+    "dig below": [
+     0.651,
+     43
+    ],
+    "eat": [
+     1.0,
+     9
+    ],
+    "hunt": [
+     0.962,
+     53
+    ],
+    "look for food": [
+     0.769,
+     13
+    ],
+    "nothing": [
+     0.0,
+     16
+    ],
+    "place above": [
+     1.0,
+     1
+    ],
+    "stay": [
+     0.583,
+     48
+    ]
+   },
+   "plainKL": 0.0193
+  },
+  {
+   "name": "after write 4 (days 228-253)",
+   "frozen": 0.547,
+   "blocksHeld": [
+    0.584,
+    0.615,
+    0.562,
+    0.597
+   ],
+   "block4PerAnswer": {
+    "dig below": [
+     0.0,
+     7
+    ],
+    "eat": [
+     1.0,
+     2
+    ],
+    "hunt": [
+     1.0,
+     15
+    ],
+    "look for food": [
+     0.75,
+     4
+    ],
+    "nothing": [
+     0.0,
+     4
+    ],
+    "place above": [
+     1.0,
+     3
+    ],
+    "stay": [
+     0.833,
+     6
+    ]
+   },
+   "frozenPerAnswer": {
+    "dig below": [
+     0.0,
+     43
+    ],
+    "eat": [
+     1.0,
+     9
+    ],
+    "hunt": [
+     0.962,
+     53
+    ],
+    "look for food": [
+     0.692,
+     13
+    ],
+    "nothing": [
+     0.0,
+     16
+    ],
+    "place above": [
+     1.0,
+     1
+    ],
+    "stay": [
+     0.625,
+     48
+    ]
+   },
+   "plainKL": 0.0098,
+   "minutes": 4.4,
+   "replayed": 76
+  }
+ ],
+ "vsUnedited": {
+  "unedited": {
+   "ci": [
+    0.373,
+    0.598
+   ],
+   "diffFromRef": 0.0,
+   "diffCi": [
+    0.0,
+    0.0
+   ],
+   "pBetter": 0.0
+  },
+  "start (survival-seq-r8replay.pt)": {
+   "ci": [
+    0.484,
+    0.736
+   ],
+   "diffFromRef": 0.155,
+   "diffCi": [
+    -0.063,
+    0.308
+   ],
+   "pBetter": 0.916
+  },
+  "after write 4 (days 228-253)": {
+   "ci": [
+    0.363,
+    0.616
+   ],
+   "diffFromRef": 0.034,
+   "diffCi": [
+    -0.186,
+    0.193
+   ],
+   "pBetter": 0.654
+  }
+ },
+ "vsStart": {
+  "unedited": {
+   "ci": [
+    0.373,
+    0.598
+   ],
+   "diffFromRef": -0.155,
+   "diffCi": [
+    -0.308,
+    0.063
+   ],
+   "pBetter": 0.084
+  },
+  "start (survival-seq-r8replay.pt)": {
+   "ci": [
+    0.484,
+    0.736
+   ],
+   "diffFromRef": 0.0,
+   "diffCi": [
+    0.0,
+    0.0
+   ],
+   "pBetter": 0.0
+  },
+  "after write 4 (days 228-253)": {
+   "ci": [
+    0.363,
+    0.616
+   ],
+   "diffFromRef": -0.121,
+   "diffCi": [
+    -0.175,
+    -0.061
+   ],
+   "pBetter": 0.001
+  }
+ },
+ "candidate": "logs\\layers\\eval\\survival-seq-r13.pt",
+ "minutes": 9.3
+}

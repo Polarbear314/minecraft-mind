@@ -1,0 +1,104 @@
+[sandbox] 2026-11-23T02:21:11.965Z episode 1 (H) playing for 20 min
+[sandbox] 2026-11-23T02:41:17.610Z episode 1 (H) done: {"ticks":770,"deaths":0,"fedAlive":11.429,"eatsAlive":10,"meanFood":11.429,"eats":10,"acted":0,"patch":[21],"errors":[]}
+[sandbox] 2026-11-23T02:41:38.888Z episode 2 (L) playing for 20 min
+[sandbox] 2026-11-23T03:01:44.510Z episode 2 (L) done: {"ticks":769,"deaths":0,"fedAlive":15.653,"eatsAlive":13,"meanFood":15.653,"eats":13,"acted":0.29,"patch":["r8replay"],"errors":[]}
+[sandbox] 2026-11-23T03:02:03.749Z episode 3 (L) playing for 20 min
+[sandbox] 2026-11-23T03:22:09.260Z episode 3 (L) done: {"ticks":761,"deaths":1,"fedAlive":5.336,"eatsAlive":13,"meanFood":15.387,"eats":19,"acted":0.364,"patch":["r8replay"],"errors":[]}
+[sandbox] 2026-11-23T03:22:28.518Z episode 4 (H) playing for 20 min
+[sandbox] 2026-11-23T03:42:34.142Z episode 4 (H) done: {"ticks":771,"deaths":1,"fedAlive":8.837,"eatsAlive":11,"meanFood":11.61,"eats":11,"acted":0,"patch":[21],"errors":[]}
+[sandbox] 2026-11-23T03:42:55.460Z episode 5 (H) playing for 20 min
+[sandbox] 2026-11-23T04:03:01.020Z episode 5 (H) done: {"ticks":772,"deaths":1,"fedAlive":8.602,"eatsAlive":10,"meanFood":11.778,"eats":10,"acted":0,"patch":[21],"errors":[]}
+[sandbox] 2026-11-23T04:03:22.199Z episode 6 (L) playing for 20 min
+[sandbox] 2026-11-23T04:23:27.723Z episode 6 (L) done: {"ticks":771,"deaths":0,"fedAlive":11.942,"eatsAlive":9,"meanFood":11.942,"eats":9,"acted":0.375,"patch":["r8replay"],"errors":[]}
+[sandbox] 2026-11-23T04:23:42Z PAUSED at the user's request after episode 6 finished cleanly (runner stopped before episode 7 began). Resume with: node src/tools/sandboxRun.js --v4 --run
+[sandbox] 2026-11-23T07:38:45.414Z episode 7 (L) playing for 20 min
+[sandbox] 2026-11-23T07:58:51.403Z episode 7 (L) done: {"ticks":761,"deaths":1,"fedAlive":12.577,"eatsAlive":13,"meanFood":16.203,"eats":19,"acted":0.452,"patch":["r8replay"],"errors":[]}
+[sandbox] 2026-11-23T07:59:10.713Z episode 8 (H) playing for 20 min
+[sandbox] 2026-11-23T08:19:16.136Z episode 8 (H) done: {"ticks":770,"deaths":0,"fedAlive":14.392,"eatsAlive":8,"meanFood":14.392,"eats":8,"acted":0,"patch":[21],"errors":[]}
+[sandbox] 2026-11-23T08:19:35.658Z episode 9 (H) playing for 20 min
+[sandbox] 2026-11-23T08:39:41.362Z episode 9 (H) done: {"ticks":769,"deaths":0,"fedAlive":9.715,"eatsAlive":9,"meanFood":9.715,"eats":9,"acted":0,"patch":[21],"errors":[]}
+[sandbox] 2026-11-23T08:40:00.533Z episode 10 (L) playing for 20 min
+[sandbox] 2026-11-23T09:00:06.071Z episode 10 (L) done: {"ticks":763,"deaths":1,"fedAlive":7.274,"eatsAlive":9,"meanFood":13.895,"eats":16,"acted":0.616,"patch":["r8replay"],"errors":[]}
+[sandbox] 2026-11-23T09:00:25.235Z episode 11 (L) playing for 20 min
+[sandbox] 2026-11-23T09:20:30.759Z episode 11 (L) done: {"ticks":770,"deaths":1,"fedAlive":3.434,"eatsAlive":3,"meanFood":10.263,"eats":10,"acted":0.569,"patch":["r8replay"],"errors":[]}
+[sandbox] 2026-11-23T09:20:51.987Z episode 12 (H) playing for 20 min
+[sandbox] 2026-11-23T09:40:57.471Z episode 12 (H) done: {"ticks":771,"deaths":1,"fedAlive":7.506,"eatsAlive":10,"meanFood":12.321,"eats":10,"acted":0,"patch":[21],"errors":[]}
+[sandbox] 2026-11-23T09:41:16.651Z episode 13 (H) playing for 20 min
+[sandbox] 2026-11-23T10:01:22.203Z episode 13 (H) done: {"ticks":768,"deaths":0,"fedAlive":11.602,"eatsAlive":11,"meanFood":11.602,"eats":11,"acted":0,"patch":[21],"errors":[]}
+[sandbox] 2026-11-23T10:01:41.366Z episode 14 (L) playing for 20 min
+[sandbox] 2026-11-23T10:21:46.873Z episode 14 (L) done: {"ticks":764,"deaths":1,"fedAlive":4.08,"eatsAlive":11,"meanFood":10.848,"eats":16,"acted":0.461,"patch":["r8replay"],"errors":[]}
+[sandbox] 2026-11-23T10:22:08.043Z episode 15 (L) playing for 20 min
+[sandbox] 2026-11-23T10:42:13.704Z episode 15 (L) done: {"ticks":770,"deaths":1,"fedAlive":7.523,"eatsAlive":11,"meanFood":13.28,"eats":11,"acted":0.351,"patch":["r8replay"],"errors":[]}
+[sandbox] 2026-11-23T10:42:32.898Z episode 16 (H) playing for 20 min
+[sandbox] 2026-11-23T11:02:38.554Z episode 16 (H) done: {"ticks":769,"deaths":0,"fedAlive":11.04,"eatsAlive":10,"meanFood":11.04,"eats":10,"acted":0,"patch":[21],"errors":[]}
+[sandbox] 2026-11-23T11:02:57.717Z episode 17 (H) playing for 20 min
+[sandbox] 2026-11-23T11:23:03.295Z episode 17 (H) done: {"ticks":767,"deaths":1,"fedAlive":9.093,"eatsAlive":12,"meanFood":13.125,"eats":12,"acted":0,"patch":[21],"errors":[]}
+[sandbox] 2026-11-23T11:23:22.571Z episode 18 (L) playing for 20 min
+[sandbox] 2026-11-23T11:43:28.069Z episode 18 (L) done: {"ticks":772,"deaths":1,"fedAlive":7.746,"eatsAlive":8,"meanFood":13.359,"eats":8,"acted":0.367,"patch":["r8replay"],"errors":[]}
+[sandbox] 2026-11-23T11:43:47.254Z episode 19 (L) playing for 20 min
+[sandbox] 2026-11-23T12:03:52.808Z episode 19 (L) done: {"ticks":764,"deaths":1,"fedAlive":8.099,"eatsAlive":13,"meanFood":14.005,"eats":15,"acted":0.264,"patch":["r8replay"],"errors":[]}
+[sandbox] 2026-11-23T12:04:12.147Z episode 20 (H) playing for 20 min
+[sandbox] 2026-11-23T12:24:17.666Z episode 20 (H) done: {"ticks":770,"deaths":0,"fedAlive":10.338,"eatsAlive":9,"meanFood":10.338,"eats":9,"acted":0,"patch":[21],"errors":[]}
+[sandbox] 2026-11-23T12:24:36.994Z episode 21 (H) playing for 20 min
+[sandbox] 2026-11-23T12:44:42.570Z episode 21 (H) done: {"ticks":769,"deaths":1,"fedAlive":9.939,"eatsAlive":11,"meanFood":14.165,"eats":11,"acted":0,"patch":[21],"errors":[]}
+[sandbox] 2026-11-23T12:45:03.930Z episode 22 (L) playing for 20 min
+[sandbox] 2026-11-23T13:05:09.645Z episode 22 (L) done: {"ticks":767,"deaths":0,"fedAlive":12.802,"eatsAlive":13,"meanFood":12.802,"eats":13,"acted":0.312,"patch":["r8replay"],"errors":[]}
+[sandbox] 2026-11-23T13:05:28.989Z episode 23 (L) playing for 20 min
+[sandbox] 2026-11-23T13:25:34.536Z episode 23 (L) done: {"ticks":766,"deaths":0,"fedAlive":14.39,"eatsAlive":13,"meanFood":14.39,"eats":13,"acted":0.305,"patch":["r8replay"],"errors":[]}
+[sandbox] 2026-11-23T13:25:55.802Z episode 24 (H) playing for 20 min
+[sandbox] 2026-11-23T13:46:01.329Z episode 24 (H) done: {"ticks":770,"deaths":0,"fedAlive":9.743,"eatsAlive":10,"meanFood":9.743,"eats":10,"acted":0,"patch":[21],"errors":[]}
+# Sandbox trial v4 results (2026-11-23T13:46:01.532Z)
+
+Counted episodes: H 12, L 12. Excluded: 0.
+
+| Measure (per episode) | H (hand-written) | L (learned) | L - H | 95% interval |
+|---|---|---|---|---|
+| fedAlive | 10.186 | 9.238 | -0.948 | -3.173 to 1.567 |
+| eatsAlive | 10.083 | 10.750 | +0.667 | -1.250 to 2.250 |
+| minutesAlive | 18.358 | 15.125 | -3.233 | -5.442 to -0.833 |
+| survivedAll | 0.583 | 0.333 | -0.250 | -0.583 to 0.167 |
+| meanHealthAlive | 13.899 | 13.140 | -0.759 | -2.647 to 1.145 |
+| huntTicks | 170.167 | 286.583 | +116.417 | 71.167 to 164.417 |
+| meanFood | 11.771 | 13.502 | +1.731 | 0.441 to 2.985 |
+| deaths | 0.417 | 0.667 | +0.250 | -0.167 to 0.583 |
+| meanHealth | 14.288 | 14.748 | +0.460 | -1.086 to 2.000 |
+| starvingShare | 0.060 | 0.066 | +0.006 | -0.028 to 0.045 |
+| eats | 10.083 | 13.500 | +3.417 | 1.333 to 5.500 |
+| minutesToFirstEat | 1.475 | 1.575 | +0.100 | -0.583 to 0.883 |
+| nightShelteredShare | 0.924 | 0.737 | -0.187 | -0.367 to -0.027 |
+| survivalActed | 0.000 | 0.394 | +0.394 | 0.333 to 0.459 |
+| survivalMeanP | 0.489 | 0.676 | +0.187 | 0.165 to 0.208 |
+| swingToReturnInside | 18.250 | 11.250 | -7.000 | -15.917 to 1.583 |
+| swungShare | 0.535 | 0.510 | -0.025 | -0.094 to 0.033 |
+
+Deaths, one-sided permutation test that L dies more: p = 0.202.
+
+**Pre-registered verdict: NOT PASSED** (primary: the L - H food bar counted 0 after the first death (fedAlive) interval above zero, and L not dying significantly more).
+
+| # | Arm | Ticks | Deaths | fedAlive | Eats alive | Min alive | Mean food | Mean health | Survival acted | Patch | Errors |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | H | 770 | 0 | 11.43 | 10 | 20.0 | 11.43 | 14.90 | 0.00 | 21 |  |
+| 2 | L | 769 | 0 | 15.65 | 13 | 20.0 | 15.65 | 16.93 | 0.29 | r8replay |  |
+| 3 | L | 761 | 1 | 5.34 | 13 | 9.4 | 15.39 | 16.71 | 0.36 | r8replay |  |
+| 4 | H | 771 | 1 | 8.84 | 11 | 17.1 | 11.61 | 16.15 | 0.00 | 21 |  |
+| 5 | H | 772 | 1 | 8.60 | 10 | 16.9 | 11.78 | 11.77 | 0.00 | 21 |  |
+| 6 | L | 771 | 0 | 11.94 | 9 | 20.0 | 11.94 | 11.71 | 0.38 | r8replay |  |
+| 7 | L | 761 | 1 | 12.58 | 13 | 15.8 | 16.20 | 17.27 | 0.45 | r8replay |  |
+| 8 | H | 770 | 0 | 14.39 | 8 | 20.0 | 14.39 | 12.63 | 0.00 | 21 |  |
+| 9 | H | 769 | 0 | 9.71 | 9 | 19.9 | 9.71 | 12.26 | 0.00 | 21 |  |
+| 10 | L | 763 | 1 | 7.27 | 9 | 12.2 | 13.89 | 16.47 | 0.62 | r8replay |  |
+| 11 | L | 770 | 1 | 3.43 | 3 | 12.0 | 10.26 | 13.21 | 0.57 | r8replay |  |
+| 12 | H | 771 | 1 | 7.51 | 10 | 15.3 | 12.32 | 16.01 | 0.00 | 21 |  |
+| 13 | H | 768 | 0 | 11.60 | 11 | 20.0 | 11.60 | 13.76 | 0.00 | 21 |  |
+| 14 | L | 764 | 1 | 4.08 | 11 | 12.1 | 10.85 | 14.19 | 0.46 | r8replay |  |
+| 15 | L | 770 | 1 | 7.52 | 11 | 13.2 | 13.28 | 12.03 | 0.35 | r8replay |  |
+| 16 | H | 769 | 0 | 11.04 | 10 | 20.0 | 11.04 | 11.61 | 0.00 | 21 |  |
+| 17 | H | 767 | 1 | 9.09 | 12 | 16.1 | 13.13 | 16.31 | 0.00 | 21 |  |
+| 18 | L | 772 | 1 | 7.75 | 8 | 14.5 | 13.36 | 12.41 | 0.37 | r8replay |  |
+| 19 | L | 764 | 1 | 8.10 | 13 | 12.4 | 14.01 | 14.32 | 0.26 | r8replay |  |
+| 20 | H | 770 | 0 | 10.34 | 9 | 20.0 | 10.34 | 12.82 | 0.00 | 21 |  |
+| 21 | H | 769 | 1 | 9.94 | 11 | 15.0 | 14.16 | 17.73 | 0.00 | 21 |  |
+| 22 | L | 767 | 0 | 12.80 | 13 | 20.0 | 12.80 | 17.06 | 0.31 | r8replay |  |
+| 23 | L | 766 | 0 | 14.39 | 13 | 19.9 | 14.39 | 14.68 | 0.30 | r8replay |  |
+| 24 | H | 770 | 0 | 9.74 | 10 | 20.0 | 9.74 | 15.51 | 0.00 | 21 |  |
+[sandbox] 2026-11-23T13:46:01.533Z all 24 episodes done; verdict NOT PASSED

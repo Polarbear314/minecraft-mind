@@ -26,18 +26,25 @@ const SERVER = path.join(SB, 'server');
 const SNAP = path.join(SB, 'snapshot', 'terrarium');
 const AGENT = path.join(SB, 'agent');
 const EPISODES = path.join(SB, 'episodes');
-const V2 = process.argv.includes('--v2');
-const LOG = path.join(SB, V2 ? 'episodes-v2.jsonl' : 'episodes.jsonl');
+// --v3 (docs/sandbox-plan-v3-2026-11-22.md): v2's start and measures; arm L becomes the split handover
+// (learned Survival by day, the hand-written Shelter and Forage from dusk to dawn), 24 episodes.
+// --v4 (docs/sandbox-plan-v4-2026-11-23.md): v3's arms, plus SURVIVAL_REACH=border in L (the learned layer is
+// offered only prey and food drops the body can reach inside the border, as the hand-written hunt already is).
+const V4 = process.argv.includes('--v4');
+const V3 = V4 || process.argv.includes('--v3');
+const V2 = V3 || process.argv.includes('--v2');
+const TAG = V4 ? 'v4' : V3 ? 'v3' : 'v2';
+const LOG = path.join(SB, V4 ? 'episodes-v4.jsonl' : V3 ? 'episodes-v3.jsonl' : V2 ? 'episodes-v2.jsonl' : 'episodes.jsonl');
 const PORT = 25566;
 const RCON_PORT = 25576;
-const START_TIME = V2 ? 1000 : 11000;
+const START_TIME = process.argv.includes('--time') ? Number(process.argv[process.argv.indexOf('--time') + 1]) : (V2 ? 1000 : 11000); // --time: smoke tests only
 const START_POS = V2 ? '-157.6 71 634.4' : null; // v2: the grass by its bed, where pigs and cows graze (seen in v1 episode 1)
 const BOT = 'MindBot';
 const ARMS = {
   H: { SURVIVAL_MODE: 'shadow' },
-  L: { SURVIVAL_MODE: 'on', SURVIVAL_VIEW: 'sandbox', SURVIVAL_SCORING: 'act' },
+  L: { SURVIVAL_MODE: 'on', SURVIVAL_VIEW: 'sandbox', SURVIVAL_SCORING: 'act', ...(V3 ? { SURVIVAL_NIGHT: 'hand' } : {}), ...(V4 ? { SURVIVAL_REACH: 'border' } : {}) },
 };
-const ORDER = 'HLLHHLLHHLLHHLLH'.split('');
+const ORDER = (V3 ? 'HLLH'.repeat(6) : 'HLLHHLLHHLLHHLLH').split('');
 const has = (f) => process.argv.includes(`--${f}`);
 const arg = (f, d) => { const i = process.argv.indexOf(`--${f}`); return i >= 0 ? process.argv[i + 1] : d; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -242,7 +249,12 @@ function measure(rec) {
     eats, minutesToFirstEat: r(firstEat, 1),
     nightTicks: night.length, nightShelteredShare: night.length ? r(night.filter((t) => t.aff && (t.aff.roof || t.aff.enclosed)).length / night.length) : null,
     survivalAnswered: r(surv.length / ts.length),
-    survivalActed: r(ts.filter((t) => t.action && t.action.layer === 'survival').length / ts.length),
+    // v4: a hand-written dusk-prep act wins as the survival layer but is not the model acting.
+    survivalActed: r(ts.filter((t) => t.action && t.action.layer === 'survival' && !(t.action.shadow && t.action.shadow.survival && t.action.shadow.survival.duskPrep)).length / ts.length),
+    duskPrepTicks: ts.filter((t) => t.action && t.action.layer === 'survival' && t.action.shadow && t.action.shadow.survival && t.action.shadow.survival.duskPrep).length,
+    // v4 mechanism measures (the v3 diagnosis D2): hunts cut short by the border reflex, and how often a swing lands.
+    swingToReturnInside: ts.filter((t, i) => i > 0 && t.action && t.action.type === 'returnInside' && ts[i - 1].action && ts[i - 1].action.type === 'swingAt').length,
+    swungShare: hunts ? r(ts.filter((t) => t.action && t.action.type === 'swingAt' && t.result && /^swung at/.test(t.result.did || '')).length / hunts) : null,
     survivalPatch: [...new Set(surv.map((t) => t.action.shadow.survival.patch).filter(Boolean))],
     survivalMeanP: r(mean(surv.map((t) => t.action.shadow.survival.p))),
   };
@@ -258,7 +270,7 @@ function report() {
   const by = { H: counted.filter((r) => r.arm === 'H'), L: counted.filter((r) => r.arm === 'L') };
   const mean = (xs) => xs.reduce((s, x) => s + x, 0) / (xs.length || 1);
   const PRIMARY = V2 ? 'fedAlive' : 'meanFood';
-  const keys = [...(V2 ? ['fedAlive', 'eatsAlive', 'minutesAlive', 'survivedAll', 'meanHealthAlive', 'huntTicks'] : []), 'meanFood', 'deaths', 'meanHealth', 'starvingShare', 'eats', 'minutesToFirstEat', 'nightShelteredShare', 'survivalActed', 'survivalMeanP'];
+  const keys = [...(V2 ? ['fedAlive', 'eatsAlive', 'minutesAlive', 'survivedAll', 'meanHealthAlive', 'huntTicks'] : []), 'meanFood', 'deaths', 'meanHealth', 'starvingShare', 'eats', 'minutesToFirstEat', 'nightShelteredShare', 'survivalActed', 'survivalMeanP', ...(V4 ? ['swingToReturnInside', 'swungShare'] : [])];
   let seed = 7; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
   const boot = (h, l) => {
     const ds = [];
@@ -284,14 +296,14 @@ function report() {
   const pDeathsWorse = dh.length && dl.length ? permWorse(dh, dl) : null;
   const verdict = food && food.ci ? (food.ci[0] > 0 && (pDeathsWorse == null || pDeathsWorse >= 0.05) ? 'PASSED' : 'NOT PASSED') : 'no data';
   const f = (x, k = 3) => (x == null ? '-' : Number(x).toFixed(k));
-  const lines = [`# Sandbox trial ${V2 ? 'v2 ' : ''}results (${stamp()})`, '', `Counted episodes: H ${by.H.length}, L ${by.L.length}. Excluded: ${excluded.length}${excluded.length ? ` (${excluded.map((r) => `#${r.n} ${r.arm}: ${r.errors.join('; ') || 'no ticks'}`).join(' | ')})` : ''}.`, '',
+  const lines = [`# Sandbox trial ${V2 ? TAG + ' ' : ''}results (${stamp()})`, '', `Counted episodes: H ${by.H.length}, L ${by.L.length}. Excluded: ${excluded.length}${excluded.length ? ` (${excluded.map((r) => `#${r.n} ${r.arm}: ${r.errors.join('; ') || 'no ticks'}`).join(' | ')})` : ''}.`, '',
     '| Measure (per episode) | H (hand-written) | L (learned) | L - H | 95% interval |', '|---|---|---|---|---|',
     ...rows.map((x) => `| ${x.k} | ${f(x.h)} | ${f(x.l)} | ${x.d == null ? '-' : (x.d >= 0 ? '+' : '') + f(x.d)} | ${x.ci ? `${f(x.ci[0])} to ${f(x.ci[1])}` : '-'} |`), '',
     `Deaths, one-sided permutation test that L dies more: p = ${f(pDeathsWorse)}.`, '',
     `**Pre-registered verdict: ${verdict}** (primary: the L - H ${V2 ? 'food bar counted 0 after the first death (fedAlive)' : 'mean food bar'} interval above zero, and L not dying significantly more).`, '',
     '| # | Arm | Ticks | Deaths | fedAlive | Eats alive | Min alive | Mean food | Mean health | Survival acted | Patch | Errors |', '|---|---|---|---|---|---|---|---|---|---|---|---|',
     ...recs.map((r) => `| ${r.n} | ${r.arm} | ${r.ticks} | ${r.deaths} | ${f(r.fedAlive, 2)} | ${r.eatsAlive ?? '-'} | ${f(r.minutesAlive, 1)} | ${f(r.meanFood, 2)} | ${f(r.meanHealth, 2)} | ${f(r.survivalActed, 2)} | ${(r.survivalPatch || []).join(',')} | ${(r.errors || []).join('; ')} |`)];
-  const out = path.join(SB, V2 ? 'report-v2.md' : 'report.md');
+  const out = path.join(SB, V2 ? `report-${TAG}.md` : 'report.md');
   fs.writeFileSync(out, lines.join('\n') + '\n');
   console.log(lines.join('\n'));
   return { verdict, out };
@@ -305,7 +317,7 @@ async function main() {
   if (has('smoke')) {
     const mins = Number(arg('minutes', 4));
     for (const arm of ['L', 'H']) {
-      const r = await episode(0, arm, mins, path.join(EPISODES, `${V2 ? 'v2-' : ''}smoke-${arm}-${Date.now()}`));
+      const r = await episode(0, arm, mins, path.join(EPISODES, `${V2 ? TAG + '-' : ''}smoke-${arm}-${Date.now()}`));
       const lines = fs.readFileSync(LOG, 'utf8').trim().split('\n');
       lines[lines.length - 1] = JSON.stringify({ ...r, smoke: true });
       fs.writeFileSync(LOG, lines.join('\n') + '\n');
@@ -316,10 +328,11 @@ async function main() {
     const mins = Number(arg('minutes', V2 ? 20 : 25));
     const done = fs.existsSync(LOG) ? fs.readFileSync(LOG, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((r) => !r.smoke).length : 0;
     for (let i = done; i < ORDER.length; i++) { // resumable: continues after the last finished episode
-      await episode(i + 1, ORDER[i], mins, path.join(EPISODES, `${V2 ? 'v2-' : ''}${String(i + 1).padStart(2, '0')}-${ORDER[i]}`));
+      await episode(i + 1, ORDER[i], mins, path.join(EPISODES, `${V2 ? TAG + '-' : ''}${String(i + 1).padStart(2, '0')}-${ORDER[i]}`));
     }
     const { verdict } = report();
     say(`all ${ORDER.length} episodes done; verdict ${verdict}`);
+    if (has('restore-real')) say('restore-real: note that windows started from a background shell can close with it; check the real creature');
     if (has('restore-real')) {
       const w = path.join(ROOT, 'windows');
       spawn('powershell', ['-NoProfile', '-Command', `Start-Process powershell -ArgumentList '-NoExit','-NoProfile','-ExecutionPolicy','Bypass','-File','${path.join(w, 'start-server.ps1')}'`], { detached: true, stdio: 'ignore' }).unref();
