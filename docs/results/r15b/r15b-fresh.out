@@ -1,0 +1,29 @@
+[write] 2026-11-23T22:51:02.147Z models paused; writing eval
+[eval] 2026-11-23T22:51:07.156Z running confirm_eval.py --r15b --from-day 287 --to-day 302 --min-ts 2026-11-23T18:26 --exclude-ts 2026-11-23T19:57/2026-11-23T20:19,2026-11-23T20:19/2026-11-23T20:29,2026-11-23T21:20/2026-11-23T21:53,2026-11-23T21:58/2026-11-23T22:03,2026-11-23T22:13/2026-11-23T22:21,2026-11-23T22:32/2026-11-23T22:41 --tag r15b-fresh
+[confirm] 157 cases, days 287-302, answers {'nothing': 22, 'hunt': 46, 'eat': 25, 'pickup': 3, 'dig below': 18, 'stay': 34, 'place above': 2, 'look for food': 7} (balanced over ['dig below', 'eat', 'hunt', 'look for food', 'nothing', 'stay']); frozen C:\Users\hrisch\Documents\minecraft-mind\logs\layers\eval\survival-eval-287-302.json sha 0fb7b37299cf6105
+W1123 17:51:22.385000 17944 Lib\site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+[trial] Qwen/Qwen2.5-3B-Instruct (sandbox copy, 4-bit) loaded in 42s, 2.20 GB
+[act] selftest on exp-2026-11-23T18:27:01.793Z: worst gap 0.0060 (cached [-1.614, -0.958, -0.001, -2.434, -0.926], full [-1.614, -0.96, -0.001, -2.44, -0.926])
+[confirm] unedited (letters): balanced 0.259 {'dig below': 0.0, 'eat': 0.08, 'hunt': 0.5, 'look for food': 0.0, 'nothing': 0.09, 'stay': 0.88} (54s)
+[confirm] v25 live (letters): balanced 0.278 {'dig below': 0.06, 'eat': 0.2, 'hunt': 0.54, 'look for food': 0.0, 'nothing': 0.05, 'stay': 0.82} (55s)
+[confirm] unedited (act scoring): balanced 0.325 {'dig below': 0.0, 'eat': 0.04, 'hunt': 0.93, 'look for food': 0.0, 'nothing': 0.09, 'stay': 0.88} (52s)
+[confirm] r8replay (3 sequential writes, replay): balanced 0.498 {'dig below': 0.67, 'eat': 0.88, 'hunt': 0.83, 'look for food': 0.0, 'nothing': 0.0, 'stay': 0.62} (51s)
+[confirm] r15b (4th sequential write, replay 1.0): balanced 0.447 {'dig below': 0.33, 'eat': 0.88, 'hunt': 0.76, 'look for food': 0.0, 'nothing': 0.0, 'stay': 0.71} (43s)
+[confirm] control: random of r8replay's norm (seed 0): balanced 0.325 {'dig below': 0.0, 'eat': 0.04, 'hunt': 0.93, 'look for food': 0.0, 'nothing': 0.09, 'stay': 0.88} (43s)
+[confirm] control: random of r8replay's norm (seed 1): balanced 0.318 {'dig below': 0.0, 'eat': 0.0, 'hunt': 0.93, 'look for food': 0.0, 'nothing': 0.09, 'stay': 0.88} (43s)
+[confirm] control: r8replay columns shuffled: balanced 0.359 {'dig below': 0.72, 'eat': 0.64, 'hunt': 0.63, 'look for food': 0.0, 'nothing': 0.05, 'stay': 0.12} (43s)
+[confirm] SECONDARY r15b vs r8replay: {'ci': (0.361, 0.579), 'diffFromRef': -0.043, 'diffCi': (-0.099, 0.021), 'pBetter': 0.116}
+[confirm] table (group majority, days < from): 0.730 95% (0.625, 0.907), vs unedited (act) +0.408 (0.291, 0.556) P(better) 1.0
+[confirm] body (what the hand-written layers did): 0.367 95% (0.253, 0.566), vs unedited (act) +0.056 (-0.084, 0.216) P(better) 0.794
+[confirm] unedited (letters): 0.259 95% (0.204, 0.334), vs unedited (act) -0.066 (-0.112, -0.019) P(better) 0.003
+[confirm] v25 live (letters): 0.278 95% (0.216, 0.368), vs unedited (act) -0.045 (-0.102, 0.022) P(better) 0.084
+[confirm] unedited (act scoring): 0.325 95% (0.28, 0.396), vs unedited (act) +0.000 (0.0, 0.0) P(better) 0.0
+[confirm] r8replay (3 sequential writes, replay): 0.498 95% (0.356, 0.672), vs unedited (act) +0.161 (0.023, 0.302) P(better) 0.991
+[confirm] r15b (4th sequential write, replay 1.0): 0.447 95% (0.361, 0.579), vs unedited (act) +0.118 (0.029, 0.215) P(better) 0.993
+[confirm] control: random of r8replay's norm (seed 0): 0.325 95% (0.28, 0.396), vs unedited (act) +0.000 (0.0, 0.0) P(better) 0.0
+[confirm] control: random of r8replay's norm (seed 1): 0.318 95% (0.274, 0.385), vs unedited (act) -0.008 (-0.031, 0.0) P(better) 0.0
+[confirm] control: r8replay columns shuffled: 0.359 95% (0.245, 0.464), vs unedited (act) +0.026 (-0.089, 0.123) P(better) 0.696
+[confirm] PRIMARY r15b (4th sequential write, replay 1.0): {'balanced': 0.447, 'ci': (0.361, 0.579), 'diffFromRef': 0.118, 'diffCi': (0.029, 0.215), 'pBetter': 0.993, 'success': True, 'reaches0.70': False}
+[confirm] saved C:\Users\hrisch\Documents\minecraft-mind\logs\layers\eval\survival-confirm-287-302-r15b-fresh.json in 7.2 min
+[eval] 2026-11-23T22:58:27.606Z exit 0
+[write] 2026-11-23T23:00:07.732Z models back: patches {"make":null,"shelter":null,"survival":25,"sandbox":"r8replay","gather":5}

@@ -1,0 +1,435 @@
+{
+ "ts": "2026-11-23T17:58:26",
+ "tag": "r15b-fresh",
+ "fromDay": 287,
+ "toDay": 302,
+ "n": 157,
+ "manifest": "logs\\layers\\eval\\survival-eval-287-302.json",
+ "manifestSha": "0fb7b37299cf6105",
+ "answers": [
+  "dig below",
+  "eat",
+  "hunt",
+  "look for food",
+  "nothing",
+  "stay"
+ ],
+ "counts": {
+  "nothing": 22,
+  "hunt": 46,
+  "eat": 25,
+  "pickup": 3,
+  "dig below": 18,
+  "stay": 34,
+  "place above": 2,
+  "look for food": 7
+ },
+ "primary": "r15b (4th sequential write, replay 1.0)",
+ "conditions": {
+  "table (group majority, days < from)": {
+   "balanced": 0.73,
+   "byAnswer": {
+    "dig below": 0.833,
+    "eat": 1.0,
+    "hunt": 1.0,
+    "look for food": 0.0,
+    "nothing": 0.545,
+    "stay": 1.0
+   },
+   "vsUneditedAct": {
+    "ci": [
+     0.625,
+     0.907
+    ],
+    "diffFromRef": 0.408,
+    "diffCi": [
+     0.291,
+     0.556
+    ],
+    "pBetter": 1.0
+   },
+   "vsUneditedLetters": {
+    "ci": [
+     0.625,
+     0.907
+    ],
+    "diffFromRef": 0.474,
+    "diffCi": [
+     0.353,
+     0.636
+    ],
+    "pBetter": 1.0
+   }
+  },
+  "body (what the hand-written layers did)": {
+   "balanced": 0.367,
+   "byAnswer": {
+    "dig below": 0.222,
+    "eat": 0.36,
+    "hunt": 0.5,
+    "look for food": 0.0,
+    "nothing": 0.5,
+    "stay": 0.618
+   },
+   "vsUneditedAct": {
+    "ci": [
+     0.253,
+     0.566
+    ],
+    "diffFromRef": 0.056,
+    "diffCi": [
+     -0.084,
+     0.216
+    ],
+    "pBetter": 0.794
+   },
+   "vsUneditedLetters": {
+    "ci": [
+     0.253,
+     0.566
+    ],
+    "diffFromRef": 0.122,
+    "diffCi": [
+     -0.012,
+     0.284
+    ],
+    "pBetter": 0.959
+   }
+  },
+  "unedited (letters)": {
+   "balanced": 0.259,
+   "byAnswer": {
+    "dig below": 0.0,
+    "eat": 0.08,
+    "hunt": 0.5,
+    "look for food": 0.0,
+    "nothing": 0.091,
+    "stay": 0.882
+   },
+   "vsUneditedAct": {
+    "ci": [
+     0.204,
+     0.334
+    ],
+    "diffFromRef": -0.066,
+    "diffCi": [
+     -0.112,
+     -0.019
+    ],
+    "pBetter": 0.003
+   },
+   "vsUneditedLetters": {
+    "ci": [
+     0.204,
+     0.334
+    ],
+    "diffFromRef": 0.0,
+    "diffCi": [
+     0.0,
+     0.0
+    ],
+    "pBetter": 0.0
+   }
+  },
+  "v25 live (letters)": {
+   "balanced": 0.278,
+   "byAnswer": {
+    "dig below": 0.056,
+    "eat": 0.2,
+    "hunt": 0.543,
+    "look for food": 0.0,
+    "nothing": 0.045,
+    "stay": 0.824
+   },
+   "vsUneditedAct": {
+    "ci": [
+     0.216,
+     0.368
+    ],
+    "diffFromRef": -0.045,
+    "diffCi": [
+     -0.102,
+     0.022
+    ],
+    "pBetter": 0.084
+   },
+   "vsUneditedLetters": {
+    "ci": [
+     0.216,
+     0.368
+    ],
+    "diffFromRef": 0.021,
+    "diffCi": [
+     -0.01,
+     0.067
+    ],
+    "pBetter": 0.889
+   }
+  },
+  "unedited (act scoring)": {
+   "balanced": 0.325,
+   "byAnswer": {
+    "dig below": 0.0,
+    "eat": 0.04,
+    "hunt": 0.935,
+    "look for food": 0.0,
+    "nothing": 0.091,
+    "stay": 0.882
+   },
+   "vsUneditedAct": {
+    "ci": [
+     0.28,
+     0.396
+    ],
+    "diffFromRef": 0.0,
+    "diffCi": [
+     0.0,
+     0.0
+    ],
+    "pBetter": 0.0
+   },
+   "vsUneditedLetters": {
+    "ci": [
+     0.28,
+     0.396
+    ],
+    "diffFromRef": 0.066,
+    "diffCi": [
+     0.019,
+     0.112
+    ],
+    "pBetter": 0.997
+   }
+  },
+  "r8replay (3 sequential writes, replay)": {
+   "balanced": 0.498,
+   "byAnswer": {
+    "dig below": 0.667,
+    "eat": 0.88,
+    "hunt": 0.826,
+    "look for food": 0.0,
+    "nothing": 0.0,
+    "stay": 0.618
+   },
+   "vsUneditedAct": {
+    "ci": [
+     0.356,
+     0.672
+    ],
+    "diffFromRef": 0.161,
+    "diffCi": [
+     0.023,
+     0.302
+    ],
+    "pBetter": 0.991
+   },
+   "vsUneditedLetters": {
+    "ci": [
+     0.356,
+     0.672
+    ],
+    "diffFromRef": 0.227,
+    "diffCi": [
+     0.084,
+     0.384
+    ],
+    "pBetter": 1.0
+   }
+  },
+  "r15b (4th sequential write, replay 1.0)": {
+   "balanced": 0.447,
+   "byAnswer": {
+    "dig below": 0.333,
+    "eat": 0.88,
+    "hunt": 0.761,
+    "look for food": 0.0,
+    "nothing": 0.0,
+    "stay": 0.706
+   },
+   "vsUneditedAct": {
+    "ci": [
+     0.361,
+     0.579
+    ],
+    "diffFromRef": 0.118,
+    "diffCi": [
+     0.029,
+     0.215
+    ],
+    "pBetter": 0.993
+   },
+   "vsUneditedLetters": {
+    "ci": [
+     0.361,
+     0.579
+    ],
+    "diffFromRef": 0.184,
+    "diffCi": [
+     0.084,
+     0.303
+    ],
+    "pBetter": 1.0
+   }
+  },
+  "control: random of r8replay's norm (seed 0)": {
+   "balanced": 0.325,
+   "byAnswer": {
+    "dig below": 0.0,
+    "eat": 0.04,
+    "hunt": 0.935,
+    "look for food": 0.0,
+    "nothing": 0.091,
+    "stay": 0.882
+   },
+   "vsUneditedAct": {
+    "ci": [
+     0.28,
+     0.396
+    ],
+    "diffFromRef": 0.0,
+    "diffCi": [
+     0.0,
+     0.0
+    ],
+    "pBetter": 0.0
+   },
+   "vsUneditedLetters": {
+    "ci": [
+     0.28,
+     0.396
+    ],
+    "diffFromRef": 0.066,
+    "diffCi": [
+     0.019,
+     0.112
+    ],
+    "pBetter": 0.997
+   }
+  },
+  "control: random of r8replay's norm (seed 1)": {
+   "balanced": 0.318,
+   "byAnswer": {
+    "dig below": 0.0,
+    "eat": 0.0,
+    "hunt": 0.935,
+    "look for food": 0.0,
+    "nothing": 0.091,
+    "stay": 0.882
+   },
+   "vsUneditedAct": {
+    "ci": [
+     0.274,
+     0.385
+    ],
+    "diffFromRef": -0.008,
+    "diffCi": [
+     -0.031,
+     0.0
+    ],
+    "pBetter": 0.0
+   },
+   "vsUneditedLetters": {
+    "ci": [
+     0.274,
+     0.385
+    ],
+    "diffFromRef": 0.058,
+    "diffCi": [
+     0.011,
+     0.104
+    ],
+    "pBetter": 0.992
+   }
+  },
+  "control: r8replay columns shuffled": {
+   "balanced": 0.359,
+   "byAnswer": {
+    "dig below": 0.722,
+    "eat": 0.64,
+    "hunt": 0.63,
+    "look for food": 0.0,
+    "nothing": 0.045,
+    "stay": 0.118
+   },
+   "vsUneditedAct": {
+    "ci": [
+     0.245,
+     0.464
+    ],
+    "diffFromRef": 0.026,
+    "diffCi": [
+     -0.089,
+     0.123
+    ],
+    "pBetter": 0.696
+   },
+   "vsUneditedLetters": {
+    "ci": [
+     0.245,
+     0.464
+    ],
+    "diffFromRef": 0.092,
+    "diffCi": [
+     -0.022,
+     0.197
+    ],
+    "pBetter": 0.942
+   }
+  }
+ },
+ "primaryResult": {
+  "balanced": 0.447,
+  "ci": [
+   0.361,
+   0.579
+  ],
+  "diffFromRef": 0.118,
+  "diffCi": [
+   0.029,
+   0.215
+  ],
+  "pBetter": 0.993,
+  "success": true,
+  "reaches0.70": false
+ },
+ "secondaryVsR8replay": {
+  "ci": [
+   0.361,
+   0.579
+  ],
+  "diffFromRef": -0.043,
+  "diffCi": [
+   -0.099,
+   0.021
+  ],
+  "pBetter": 0.116
+ },
+ "minTs": "2026-11-23T18:26",
+ "excludeTs": [
+  [
+   "2026-11-23T19:57",
+   "2026-11-23T20:19"
+  ],
+  [
+   "2026-11-23T20:19",
+   "2026-11-23T20:29"
+  ],
+  [
+   "2026-11-23T21:20",
+   "2026-11-23T21:53"
+  ],
+  [
+   "2026-11-23T21:58",
+   "2026-11-23T22:03"
+  ],
+  [
+   "2026-11-23T22:13",
+   "2026-11-23T22:21"
+  ],
+  [
+   "2026-11-23T22:32",
+   "2026-11-23T22:41"
+  ]
+ ],
+ "minutes": 7.2
+}
