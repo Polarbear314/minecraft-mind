@@ -88,7 +88,12 @@ def main():
     ref = json.load(open(os.path.join(ce.EVAL, START.replace(".pt", ".json")), encoding="utf8"))
     got = [[len(b["teach"]), len(b["held"])] for b in blocks[:BLOCKS]]
     want = [[b["teach"], b["held"]] for b in ref["blocks"]]
-    assert got == want, f"blocks 1-3 do not rebuild as the starting run's: {got} vs {want}"
+    # Amended 2026-11-23 before any score was read (docs/write-r13-plan-2026-11-23.md, Log): the experience
+    # row files were rewritten after R8 (relabelling added a few rows to days <= 217), so an exact rebuild is
+    # impossible. Allowed: each block within 5 rows of R8's; retention is judged against the starting candidate
+    # re-measured on these same rebuilt sets, and the frozen days (fixed by manifest sha) are untouched.
+    print(f"[cont] blocks 1-3 rebuilt {got}, R8 had {want}", flush=True)
+    assert all(abs(g - w) <= 5 for gb, wb in zip(got, want) for g, w in zip(gb, wb)), f"blocks 1-3 differ from R8's by more than 5 rows: {got} vs {want}"
     answers = sorted(a for a, n in collections.Counter(c["right"] for c in frozen).items() if n >= ce.MIN_ANSWER)
     flab = [c["right"] for c in frozen]
     counts = collections.Counter(c["right"] for b in blocks for c in b["teach"])
