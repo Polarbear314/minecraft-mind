@@ -408,6 +408,23 @@ Plan: `docs/sandbox-plan-v4-2026-11-23.md`, pre-registered and committed before 
   - The cause of the bad handover after a learned day is not established (position at dusk is the likeliest candidate).
 - **Verdict for point 3:** the learned day is better at the skill it was taught (feeding), but the whole day isn't better yet. The next step is to teach the night (R13) and test without the hand-written night, rather than add more dusk rules.
 
+### R13–R14. A fourth write on new days (mission point 2, 2026-11-23)
+
+Plan and results: `docs/write-r13-plan-2026-11-23.md`, pre-registered before each run, each run once. Outputs are in `docs/results/r13/` and `docs/results/r14/`. Script: `agent/src/cortex/continue_edit.py`.
+
+- **Design.** Continue r8replay's edit with a fourth write on the creature's own days 228–253: 153 teaching rows, 41 held out, replay 0.5. Measure retention on the frozen days 219–227 and on blocks 1–3's held-out rows, and learning on block 4's held-out rows.
+- **R13 (lr 1e-3, R8's settings): FAILED.**
+  - Frozen 0.661 → 0.547, −0.121 (−0.175 to −0.061).
+  - Blocks 1–3 −0.052. The new days were not learned (0.619 → 0.597).
+- **R14 (lr 1e-4, the one change named beforehand): FAILED.**
+  - Frozen −0.056 (−0.104 to −0.006).
+  - Blocks 1–3 kept (+0.026). The new days were still not learned (0.602).
+- **Point 2, stated honestly:**
+  - three sequential writes with replay accumulate without forgetting (R8, R9);
+  - a fourth, small, lopsided block did not add the night skill and cost some old skill, at both rates;
+  - continuing accumulation is not shown.
+- **Next:** a larger fresh block (350 rows or more) from the restarted creature, then score once on days ≥ 254. No sandbox test of a learned night until a write passes.
+
 ### Live checks after the 18:29 agent restart (yield and food-floor fixes)
 
 - **Sleeps:** two route-B sleeps since the restart (agent log lines 31274 and 33226). Neither had a disconnect. Earlier today, 10 of the 17 sleeps logged before the restart were followed within 4 lines by `ECONNABORTED` or `disconnect.timeout`. Two clean sleeps out of two is encouraging but not conclusive: at the old rate it would happen by chance about 17% of the time. More sleeps will settle it.
