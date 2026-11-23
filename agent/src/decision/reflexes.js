@@ -128,4 +128,4 @@ function isOverriding(action, observation) {
   return action.reflex === 'shelter' && isEvening(observation);
 }
 
-module.exports = { createReflexes, isOverriding, isEvening, DUSK, DIG_DEPTH };
+module.exports = { createReflexes, isOverriding, isEvening, reachable, DUSK, DIG_DEPTH };

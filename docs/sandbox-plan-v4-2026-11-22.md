@@ -1,5 +1,7 @@
 # Sandbox trial v4: dusk prep plus the split handover (pre-registration, draft)
 
+> **Superseded 2026-11-23 before any v4 episode ran.** Check 0 rejected the dusk-prep hypothesis (blocks at dusk 0–2 in every episode of both arms). The final v4 is `docs/sandbox-plan-v4-2026-11-23.md` (the reach fix). This draft is kept as written.
+
 Drafted 2026-11-22 about 21:30 UTC, while v3 was still running (no v4 episode has run). It is not final until the v3 write-up and **check 0** below are done. Any change after that is recorded in "Changes before running", with its reason, before the first counted episode.
 
 **Honesty label:** v4 tests *learned by day + hand-written dusk prep and night*. It is not pure learning. It asks whether the learned day layer adds anything once the hand-written rules take care of getting ready for the night.

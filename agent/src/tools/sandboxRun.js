@@ -28,6 +28,8 @@ const AGENT = path.join(SB, 'agent');
 const EPISODES = path.join(SB, 'episodes');
 // --v3 (docs/sandbox-plan-v3-2026-11-22.md): v2's start and measures; arm L becomes the split handover
 // (learned Survival by day, the hand-written Shelter and Forage from dusk to dawn), 24 episodes.
+// --v4 (docs/sandbox-plan-v4-2026-11-23.md): v3's arms, plus SURVIVAL_REACH=border in L (the learned layer is
+// offered only prey and food drops the body can reach inside the border, as the hand-written hunt already is).
 const V4 = process.argv.includes('--v4');
 const V3 = V4 || process.argv.includes('--v3');
 const V2 = V3 || process.argv.includes('--v2');
@@ -40,7 +42,7 @@ const START_POS = V2 ? '-157.6 71 634.4' : null; // v2: the grass by its bed, wh
 const BOT = 'MindBot';
 const ARMS = {
   H: { SURVIVAL_MODE: 'shadow' },
-  L: { SURVIVAL_MODE: 'on', SURVIVAL_VIEW: 'sandbox', SURVIVAL_SCORING: 'act', ...(V3 ? { SURVIVAL_NIGHT: 'hand' } : {}), ...(V4 ? { SURVIVAL_DUSKPREP: 'hand' } : {}) },
+  L: { SURVIVAL_MODE: 'on', SURVIVAL_VIEW: 'sandbox', SURVIVAL_SCORING: 'act', ...(V3 ? { SURVIVAL_NIGHT: 'hand' } : {}), ...(V4 ? { SURVIVAL_REACH: 'border' } : {}) },
 };
 const ORDER = (V3 ? 'HLLH'.repeat(6) : 'HLLHHLLHHLLHHLLH').split('');
 const has = (f) => process.argv.includes(`--${f}`);
@@ -250,6 +252,9 @@ function measure(rec) {
     // v4: a hand-written dusk-prep act wins as the survival layer but is not the model acting.
     survivalActed: r(ts.filter((t) => t.action && t.action.layer === 'survival' && !(t.action.shadow && t.action.shadow.survival && t.action.shadow.survival.duskPrep)).length / ts.length),
     duskPrepTicks: ts.filter((t) => t.action && t.action.layer === 'survival' && t.action.shadow && t.action.shadow.survival && t.action.shadow.survival.duskPrep).length,
+    // v4 mechanism measures (the v3 diagnosis D2): hunts cut short by the border reflex, and how often a swing lands.
+    swingToReturnInside: ts.filter((t, i) => i > 0 && t.action && t.action.type === 'returnInside' && ts[i - 1].action && ts[i - 1].action.type === 'swingAt').length,
+    swungShare: hunts ? r(ts.filter((t) => t.action && t.action.type === 'swingAt' && t.result && /^swung at/.test(t.result.did || '')).length / hunts) : null,
     survivalPatch: [...new Set(surv.map((t) => t.action.shadow.survival.patch).filter(Boolean))],
     survivalMeanP: r(mean(surv.map((t) => t.action.shadow.survival.p))),
   };
@@ -265,7 +270,7 @@ function report() {
   const by = { H: counted.filter((r) => r.arm === 'H'), L: counted.filter((r) => r.arm === 'L') };
   const mean = (xs) => xs.reduce((s, x) => s + x, 0) / (xs.length || 1);
   const PRIMARY = V2 ? 'fedAlive' : 'meanFood';
-  const keys = [...(V2 ? ['fedAlive', 'eatsAlive', 'minutesAlive', 'survivedAll', 'meanHealthAlive', 'huntTicks'] : []), 'meanFood', 'deaths', 'meanHealth', 'starvingShare', 'eats', 'minutesToFirstEat', 'nightShelteredShare', 'survivalActed', 'survivalMeanP'];
+  const keys = [...(V2 ? ['fedAlive', 'eatsAlive', 'minutesAlive', 'survivedAll', 'meanHealthAlive', 'huntTicks'] : []), 'meanFood', 'deaths', 'meanHealth', 'starvingShare', 'eats', 'minutesToFirstEat', 'nightShelteredShare', 'survivalActed', 'survivalMeanP', ...(V4 ? ['swingToReturnInside', 'swungShare'] : [])];
   let seed = 7; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
   const boot = (h, l) => {
     const ds = [];

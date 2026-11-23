@@ -16,7 +16,7 @@
 // hand-written layer did, in action.shadow); 'on' (the model's pick acts,
 // unless it chose "nothing" or isn't sure enough).
 const { situationWords } = require('./narrator');
-const { isEvening } = require('../decision/reflexes');
+const { isEvening, reachable } = require('../decision/reflexes');
 const { FOOD_DROPS, FOOD_ANIMALS } = require('../vault/inheritance');
 
 const EVERY = { make: 5, shelter: 2, gather: 1, survival: 1 }; // ticks between questions
@@ -27,6 +27,12 @@ const SERVICE = { survival: 'shelter' };
 // on (default its own, 'survival'); SURVIVAL_SCORING=act scores each act by its own words (cortex/act_scoring.py).
 // Unset in the real creature's .env, so it is asked exactly as before.
 const VIEW = { survival: (process.env.SURVIVAL_VIEW || '').trim() || 'survival' };
+// SURVIVAL_REACH=border (sandbox trial v4, docs/sandbox-plan-v4-2026-11-23.md): offer Survival the same
+// reachable prey and food drops the hand-written hunt already uses (reflexes.js PREY_BORDER_MARGIN, the
+// 2026-11-16 fix). Without it, Survival is offered prey at the border's edge and the chase loops against
+// the border reflex (v3: swingAt -> returnInside 68 per episode in L vs 24 in H). Unset = unchanged.
+const REACH_BORDER = (process.env.SURVIVAL_REACH || '').trim().toLowerCase() === 'border';
+const canReach = (o, thing) => !REACH_BORDER || reachable(o, thing);
 const SCORING = { survival: (process.env.SURVIVAL_SCORING || '').trim() || null };
 const FRESH_MS = 15000; // an answer older than this no longer stands
 const SURE = 0.35; // in 'on' mode, below this the layer stays quiet
@@ -91,11 +97,11 @@ function menuFor(layer, o, { planStep = null } = {}) {
     shelterActs();
     const food = (o.inventoryFood || [])[0];
     if (food) add('eat', `eat a ${food.name.replace(/_/g, ' ')} I carry`, { type: 'eat', item: food.name });
-    const drop = (o.nearbyItems || []).find((i) => FOOD_DROPS.includes(i.name) && (i.distance == null || i.distance <= ITEM_RANGE));
+    const drop = (o.nearbyItems || []).find((i) => FOOD_DROPS.includes(i.name) && (i.distance == null || i.distance <= ITEM_RANGE) && canReach(o, i));
     if (drop) add('pickup', `pick up the ${drop.name.replace(/_/g, ' ')} lying nearby`, { type: 'pickup', target: drop });
     const crop = (o.nearbyCrops || []).find((c) => c.ripe && c.position && (c.distance == null || c.distance <= CROP_REACH));
     if (crop) add('harvest', `harvest the ripe ${crop.name.replace(/_/g, ' ')}${crop.distance != null ? ` ${Math.round(crop.distance)} blocks away` : ''}`, { type: 'dig', target: crop, harvest: crop.name });
-    const prey = (o.nearbyEntities || []).filter((e) => FOOD_ANIMALS.includes(e.name) && e.distance != null && e.distance <= PREY_RANGE)
+    const prey = (o.nearbyEntities || []).filter((e) => FOOD_ANIMALS.includes(e.name) && e.distance != null && e.distance <= PREY_RANGE && canReach(o, e))
       .sort((x, y) => x.distance - y.distance)[0];
     if (prey) add('hunt', `hunt the ${prey.name.replace(/_/g, ' ')} ${Math.round(prey.distance)} blocks away`, { type: 'swingAt', target: prey });
     add('look for food', 'go looking for food', { type: 'seekFood' });
