@@ -150,3 +150,8 @@ Command (GPU, paused service 00:35-00:54): `pausedEval.js -- adapter_learn.py --
 - **Selection caveat:** this is the second look at held days 260-305 (G-a1 was the first). A pass is weaker evidence than a first-look pass; W2 gameplay (fresh episodes) is the decisive test.
 - **W2 decision rule (fixed now, before G-a1b's result):** if G-a1b passes all four gates, arm L = G-a1b (view `gathera`: v5 parts + adapter). Otherwise arm L = live v5 (view `gatherl`), and W2 then tests whether the learned Gather (old method) improves gameplay over unedited and hand-written. Either way B and U are as declared, and W2 runs once.
 - Service change (layer_service.py): an adapter view may also carry closed-form parts (`{"file": ..., "adapter": ...}`), both active only for that view.
+
+### 01:00 UTC: PRE-DECLARED, S-a1 (the same loop extended to Survival, on the open base)
+- Survival on Qwen3-1.7B through its own adapter (view `survivala`, asked via `SURVIVAL_SERVICE=gather` in the sandbox only). Rows: snapshot of Survival's own experience rows (`sandbox/whole-agent/survival-rows/`, 3,018 rows, Minecraft days 162-305). Train ≤ 286; held 287-305 (the R15b fresh window: no adapter has seen it; 391 rows). Retention: days 160-200 (inside training; a weak check, stated).
+- Gates: A1 weights moved; A2 held balanced ≥ unedited 1.7B + 0.03; A3 retention ≥ unedited − 0.02.
+- **Known limit, stated before the run:** the audit found Survival's labels do not predict better outcomes on later days overall. A pass here would show the loop works on a second layer and that the adapter agrees better with its own outcome labels, **not** that Survival plays better. No gameplay claim for Survival without a sandbox test, and S-a1 does not enter W2 (one learned layer at a time).
