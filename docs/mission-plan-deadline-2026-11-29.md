@@ -1,4 +1,4 @@
-# MindBot mission plan to the deadline (decided 2026-11-24 ~23:55 UTC; this is THE current plan)
+# MindBot mission plan to the deadline (decided 2026-11-24 23:47 UTC; this is THE current plan)
 
 **Deadline:** the end of Sunday, November 29, 2026, America/New_York. That is 12:00 a.m. Monday, November 30 ET = **2026-11-30 05:00 UTC**. The user set it on 2026-11-24 and gave the trajectory decision to Claude. It supersedes the earlier "no time cutoff". It also supersedes as plans: the consolidation sequence C0-C4 (22:44 UTC 11-24), the specialist/selector route, and sleep-lite. Those records stay as history.
 
