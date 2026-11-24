@@ -621,7 +621,7 @@ Gates, applied as declared:
   - The consumed 08:30-12:45Z test is **not used**.
 - **Kill criterion for the direct-combination route:** if no s keeps water picks-nothing ≥ SAFE − 0.05 (0.707) *and* diagnostic held ≥ GATHER − 0.02 (0.755) at the same time, then direct combination is a compromise, not a way to keep both strengths, and is reported as such.
 
-### 15:51 UTC: scaling diagnostic, CPU PROXY RESULT (output mix, not weight scaling; dev / diagnostic sets only)
+### 15:50 UTC: scaling diagnostic, CPU PROXY RESULT (output mix, not weight scaling; dev / diagnostic sets only)
 `analysis/whole-agent/x2_mix_proxy.py` produced `x2-mix-proxy-dev.json`.
 
 | s (0 = SAFE, 1 = GATHER) | val balanced | val harm rows | diag held ≥ 306 | retention 74-76 | water picks nothing |
