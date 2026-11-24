@@ -193,6 +193,8 @@ Same command as G-a1 plus `--stack-patch gather-v5.pt --version 2` (file `sandbo
 | 04:09-04:31 | S-a1 training via `pausedEval.js` | same |
 | 04:32 | Added `survival-a1.pt` + `survivala-current.json` to `logs/layers/patches/`, reloaded view `survivala` | none: sandbox-only view, adapter gated on it (live `gather` v5 checked) |
 | 04:33-06:52 | W3 counted run: writer lock held, sandbox shares the model service | automatic Survival writer could not start; lock released 06:52 (checked) |
+| 08:15-08:35 | X1 dev scoring of both frozen specialists via `pausedEval.js` | model service paused: live Gather model silent, hand rule covered |
+| ~12:48-~13:05 (scheduled) | X1 untouched-test labelling + scoring via `pausedEval.js` (`analysis/whole-agent/x1_test.sh`) | same, ~10 min |
 - Model-service restarts reloaded the merged code; the live creature's views (`survival` v25, `gather` v5, `make`/`shelter` unedited) were unchanged after every restart (checked in each "models back" line).
 - No operator rescue, teleport or world change was made by this session.
 
@@ -346,4 +348,114 @@ Script `analysis/whole-agent/s2_validity.js`, output `analysis/whole-agent/s2-va
 - **Parent comparison:** the same command with `--steps 0` and `--version 30` scores G-a3 unchanged on the same held and retention sets. The `--steps 0` run is not a candidate.
 - **A6 passes if** G-a4 passes A1-A4, its held score is ≥ G-a3's held score + 0.03 on the new window, and its retention on days 306-D is ≥ G-a3's − 0.02.
 - **V2-confirm:** `node analysis/whole-agent/s2_validity.js <logs> s2-validity-confirm.json --fresh 2026-11-24T07:45`.
+
+## 08:15 UTC 11-24 (commit time; first written as 08:20, ahead of the clock): NEW PRIORITY: specialist isolation + learned combination (brief `minecraft-specialist-overnight-brief-20261124.md`)
+Authorised ~08:12 UTC. Unattended checkpoint deadline **14:00 UTC (09:00 Eastern)**. The live creature is not touched, and no live code, weights or logging change. The model service is paused (via `pausedEval.js`) for GPU scoring only, as in every run tonight.
+
+### Specialists (frozen; copies with SHA256SUMS in `sandbox/whole-agent/specialists/`, read-only)
+| name | what it is | strength seen (diagnostic data) | weakness |
+|---|---|---|---|
+| **SAFE = v5** | live closed-form Gather patch on Qwen3-1.7B (`gather-v5.pt`, e04be66a…) | water: P(nothing) 0.591, picks nothing 76 % | held ≥ 306: 0.680 |
+| **GATHER = G-a3** | v5 + LoRA adapter (`gather-a3.pt`, 4752ecc4…) | held ≥ 306: 0.775; retention 74-76: 0.775 | water: picks nothing 40 % (failed A4) |
+Neither is a validated safety specialist: "water" is the 189 drowning-loop questions of 11-23 21:58-22:03Z, already used as a gate (diagnostic only). Live pointer `gather-current.json` (v5) kept as `gather-current.json.at-0815Z`.
+
+### Queued work: coordination
+- **V2-confirm (Survival signal):** still scheduled on ticks after 07:45Z (≥ 24 hour-blocks, ~11-25). It uses Survival questions only, so nothing here consumes it. The watcher keeps running.
+- **G-a4 / A6 (Gather, cumulative):** its held window **moves** to rows at or after **12:45Z 11-24** (D′ = mcDay at 12:45Z; train ≤ D′, held ≥ D′ + 1), because the rows from 08:30 to 12:45Z are now the selector's untouched test. Amended before any of those rows were labelled or looked at.
+- Sandbox: free (no runs queued). GPU: one owner (this session).
+
+### PRE-DECLARED 08:15 UTC (before any new test row is labelled): the selector experiment X1
+- **Sets** (fixed labeller, 30 s window + 2-min death rule):
+  - **Train / val:** rows with mcDay ≤ 305 from `sandbox/whole-agent/gather-rows-g3/`, excluding 11-23 21:50-22:10Z (the water set's window). Val gets every row with md5(id) % 5 == 0 and train gets the rest. Each side is a stratified sample: "gather" good ≤ 300, quiet "nothing" ≤ 300, "nothing (gathered, then hurt)" all (≤ 200), the same for train and val.
+  - **Diagnostic (already seen):** G-a3's held rows ≥ 306 (200 balanced), retention 74-76 (200), water set (189).
+  - **UNTOUCHED TEST:** every Gather row from live ticks **08:30Z-12:45Z 11-24**, labelled once at ~12:50Z. If there are more than 400 quiet "nothing" rows, they are sampled evenly.
+- **Scoring:** both specialists give per-act probabilities on every row (`steer_trial.score_case`, the same read-out as every gate tonight).
+- **Learned selector (no hand-written switch):** an L2 logistic regression that predicts, on rows where SAFE and GATHER disagree, which one matches the creature's own outcome label. Classes are weighted equally.
+  - Features: both specialists' P(nothing), its difference, its absolute difference, and a 256-bucket hashed bag of words of the situation text.
+  - No water feature and no rule are given. Water rows are not in training.
+  - L2 strength is chosen on val from {0.1, 1, 10}.
+  - Combined pick = the chosen specialist's pick (agreement rows: the shared pick).
+- **Controls:**
+  - always SAFE;
+  - always GATHER;
+  - random selector (50/50, mean of 1,000 draws);
+  - non-learned confidence rule (the more confident specialist).
+  - Oracle = the upper bound, reported as an oracle only, never as a result.
+- **Metrics:**
+  - Balanced accuracy (gather vs nothing) on the untouched test, with a paired bootstrap 95 % CI over rows.
+  - Harm-row accuracy (rows labelled "gathered, then hurt").
+  - Water picked-nothing share, and water P(nothing).
+  - Retention 74-76.
+  - Selector share choosing each specialist.
+- **Gates:**
+  - **Feasibility (on val, before the test):** oracle − best single ≥ 0.05, i.e. the two are complementary. If not, report the blocker; no test claim.
+  - **X1 passes** if, on the untouched test:
+    - combined balanced ≥ best single − 0.02 and > random selector (CI of the difference above 0);
+    - combined water picked-nothing ≥ SAFE − 0.05 (the safety strength is kept; diagnostic set);
+    - combined harm-row accuracy ≥ GATHER's;
+    - retention ≥ SAFE − 0.02.
+  - An average gain that loses water safety is **not** a pass.
+- **Sandbox:** only if X1 passes offline and ≥ 75 min remain before 14:00Z. This needs a separate sandbox-only model process, because no live service code may change. If time does not allow it, it is stated as not run.
+- Distillation: not tonight (conditional later stage).
+
+### 08:32 UTC: X1 development results (train / val / diagnostic sets; the untouched test is not yet labelled)
+Commands:
+- `python x1_sets.py --out sandbox/whole-agent/x1/cases-dev.jsonl` gives 2,115 cases.
+- `pausedEval.js -- specialist_score.py --cases … --v5 specialists/gather-v5.pt --a3 specialists/gather-a3.pt` ran on GPU 08:15-08:30 (service paused and restored) and wrote `sandbox/whole-agent/x1/scores-dev.jsonl`.
+- `x1_select.py fit` (CPU) wrote `sandbox/whole-agent/x1/selector.json` and `analysis/whole-agent/x1-report-dev.json`.
+
+| balanced (gather vs nothing) | SAFE v5 | GATHER G-a3 | random | confidence rule | **learned** | oracle (bound) |
+|---|---|---|---|---|---|---|
+| val (≤ 305) | 0.665 | 0.687 | 0.676 | 0.698 | **0.700** | 0.814 |
+| diag held ≥ 306 (seen) | 0.680 | 0.775 | 0.728 | 0.770 | 0.780 | 0.895 |
+| retention 74-76 | 0.655 | 0.775 | 0.715 | 0.780 | 0.765 | 0.870 |
+| **water: picks nothing** | **0.757** | 0.402 | 0.579 | 0.709 | **0.519** | 0.799 |
+| val harm rows ("gathered, then hurt") acc. | 0.429 | 0.246 | 0.337 | 0.381 | 0.310 | 0.500 |
+
+- **Feasibility: passed.** Oracle − best single = +0.128 on val, so the two specialists really are complementary.
+- **Learned selector:** it uses GATHER on 94 % of rows. On val it beats SAFE (+0.036, CI 0.002 to 0.073), GATHER (+0.014, CI 0.001 to 0.027) and random (+0.025, CI 0.006 to 0.044). It does not beat the non-learned confidence rule (+0.002, CI −0.026 to +0.029).
+- **Safety: it does not keep SAFE's strength.** On water it picks nothing 52 % of the time, against 76 % for SAFE, so the pre-declared water gate (≥ 0.707) already fails on this diagnostic set. With only 262 training disagreements and few harm rows, the selector learned "trust GATHER". The bottleneck is the same one as before: harm is sparse in the creature's own outcomes.
+- The non-learned confidence rule keeps water (0.709) and matches the learned selector on accuracy. It is a control, not a learned result.
+
+### 08:32 UTC: PRE-DECLARED, one variant X1b (post hoc to the dev results above; labelled as such)
+- **Why:** the confidence rule's success suggests the learned selector lacks each specialist's confidence. X1b adds four inputs: each specialist's max act probability and its entropy. Everything else is unchanged: same rows, same weighting, λ chosen on val, water never in training.
+- **No further variants tonight,** whatever X1b's dev numbers show. X1 and X1b are both frozen before the untouched test, and both are scored once on it. Two looks, reported together.
+
+### 08:34 UTC: X1b dev result, and a harm-weight diagnostic
+- **X1b** (`selector-b.json`, `x1b-report-dev.json`):
+  - val 0.698; water picks nothing 0.513; diag held 0.770; uses GATHER 85 %.
+  - No better than X1. Confidence inputs did not recover safety.
+  - Both confirmatory candidates (X1, X1b) are frozen and both fail the water gate on the diagnostic set.
+- **Diagnostic** (`analysis/whole-agent/x1_diag_harmweight.py`; not a candidate):
+  - Of the 262 training disagreements, 81 are harm rows ("gathered, then hurt"), and SAFE was right on 60 of them.
+  - The same X1 selector was refit with those rows weighted ×1, 3, 10 and 30 in the loss:
+
+| harm weight | val balanced | val harm-row acc. | water picks nothing | diag held |
+|---|---|---|---|---|
+| 1 (= X1) | 0.700 | 0.310 | 0.519 | 0.780 |
+| **3** | **0.703** | 0.476 | **0.799** | 0.730 |
+| 10 | 0.689 | 0.500 | 0.794 | 0.735 |
+| 30 | 0.689 | 0.500 | 0.794 | 0.735 |
+
+- **Plainly:** the safety signal *is* in the creature's own outcomes, but it is sparse; counted at par, it is outvoted. With harm counted 3×, the learned selector:
+  - keeps SAFE's water strength (0.80 vs 0.76) and val accuracy (0.703, the best policy on val);
+  - pays on diag held (0.730 vs GATHER 0.775; still above SAFE 0.680).
+- **Exploratory arm X1c** = this selector at weight 3 (val alone would pick 3 from {1, 3, 10, 30}; water also favoured it, so water is not a clean check for X1c).
+  - It is frozen now and scored on the untouched test **as exploratory**, as a third look. It is **not** eligible to pass X1 tonight, per the 08:32 "no further variants" declaration.
+  - Its clean safety measure is the harm-row accuracy on the untouched test.
+- **X1c frozen** (`x1_select.py fit … --harm-weight 3`, λ chosen on val as declared = 0.1). Dev: val 0.708, water picks nothing 0.788, diag held 0.755, retention 0.750, val harm rows 0.444, uses GATHER 59 % (val) / 17 % (water). Checksums of all three selectors are in `sandbox/whole-agent/x1/SELECTORS.SHA256`. Dev scoring GPU job ended at 08:30, and the service is back with live views unchanged.
+
+### 08:45 UTC: sandbox decision for X1, and what is still running
+- **No sandbox gameplay run tonight. This is a deliberate decision, not a time-out:**
+  - By the declaration, a sandbox run needs an X1 pass. X1 and X1b already fail the water gate on the diagnostic set, and X1c is exploratory.
+  - The test's results arrive at ~13:05Z, leaving under 75 min to 14:00Z.
+  - W2 showed Gather's model chooses only 1-7 % of moves, so 3 episodes per arm could not separate Gather specialists anyway.
+- **Integration blocker found:**
+  - The live service answers Gather in one fixed-order pass (`layer_service.choose`). The specialists and selector were scored with `steer_trial.score_case` (several shuffled orders), the read-out every gate tonight used. The selector's inputs would differ in play.
+  - A sandbox test therefore needs two things: a second, sandbox-only `layer_service` process (`--port 3011 --layers gather`, no live code change) with a selector view using the multi-pass read-out; and new matched B/U arms in that same configuration (GPU room allows one extra 1.7B, not the 3B Survival model too).
+  - Not built tonight, because its gate is not met.
+- **Running:**
+  - `x1_test.sh` (background; fires 12:48Z; labels, scores, evaluates X1, X1b, X1c once; log `analysis/whole-agent/x1-test-run.log`).
+  - `watch_window.py` (V2-confirm window; read-only).
+- **Scheduled, not consumed:** V2-confirm (Survival) and G-a4/A6 (Gather, held window moved to ≥ 12:45Z).
 
