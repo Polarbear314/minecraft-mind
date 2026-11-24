@@ -190,7 +190,9 @@ Same command as G-a1 plus `--stack-patch gather-v5.pt --version 2` (file `sandbo
 | 01:17-01:27 | W2 smoke: writer lock held | automatic Survival writer could not start (Survival is shadow-only) |
 | 01:27-03:47 | W2 counted run: writer lock held, sandbox shares the model service | same; live service answers both bots (lock released 03:47, checked) |
 | 03:48-04:08 | G-a3 training via `pausedEval.js` | model service paused: live Gather model silent, hand rule covered |
-| 04:09-(S-a1 end) | S-a1 training via `pausedEval.js` | same |
+| 04:09-04:31 | S-a1 training via `pausedEval.js` | same |
+| 04:32 | Added `survival-a1.pt` + `survivala-current.json` to `logs/layers/patches/`, reloaded view `survivala` | none: sandbox-only view, adapter gated on it (live `gather` v5 checked) |
+| 04:33-06:52 | W3 counted run: writer lock held, sandbox shares the model service | automatic Survival writer could not start; lock released 06:52 (checked) |
 - Model-service restarts reloaded the merged code; the live creature's views (`survival` v25, `gather` v5, `make`/`shelter` unedited) were unchanged after every restart (checked in each "models back" line).
 - No operator rescue, teleport or world change was made by this session.
 
@@ -255,3 +257,56 @@ Adapter `sandbox/whole-agent/adapters/survival-a1.pt/.json`, log `analysis/whole
 - **Primary (as W2):** L − B fedAlive 95 % interval above zero AND L not dying significantly more than B (one-sided permutation). **Attribution:** L − U above zero credits the learned weights.
 - **Serving `survivala`:** copy `survival-a1.pt` into `logs/layers/patches/`, write `survivala-current.json` = `{"adapter": "survival-a1.pt", "version": "a1"}`, POST `/reload {"layers":["survivala"]}`. A sandbox-only view (no live layer asks it); the adapter is gated on that view, so the live `gather` v5 view is unaffected (checked after the reload).
 - **Budget:** ~2 h 25 min; ends ~07:10 UTC if started by 04:45. If it would overrun 07:30, it is stopped and reported as incomplete (no verdict from a partial run beyond counts).
+
+### 05:20 UTC: W3 check after 3 episodes (arms only, no outcome analysis)
+- Served Survival patch: ep 1 B shadow `[]` (unedited `gatheru`), ep 2 U `[]`, **ep 3 L `["a1"]`**. Survival acted 0 % / 36 % / 25 % of moves. The arms are what they claim. Run continues; expected end ~07:00 UTC.
+
+### 06:52 UTC: W3 RESULT (pre-declared 04:36; 9 × 15 min, B U L L U B B U L): **primary NOT PASSED; attribution positive**
+Report `sandbox/report-w3.md`, log `sandbox/run-w3.log`. Writer lock released (checked); live views unchanged.
+
+| per episode | B (hand rules, Survival shadow) | U (unedited 1.7B acting) | L (S-a1 acting) | L − B (95 %) | L − U (95 %) |
+|---|---|---|---|---|---|
+| fedAlive (primary) | 11.13 | 0.81 | 8.98 | −2.15 (−6.95 to 2.50) | **+8.18 (3.04 to 12.27)** |
+| deaths | 0.33 | 0 | 0.33 | 0.00, perm. p = 0.74 | +0.33 (0 to 1) |
+| eats | 9.7 | 1.3 | 8.0 | −1.7 (−3.7 to 0.3) | +6.7 (4.7 to 8.7) |
+| starving share | 0.07 | 0.83 | 0.15 | +0.08 (−0.03 to 0.21) | −0.68 (−0.85 to −0.50) |
+| Survival model acted | 0 | 29 % | 20 % | | |
+
+- **Plainly:** with real authority (20-30 % of moves) the unedited open model is harmful (it "stays" and starves); the same model after learning from the creature's own experience is not distinguishable from the hand-written agent (interval spans zero, 3 episodes per arm) and is far better than unedited. This is the first gameplay evidence in the project that experience-driven weight changes, not merely letting a model act, improve play. It does **not** show gains over the regular agent (mission point 3 needs that), and n = 3 per arm is small.
+
+## FINAL REPORT (budget 23:40 UTC 11-23 → 07:40 UTC 11-24)
+
+### What was built (all committed on `claude/whole-agent-204f60`, merged into `mindbot-phase2`; never pushed)
+- **One open base, per-layer adapters:** `agent/src/cortex/adapter.py` (hook-based LoRA in pure torch, no new downloads), `adapter_learn.py` (experience rows → adapter; replay of a parent, validation-chosen step, versioned files, `<layer>-adapter-current.json` only on pass, rollback by file), CPU tests `test_adapter.py` (11 pass). Base Qwen3-1.7B, Apache-2.0 (Qwen2.5-3B, the current Survival/Shelter base, is "qwen-research", not open source).
+- **Serving:** `layer_service.py` loads an adapter per view, gated on that view, on top of closed-form parts if any; unedited views `gatheru`/`sandboxu` never patched. `modelLayers.js` can ask any layer on another service/view (env, unset = unchanged).
+- **Labels:** Gather's 2-min death rule (`gatherLabels.js`, regression test in `simulate.js`).
+- **Fair whole-agent harness:** `sandboxRun.js --w2/--w3` (B shadow / U unedited acting / L learned acting, interleaved, writer lock held, bootstrap + permutation report).
+
+### Results against the mission's four points
+1. **Learn from own experience (weights change from outcomes):** yes, demonstrated. G-a3 on days no run had seen: 0.775 vs live v5 0.680 vs unedited 0.555. S-a1: 0.477 vs 0.210 on Survival's held days.
+2. **Accumulate and retain:** retention held in every adapter (G-a3 0.775 vs v5 0.655 on days 74-76). A6 (a *second* cumulative version passing on newer days) **not reached**: there is no second fresh window yet.
+3. **Better gameplay:** **not shown.** W2: letting Gather's model act cost fedAlive −2.2 vs hand rules, unedited and learned alike. W3 (Survival with real authority, open base): learned S-a1 vs hand rules fedAlive −2.1 (−6.9 to +2.5), **not passed**; but learned vs unedited open base **+8.2 (3.0 to 12.3)**: the unedited model, given authority, mostly "stays" and starves (starving 83 % of the time), the experience-trained adapter eats and plays near the hand rules. So experience-driven weights clearly beat the unedited baseline in gameplay, not yet the regular (hand-written) agent.
+4. **Honest and safe:** every test pre-declared before its data was seen; all failures reported; nothing deployed to the real creature; intervention ledger above.
+
+### Why gameplay has not moved (the decisive findings)
+- **Authority:** Gather is lowest in the layer order; it wanted to act 239 / 85 times and acted 20 / 5. Only Survival (replacing Shelter + Forage, ~50 % of moves) or Make can move play.
+- **Survival's signal:** its own-outcome labels did not predict better later outcomes (−0.03, CI −0.73 to +0.59). Training to agree with them (S-a1 passed its gates) is not evidence of better play, and S-a1 dropped "stay"/"nothing".
+- **Harm is sparse:** "gathered then hurt" rows are ~13 % of gather rows; even weighted 10× the adapter learned to dig at water more than v5 (A4 failed in G-a1b and G-a3).
+- **Make:** 28 % of plans pass their own test, failing at motor level; weights are not the bottleneck there.
+
+### Recommended next design steps (not done; for the user)
+1. **A validated Survival signal before more Survival training:** labels from counterfactual-ish comparisons (same situation group, different act, outcome over the next night), validated on held-out days with the existing `label_validity.js` test *before* training; require it to pass first.
+2. **Harm as a separate head / veto, not a minority label:** a small "danger" adapter trained on deaths and damage (all layers' moments), used as a veto over any learned choice, so rare harm is not outvoted.
+3. **Arbitration with earned authority:** let a learned layer outrank a hand-written one only in situation groups where its sandbox record beats the hand rule; start Survival-by-day only.
+4. Then repeat W3-style sandbox runs with ≥ 6 episodes per arm (3 is too few to see anything but large effects).
+
+### Approvals needed from the user (nothing below is deployed)
+1. Night fixes (`night-fixes-v4b`).
+2. Filling the pocket under the spawn.
+3. Any learned weights on the real creature: none qualifies (G-a1 ✗, G-a1b ✗, G-a3 ✗ water; S-a1 passed offline gates and beat the unedited base in W3, but not the hand rules).
+4. Switching Survival's base to Apache-2.0 Qwen3-1.7B.
+
+### State left behind
+- Live views unchanged throughout (`survival` 25, `gather` v5, `make`/`shelter` unedited); writer lock released (checked); Ollama untouched.
+- Added to `logs/layers/patches/`: `survival-a1.pt` + `survivala-current.json` (sandbox-only view `survivala`; no live layer asks it). Removing both files and reloading undoes it.
+- Sandbox data: `sandbox/whole-agent/` (rows, adapters), `sandbox/report-w2.md`, `sandbox/report-w3.md`.
