@@ -1,4 +1,4 @@
-// V2: validity of Survival signal S2 (pre-declared 07:30 UTC 11-24, docs/whole-agent-mission-progress.md).
+// V2: validity of Survival signal S2 (pre-declared 07:15 UTC 11-24, docs/whole-agent-mission-progress.md).
 //   NODE_PATH=<main>/agent/node_modules node s2_validity.js <logs dir> <out json> [--rows <dir>]
 // S2: an act is recommended only when its one-sided 90 % lower bound of advantage (Welch) over the body's act is > 0
 // in the finest group where both have >= 5 tries (the largest such bound wins); the body's own act is "confirmed" only
