@@ -1,0 +1,112 @@
+{
+ "test": {
+  "safe": {
+   "n": 665,
+   "balanced": 0.6775,
+   "byClass": {
+    "gather": 0.5109,
+    "nothing": 0.844
+   },
+   "pNothing": 0.6418,
+   "pickedNothing": 0.7218,
+   "usedGather": 0.0,
+   "hurtAcc": 0.7222,
+   "hurtN": 36
+  },
+  "gather": {
+   "n": 665,
+   "balanced": 0.7447,
+   "byClass": {
+    "gather": 0.8472,
+    "nothing": 0.6422
+   },
+   "pNothing": 0.5843,
+   "pickedNothing": 0.4737,
+   "usedGather": 1.0,
+   "hurtAcc": 0.3333,
+   "hurtN": 36
+  },
+  "random": {
+   "n": 665,
+   "balanced": 0.7111,
+   "byClass": {
+    "gather": 0.679,
+    "nothing": 0.7431
+   },
+   "pNothing": 0.613,
+   "pickedNothing": 0.5977,
+   "usedGather": 0.5,
+   "hurtAcc": 0.5278,
+   "hurtN": 36
+  },
+  "confidence": {
+   "n": 665,
+   "balanced": 0.7012,
+   "byClass": {
+    "gather": 0.5721,
+    "nothing": 0.8303
+   },
+   "pNothing": 0.6839,
+   "pickedNothing": 0.6917,
+   "usedGather": 0.5549,
+   "hurtAcc": 0.6667,
+   "hurtN": 36
+  },
+  "oracle_upper_bound": {
+   "n": 665,
+   "balanced": 0.8852,
+   "byClass": {
+    "gather": 0.869,
+    "nothing": 0.9014
+   },
+   "pNothing": 0.6246,
+   "pickedNothing": 0.6361,
+   "usedGather": 0.1609,
+   "hurtAcc": 0.7778,
+   "hurtN": 36
+  },
+  "learned": {
+   "n": 665,
+   "balanced": 0.7301,
+   "byClass": {
+    "gather": 0.607,
+    "nothing": 0.8532
+   },
+   "pNothing": 0.6714,
+   "pickedNothing": 0.6947,
+   "usedGather": 0.4481,
+   "hurtAcc": 0.6389,
+   "hurtN": 36
+  },
+  "learned_minus": {
+   "safe": {
+    "diff": 0.0526,
+    "ci95": [
+     0.0254,
+     0.0821
+    ]
+   },
+   "gather": {
+    "diff": -0.0146,
+    "ci95": [
+     -0.0485,
+     0.0191
+    ]
+   },
+   "random": {
+    "diff": 0.019,
+    "ci95": [
+     -0.0041,
+     0.0423
+    ]
+   },
+   "confidence": {
+    "diff": 0.0289,
+    "ci95": [
+     -0.0011,
+     0.0599
+    ]
+   }
+  }
+ }
+}

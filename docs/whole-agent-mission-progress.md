@@ -877,3 +877,35 @@ Gates, applied as declared:
   - The watcher is live: positions changing, no alert. No writer pause since 19:18Z.
   - The inventory reset to None at 20:53 with 20/20 health and food, which looks like another ordinary respawn.
   - The X3 test should trigger at the next hourly check if 3 more harm rows arrive.
+
+### 22:15 UTC: X3 UNTOUCHED TEST — FAILS 2 of 5 pre-declared gates; selector route paused
+- **Trigger:** the 22:07 hourly count reached hurt 36 (≥ 30). Window fixed at 12:50-22:02Z. Test = 229 gather + 36 harm + 400 quiet (sampled evenly), n = 665.
+  - `cases-test.jsonl` sha d0c90db4…; selector / train cases / train scores checksums verified OK before evaluation.
+- **Primary result (all data):** `analysis/whole-agent/x3-report-test.json`
+
+| Policy | Balanced | Harm-row acc. (n=36) | Retention | Water picks nothing |
+|---|---|---|---|---|
+| SAFE (v5) | 0.675 | 0.722 | 0.655 | 0.757 |
+| GATHER (G-a3) | **0.746** | 0.333 | 0.775 | 0.402 |
+| random 50/50 | 0.711 | 0.528 | 0.715 | 0.579 |
+| confidence | 0.699 | 0.667 | 0.780 | 0.709 |
+| **X3 learned** | **0.722** | **0.639** | **0.780** | **0.751** |
+| oracle (bound) | 0.878 | 0.778 | 0.870 | 0.799 |
+
+- **Gates (X1's, unchanged):**
+  - balanced ≥ best single − 0.02 = 0.726: **0.722, FAIL** (by 0.004).
+  - CI of difference vs random above 0: +0.012 (**−0.012 to +0.036**), **FAIL**.
+  - water ≥ SAFE − 0.05 = 0.707: 0.751, pass.
+  - harm-row accuracy ≥ GATHER's 0.333: 0.639, pass.
+  - retention ≥ SAFE − 0.02 = 0.635: 0.780, pass.
+  - Other differences: vs SAFE +0.047 (0.020 to 0.074); vs GATHER −0.024 (−0.056 to +0.010); vs confidence +0.023 (−0.006 to +0.053).
+- **Reading:** X3 is the first selector that keeps both strengths at once (safety near SAFE, gathering much nearer GATHER), but it does not beat a coin flip with confidence and stays just under the best single specialist. A near miss is still a fail.
+- **Consequence, as pre-declared:** X3-S is **not** run. The selector route pauses until the creature's own data holds ≥ 200 harm training rows; no further variants. That is the blocker.
+- The test window (≥ 12:50Z) is now consumed for selector work.
+- **Post-hoc sensitivity (declared 18:57, separately reported, never replaces the primary):** excludes 15:29:49-18:52:59Z; 107 of the 400 primary quiet rows were inside it (no gather/harm rows were). Quiet re-spread to 400 from outside rows; 341 newly scored. Scoring started 22:16Z (service paused, ~5 min).
+- **22:21 UTC: post-hoc sensitivity result** (`x3-report-sens.json`; trap interval excluded; n = 665; same frozen selector, checksums OK):
+  - X3 balanced 0.730 vs GATHER 0.745 (threshold 0.725: would pass); harm 0.639; SAFE 0.678; random 0.711.
+  - vs random +0.019 (**−0.004 to +0.042**): still fails. vs SAFE +0.053 (0.025 to 0.082); vs GATHER −0.015 (−0.049 to +0.019).
+  - **Conclusion unchanged:** X3 does not show a gain over random choice. The trap rows were not what sank it.
+- **Service pauses for this:** primary scoring ~22:07-22:15Z; sensitivity scoring 22:15:30-22:20:59Z (models back, patches unchanged: survival 29, gather 5, gatherl v5).
+- **What is left running:** stall watcher (V2-confirm READY at 24 blocks; now 16). No further selector work until ≥ 200 harm training rows.
