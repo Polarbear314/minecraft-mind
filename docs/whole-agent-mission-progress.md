@@ -751,3 +751,37 @@ Gates, applied as declared:
 - **Ledger:**
   - 16:38-17:04Z: X2 scoring via `pausedEval.js` (model service paused; live Gather model silent, hand rule covered).
   - The X3 test scoring will pause the service for about 4 min when it runs.
+
+### 18:46 UTC: DIAGNOSIS (requested; read-only; nothing changed): **the live creature is trapped in its own shaft, and eligible Gather experience stopped at 15:36Z**
+- **What happened** (from `ticks-2026-11-24.jsonl`):
+  - **Death and respawn:** 15:27:58, attacked at (−222.6, 61, 641.3); died 15:28:49; respawned 15:28:51 at (−191.5, 65, 607.5).
+  - **The trap:** it fled, then dug straight down at (−222.5, 63 → 60, 595.5) and placed dirt above (15:29:49). At 15:36-15:43, plans "Wall Up And Heal" and the shelter layer dug it further down, to **(−220.5, 45, 597.5)**, about 20 below the surface (~y 66). Dirt went above at 15:42:56 and gravel above at 16:02:41.
+  - **Since 15:43Z it has not left that block.** It jumps to 46.2 and falls back to 45 roughly every 20 min.
+  - **No way out:** inventory `flint x2`, so it has no blocks to pillar up with and no tool. Its plans ("Rise And Reach The Bank", "Climb Out Onto Grass") use only jump and move-ahead.
+  - **A false success signal:** every "move ahead" logs `ok: true, "stepped ahead"` while the position is unchanged. The plan trace in `plans-2026-11-24.jsonl` repeats step 3 "stepped ahead" ok. So plans never register failure from movement, and Make keeps re-choosing climb-out plans.
+  - At night the shelter layer idles, as it normally would; the day and night cycle and tick freshness are normal (tick age 0 min, `tod` advancing 12,000 per 10 min).
+  - Health 14 and food 15 have been unchanged since about 15:36. That is no regeneration below food 18 and almost no exertion, so it is **not normal sheltering**: it is stuck, repeating failed steps.
+- **The same failure as yesterday's fifth rescue** (`logs/rescue-2026-11-23e.log`, 22:38Z 11-23): "stuck at the bottom of its own roofless dusk shaft … no blocks carried". That one was caught by a guard alert. No such guard is running today.
+- **Impact on collection (verified in raw data, not just saved labels):**
+  - Model questions are still asked: about 1,900 Gather questions an hour at 17Z and 1,288 at 18Z (to 18:41).
+  - The X3 labeller's rows are fresh: the newest label is 18:06Z, labelled at 18:06.
+  - **But they are degenerate:** 3,099 of the Gather questions since 15:36 have one of two near-identical situations ("Health 14/20, food 15/20 … 4 of 4 sides closed").
+  - **Eligible rows per hour (ts ≥ 12:50Z):**
+
+| hour (Z) | gather | hurt | quiet |
+|---|---|---|---|
+| 13 | 35 | 11 | 367 |
+| 14 | 28 | 8 | 380 |
+| 15 | 10 | 2 | 246 |
+| 16 | 0 | 0 | 2 |
+| 17 | 0 | 0 | 389 |
+| 18 (to 18:06) | 0 | 0 | 50 |
+
+  - **Hour 16 has almost no questions at all:** the model service was paused 15:41-16:37 by the live nightly Survival write and 16:38-17:04 by my X2 scoring job. The hand rule acted meanwhile.
+  - **So the X3 ETA of ~19:00Z was wrong:** harm stays 21/30 while the trap lasts. X3's pre-declared fallback still applies (run at 11-25 06:00Z if ≥ 18 harm), but its quiet stratum (400 sampled evenly in time) would be about half trap rows.
+  - **V2-confirm is affected the same way:** its hour-blocks after 15:36 come from the trap.
+- **Why my stationary watcher did not flag it:** a bug in `watch_window.py`, my own code.
+  - It samples every 300.0 s plus drift, keeps samples ≤ 45 min old, and requires the oldest kept sample to be ≥ 44 min old.
+  - With drift, the 45-min sample is always just over 2,700 s and is dropped, so the oldest kept sample is 40 min old. STUCK can never fire.
+  - The process (pid 18200) was left running, as instructed.
+- **Not changed:** no rescue, no world or behaviour change, no restart. X3 (frozen selector, watcher) and the V2 watcher are untouched.
