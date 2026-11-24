@@ -194,6 +194,9 @@ Same command as G-a1 plus `--stack-patch gather-v5.pt --version 2` (file `sandbo
 | 04:32 | Added `survival-a1.pt` + `survivala-current.json` to `logs/layers/patches/`, reloaded view `survivala` | none: sandbox-only view, adapter gated on it (live `gather` v5 checked) |
 | 04:33-06:52 | W3 counted run: writer lock held, sandbox shares the model service | automatic Survival writer could not start; lock released 06:52 (checked) |
 | 08:15-08:35 | X1 dev scoring of both frozen specialists via `pausedEval.js` | model service paused: live Gather model silent, hand rule covered |
+| 16:38-17:04 | X2 weight-scaling scoring via `pausedEval.js` (after the live nightly Survival write ended at 16:37) | model service paused: live Gather model silent, hand rule covered |
+| **18:52:59** | **Operator rescue (user-approved): `tp MindBot -186 69 638`** from its own shaft at (−220.5, 45, 597.5); `logs/rescue-2026-11-24.js` / `.log` | creature moved from the trap to the surface; inventory, health, food and time unchanged by the rescue |
+| 18:57 | Replaced the stationary watcher `watch_window.py` (STUCK bug) with `stall_watch.py` | none (read-only) |
 | 12:48-12:55 | X1 untouched-test labelling + scoring via `pausedEval.js` (`analysis/whole-agent/x1_test.sh`; scoring 12:49-12:53) | model service paused: live Gather model silent, hand rule covered; models back 12:55 (`gather` v5 unchanged) |
 - Model-service restarts reloaded the merged code; the live creature's views (`survival` v25, `gather` v5, `make`/`shelter` unedited) were unchanged after every restart (checked in each "models back" line).
 - No operator rescue, teleport or world change was made by this session.
@@ -785,3 +788,47 @@ Gates, applied as declared:
   - With drift, the 45-min sample is always just over 2,700 s and is dropped, so the oldest kept sample is 40 min old. STUCK can never fire.
   - The process (pid 18200) was left running, as instructed.
 - **Not changed:** no rescue, no world or behaviour change, no restart. X3 (frozen selector, watcher) and the V2 watcher are untouched.
+
+### 18:57 UTC: RESCUE DONE AND VERIFIED; watcher replaced; effect on X3 and V2 declared
+- **Authorization:** the user approved the logged surface rescue and the watcher fix (brief, "LATEST AUTHORIZATION" section).
+- **Rescue** (`logs/rescue-2026-11-24.js`, log `logs/rescue-2026-11-24.log`):
+  - It waited for daylight, then acted at 18:52:59Z, game time 343.
+  - Position read back first: (−220.50, 45.0, 597.5).
+  - Surface spots where it hunted today (13-15Z) were checked in order: air at feet and head, solid ground below, no zombie, skeleton, creeper or spider within 16.
+    - −196 68 615 and −204 68 614 had a spider within 16 (the latter also lacked solid ground below).
+    - −187 68 620 and −180 68 622 had no air at feet and/or head.
+    - **−186 69 638 passed and was used.**
+  - Read back: (−185.5, 69.0, 638.5).
+  - Nothing else was changed: no items, no time change, no terrain change. The shaft is still open.
+- **Verified from telemetry, not from the teleport reply** (ticks 18:52:51-18:57:26):
+  - It moved at once, over an x/z range of 65 × 64 blocks.
+  - It hunted cows ("Strike A Cow And Eat"; inventory flint → beef ×4).
+  - It broke an oak log through the Gather layer, and the plans progressed ("Wander To The Herd").
+  - Health 14 → 10 and food 15 → 8 from exertion. It is carrying beef.
+  - **To watch:** at 18:57 it was at (−221.8, 65, 593.5), near the mouth of its old shaft.
+- **Watcher replaced** (`analysis/whole-agent/stall_watch.py`, background, log `stall-watch.log`):
+  - It works from tick timestamps, not its own sampling clock. It logs full xyz, y range, x/z range, day share, health, food, inventory, plan, action and result.
+  - Alerts:
+    - STALE: no tick for 20 min.
+    - STUCK: within 2 blocks for 45 min of ticks.
+    - STALL: within 6 blocks for 60 min, inventory unchanged, at least 20 min of daylight.
+    - READY: V2-confirm has ≥ 24 hour-blocks.
+  - **Alert-path tests on real history** (`--once --now …`):
+    - 14:30 and 16:00Z: no alert (moving).
+    - **16:28Z: STUCK** (45 min after the 15:43 trap began; the old watcher could never fire).
+    - 16:35 and 17:30Z: STUCK.
+    - 23:59Z: STALE.
+  - The old watcher (pid 18200) was stopped. The new one's first live line came at 18:57Z: fresh ticks, 12 V2 blocks.
+- **Effect on evaluations, declared now (before any X3 or V2 result):**
+  - **Primary analyses are unchanged and use all data:** X3's frozen selector, test rule and window (ts ≥ 12:50Z), and V2-confirm (ticks after 07:45Z).
+  - **Separately reported post-hoc sensitivity:** both are also computed excluding the trap interval **15:29:49-18:52:59Z** (from the first dirt placed above itself to the teleport). For X3, the quiet stratum is resampled to 400 from rows outside that interval.
+  - The sensitivity result never replaces the primary result.
+  - The rescue and the watcher are operator interventions, not learned skill.
+- **Prevention procedure** (durable in memory, `feedback-check-bot-for-stalls.md`): whenever work waits on live data, check from the tick log:
+  - full xyz and y range;
+  - x/z range over 45-60 min;
+  - whether the inventory changes;
+  - plan results against actual position change ("ok: stepped ahead" while unmoved is a red flag);
+  - day share and health/food;
+  - eligible rows per hour (gather / hurt), not just question counts.
+  - Keep `stall_watch.py` running. On an alert, diagnose at once and use the logged-rescue policy: daylight, a checked surface spot, no items, time or terrain changes, no automatic teleports.
