@@ -539,7 +539,7 @@ Gates, applied as declared:
 - **The binding limit is still sparse harm outcomes:** 18 harm rows in 4¼ hours of live play. Every harm-row figure above has wide uncertainty (with 18 rows, one row = 0.056).
 - **The non-learned confidence rule** (0.739; harm 0.61; water 0.71) is the best compromise measured. It was a control, not a learned result, and under point 4 it is not adopted. It only shows that the specialists' own confidence carries part of the switching signal.
 - **This window is now consumed:** rows 08:30-12:45Z may be used as training for any later selector, never as its test.
-- **Nothing was deployed.** The live views after the scoring job were `gather` v5 and `gatherl` v5, unchanged. `survival` showed patch 29 (pointer `survival-current.json` last written 07:35Z by the automatic Survival writer, not by this session).
+- **Nothing was deployed.** The live views after the scoring job were `gather` v5 and `gatherl` v5, unchanged. `survival` showed patch 29 (pointer `survival-current.json` written by the automatic Survival writer at 12:38Z, version 29; correction 19:08: first given as "07:35Z", a local-time file stamp misread as UTC).
 
 ## 12:57 UTC 11-24: MORNING CHECKPOINT (specialist isolation + learned combination; deadline 16:00 UTC)
 
@@ -832,3 +832,18 @@ Gates, applied as declared:
   - day share and health/food;
   - eligible rows per hour (gather / hurt), not just question counts.
   - Keep `stall_watch.py` running. On an alert, diagnose at once and use the logged-rescue policy: daylight, a checked surface spot, no items, time or terrain changes, no automatic teleports.
+
+### 19:08 UTC: second collection limit found: the live writer's model pauses
+- **Since 18:53 the creature has moved and gathered** (dirt ×13, beef), but **no Gather question has been asked since 18:36**.
+- **Why:** the live automatic Survival write (`nightlyWrite.js --paused --layers survival`, pid 17560) started at 18:36:30Z and paused the model service. The hand rule acts meanwhile, but only model questions become Gather rows.
+- **Today's pauses** (`logs/layers/write/nightly-runner-2026-11-24.log`):
+  - 09:18-10:12, 10:58-11:40, 11:57-12:38 and 15:41-16:37 (live writer);
+  - 16:38-17:04 (my X2);
+  - 18:36 to now (live writer).
+  - That is about 4.6 h of the 10 h from 09:00 to 19:00 with no Gather rows possible.
+- **This is the live system's own schedule. It is not changed here** (no authorization, and it is part of the live creature's learning).
+- **Effect:**
+  - Eligible-row yield is roughly half of what wall-clock time suggests.
+  - Any ETA must count only unpaused, untrapped hours. Observed while it was free and the service ran (13-15Z): about 30 gather and 9 harm rows per hour.
+  - X3 needs 9 more harm rows, so roughly 1-2 free hours after the write ends.
+- **Proactive check added to the procedure:** whenever yield stalls, check whether a write holds the lock (`[write] … models paused` in that log) before suspecting the creature.
