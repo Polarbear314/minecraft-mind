@@ -3,3 +3,11 @@
 [x3] 2026-11-24T19:06 window 2026-11-24T12:50..2026-11-24T19:01 counts {"gather": 81, "quiet": 1681, "hurt": 21}
 [x3] 2026-11-24T20:07 window 2026-11-24T12:50..2026-11-24T20:02 counts {"gather": 121, "quiet": 1977, "hurt": 21}
 [x3] 2026-11-24T21:07 window 2026-11-24T12:50..2026-11-24T21:02 counts {"gather": 202, "quiet": 2331, "hurt": 27}
+[x3] 2026-11-24T22:07 window 2026-11-24T12:50..2026-11-24T22:02 counts {"gather": 229, "quiet": 2710, "hurt": 36}
+[x3] 22:07:13 test window fixed: 2026-11-24T12:50..2026-11-24T22:02
+{"test/gather": 229, "test/hurt": 36, "test/quiet": 400}
+d0c90db4c178f782571e6a7fa5fad1affc428e61fd33d13a1661ddfc79d5db88 */c/Users/hrisch/Documents/minecraft-mind/sandbox/whole-agent/x3/cases-test.jsonl
+selector-x3.json: OK
+cases-x3.jsonl: OK
+scores-x3.jsonl: OK
+[x3] 22:15:06 done
