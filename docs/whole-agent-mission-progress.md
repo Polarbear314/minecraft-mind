@@ -948,3 +948,32 @@ Gates, applied as declared:
   - **C4 — cross-layer:** only after at least one layer shows a consolidated student that passes its gates. It checks that the three adapters together keep each layer's strengths in a sandbox (no live change). It needs approval before it runs.
   - **Sleep-lite:** revisited only after C1-C4 have answers.
 - **Still in place:** the stall watcher and the yield checks; V2-confirm when READY (primary plus disclosed trap-excluded sensitivity); the X3 selector pause (≥ 200 harm rows).
+
+### 23:21 UTC: second shaft trap — STUCK alert, diagnosis, logged rescue, verified
+- **Alert:** `stall_watch.py` raised **STUCK 45 at (-221.5, 39, 601.5)** on its 23:03Z check. The repaired alert path worked live; it is the first real alert since 18:57.
+- **Diagnosis (ticks):**
+  - The creature respawned with an empty inventory around 22:08. At about 22:10 it was at (-221.7, 62, 601.6).
+  - From 22:20:10 the plan "Wall Up And Heal" and, at each dusk, the **hand-written shelter layer** dug straight down: y 62 → 55 (22:23), → 44 (22:44), → 39 (23:03).
+  - It had no blocks and no tool (stone drops nothing without a pickaxe), so "Climb Out Onto Grass" jumped in place.
+  - x/z did not change from about 22:20 to 23:12. Health and food stayed 20/20 (not in danger, but no eligible Gather data).
+  - **Same failure as 15:43Z (rescue 18:52) and rescue-2026-11-23e, at almost the same place.**
+- **Rescue** (standing logged-rescue policy; `logs/rescue-2026-11-24b.js`, log `logs/rescue-2026-11-24b.log`):
+  - The script waited for daylight (time 258) and read back the position (-221.5, 39.0, 601.47).
+  - The first candidate passed all checks: air at feet and head, solid below, no zombie/skeleton/creeper/spider within 16.
+  - **tp at 23:12:55Z** to (-185.5, 69, 638.5), read back. No items, time, health or terrain were changed.
+- **Verified by telemetry (23:13-23:20):**
+  - x range 38, z range 64.
+  - It hunted cows (beef x3), ate (food 20 → 7 → 12), followed the plans "Strike A Cow And Eat" and "Wander To The Herd", and dug grass and stone.
+  - **It now carries dirt (x4-6)**, the condition under which it self-escaped at 19:08.
+  - The watcher was restarted (23:13 line: fresh ticks, xz45 = (36, 37)).
+- **Effect on evaluations:**
+  - X3 is unaffected: its window closed at 22:02Z, before this trap.
+  - V2-confirm's separately reported post-hoc sensitivity now excludes both trap intervals: **15:29:49-18:52:59Z** and **22:20:10-23:12:55Z** (from the first dig down to the teleport). The primary analysis uses all data.
+  - The rescue is an operator intervention, not learned skill.
+- **Recurring cause, stated for a later decision (not changed now):**
+  - After a respawn, the creature carries nothing.
+  - The hand-written shelter layer digs down at dusk regardless.
+  - With no blocks, every climb-out fails.
+  - This is a motor/reflex defect in hand-written infrastructure, which the learned layers cannot currently fix (it is the same class as the Make audit's motor-level failures).
+  - A fix would be a behaviour change and needs the user's approval. Two ways it could be gated: "dig a shelter only while carrying ≥ N blocks", or "climb out by digging a staircase".
+  - Until then, each trap costs about 50 min to 3 h of collection and a logged rescue.
