@@ -987,3 +987,14 @@ Gates, applied as declared:
   - **M3, a pre-declared Sunday paired test** of first vs last acting version. Not promised.
 - **Paused:** selectors, distillation, C0-C4, sleep-lite.
 - **Approval needed:** the live mode switch.
+- **23:50 UTC 11-25, tonight's prep for M1:**
+  - **Scoreboard baseline** (`analysis/whole-agent/scoreboard.py`, `scoreboard.jsonl`):
+    - 11-23: models 1.6 %, 0.86 deaths per in-game day, 10 min stuck, 1,088 items.
+    - 11-24: models 1.7 %, 0.50 deaths per in-game day, 175 min stuck, 1,001 items.
+  - **Simulator** (worktree, real vault copy): 388 OK. The one FAIL ("skill feeds back into the decision prompt") is pre-existing and outside the model layers; it is also in the earlier `sim-redesign.out`. Survival-on paths pass.
+  - **The live switch is three reversible config edits, nothing else:**
+    - `agent/.env`: SURVIVAL_MODE=on, MAKE_MODE=on;
+    - `agent/brain-map.json`: nature.plans=false (no Claude-written plans);
+    - restart the agent.
+    - The Opus "Deep Dream" scheduled task shows no next run and stays untouched.
+  - **Waiting for the user's approval.**
