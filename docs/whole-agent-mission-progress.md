@@ -197,3 +197,8 @@ Same command as G-a1 plus `--stack-patch gather-v5.pt --version 2` (file `sandbo
 2. **Filling the pocket under the spawn** (about −159, 62-68, 638-641).
 3. **Any learned weights on the real creature.** None has passed every gate yet (G-a1 A2 ✗, G-a1b A4 ✗). If one passes and its sandbox gameplay holds, the deploy step is: copy `sandbox/whole-agent/adapters/gather-aN.pt` to `logs/layers/patches/`, write `gather-current.json` = `{"file": "gather-v5.pt", "adapter": "gather-aN.pt", "version": "v5+aN"}`, POST `/reload {"layers":["gather"]}`. Rollback: restore the previous `gather-current.json` (kept as `gather-current.json.bak-<time>`) and reload.
 4. **Switching Survival's base to the Apache-2.0 Qwen3-1.7B** on the real creature (licence): only after S-a1 and a sandbox test.
+
+### 02:15 UTC: W2 check after 3 episodes (no outcome analysis; only that the arms are what they claim)
+- Served Gather patch per tick: ep 1 B shadow `5` (505 ticks), ep 2 U `None` (unedited, 537), **ep 3 L `v5` (518)**. The L-view fix holds.
+- Gather model's share of moves: U 3.5 %, L 0.9 %: small authority even when "on" (it is outranked by Make's plans and the reflexes, and asked only by day without hostiles).
+- Fresh rows for G-a3 (fixed labeller over 11-23's local-date log, into `sandbox/whole-agent/gather-rows-fresh-check/`, counts only): 461 rows on days 307-313, 65 "gather". Above the 30 threshold. Final labelling at W2's end.
