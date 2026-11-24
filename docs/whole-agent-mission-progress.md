@@ -193,6 +193,8 @@ Same command as G-a1 plus `--stack-patch gather-v5.pt --version 2` (file `sandbo
 | 04:09-04:31 | S-a1 training via `pausedEval.js` | same |
 | 04:32 | Added `survival-a1.pt` + `survivala-current.json` to `logs/layers/patches/`, reloaded view `survivala` | none: sandbox-only view, adapter gated on it (live `gather` v5 checked) |
 | 04:33-06:52 | W3 counted run: writer lock held, sandbox shares the model service | automatic Survival writer could not start; lock released 06:52 (checked) |
+| 08:15-08:35 | X1 dev scoring of both frozen specialists via `pausedEval.js` | model service paused: live Gather model silent, hand rule covered |
+| ~12:48-~13:05 (scheduled) | X1 untouched-test labelling + scoring via `pausedEval.js` (`analysis/whole-agent/x1_test.sh`) | same, ~10 min |
 - Model-service restarts reloaded the merged code; the live creature's views (`survival` v25, `gather` v5, `make`/`shelter` unedited) were unchanged after every restart (checked in each "models back" line).
 - No operator rescue, teleport or world change was made by this session.
 
@@ -442,4 +444,18 @@ Commands:
   - It is frozen now and scored on the untouched test **as exploratory**, as a third look. It is **not** eligible to pass X1 tonight, per the 08:32 "no further variants" declaration.
   - Its clean safety measure is the harm-row accuracy on the untouched test.
 - **X1c frozen** (`x1_select.py fit … --harm-weight 3`, λ chosen on val as declared = 0.1). Dev: val 0.708, water picks nothing 0.788, diag held 0.755, retention 0.750, val harm rows 0.444, uses GATHER 59 % (val) / 17 % (water). Checksums of all three selectors are in `sandbox/whole-agent/x1/SELECTORS.SHA256`. Dev scoring GPU job ended at 08:30, and the service is back with live views unchanged.
+
+### 08:45 UTC: sandbox decision for X1, and what is still running
+- **No sandbox gameplay run tonight. This is a deliberate decision, not a time-out:**
+  - By the declaration, a sandbox run needs an X1 pass. X1 and X1b already fail the water gate on the diagnostic set, and X1c is exploratory.
+  - The test's results arrive at ~13:05Z, leaving under 75 min to 14:00Z.
+  - W2 showed Gather's model chooses only 1-7 % of moves, so 3 episodes per arm could not separate Gather specialists anyway.
+- **Integration blocker found:**
+  - The live service answers Gather in one fixed-order pass (`layer_service.choose`). The specialists and selector were scored with `steer_trial.score_case` (several shuffled orders), the read-out every gate tonight used. The selector's inputs would differ in play.
+  - A sandbox test therefore needs two things: a second, sandbox-only `layer_service` process (`--port 3011 --layers gather`, no live code change) with a selector view using the multi-pass read-out; and new matched B/U arms in that same configuration (GPU room allows one extra 1.7B, not the 3B Survival model too).
+  - Not built tonight, because its gate is not met.
+- **Running:**
+  - `x1_test.sh` (background; fires 12:48Z; labels, scores, evaluates X1, X1b, X1c once; log `analysis/whole-agent/x1-test-run.log`).
+  - `watch_window.py` (V2-confirm window; read-only).
+- **Scheduled, not consumed:** V2-confirm (Survival) and G-a4/A6 (Gather, held window moved to ≥ 12:45Z).
 
