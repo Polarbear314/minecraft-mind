@@ -188,7 +188,9 @@ Same command as G-a1 plus `--stack-patch gather-v5.pt --version 2` (file `sandbo
 | 00:35-00:54 | G-a1 training | same |
 | 00:56-01:16 | G-a1b training | same |
 | 01:17-01:27 | W2 smoke: writer lock held | automatic Survival writer could not start (Survival is shadow-only) |
-| 01:27-~04:15 | W2 counted run: writer lock held, sandbox shares the model service | same; live service answers both bots |
+| 01:27-03:47 | W2 counted run: writer lock held, sandbox shares the model service | same; live service answers both bots (lock released 03:47, checked) |
+| 03:48-04:08 | G-a3 training via `pausedEval.js` | model service paused: live Gather model silent, hand rule covered |
+| 04:09-(S-a1 end) | S-a1 training via `pausedEval.js` | same |
 - Model-service restarts reloaded the merged code; the live creature's views (`survival` v25, `gather` v5, `make`/`shelter` unedited) were unchanged after every restart (checked in each "models back" line).
 - No operator rescue, teleport or world change was made by this session.
 
@@ -235,3 +237,21 @@ Rows: fixed labeller over the live 11-23 log into `sandbox/whole-agent/gather-ro
 - **The positive, plainly:** on days nobody had looked at, the experience-trained adapter agreed with the creature's own later outcomes clearly more often than both the live v5 weights (+0.095) and the unedited open model (+0.22), and kept old skills. So the learning loop *generalises in time* on Gather's labels. That is the strongest learning evidence in this phase.
 - **The failure, plainly:** it still prefers digging at water more than v5 does. Weighting "gathered, then hurt" rows 10× moved water P(nothing) from 0.477 (G-a1b) to 0.517, not past v5's 0.591. The 2-min death rule labels only 51 such rows in 11-23 against 339 "gathered, unharmed"; the harm signal is too sparse for the adapter to learn "don't dig beside water" from experience alone.
 - Per the gate, G-a3 is **not** served and gets no gameplay episodes. (W2 showed Gather's authority is too small to move gameplay anyway.)
+
+### 04:31 UTC: S-a1 RESULT (pre-declared 01:00): **PASSED its gates (A1-A3)**, with a stated defect
+Adapter `sandbox/whole-agent/adapters/survival-a1.pt/.json`, log `analysis/whole-agent/sa1.log`, GPU 04:08-04:31 (service paused, restored, live views unchanged). Base Qwen3-1.7B (Apache-2.0).
+
+| balanced agreement with own outcome labels | unedited 1.7B | S-a1 |
+|---|---|---|
+| held days 287-305 (n = 374, 8 acts) | 0.210 | **0.477** |
+| retention days 160-200 (inside training, weak) | 0.192 | 0.550 |
+
+- **Defect, plainly:** S-a1 never picks "stay" (0 / 71 held) or "nothing" (0 / 43); the unedited model picked "stay" 99 %. It moved from one collapsed policy to a broader one that drops two acts entirely. The gate (balanced accuracy) passes anyway, and I am not weakening or reinterpreting it, but this is exactly the behaviour a sandbox test must check (a creature that never stays put can leave shelter).
+- And the audit's caveat stands: Survival's labels did not predict better outcomes on later days, so agreeing with them is not evidence of better play.
+
+### 04:36 UTC: PRE-DECLARED, W3 (Survival with authority, on the open base; written before any W3 episode)
+- **Why:** W2 + the authority finding show only Survival (or Make) can move whole-agent play. S-a1 is the first open-base, experience-trained Survival that passed its gates. W3 is the one direct gameplay test of it within this budget.
+- **Arms (Gather in shadow in all; Survival asked on the Gather service's Qwen3-1.7B, `SURVIVAL_SERVICE=gather`):** B = Survival shadow (view `gatheru`, so the model load matches); U = Survival acting, unedited base (`gatheru`); L = Survival acting through S-a1 (view `survivala`, adapter only, no closed-form parts). Same snapshot, rules, night fixes and `SURVIVAL_NIGHT=hand` / `SURVIVAL_REACH=border` as W2. 15 min, order B U L L U B B U L, `node src/tools/sandboxRun.js --w3 --run --minutes 15`; records `sandbox/episodes-w3.jsonl`, report `sandbox/report-w3.md`. Writer lock held for the run.
+- **Primary (as W2):** L − B fedAlive 95 % interval above zero AND L not dying significantly more than B (one-sided permutation). **Attribution:** L − U above zero credits the learned weights.
+- **Serving `survivala`:** copy `survival-a1.pt` into `logs/layers/patches/`, write `survivala-current.json` = `{"adapter": "survival-a1.pt", "version": "a1"}`, POST `/reload {"layers":["survivala"]}`. A sandbox-only view (no live layer asks it); the adapter is gated on that view, so the live `gather` v5 view is unaffected (checked after the reload).
+- **Budget:** ~2 h 25 min; ends ~07:10 UTC if started by 04:45. If it would overrun 07:30, it is stopped and reported as incomplete (no verdict from a partial run beyond counts).
