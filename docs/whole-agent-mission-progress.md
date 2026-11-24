@@ -978,7 +978,7 @@ Gates, applied as declared:
   - A fix would be a behaviour change and needs the user's approval. Two ways it could be gated: "dig a shelter only while carrying ≥ N blocks", or "climb out by digging a staircase".
   - Until then, each trap costs about 50 min to 3 h of collection and a logged rescue.
 
-### 23:55 UTC: DEADLINE AND NEW PLAN (supersedes the 22:44 sequence C0-C4 as a plan)
+### 23:47 UTC: DEADLINE AND NEW PLAN (supersedes the 22:44 sequence C0-C4 as a plan)
 - **The user set a deadline:** end of Sunday 11-29 ET = **2026-11-30 05:00 UTC**. They left the trajectory to Claude.
 - **Measured:** the learned models made 1.8 % of today's 41,123 live decisions. The work had drifted to tuning that slice.
 - **Plan:** `docs/mission-plan-deadline-2026-11-29.md`.
