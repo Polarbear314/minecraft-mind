@@ -46,6 +46,7 @@ HELD_PER, VAL_PER, RET_PER = int(arg("held-per", 100)), int(arg("val-per", 60)),
 RET = arg("retention")
 WATER = arg("water")
 COMPARE = arg("compare-patch")
+STACK = arg("stack-patch")  # cumulative on the live closed-form patch: it stays on under the adapter
 SEED = int(arg("seed", 0))
 MARGIN, MAX_DROP = 0.03, 0.02
 random.seed(SEED)
@@ -139,6 +140,20 @@ st.load()
 model = st.model
 for p in model.parameters():
     p.requires_grad_(False)
+class Parts:
+    """A closed-form patch stack as gated hooks (on = the live layer under the adapter)."""
+    def __init__(self, path):
+        pt = torch.load(path, map_location="cpu")
+        self.on = True
+        self.hs = []
+        for part in pt["parts"]:
+            ci = torch.tensor(part["cols"], device="cuda")
+            dW = part["dW"].half().cuda()
+            self.hs.append(model.model.layers[part["layer"]].mlp.down_proj.register_forward_hook(
+                lambda m, inp, out, ci=ci, dW=dW: out + inp[0][..., ci] @ dW.T if self.on else out))
+
+
+stack = Parts(STACK) if STACK else None
 A = ad.Adapter(model, r=int(arg("r", 16)), alpha=int(arg("alpha", 32)), blocks=int(arg("blocks", 8)), name=LAYER, seed=SEED)
 if PARENT:
     A.load_params(torch.load(PARENT, map_location="cpu"))
@@ -147,6 +162,8 @@ A.attach()
 
 def score(cs, enabled=True, extra=None):
     A.enabled = enabled
+    if stack:
+        stack.on = enabled
     model.eval()
     ctx = extra() if extra else None
     if ctx:
@@ -158,6 +175,8 @@ def score(cs, enabled=True, extra=None):
         if ctx:
             ctx.__exit__(None, None, None)
         A.enabled = True
+        if stack:
+            stack.on = True
 
 
 def balanced(rs):
@@ -214,7 +233,7 @@ def batch():
 t0 = time.time()
 report = {"layer": LAYER, "version": VERSION, "base": st.NAME, "baseLicence": "apache-2.0 (Hugging Face card, read 2026-11-24)",
           "parent": os.path.basename(PARENT) if PARENT else None, "trainTo": TRAIN_TO, "heldFrom": HELD_FROM, "heldTo": HELD_TO if HELD_TO < 10 ** 9 else None,
-          "replay": REPLAY, "steps": STEPS, "batch": BATCH, "lr": LR, "adapter": {"r": A.r, "alpha": A.alpha, "blocks": A.block_ids}, "counts": counts}
+          "replay": REPLAY, "stackPatch": os.path.basename(STACK) if STACK else None, "steps": STEPS, "batch": BATCH, "lr": LR, "adapter": {"r": A.r, "alpha": A.alpha, "blocks": A.block_ids}, "counts": counts}
 say("unedited base ...")
 report["unedited"] = full_eval(enabled=False)
 say("unedited", json.dumps(report["unedited"]))
@@ -227,7 +246,7 @@ if COMPARE:
     parts = [(pt["layer"], pt["cols"], pt["dW"].float()) for pt in p["parts"]]
     report["closedForm"] = {"file": os.path.basename(COMPARE), **full_eval(enabled=False, extra=lambda: dw.MultiWrite(parts))}
     say("closed-form", json.dumps(report["closedForm"]))
-val_base = balanced(score(val, enabled=bool(PARENT)))
+val_base = balanced(score(val, enabled=bool(PARENT or STACK)))
 report["valStart"] = val_base
 opt = torch.optim.AdamW(A.parameters(), lr=LR, weight_decay=0.0)
 best = {"step": 0, "val": val_base, "state": {k: (a.detach().clone(), b.detach().clone()) for k, (a, b) in A.params.items()}}
@@ -263,6 +282,7 @@ say("new", json.dumps(report["new"]))
 # ---------------------------------------------------------------- gates (pre-declared)
 u, nw = report["unedited"], report["new"]
 ref_held = [u["held"]["balanced"]] + ([report["parentScores"]["held"]["balanced"]] if PARENT else []) + ([report["closedForm"]["held"]["balanced"]] if COMPARE else [])
+report["gainOverLiveBy0.03"] = bool(COMPARE) and nw["held"]["balanced"] >= report["closedForm"]["held"]["balanced"] + MARGIN
 gates = {"A1_weightsMoved": report["norm"] > 0 and best["step"] > 0,
          "A2_heldOut": nw["held"]["balanced"] >= u["held"]["balanced"] + MARGIN and nw["held"]["balanced"] >= max(ref_held)}
 if ret:

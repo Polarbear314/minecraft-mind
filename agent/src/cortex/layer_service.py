@@ -85,23 +85,21 @@ def apply_patch(view):
     try:
         with open(cur, encoding="utf8") as f:
             meta = json.load(f)
-        if meta.get("adapter"):  # a LoRA adapter (three-layer redesign), gated on this view being asked
-            import adapter as ad
-            A = ad.load(L["model"], os.path.join(PATCHES, meta["adapter"]), name=view)
-            A.gate = lambda L=L, view=view: L.get("active") == view
-            V["hooks"] = [type("H", (), {"remove": lambda self, A=A: A.detach()})()]
-            V["patch"] = meta.get("version")
-            print(f"[cortex] {view}: adapter v{V['patch']} applied ({meta['adapter']})", flush=True)
-            return V["patch"]
-        p = torch.load(os.path.join(PATCHES, meta["file"]))
+        p = torch.load(os.path.join(PATCHES, meta["file"])) if meta.get("file") else {"parts": []}
         for part in p["parts"]:
             ci = torch.tensor(part["cols"], device="cuda")
             dW = part["dW"].half().cuda()
             mlp = L["model"].model.layers[part["layer"]].mlp
             V["hooks"].append(mlp.down_proj.register_forward_hook(
                 lambda m, inp, out, ci=ci, dW=dW, view=view: out + inp[0][..., ci] @ dW.T if L.get("active") == view else out))
+        if meta.get("adapter"):  # a LoRA adapter (three-layer redesign; on top of the parts, if any), gated on this view
+            import adapter as ad
+            A = ad.load(L["model"], os.path.join(PATCHES, meta["adapter"]), name=view)
+            A.gate = lambda L=L, view=view: L.get("active") == view
+            V["hooks"].append(type("H", (), {"remove": lambda self, A=A: A.detach()})())
         V["patch"] = meta.get("version")
-        print(f"[cortex] {view}: patch v{V['patch']} applied ({meta['file']}, {len(p['parts'])} layer(s))", flush=True)
+        print(f"[cortex] {view}: patch v{V['patch']} applied ({meta.get('file')}, {len(p['parts'])} layer(s)"
+              + (f", adapter {meta['adapter']}" if meta.get("adapter") else "") + ")", flush=True)
     except Exception as err:  # a bad patch must not stop the layer: it runs unedited
         for h in V["hooks"]:
             h.remove()
