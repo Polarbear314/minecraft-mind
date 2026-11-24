@@ -539,7 +539,7 @@ Gates, applied as declared:
 - **The binding limit is still sparse harm outcomes:** 18 harm rows in 4¼ hours of live play. Every harm-row figure above has wide uncertainty (with 18 rows, one row = 0.056).
 - **The non-learned confidence rule** (0.739; harm 0.61; water 0.71) is the best compromise measured. It was a control, not a learned result, and under point 4 it is not adopted. It only shows that the specialists' own confidence carries part of the switching signal.
 - **This window is now consumed:** rows 08:30-12:45Z may be used as training for any later selector, never as its test.
-- **Nothing was deployed.** The live views after the scoring job were `gather` v5 and `gatherl` v5, unchanged. `survival` showed patch 29 (pointer `survival-current.json` written by the automatic Survival writer at 12:38Z, version 29; correction 19:08: first given as "07:35Z", a local-time file stamp misread as UTC).
+- **Nothing was deployed.** The live views after the scoring job were `gather` v5 and `gatherl` v5, unchanged. `survival` showed patch 29 (pointer `survival-current.json` written by the automatic Survival writer at 12:38Z, version 29; correction 19:07: first given as "07:35Z", a local-time file stamp misread as UTC).
 
 ## 12:57 UTC 11-24: MORNING CHECKPOINT (specialist isolation + learned combination; deadline 16:00 UTC)
 
@@ -833,7 +833,7 @@ Gates, applied as declared:
   - eligible rows per hour (gather / hurt), not just question counts.
   - Keep `stall_watch.py` running. On an alert, diagnose at once and use the logged-rescue policy: daylight, a checked surface spot, no items, time or terrain changes, no automatic teleports.
 
-### 19:08 UTC: second collection limit found: the live writer's model pauses
+### 19:07 UTC: second collection limit found: the live writer's model pauses
 - **Since 18:53 the creature has moved and gathered** (dirt ×13, beef), but **no Gather question has been asked since 18:36**.
 - **Why:** the live automatic Survival write (`nightlyWrite.js --paused --layers survival`, pid 17560) started at 18:36:30Z and paused the model service. The hand rule acts meanwhile, but only model questions become Gather rows.
 - **Today's pauses** (`logs/layers/write/nightly-runner-2026-11-24.log`):
