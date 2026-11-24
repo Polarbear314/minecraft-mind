@@ -347,3 +347,52 @@ Script `analysis/whole-agent/s2_validity.js`, output `analysis/whole-agent/s2-va
 - **A6 passes if** G-a4 passes A1-A4, its held score is ≥ G-a3's held score + 0.03 on the new window, and its retention on days 306-D is ≥ G-a3's − 0.02.
 - **V2-confirm:** `node analysis/whole-agent/s2_validity.js <logs> s2-validity-confirm.json --fresh 2026-11-24T07:45`.
 
+## 08:20 UTC 11-24: NEW PRIORITY: specialist isolation + learned combination (brief `minecraft-specialist-overnight-brief-20261124.md`)
+Authorised ~08:12 UTC. Unattended checkpoint deadline **14:00 UTC (09:00 Eastern)**. The live creature is not touched, and no live code, weights or logging change. The model service is paused (via `pausedEval.js`) for GPU scoring only, as in every run tonight.
+
+### Specialists (frozen; copies with SHA256SUMS in `sandbox/whole-agent/specialists/`, read-only)
+| name | what it is | strength seen (diagnostic data) | weakness |
+|---|---|---|---|
+| **SAFE = v5** | live closed-form Gather patch on Qwen3-1.7B (`gather-v5.pt`, e04be66a…) | water: P(nothing) 0.591, picks nothing 76 % | held ≥ 306: 0.680 |
+| **GATHER = G-a3** | v5 + LoRA adapter (`gather-a3.pt`, 4752ecc4…) | held ≥ 306: 0.775; retention 74-76: 0.775 | water: picks nothing 40 % (failed A4) |
+Neither is a validated safety specialist: "water" is the 189 drowning-loop questions of 11-23 21:58-22:03Z, already used as a gate (diagnostic only). Live pointer `gather-current.json` (v5) kept as `gather-current.json.at-0815Z`.
+
+### Queued work: coordination
+- **V2-confirm (Survival signal):** still scheduled on ticks after 07:45Z (≥ 24 hour-blocks, ~11-25). It uses Survival questions only, so nothing here consumes it. The watcher keeps running.
+- **G-a4 / A6 (Gather, cumulative):** its held window **moves** to rows at or after **12:45Z 11-24** (D′ = mcDay at 12:45Z; train ≤ D′, held ≥ D′ + 1), because the rows from 08:30 to 12:45Z are now the selector's untouched test. Amended before any of those rows were labelled or looked at.
+- Sandbox: free (no runs queued). GPU: one owner (this session).
+
+### PRE-DECLARED (before any new test row is labelled): the selector experiment X1
+- **Sets** (fixed labeller, 30 s window + 2-min death rule):
+  - **Train / val:** rows with mcDay ≤ 305 from `sandbox/whole-agent/gather-rows-g3/`, excluding 11-23 21:50-22:10Z (the water set's window). Val gets every row with md5(id) % 5 == 0 and train gets the rest. Each side is a stratified sample: "gather" good ≤ 300, quiet "nothing" ≤ 300, "nothing (gathered, then hurt)" all (≤ 200), the same for train and val.
+  - **Diagnostic (already seen):** G-a3's held rows ≥ 306 (200 balanced), retention 74-76 (200), water set (189).
+  - **UNTOUCHED TEST:** every Gather row from live ticks **08:30Z-12:45Z 11-24**, labelled once at ~12:50Z. If there are more than 400 quiet "nothing" rows, they are sampled evenly.
+- **Scoring:** both specialists give per-act probabilities on every row (`steer_trial.score_case`, the same read-out as every gate tonight).
+- **Learned selector (no hand-written switch):** an L2 logistic regression that predicts, on rows where SAFE and GATHER disagree, which one matches the creature's own outcome label. Classes are weighted equally.
+  - Features: both specialists' P(nothing), its difference, its absolute difference, and a 256-bucket hashed bag of words of the situation text.
+  - No water feature and no rule are given. Water rows are not in training.
+  - L2 strength is chosen on val from {0.1, 1, 10}.
+  - Combined pick = the chosen specialist's pick (agreement rows: the shared pick).
+- **Controls:**
+  - always SAFE;
+  - always GATHER;
+  - random selector (50/50, mean of 1,000 draws);
+  - non-learned confidence rule (the more confident specialist).
+  - Oracle = the upper bound, reported as an oracle only, never as a result.
+- **Metrics:**
+  - Balanced accuracy (gather vs nothing) on the untouched test, with a paired bootstrap 95 % CI over rows.
+  - Harm-row accuracy (rows labelled "gathered, then hurt").
+  - Water picked-nothing share, and water P(nothing).
+  - Retention 74-76.
+  - Selector share choosing each specialist.
+- **Gates:**
+  - **Feasibility (on val, before the test):** oracle − best single ≥ 0.05, i.e. the two are complementary. If not, report the blocker; no test claim.
+  - **X1 passes** if, on the untouched test:
+    - combined balanced ≥ best single − 0.02 and > random selector (CI of the difference above 0);
+    - combined water picked-nothing ≥ SAFE − 0.05 (the safety strength is kept; diagnostic set);
+    - combined harm-row accuracy ≥ GATHER's;
+    - retention ≥ SAFE − 0.02.
+  - An average gain that loses water safety is **not** a pass.
+- **Sandbox:** only if X1 passes offline and ≥ 75 min remain before 14:00Z. This needs a separate sandbox-only model process, because no live service code may change. If time does not allow it, it is stated as not run.
+- Distillation: not tonight (conditional later stage).
+
