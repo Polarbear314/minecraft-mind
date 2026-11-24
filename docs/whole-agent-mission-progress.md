@@ -645,3 +645,109 @@ Gates, applied as declared:
 - **Evidence for what comes next:**
   - Distillation into one student would inherit at best this compromise. **It is not warranted yet.**
   - The revised selector waits for more harm outcomes (see the 12:57 recommendation).
+
+## 15:53 UTC 11-24: DEADLINE REMOVED by the user (brief override: "forget the time constraint and focus on what it deems best for our mission"); work continues in bounded stages
+### PRE-DECLARED 15:53 UTC: stage X2, the real weight-scaling diagnostic (before any scaled score exists)
+- **What it is:**
+  - v5 parts always on, with the frozen G-a3 adapter's update multiplied by s (`Adapter.scale = s·α/r`), for s ∈ {0.25, 0.5, 0.75}.
+  - Scored on the 2,115 dev cases (`cases-dev.jsonl`) with the gates' read-out.
+  - s = 0 (SAFE) and s = 1 (GATHER) come from `scores-dev.jsonl`.
+  - Code: `agent/src/cortex/scale_score.py`.
+  - It interpolates between the two specialists and acquires no new skill.
+- **Budget:** one GPU job via `pausedEval.js`, about 25-30 min with the service paused (logged in the ledger).
+- **Reproducibility check first:** s = 1 is re-scored on the first 300 cases. If fewer than 98 % of picks match `scores-dev.jsonl`, **stop**: the comparison is not valid, and that is investigated before anything else.
+- **Selection:** s is chosen on **val balanced accuracy only**, among {0, 0.25, 0.5, 0.75, 1}.
+- **Stop rule, "both strengths kept"** (for the val-chosen s):
+  - water picks nothing ≥ SAFE − 0.05 (0.707);
+  - diag held ≥ 306 ≥ GATHER − 0.02 (0.755);
+  - retention 74-76 ≥ SAFE − 0.02 (0.635).
+  - Val harm-row accuracy is reported against both specialists (0.429 / 0.246).
+  - Water and diag held are already-seen sets, so a pass here is **dev evidence only**.
+- **If it passes:**
+  - The scaled model becomes the X2 candidate. Before any sandbox run it needs one untouched test, declared in this log before any row after 12:45Z is labelled, under the X1 gates (water included).
+  - The window is shared with G-a4's held window (≥ 12:45Z). Neither trains on it, and the double look is stated.
+- **If it fails:**
+  - Direct weight combination is a compromise, not a way to keep both strengths, so that route stops here.
+  - Distillation is not started, because a student of a compromise inherits the compromise.
+  - Reassess: the learned selector then waits for more harm outcomes.
+- **No further scales or variants in this stage,** whatever the result.
+- **15:53-15:54 UTC, X2 launch deferred by the lock:** the first `pausedEval.js` attempt refused to start, because the live system's own nightly Survival write held the writer lock (pid 15856, started 15:41Z, `nightlyWrite.js --paused --layers survival`).
+  - It was not touched. That write belongs to the live creature.
+  - `analysis/whole-agent/x2_run.sh` (background) waits until no `nightlyWrite.js` is running, then runs the same X2 command, retrying up to 3 times. Its log is `x2-run.log`.
+  - Ledger: model service paused only during that scoring job.
+
+### 17:05 UTC: X2 RESULT (weight scaling; dev / diagnostic sets): **stop rule fails: direct weight combination does not keep both strengths**
+- **Run:** waited for the live nightly Survival write to end (16:37Z), then scored 16:38-17:04Z with the service paused. Models came back with `gather` v5 unchanged. Log: `x2-score.log`; report: `analysis/whole-agent/x2-report-dev.json`.
+- **Reproducibility check:** s = 1 re-scored on 300 cases matches 100 % of the earlier picks.
+
+| s | val balanced | val gather rows | val harm rows | diag held | retention | water picks nothing |
+|---|---|---|---|---|---|---|
+| 0 (SAFE) | 0.664 | 0.675 | 0.429 | 0.680 | 0.655 | 0.757 |
+| 0.25 | 0.652 | 0.583 | **0.540** | 0.680 | 0.615 | **0.894** |
+| 0.5 | 0.655 | 0.617 | 0.468 | 0.700 | 0.670 | 0.868 |
+| 0.75 | 0.680 | 0.786 | 0.294 | 0.735 | 0.775 | 0.672 |
+| **1 (GATHER; val choice)** | **0.684** | 0.831 | 0.246 | 0.775 | 0.775 | 0.402 |
+
+- **Stop rule:** the val-chosen s is 1, which is GATHER itself. Water 0.402 < 0.707 ✗; held ✓; retention ✓. **Not passed.**
+- **Plainly:** scaling the weights does not interpolate smoothly, and it is not the output blend of the 15:50 proxy.
+  - A small dose of G-a3's update (s = 0.25-0.5) makes the model **more cautious than SAFE everywhere**: water 0.89, val harm 0.54.
+  - That caution is a general shift toward "nothing", not a selective safety skill. Gathering gets *worse* than SAFE (0.58 vs 0.68), and val balanced falls below SAFE.
+  - Larger doses buy gathering by giving up water safety.
+  - No single scale keeps both strengths. The proxy's milder compromise did not hold up in the real weights.
+- **Consequences, as declared:**
+  - The direct-combination route **stops here**.
+  - Distillation is **not started**.
+  - No further scales.
+
+### 17:05 UTC: reassessment, and PRE-DECLARED stage X3 (written before any row after 12:50Z is labelled)
+- **Why X3 is next:**
+  - X2 shows that no fixed mix of the two specialists keeps both strengths. Only a *context-dependent* choice can: the oracle needs GATHER on only 9 % of rows.
+  - X1 failed for want of harm outcomes, and the creature keeps producing them in live play. More of its own experience is the mission-consistent lever, not a new hand-made feature.
+- **Training:**
+  - X1's train rows, plus all 470 rows of the consumed 08:30-12:45Z test (already scored; now training, never test again).
+  - Validation: X1's val rows, unchanged.
+- **Model:**
+  - X1's form exactly: same features, no water feature, no confidence inputs, disagreement rows only, class-balanced.
+  - The harm weight W ∈ {1, 3, 10} and λ ∈ {0.1, 1, 10} are chosen on **val balanced** only.
+  - It is frozen and checksummed before the test rows are labelled.
+- **Untouched test:**
+  - Gather rows with ts ≥ **12:50Z 11-24**, labelled by the fixed labeller, keeping only rows ≥ 5 min older than the labelling time.
+  - It runs at the first hourly check where those rows include **≥ 30 "gathered, then hurt" rows**. Only kind counts are read at the check, never scores.
+  - If 30 is not reached by **11-25 06:00Z**, it runs then if there are ≥ 18 harm rows; otherwise the blocker is reported.
+  - Quiet rows are sampled evenly to 400.
+  - **Shared window:** G-a4's held window (≥ 12:45Z) overlaps. Neither model trains on it; the double look is stated.
+- **Gates:** X1's, unchanged.
+  - balanced ≥ best single − 0.02;
+  - CI of the difference vs random above 0;
+  - water picks nothing ≥ SAFE − 0.05 (diagnostic set);
+  - harm-row accuracy ≥ GATHER's;
+  - retention ≥ SAFE − 0.02.
+- **If it passes:** X3-S, the X1-S sandbox design with this selector in place of X1c: arms B / S / C, 9 × 15 min, not exploratory.
+- **If it fails:** the selector route pauses until the creature's own data holds ≥ 200 harm training rows (now about 100). No further variants, and that is reported as the blocker.
+- **Budget:** CPU fit (seconds); one hourly CPU labelling check; one GPU scoring job of about 4 min (`pausedEval.js`, which waits for any live nightly write).
+
+### 17:06 UTC: X3 selector frozen; untouched-test watcher running
+- **Training set:** 1,270 train rows, 218 of them harm (X1 had 200). There are 388 train disagreements, against 262 for X1.
+  - Built in `sandbox/whole-agent/x3/cases-x3.jsonl` and `scores-x3.jsonl` (X1's dev scores plus the consumed test's scores, set to train).
+- **Harm weight, chosen on val:**
+  - W = 1: val 0.692.
+  - **W = 3: val 0.702 (chosen, λ 0.1).**
+  - W = 10: val 0.696.
+- **Frozen:** `sandbox/whole-agent/x3/selector-x3.json` (read-only), sha256 `d0957113…`, with `SELECTOR.SHA256`. Fit reports are `analysis/whole-agent/x3-fit-w{1,3,10}.json`.
+- **Dev and diagnostic sets (already seen; not evidence of a pass):**
+
+| | val bal. | val harm | diag held | retention | water picks nothing |
+|---|---|---|---|---|---|
+| SAFE | 0.665 | 0.429 | 0.680 | 0.655 | 0.757 |
+| GATHER | 0.687 | 0.246 | 0.775 | 0.775 | 0.402 |
+| confidence rule | 0.698 | 0.381 | 0.770 | 0.780 | 0.709 |
+| X3 | **0.702** | 0.381 | **0.800** | **0.780** | **0.751** |
+
+  It is the first learned selector that keeps both strengths on the diagnostic sets. Whether that holds on new data is what the untouched test decides.
+- **Watcher** `analysis/whole-agent/x3_test.sh` (background; log `x3-test-run.log`):
+  - Each hour it relabels into `sandbox/whole-agent/x3/test-rows` and reads only the kind counts.
+  - First check, 17:06Z, window 12:50-17:01Z: gather 81, harm 21, quiet 1,025. That is below 30 harm, so it waits; about 19:00Z is expected.
+  - `x1_sets.py` gained `--from`, `--to`, multi-file `--test` and `--count-only`; X1's defaults are unchanged.
+- **Ledger:**
+  - 16:38-17:04Z: X2 scoring via `pausedEval.js` (model service paused; live Gather model silent, hand rule covered).
+  - The X3 test scoring will pause the service for about 4 min when it runs.

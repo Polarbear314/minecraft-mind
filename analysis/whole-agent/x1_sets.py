@@ -45,7 +45,9 @@ def spread(items, n):
 h = lambda i: int(hashlib.md5(i.encode()).hexdigest()[:8], 16)
 out = []
 if arg("test"):
-    rows = [r for r in read(arg("test")) if "2026-11-24T08:30" <= r["ts"] < "2026-11-24T12:45"]
+    # --from/--to (X3, 17:05 UTC 11-24): the window; defaults are X1's. --test may list several row files (comma).
+    lo, hi = arg("from", "2026-11-24T08:30"), arg("to", "2026-11-24T12:45")
+    rows = [r for f in arg("test").split(",") for r in read(f) if lo <= r["ts"] < hi]
     by = {}
     for r in rows:
         by.setdefault(kind(r), []).append(r)
@@ -82,6 +84,9 @@ else:
         if q.get("layer") == "gather" and "2026-11-23T21:58" <= q["ts"] <= "2026-11-23T22:03" and "nothing" in q.get("keys", []):
             out.append({"id": "water-" + q["ts"], "ts": q["ts"], "mcDay": None, "job": q["job"], "situation": q["situation"], "memories": q.get("memories") or [],
                         "keys": q["keys"], "acts": q["acts"], "label": "nothing", "right": "nothing", "rightAny": None, "set": "water", "kind": "water"})
+if "--count-only" in sys.argv:  # kind counts only (X3's readiness check; no scores are read)
+    print(json.dumps({k: sum(1 for c in out if c["kind"] == k) for k in ("gather", "hurt", "quiet")} if not arg("test") else {k: len(v) for k, v in by.items()}))
+    sys.exit(0)
 with open(arg("out"), "w", encoding="utf8") as f:
     for c in out:
         f.write(json.dumps(c) + "\n")
