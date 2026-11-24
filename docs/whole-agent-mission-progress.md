@@ -194,7 +194,7 @@ Same command as G-a1 plus `--stack-patch gather-v5.pt --version 2` (file `sandbo
 | 04:32 | Added `survival-a1.pt` + `survivala-current.json` to `logs/layers/patches/`, reloaded view `survivala` | none: sandbox-only view, adapter gated on it (live `gather` v5 checked) |
 | 04:33-06:52 | W3 counted run: writer lock held, sandbox shares the model service | automatic Survival writer could not start; lock released 06:52 (checked) |
 | 08:15-08:35 | X1 dev scoring of both frozen specialists via `pausedEval.js` | model service paused: live Gather model silent, hand rule covered |
-| ~12:48-~13:05 (scheduled) | X1 untouched-test labelling + scoring via `pausedEval.js` (`analysis/whole-agent/x1_test.sh`) | same, ~10 min |
+| 12:48-12:55 | X1 untouched-test labelling + scoring via `pausedEval.js` (`analysis/whole-agent/x1_test.sh`; scoring 12:49-12:53) | model service paused: live Gather model silent, hand rule covered; models back 12:55 (`gather` v5 unchanged) |
 - Model-service restarts reloaded the merged code; the live creature's views (`survival` v25, `gather` v5, `make`/`shelter` unedited) were unchanged after every restart (checked in each "models back" line).
 - No operator rescue, teleport or world change was made by this session.
 
@@ -491,3 +491,116 @@ Scope, safety and reporting are unchanged, and the running test job is untouched
   - Stopped afterwards; GPU memory back to its earlier level.
 - **Runner:** `sandboxRun.js --x1` gives arms B / U = SAFE acting / L = combination acting, all with `CORTEX_PORT=3011`. It reuses W2's measures and report (`report-x1s.md`), so W2's "L − U" is the exploratory primary C − S.
 
+
+### 12:56 UTC: X1 UNTOUCHED TEST, scored once: no learned combination passes; X1-S not run
+- **Test set** (`cases-test.jsonl`, sha256 `b6783960…`): every Gather row from 08:30 to 12:45Z on 11-24, labelled once at 12:48 with the fixed labeller.
+  - 52 gather rows, 18 "gathered, then hurt" rows, and 400 quiet "nothing" rows (sampled evenly from 2,022).
+  - Selector checksums verified before evaluation.
+- **Reports:** `analysis/whole-agent/x1{,-b,-c}-report-test.json`.
+
+| untouched test (n = 470) | SAFE v5 | GATHER G-a3 | random | confidence rule | X1 | X1b | X1c (exploratory) | oracle (bound) |
+|---|---|---|---|---|---|---|---|---|
+| balanced | 0.663 | **0.753** | 0.708 | 0.739 | 0.744 | 0.738 | 0.690 | 0.855 |
+| gather rows right (52) | 0.519 | **0.846** | 0.683 | 0.692 | 0.789 | 0.769 | 0.539 | 0.846 |
+| nothing rows right | 0.806 | 0.660 | 0.733 | 0.785 | 0.699 | 0.706 | **0.842** | 0.864 |
+| harm rows right (18) | 0.778 | 0.167 | 0.472 | 0.611 | 0.167 | 0.167 | **0.889** | 0.889 |
+| water: picks nothing (diag.) | 0.757 | 0.402 | 0.579 | 0.709 | 0.519 | 0.513 | **0.788** | 0.799 |
+| retention 74-76 (diag.) | 0.655 | 0.775 | 0.715 | 0.780 | 0.765 | 0.775 | 0.750 | 0.870 |
+| uses GATHER | 0 % | 100 % | 50 % | 67 % | 93 % | 82 % | 40 % | 9 % |
+
+Learned minus each control, on balanced accuracy, with a paired bootstrap 95 % CI over rows:
+- **X1:** vs random +0.036 (−0.004 to +0.074); vs SAFE +0.081 (+0.018 to +0.146); vs GATHER −0.010 (−0.047 to +0.020); vs confidence +0.005 (−0.034 to +0.053).
+- **X1b:** vs random +0.030 (−0.011 to +0.070); vs GATHER −0.016 (−0.056 to +0.019).
+- **X1c:** vs random −0.018 (−0.054 to +0.017); vs SAFE +0.028 (+0.009 to +0.054); vs GATHER −0.063 (−0.129 to +0.003).
+
+Gates, applied as declared:
+- **X1: FAIL.**
+  - Balanced is within 0.02 of the best single (0.744 ≥ 0.733) ✓.
+  - The CI over random is not above 0 ✗.
+  - Water 0.519 < 0.707 ✗.
+  - Harm 0.167 = GATHER's ✓.
+  - Retention ✓.
+- **X1b: FAIL** for the same two reasons.
+- **X1-S condition (X1c): NOT MET.**
+  - Balanced 0.690 < 0.733 ✗, and the CI over random is not above 0 ✗.
+  - Harm 0.889 ≥ 0.167 ✓; retention 0.750 ≥ 0.635 ✓.
+  - **The sandbox run X1-S was therefore not started**, as pre-declared. The proxy stays built and unused.
+
+**Plainly, were both strengths kept? No. Each learned selector kept one strength and gave up the other.**
+- **X1 and X1b keep Gather's strength and lose the safety one.** Gather rows are right 0.79 (GATHER 0.85, SAFE 0.52). But harm rows are right only 0.17, and water picks nothing 0.52, against SAFE's 0.78 and 0.76. A higher average would have hidden exactly this loss.
+- **X1c (harm counted 3×) keeps the safety strength on genuinely new data and loses Gather's.**
+  - Harm rows right 0.889 (16 of 18), as high as the oracle, against SAFE 0.778 and GATHER 0.167.
+  - Water picks nothing 0.79.
+  - But gather rows are right only 0.54, about SAFE's level, so it is "SAFE plus a little": better than SAFE (CI above 0), worse than GATHER.
+- **The room exists.** The oracle reaches 0.855 (+0.10 over GATHER) and needs GATHER on only 9 % of rows. Neither learned selector finds those rows reliably from 262 training disagreements, of which 81 are harm rows.
+- **The binding limit is still sparse harm outcomes:** 18 harm rows in 4¼ hours of live play. Every harm-row figure above has wide uncertainty (with 18 rows, one row = 0.056).
+- **The non-learned confidence rule** (0.739; harm 0.61; water 0.71) is the best compromise measured. It was a control, not a learned result, and under point 4 it is not adopted. It only shows that the specialists' own confidence carries part of the switching signal.
+- **This window is now consumed:** rows 08:30-12:45Z may be used as training for any later selector, never as its test.
+- **Nothing was deployed.** The live views after the scoring job were `gather` v5 and `gatherl` v5, unchanged. `survival` showed patch 29 (pointer `survival-current.json` last written 07:35Z by the automatic Survival writer, not by this session).
+
+## 12:57 UTC 11-24: MORNING CHECKPOINT (specialist isolation + learned combination; deadline 16:00 UTC)
+
+### What changed tonight (all on `claude/whole-agent-204f60`, merged into `mindbot-phase2`; never pushed)
+- **Specialists frozen** in `sandbox/whole-agent/specialists/` (read-only copies, `SHA256SUMS`):
+  - SAFE = live Gather v5 (closed-form parts);
+  - GATHER = G-a3 (v5 + LoRA adapter, never deployed).
+- **Specialist capabilities confirmed.** Both were scored on the same rows with the gates' read-out:
+  - GATHER is the stronger gatherer (untouched test, gather rows right: 0.85 vs 0.52; retention 0.775 vs 0.655).
+  - SAFE is the safer one (harm rows: 0.78 vs 0.17; water picks nothing: 0.76 vs 0.40).
+  - Their strengths really are complementary: the oracle switch scores 0.855 on the untouched test, against 0.753 for the best single specialist.
+- **New code** (sandbox / offline only; nothing imported by live code):
+  - `analysis/whole-agent/x1_sets.py` builds the case sets.
+  - `agent/src/cortex/specialist_score.py` scores both specialists.
+  - `analysis/whole-agent/x1_select.py` holds the learned selector, the controls and the bootstrap.
+  - `analysis/whole-agent/x1_test.sh` runs the untouched test once.
+  - `agent/src/cortex/x1_proxy.py` is the sandbox proxy, plus `sandboxRun.js --x1` arms. Both are built and smoke-tested, but never run for counting.
+  - `analysis/whole-agent/s2_validity.js` and `watch_window.py` cover the Survival signal.
+
+### Tests run
+- Every test was pre-declared in this log before its data was seen.
+- **V2:** the Survival S2 signal. **Not passed.**
+- **X1 dev:** feasibility passed (oracle − best single = +0.128 on val).
+- **X1b:** a post-hoc variant that adds confidence inputs. Labelled post hoc.
+- **Harm-weight diagnostic:** led to **X1c**, frozen as exploratory.
+- **The untouched test (08:30-12:45Z live rows):** scored once at 12:48-12:55, for all three selectors.
+
+### Was a learned combination trained?
+- **Yes, three:** X1, X1b and X1c.
+- Each is an L2 logistic selector, trained only on the creature's own outcome labels where the two specialists disagree.
+- No water feature and no hand-written switch.
+
+### Held-out results
+- **Every selector failed its declared gate.**
+  - X1 and X1b fail "above random" (CI includes 0) and water safety.
+  - X1c fails the accuracy condition.
+- Full table in the 12:56 section above.
+
+### Were both strengths retained?
+- **No. Each learned selector kept one strength:**
+  - X1 and X1b keep gathering (0.79) and lose safety (harm 0.17, water 0.52).
+  - X1c keeps safety on new data (harm 0.89, water 0.79) and loses gathering (0.54).
+- No average was allowed to hide the safety loss.
+
+### Sandbox
+- **X1-S not run:** its pre-declared condition was not met.
+- There was no live deployment of anything. The live `gather` view stayed v5 throughout.
+
+### What remains unknown
+- **Whether a learned selector can find the oracle's switch rows** (GATHER needed on only 9 % of rows) once there are more harm outcomes.
+  - Tonight's training had 81 harm disagreements; the test had 18 harm rows.
+  - Harm-row figures carry wide uncertainty.
+- **Whether X1c's safety-heavy trade would help or hurt in play:** untested, since its gate failed.
+- **Whether the Survival S2 signal holds on a fresh window** (V2-confirm) and **whether a second cumulative Gather version stacks without forgetting** (A6 / G-a4). Neither window has enough data yet.
+- **Distillation:** not warranted by these results, so not started.
+
+### Still running and scheduled
+- `watch_window.py` (read-only) is still running. The V2-confirm window has 6 of 24 hour-blocks after 07:45Z, so it is ready ~11-25.
+- G-a4 / A6 waits for ≥ 30 gather rows after 12:45Z. At about 12 an hour that is mid-afternoon, so it was **not started**: there was not enough held data to train, score and report before 16:00.
+- The proxy (port 3011) is stopped. GPU has one owner (the live service). The writer lock is free. No sandbox runs are queued.
+
+### Recommended next step (for the user; not started)
+- Let the creature keep playing, so harm outcomes accumulate.
+- Then refit one selector in the X1c form, with harm weight chosen on val only.
+- Train it on every row up to a new boundary, including tonight's now-consumed test window.
+- Test it once on a later untouched window with ≥ 30 harm rows, under the same gates (water included).
+- That is a real learned test of point 4's "solely from own experience" route to a safe-and-capable Gather. The confidence rule stays a control only.
