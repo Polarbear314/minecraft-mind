@@ -698,3 +698,30 @@ Gates, applied as declared:
   - The direct-combination route **stops here**.
   - Distillation is **not started**.
   - No further scales.
+
+### 17:07 UTC: reassessment, and PRE-DECLARED stage X3 (written before any row after 12:50Z is labelled)
+- **Why X3 is next:**
+  - X2 shows that no fixed mix of the two specialists keeps both strengths. Only a *context-dependent* choice can: the oracle needs GATHER on only 9 % of rows.
+  - X1 failed for want of harm outcomes, and the creature keeps producing them in live play. More of its own experience is the mission-consistent lever, not a new hand-made feature.
+- **Training:**
+  - X1's train rows, plus all 470 rows of the consumed 08:30-12:45Z test (already scored; now training, never test again).
+  - Validation: X1's val rows, unchanged.
+- **Model:**
+  - X1's form exactly: same features, no water feature, no confidence inputs, disagreement rows only, class-balanced.
+  - The harm weight W ∈ {1, 3, 10} and λ ∈ {0.1, 1, 10} are chosen on **val balanced** only.
+  - It is frozen and checksummed before the test rows are labelled.
+- **Untouched test:**
+  - Gather rows with ts ≥ **12:50Z 11-24**, labelled by the fixed labeller, keeping only rows ≥ 5 min older than the labelling time.
+  - It runs at the first hourly check where those rows include **≥ 30 "gathered, then hurt" rows**. Only kind counts are read at the check, never scores.
+  - If 30 is not reached by **11-25 06:00Z**, it runs then if there are ≥ 18 harm rows; otherwise the blocker is reported.
+  - Quiet rows are sampled evenly to 400.
+  - **Shared window:** G-a4's held window (≥ 12:45Z) overlaps. Neither model trains on it; the double look is stated.
+- **Gates:** X1's, unchanged.
+  - balanced ≥ best single − 0.02;
+  - CI of the difference vs random above 0;
+  - water picks nothing ≥ SAFE − 0.05 (diagnostic set);
+  - harm-row accuracy ≥ GATHER's;
+  - retention ≥ SAFE − 0.02.
+- **If it passes:** X3-S, the X1-S sandbox design with this selector in place of X1c: arms B / S / C, 9 × 15 min, not exploratory.
+- **If it fails:** the selector route pauses until the creature's own data holds ≥ 200 harm training rows (now about 100). No further variants, and that is reported as the blocker.
+- **Budget:** CPU fit (seconds); one hourly CPU labelling check; one GPU scoring job of about 4 min (`pausedEval.js`, which waits for any live nightly write).
