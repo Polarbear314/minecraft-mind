@@ -133,3 +133,14 @@ Brief: `C:\Users\hrisch\Documents\minecraft-three-layer-redesign-mission.md` ("d
 - **R15b no-exclusion sensitivity (post hoc, separately labelled):** `logs/layers/eval/survival-confirm-287-302-r15b-noexcl.json`, manifest `survival-eval-287-302-noexcl.json` (new; original manifest's sha verified unchanged). Same window, no exclusions. R15b 0.519 vs unedited (act) 0.286: **+0.223 (0.072 to 0.317)**, primary still passes. **R15b − r8replay −0.041 (−0.082 to +0.003)**, retention still not shown; r8replay 0.566. Conclusion unchanged by the exclusions: no fourth cumulative gain. Controls: random-norm patches +0.000/−0.005, shuffled columns +0.022 (−0.052 to 0.088).
 - **G1 (old closed-form method, fixed Gather labels, sandbox root):** **no setting beat live v5 on validation; nothing saved; not a pass.** On the held days 260-305 with fixed labels: unedited 0.515 (gather 0.33, nothing 0.70), live v5 0.685 (0.53 / 0.84). Rollback check: v5 holds. G1's two extra checks were skipped (no candidate). The old method could not add a further Gather gain from the new days.
 - Bar for the adapter G-a1 (A2): ≥ 0.685 on these held rows, and ≥ unedited + 0.03.
+
+### 00:54 UTC: G-a1 RESULT: NOT PASSED (A2 failed); not promoted, not used in gameplay
+Command (GPU, paused service 00:35-00:54): `pausedEval.js -- adapter_learn.py --layer gather --rows <worktree>/logs/layers/write --train-to 259 --held-from 260 --version 1 --out sandbox/whole-agent/adapters --retention 74-76 --water logs/questions-2026-11-23.jsonl --compare-patch logs/layers/patches/gather-v5.pt --steps 300`. Files: `sandbox/whole-agent/adapters/gather-a1.pt/.json`, log `analysis/whole-agent/ga1.log`.
+| | held 260-305 (balanced; gather / nothing) | retention 74-76 | water P(nothing) / picked nothing |
+|---|---|---|---|
+| unedited Qwen3-1.7B | 0.515 (0.33 / 0.70) | 0.570 | 0.465 / 0.683 |
+| v5 closed-form (live) | **0.685** (0.53 / 0.84) | 0.655 | 0.591 / 0.757 |
+| G-a1 adapter (unedited + 300 steps, own outcomes) | 0.660 (0.41 / 0.91) | **0.725** | **0.602** / 0.767 |
+- Gates: A1 weights moved ✓ (|BA| 2.93, chosen step 250); **A2 ✗** (+0.145 over unedited, but 0.025 below v5; with n = 200 that gap is within noise, yet the pre-declared rule is "≥ v5", and it is not met); A3 retention ✓ (+0.07 over v5); A4 water ✓ (barely, +0.012).
+- Training curve: validation 0.659 → 0.666 → 0.592 → 0.725 → 0.750 → 0.717 (60 per class, noisy); loss noisy (batch 8).
+- **Reading:** experience training from the unedited open base nearly reaches, but does not beat, the closed-form stack that had a teacher era behind it. It forgets less. The adapter starts from scratch rather than from what is live, which the original design ("built on the live patch") would not do.
