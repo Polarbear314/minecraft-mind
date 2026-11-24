@@ -1,0 +1,112 @@
+{
+ "generated": "2026-11-24T07:16:09.968Z",
+ "rule": "S2",
+ "fresh": "2026-11-23T23:43",
+ "episodes": {
+  "past": 11665,
+  "fresh": 1254
+ },
+ "primary": {
+  "recommended": 793,
+  "followed": 309,
+  "result": {
+   "diff": 0.47,
+   "nA": 309,
+   "nB": 442,
+   "groups": 13,
+   "ci95": [
+    -0.422,
+    0.852
+   ],
+   "blocks": 8
+  },
+  "enough": true,
+  "pass": false
+ },
+ "primaryByAct": {
+  "nothing": {
+   "n": 183,
+   "followed": 92,
+   "strat": {
+    "diff": -0.40254958617819925,
+    "nA": 84,
+    "nB": 88,
+    "groups": 5
+   }
+  },
+  "hunt": {
+   "n": 400,
+   "followed": 155,
+   "strat": {
+    "diff": 0.5941642996103861,
+    "nA": 155,
+    "nB": 245,
+    "groups": 7
+   }
+  },
+  "look for food": {
+   "n": 10,
+   "followed": 0,
+   "strat": null
+  },
+  "dig below": {
+   "n": 60,
+   "followed": 15,
+   "strat": {
+    "diff": -0.4053762755102082,
+    "nA": 15,
+    "nB": 41,
+    "groups": 2
+   }
+  },
+  "place above": {
+   "n": 28,
+   "followed": 4,
+   "strat": {
+    "diff": 17.260340909090907,
+    "nA": 4,
+    "nB": 18,
+    "groups": 2
+   }
+  },
+  "eat": {
+   "n": 42,
+   "followed": 12,
+   "strat": {
+    "diff": 0.21649999999999991,
+    "nA": 12,
+    "nB": 30,
+    "groups": 1
+   }
+  },
+  "stay": {
+   "n": 65,
+   "followed": 30,
+   "strat": {
+    "diff": 3.8861897220426633,
+    "nA": 30,
+    "nB": 12,
+    "groups": 2
+   }
+  },
+  "pickup": {
+   "n": 5,
+   "followed": 1,
+   "strat": null
+  }
+ },
+ "secondaryRollingOld": {
+  "recommended": 5739,
+  "result": {
+   "diff": 0.108,
+   "nA": 2556,
+   "nB": 3179,
+   "groups": 16,
+   "ci95": [
+    -0.295,
+    0.708
+   ],
+   "blocks": 63
+  }
+ }
+}

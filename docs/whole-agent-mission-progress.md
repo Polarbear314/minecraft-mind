@@ -324,3 +324,16 @@ Mission anchor for every step below: (1) learned beats unedited on untouched fut
 - **Secondary (reported, not decisive):** the same on the rolling old held days (already looked at); and per recommended act on the fresh window.
 - **If V2 passes:** S2 rows (≤ day 305 for training, fresh days held) feed S-a2 with the same learner and gates as S-a1, then W3-style sandbox (L vs B vs S-a1 is not added; same 3 arms with S-a2 as L). **If V2 fails:** reported plainly; no Survival training on S2.
 - Observational, not causal (who acted is not randomised). Stated in advance.
+
+### 07:40 UTC: V2 RESULT: **NOT PASSED** (S2 signal not validated; no Survival training on it)
+Script `analysis/whole-agent/s2_validity.js`, output `analysis/whole-agent/s2-validity.json`. Episodes: 11,665 before the fresh window, 1,254 in it (days ≥ 307, 8 clock-hour blocks).
+- **Primary (fresh):** S2 recommended on 793 episodes (309 followed). Followed − not, stratified: **+0.47 (95 % −0.42 to +0.85)**. Enough data by the pre-declared count, interval includes zero → not passed.
+- Per recommended act (fresh, descriptive): "place above" +17.3 (n 28), "stay" +3.9 (65), "hunt" +0.6 (400), "eat" +0.2 (42); "nothing" −0.4 (183), "dig below" −0.4 (60).
+- Secondary (rolling old days, already seen): +0.11 (−0.30 to +0.71), vs −0.03 for the old rule. Better direction, still not valid.
+- **Plainly:** abstaining on weak claims moved the estimate the right way on both windows but did not make the signal demonstrably valid. Only 8 hour-blocks of fresh data exist, so the interval is wide; I will not retune S2 against this window.
+
+### 07:45 UTC: PRE-DECLARED, next steps that need the creature's own new data (no sandbox, no hand-written change)
+- **V2-confirm:** S2 exactly as above, unchanged, scored once on a new window: ticks after **2026-11-24T07:45Z**, run when that window has ≥ 24 clock-hour blocks. Table from everything before 07:45Z. Same pass rule. The 23:43-07:45 window above becomes part of the table (it was a pilot look, labelled as such).
+- **If V2-confirm passes:** S-a2 = S-a1's learner on S2 rows (training ≤ the confirm window), held on the confirm window, gates A1-A3 + "picks stay and nothing on held days" (S-a1's defect), then one W3-style sandbox run (L = S-a2). That is the route to mission point 3.
+- **A6 (point 2, accumulate):** G-a4 = Gather adapter with parent G-a3 (`--parent gather-a3.pt --replay 0.5`), trained on rows up to 07:45Z, held on the new window (same ≥ 30 gather rows rule), gates A1-A4 plus retention on G-a3's held days ≥ G-a3 − 0.02. It tests whether a second version stacks on the first without forgetting.
+- Until then the real creature keeps running untouched; that data is the mission's bottleneck now.
