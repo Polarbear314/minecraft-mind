@@ -11,7 +11,8 @@ const A = path.resolve(__dirname, '..', '..', 'agent', 'src', 'learn');
 const X = require(path.join(A, 'experience.js'));
 const logs = process.argv[2]; const outFile = process.argv[3];
 const ROWS = process.argv.includes('--rows') ? process.argv[process.argv.indexOf('--rows') + 1] : null;
-const FRESH = '2026-11-23T23:43';
+// --fresh <iso>: the window start (V2 pilot 2026-11-23T23:43; V2-confirm 2026-11-24T07:45, pre-declared 07:16 UTC).
+const FRESH = process.argv.includes('--fresh') ? process.argv[process.argv.indexOf('--fresh') + 1] : '2026-11-23T23:43';
 const MIN = 5; const Z = 1.2816;
 const read = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch (_) { return null; } }).filter(Boolean) : []);
 const mean = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : null);
