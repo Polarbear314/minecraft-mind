@@ -445,7 +445,7 @@ Commands:
   - Its clean safety measure is the harm-row accuracy on the untouched test.
 - **X1c frozen** (`x1_select.py fit … --harm-weight 3`, λ chosen on val as declared = 0.1). Dev: val 0.708, water picks nothing 0.788, diag held 0.755, retention 0.750, val harm rows 0.444, uses GATHER 59 % (val) / 17 % (water). Checksums of all three selectors are in `sandbox/whole-agent/x1/SELECTORS.SHA256`. Dev scoring GPU job ended at 08:30, and the service is back with live views unchanged.
 
-### 08:45 UTC: sandbox decision for X1, and what is still running
+### 08:36 UTC: sandbox decision for X1, and what is still running
 - **No sandbox gameplay run tonight. This is a deliberate decision, not a time-out:**
   - By the declaration, a sandbox run needs an X1 pass. X1 and X1b already fail the water gate on the diagnostic set, and X1c is exploratory.
   - The test's results arrive at ~13:05Z, leaving under 75 min to 14:00Z.
