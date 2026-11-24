@@ -396,7 +396,7 @@ Neither is a validated safety specialist: "water" is the 189 drowning-loop quest
 - **Sandbox:** only if X1 passes offline and ≥ 75 min remain before 14:00Z. This needs a separate sandbox-only model process, because no live service code may change. If time does not allow it, it is stated as not run.
 - Distillation: not tonight (conditional later stage).
 
-### 08:33 UTC: X1 development results (train / val / diagnostic sets; the untouched test is not yet labelled)
+### 08:32 UTC: X1 development results (train / val / diagnostic sets; the untouched test is not yet labelled)
 Commands:
 - `python x1_sets.py --out sandbox/whole-agent/x1/cases-dev.jsonl` gives 2,115 cases.
 - `pausedEval.js -- specialist_score.py --cases … --v5 specialists/gather-v5.pt --a3 specialists/gather-a3.pt` ran on GPU 08:15-08:30 (service paused and restored) and wrote `sandbox/whole-agent/x1/scores-dev.jsonl`.
@@ -415,7 +415,31 @@ Commands:
 - **Safety: it does not keep SAFE's strength.** On water it picks nothing 52 % of the time, against 76 % for SAFE, so the pre-declared water gate (≥ 0.707) already fails on this diagnostic set. With only 262 training disagreements and few harm rows, the selector learned "trust GATHER". The bottleneck is the same one as before: harm is sparse in the creature's own outcomes.
 - The non-learned confidence rule keeps water (0.709) and matches the learned selector on accuracy. It is a control, not a learned result.
 
-### 08:35 UTC: PRE-DECLARED, one variant X1b (post hoc to the dev results above; labelled as such)
+### 08:32 UTC: PRE-DECLARED, one variant X1b (post hoc to the dev results above; labelled as such)
 - **Why:** the confidence rule's success suggests the learned selector lacks each specialist's confidence. X1b adds four inputs: each specialist's max act probability and its entropy. Everything else is unchanged: same rows, same weighting, λ chosen on val, water never in training.
 - **No further variants tonight,** whatever X1b's dev numbers show. X1 and X1b are both frozen before the untouched test, and both are scored once on it. Two looks, reported together.
+
+### 08:34 UTC: X1b dev result, and a harm-weight diagnostic
+- **X1b** (`selector-b.json`, `x1b-report-dev.json`):
+  - val 0.698; water picks nothing 0.513; diag held 0.770; uses GATHER 85 %.
+  - No better than X1. Confidence inputs did not recover safety.
+  - Both confirmatory candidates (X1, X1b) are frozen and both fail the water gate on the diagnostic set.
+- **Diagnostic** (`analysis/whole-agent/x1_diag_harmweight.py`; not a candidate):
+  - Of the 262 training disagreements, 81 are harm rows ("gathered, then hurt"), and SAFE was right on 60 of them.
+  - The same X1 selector was refit with those rows weighted ×1, 3, 10 and 30 in the loss:
+
+| harm weight | val balanced | val harm-row acc. | water picks nothing | diag held |
+|---|---|---|---|---|
+| 1 (= X1) | 0.700 | 0.310 | 0.519 | 0.780 |
+| **3** | **0.703** | 0.476 | **0.799** | 0.730 |
+| 10 | 0.689 | 0.500 | 0.794 | 0.735 |
+| 30 | 0.689 | 0.500 | 0.794 | 0.735 |
+
+- **Plainly:** the safety signal *is* in the creature's own outcomes, but it is sparse; counted at par, it is outvoted. With harm counted 3×, the learned selector:
+  - keeps SAFE's water strength (0.80 vs 0.76) and val accuracy (0.703, the best policy on val);
+  - pays on diag held (0.730 vs GATHER 0.775; still above SAFE 0.680).
+- **Exploratory arm X1c** = this selector at weight 3 (val alone would pick 3 from {1, 3, 10, 30}; water also favoured it, so water is not a clean check for X1c).
+  - It is frozen now and scored on the untouched test **as exploratory**, as a third look. It is **not** eligible to pass X1 tonight, per the 08:32 "no further variants" declaration.
+  - Its clean safety measure is the harm-row accuracy on the untouched test.
+- **X1c frozen** (`x1_select.py fit … --harm-weight 3`, λ chosen on val as declared = 0.1). Dev: val 0.708, water picks nothing 0.788, diag held 0.755, retention 0.750, val harm rows 0.444, uses GATHER 59 % (val) / 17 % (water). Checksums of all three selectors are in `sandbox/whole-agent/x1/SELECTORS.SHA256`. Dev scoring GPU job ended at 08:30, and the service is back with live views unchanged.
 

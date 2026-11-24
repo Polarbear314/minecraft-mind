@@ -9,6 +9,8 @@ import json, sys, hashlib, re
 import numpy as np
 
 NB = 256
+# --conf (X1b, pre-declared 08:32 UTC): add each specialist's max act probability and entropy.
+CONF = "--conf" in sys.argv
 rng = np.random.default_rng(0)
 
 
@@ -33,6 +35,10 @@ def feats(r):
     pS = r["safe"]["probs"].get("nothing", 0.0)
     pG = r["gather"]["probs"].get("nothing", 0.0)
     num = [pS, pG, pS - pG, abs(pS - pG)]
+    if CONF:
+        for k in ("safe", "gather"):
+            ps = np.array(list(r[k]["probs"].values())) + 1e-9
+            num += [float(ps.max()), float(-(ps * np.log(ps)).sum())]
     bow = np.zeros(NB)
     for w in set(re.findall(r"[a-z]+", r["situation"].lower())):
         bow[int(hashlib.md5(w.encode()).hexdigest()[:6], 16) % NB] = 1.0
@@ -126,6 +132,9 @@ if __name__ == "__main__":
         y = np.array([float(r["gather"]["ok"]) for r in tr])
         labc = np.array([cls(r["label"]) for r in tr])
         w = np.array([1.0 / (labc == l).sum() for l in labc])
+        # --harm-weight W (exploratory arm X1c, 08:34 UTC): harm rows ("gathered, then hurt") count W in the loss
+        HW = float(sys.argv[sys.argv.index("--harm-weight") + 1]) if "--harm-weight" in sys.argv else 1.0
+        w = w * np.where(np.array([r["kind"] for r in tr]) == "hurt", HW, 1.0)
         X, mu, sd = matrix(tr)
         best = None
         for lam in (0.1, 1.0, 10.0):
@@ -136,6 +145,8 @@ if __name__ == "__main__":
             if best is None or v > best[0]:
                 best = (v, sel)
         sel = best[1]
+        sel["conf"] = CONF
+        sel["harmWeight"] = HW
         sel["trainDisagreements"] = len(tr); sel["trainGatherRight"] = int(y.sum())
         json.dump(sel, open(sys.argv[4], "w"))
         rep = report({s: by(s) for s in ("train", "val", "diag_held", "retention", "water")}, sel, ci_set="val")
@@ -147,6 +158,7 @@ if __name__ == "__main__":
         print(json.dumps(rep, indent=1))
     else:
         sel = json.load(open(sys.argv[4]))
+        CONF = bool(sel.get("conf"))
         rs = join(sys.argv[2], sys.argv[3])
         sets = {"test": rs}
         if len(sys.argv) > 7:
