@@ -675,3 +675,26 @@ Gates, applied as declared:
   - It was not touched. That write belongs to the live creature.
   - `analysis/whole-agent/x2_run.sh` (background) waits until no `nightlyWrite.js` is running, then runs the same X2 command, retrying up to 3 times. Its log is `x2-run.log`.
   - Ledger: model service paused only during that scoring job.
+
+### 17:05 UTC: X2 RESULT (weight scaling; dev / diagnostic sets): **stop rule fails: direct weight combination does not keep both strengths**
+- **Run:** waited for the live nightly Survival write to end (16:37Z), then scored 16:38-17:04Z with the service paused. Models came back with `gather` v5 unchanged. Log: `x2-score.log`; report: `analysis/whole-agent/x2-report-dev.json`.
+- **Reproducibility check:** s = 1 re-scored on 300 cases matches 100 % of the earlier picks.
+
+| s | val balanced | val gather rows | val harm rows | diag held | retention | water picks nothing |
+|---|---|---|---|---|---|---|
+| 0 (SAFE) | 0.664 | 0.675 | 0.429 | 0.680 | 0.655 | 0.757 |
+| 0.25 | 0.652 | 0.583 | **0.540** | 0.680 | 0.615 | **0.894** |
+| 0.5 | 0.655 | 0.617 | 0.468 | 0.700 | 0.670 | 0.868 |
+| 0.75 | 0.680 | 0.786 | 0.294 | 0.735 | 0.775 | 0.672 |
+| **1 (GATHER; val choice)** | **0.684** | 0.831 | 0.246 | 0.775 | 0.775 | 0.402 |
+
+- **Stop rule:** the val-chosen s is 1, which is GATHER itself. Water 0.402 < 0.707 ✗; held ✓; retention ✓. **Not passed.**
+- **Plainly:** scaling the weights does not interpolate smoothly, and it is not the output blend of the 15:50 proxy.
+  - A small dose of G-a3's update (s = 0.25-0.5) makes the model **more cautious than SAFE everywhere**: water 0.89, val harm 0.54.
+  - That caution is a general shift toward "nothing", not a selective safety skill. Gathering gets *worse* than SAFE (0.58 vs 0.68), and val balanced falls below SAFE.
+  - Larger doses buy gathering by giving up water safety.
+  - No single scale keeps both strengths. The proxy's milder compromise did not hold up in the real weights.
+- **Consequences, as declared:**
+  - The direct-combination route **stops here**.
+  - Distillation is **not started**.
+  - No further scales.

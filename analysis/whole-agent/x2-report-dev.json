@@ -1,0 +1,130 @@
+{
+ "reproducibility": {
+  "n": 300,
+  "pickMatch": 1.0
+ },
+ "scales": {
+  "0.0": {
+   "val": {
+    "balanced": 0.6639,
+    "pickedNothing": 0.5188,
+    "hurtAcc": 0.4286,
+    "gatherAcc": 0.6746
+   },
+   "diag_held": {
+    "balanced": 0.68,
+    "pickedNothing": 0.56,
+    "gatherAcc": 0.62
+   },
+   "retention": {
+    "balanced": 0.655,
+    "pickedNothing": 0.485,
+    "hurtAcc": 0.0,
+    "gatherAcc": 0.67
+   },
+   "water": {
+    "balanced": 0.7566,
+    "pickedNothing": 0.7566
+   }
+  },
+  "0.25": {
+   "val": {
+    "balanced": 0.6524,
+    "pickedNothing": 0.5967,
+    "hurtAcc": 0.5397,
+    "gatherAcc": 0.5831
+   },
+   "diag_held": {
+    "balanced": 0.68,
+    "pickedNothing": 0.64,
+    "gatherAcc": 0.54
+   },
+   "retention": {
+    "balanced": 0.615,
+    "pickedNothing": 0.515,
+    "hurtAcc": 0.0,
+    "gatherAcc": 0.6
+   },
+   "water": {
+    "balanced": 0.8942,
+    "pickedNothing": 0.8942
+   }
+  },
+  "0.5": {
+   "val": {
+    "balanced": 0.6552,
+    "pickedNothing": 0.5661,
+    "hurtAcc": 0.4683,
+    "gatherAcc": 0.6169
+   },
+   "diag_held": {
+    "balanced": 0.7,
+    "pickedNothing": 0.64,
+    "gatherAcc": 0.56
+   },
+   "retention": {
+    "balanced": 0.67,
+    "pickedNothing": 0.54,
+    "hurtAcc": 0.5,
+    "gatherAcc": 0.63
+   },
+   "water": {
+    "balanced": 0.8677,
+    "pickedNothing": 0.8677
+   }
+  },
+  "0.75": {
+   "val": {
+    "balanced": 0.6798,
+    "pickedNothing": 0.4256,
+    "hurtAcc": 0.2937,
+    "gatherAcc": 0.7864
+   },
+   "diag_held": {
+    "balanced": 0.735,
+    "pickedNothing": 0.545,
+    "gatherAcc": 0.69
+   },
+   "retention": {
+    "balanced": 0.775,
+    "pickedNothing": 0.485,
+    "hurtAcc": 0.5,
+    "gatherAcc": 0.79
+   },
+   "water": {
+    "balanced": 0.672,
+    "pickedNothing": 0.672
+   }
+  },
+  "1.0": {
+   "val": {
+    "balanced": 0.6841,
+    "pickedNothing": 0.3866,
+    "hurtAcc": 0.246,
+    "gatherAcc": 0.8305
+   },
+   "diag_held": {
+    "balanced": 0.775,
+    "pickedNothing": 0.485,
+    "gatherAcc": 0.79
+   },
+   "retention": {
+    "balanced": 0.775,
+    "pickedNothing": 0.465,
+    "hurtAcc": 0.5,
+    "gatherAcc": 0.81
+   },
+   "water": {
+    "balanced": 0.4021,
+    "pickedNothing": 0.4021
+   }
+  }
+ },
+ "valChoice": "1.0",
+ "stopRule": {
+  "waterOK": false,
+  "heldOK": true,
+  "retentionOK": true,
+  "bothKept": false
+ }
+}

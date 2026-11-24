@@ -1,0 +1,42 @@
+[write] 2026-11-24T16:37:52.226Z models paused; writing eval
+[eval] 2026-11-24T16:37:57.237Z running ../../../.claude/worktrees/whole-agent-204f60/agent/src/cortex/scale_score.py --cases C:\Users\hrisch\Documents\minecraft-mind\sandbox\whole-agent\x1\cases-dev.jsonl --out C:\Users\hrisch\Documents\minecraft-mind\sandbox\whole-agent\x1\scores-scaled-dev.jsonl --v5 C:\Users\hrisch\Documents\minecraft-mind\sandbox\whole-agent\specialists\gather-v5.pt --a3 C:\Users\hrisch\Documents\minecraft-mind\sandbox\whole-agent\specialists\gather-a3.pt --scales 0.25,0.5,0.75 --check 300
+W1124 11:38:06.924000 22288 Lib\site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+[trial] Qwen/Qwen3-1.7B (sandbox copy, 4-bit) loaded in 21s, 1.42 GB
+[x2] s=1.0 0/300 2s
+[x2] s=1.0 200/300 46s
+[x2] s=0.25 0/2115 68s
+[x2] s=0.25 200/2115 111s
+[x2] s=0.25 400/2115 156s
+[x2] s=0.25 600/2115 200s
+[x2] s=0.25 800/2115 243s
+[x2] s=0.25 1000/2115 286s
+[x2] s=0.25 1200/2115 330s
+[x2] s=0.25 1400/2115 373s
+[x2] s=0.25 1600/2115 416s
+[x2] s=0.25 1800/2115 459s
+[x2] s=0.25 2000/2115 502s
+[x2] s=0.5 0/2115 527s
+[x2] s=0.5 200/2115 570s
+[x2] s=0.5 400/2115 614s
+[x2] s=0.5 600/2115 657s
+[x2] s=0.5 800/2115 700s
+[x2] s=0.5 1000/2115 743s
+[x2] s=0.5 1200/2115 786s
+[x2] s=0.5 1400/2115 829s
+[x2] s=0.5 1600/2115 873s
+[x2] s=0.5 1800/2115 916s
+[x2] s=0.5 2000/2115 963s
+[x2] s=0.75 0/2115 992s
+[x2] s=0.75 200/2115 1044s
+[x2] s=0.75 400/2115 1088s
+[x2] s=0.75 600/2115 1132s
+[x2] s=0.75 800/2115 1176s
+[x2] s=0.75 1000/2115 1220s
+[x2] s=0.75 1200/2115 1264s
+[x2] s=0.75 1400/2115 1307s
+[x2] s=0.75 1600/2115 1352s
+[x2] s=0.75 1800/2115 1396s
+[x2] s=0.75 2000/2115 1439s
+[x2] done in 1464s
+[eval] 2026-11-24T17:02:50.237Z exit 0
+[write] 2026-11-24T17:04:40.382Z models back: patches {"make":null,"shelter":null,"survival":29,"sandbox":"r8replay","sandboxu":null,"gather":5,"gatheru":null,"gatherl":"v5","gathera":null,"survivala":"a1","makea":null}
