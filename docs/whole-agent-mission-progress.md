@@ -62,3 +62,19 @@
 - **Retention (added, decided now):** on v5's own gate days 74-76, new stack balanced must not fall more than 0.02 below v5.
 - **Water check (added, decided now):** on the Gather questions asked 2026-11-23 21:58-22:03 UTC (the drowning loop, which v5 answered with digs), P("nothing") under the new stack vs v5. Success = higher on average; reported either way.
 - **Not claimed:** any gameplay effect. That needs the staged sandbox comparison. Not deployed in any case without the user's approval.
+
+### 00:05 UTC: PRE-DECLARED, staged whole-agent gameplay comparison W1 (written before any episode)
+- **Where:** the existing sandbox (`sandbox/`: copied server on port 25566, world snapshot, agent copy that carries the v4b night fixes, vault copy). Nothing reaches the real world, logs or vault. Run: `node src/tools/sandboxRun.js --whole --run` from `<main>/agent` (code in commit bad1229, merged into `mindbot-phase2`).
+- **Matched in every arm:** same snapshot world restored each episode, same start (surface by the bed, time 1000, clear weather), same code (with the night fixes, shared by all arms), `DECISION_MODE=rules` (no live Claude calls; the vault's Claude-written plans still run "by habit"), `EXPLORE=0`, `STACK=three`, `GATHER_RULE=off`, no operator rescue inside episodes, 20-minute episodes, one model service shared with the real creature.
+- **Arms (only these settings differ):**
+  - **B0, regular hand-written + planning agent:** Survival and Gather models in shadow (asked, never acting).
+  - **U, same architecture, unedited weights acting:** Survival on view `sandboxu`, Gather on view `gatheru` (both never patched).
+  - **L, combined learned system:** Survival on view `sandbox` (r8replay, the stronger existing candidate, not R15b), Gather on view `gatherl` (live v5's patch file, or G1's if and only if G1 passes all three of its pre-declared checks).
+  - B1 (a single general LLM agent) is **not run**: it would need live Claude calls per move, which cost usage and are outside "equal assistance". Stated as a gap.
+- **Order:** B U L L U B, twice (12 episodes, 4 per arm), ~4.6 h. Bounded; no extension, no parameter sweep.
+- **Writer:** for the trial the runner holds the real writer's own lock (`logs/layers/write/write.lock`, refreshed each episode, never taken from a running write) so the shared model service is not paused mid-episode; released at the end. Survival is shadow-only on the real creature, so this pauses no acting learner. Logged here as a reversible runtime change.
+- **Primary (pre-declared):** L − B0 `fedAlive` (food bar averaged over the episode, 0 after the first death) 95 % bootstrap interval above 0, and L not dying more than B0 (one-sided permutation p ≥ 0.05).
+- **Secondary / attribution:** L − U `fedAlive` (learned weights vs merely letting model layers act); U − B0.
+- **Also reported per arm:** deaths, minutes alive, eats, health, entrapment (`stuckShareDayAlive`: live daytime ticks that moved < 3 blocks over the previous 5 min), resources (items and kinds carried at the end alive, digs+pickups), night sheltered share, who chose (model-acted shares, plan share, hand share), latency (`modelMsMean`) and model calls per tick.
+- **Power:** 4 episodes per arm is small; earlier 12-vs-12 trials had intervals about ±2 food points. A NOT PASSED here is weak evidence either way and will be reported as such, not as a negative proof.
+- **Retention:** covered offline (G1 retention check; R15b vs r8replay), not by gameplay.
