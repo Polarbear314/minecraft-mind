@@ -49,7 +49,10 @@ VIEWS = {"survival": "shelter",
          # docs/whole-agent-mission-progress.md, staged comparison W1 (sandbox bot only): arm U asks Survival
          # and Gather unedited ("sandboxu", "gatheru": never patched), arm L asks Gather with a fixed copy of
          # its learned patch ("gatherl", gatherl-current.json). The real creature never names these views.
-         "sandboxu": "shelter", "gatheru": "gather", "gatherl": "gather"}
+         "sandboxu": "shelter", "gatheru": "gather", "gatherl": "gather",
+         # Three-layer redesign (sandbox only): a layer asked through its own LoRA adapter on the open Qwen3-1.7B
+         # base (cortex/adapter.py). <view>-current.json names {"adapter": file}; the adapter acts only for its view.
+         "gathera": "gather", "survivala": "gather", "makea": "gather"}
 UNEDITED_VIEWS = {"sandboxu", "gatheru"}  # a patch file for these is ignored: they are the unedited baseline
 LETTERS = "ABCDEFGHIJKL"
 PORT = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 3010
@@ -82,6 +85,14 @@ def apply_patch(view):
     try:
         with open(cur, encoding="utf8") as f:
             meta = json.load(f)
+        if meta.get("adapter"):  # a LoRA adapter (three-layer redesign), gated on this view being asked
+            import adapter as ad
+            A = ad.load(L["model"], os.path.join(PATCHES, meta["adapter"]), name=view)
+            A.gate = lambda L=L, view=view: L.get("active") == view
+            V["hooks"] = [type("H", (), {"remove": lambda self, A=A: A.detach()})()]
+            V["patch"] = meta.get("version")
+            print(f"[cortex] {view}: adapter v{V['patch']} applied ({meta['adapter']})", flush=True)
+            return V["patch"]
         p = torch.load(os.path.join(PATCHES, meta["file"]))
         for part in p["parts"]:
             ci = torch.tensor(part["cols"], device="cuda")
