@@ -848,7 +848,7 @@ Gates, applied as declared:
   - X3 needs 9 more harm rows, so roughly 1-2 free hours after the write ends.
 - **Proactive check added to the procedure:** whenever yield stalls, check whether a write holds the lock (`[write] … models paused` in that log) before suspecting the creature.
 
-### 19:40 UTC: follow-up checks after the rescue (telemetry)
+### 19:39 UTC: follow-up checks after the rescue (telemetry)
 - **Model service back at 19:18:16Z**, when the live Survival write finished.
 - **19:08:16Z: a natural death at night.** Health 10 with hostiles near; it fled, died and respawned at (−186.5, 68, 602.5), losing its inventory. This was ordinary play, not a trap, and there was no intervention.
 - **19:22-19:32Z: it dug down to shelter at night** again, at (−219.6, 64 → 53, 627.5).
