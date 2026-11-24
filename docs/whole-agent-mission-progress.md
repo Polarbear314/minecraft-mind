@@ -459,3 +459,23 @@ Commands:
   - `watch_window.py` (V2-confirm window; read-only).
 - **Scheduled, not consumed:** V2-confirm (Survival) and G-a4/A6 (Gather, held window moved to ≥ 12:45Z).
 
+### 08:38 UTC: DEADLINE AMENDED by the user: checkpoint **16:00 UTC (11:00 Eastern)**, not 14:00 UTC (brief file updated)
+Scope, safety and reporting are unchanged, and the running test job is untouched.
+
+### 08:38 UTC: PRE-DECLARED (before the untouched test), conditional exploratory sandbox X1-S
+- **Why now:** the later deadline leaves room after the test, about 13:05Z. The 08:36 decision ("no sandbox tonight") is replaced by this conditional rule, which is written down before any test row is labelled.
+- **Which selector:** X1 or X1b if either passes its declared gates (water included). Otherwise X1c, **only if** on the untouched test:
+  - its balanced accuracy ≥ the best single − 0.02, and its CI over random is above 0;
+  - its harm-row accuracy ≥ GATHER's;
+  - its retention ≥ SAFE − 0.02.
+  - Water is not a gate for X1c (it influenced the choice of X1c). Any X1c sandbox result is labelled **exploratory**.
+- **Arms:** all use the same sandbox-only proxy on port 3011, through `CORTEX_PORT=3011` in the sandbox agent only. The proxy answers the Gather views itself with the frozen specialists and the multi-pass read-out, and forwards every other request unchanged to the live service on port 3010, as W2 did.
+  - **B** = Gather in shadow.
+  - **S** = Gather acting through SAFE (v5) alone.
+  - **C** = Gather acting through the learned combination.
+  - Survival is in shadow in every arm, with the same snapshot, rules and night fixes as W2.
+- **Runs:** 9 × 15 min, order B S C C S B B S C, writer lock held. It starts only if it can finish by 15:45Z; otherwise it is reported as not run.
+- **Measures:** W2's, plus the share of moves the Gather model chose and, in C, which specialist it used.
+  - **Exploratory primary:** C − S fedAlive with a 95 % interval, and C not dying more than S (permutation test).
+  - With 3 episodes per arm, only a large effect could show. A null result is the expected outcome and is reported as such.
+
