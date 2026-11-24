@@ -847,3 +847,15 @@ Gates, applied as declared:
   - Any ETA must count only unpaused, untrapped hours. Observed while it was free and the service ran (13-15Z): about 30 gather and 9 harm rows per hour.
   - X3 needs 9 more harm rows, so roughly 1-2 free hours after the write ends.
 - **Proactive check added to the procedure:** whenever yield stalls, check whether a write holds the lock (`[write] … models paused` in that log) before suspecting the creature.
+
+### 19:40 UTC: follow-up checks after the rescue (telemetry)
+- **Model service back at 19:18:16Z**, when the live Survival write finished.
+- **19:08:16Z: a natural death at night.** Health 10 with hostiles near; it fled, died and respawned at (−186.5, 68, 602.5), losing its inventory. This was ordinary play, not a trap, and there was no intervention.
+- **19:22-19:32Z: it dug down to shelter at night** again, at (−219.6, 64 → 53, 627.5).
+- **At daylight it climbed out by itself (19:32-19:35Z):** it gathered dirt in the shaft (×14), then pillared up (y 53 → 65, dirt count falling) and went hunting cows.
+  - That confirms the trap condition: a deep shaft **and** no blocks carried. Digging down at night is normal behaviour; being out of blocks at the bottom is the failure.
+  - No intervention was needed.
+- **Eligible-row yield since the rescue** (kind counts only, scratch relabel at 19:39Z, window 18:52:59-19:34Z): quiet 112, gather 0, hurt 0.
+  - That is about 16 min of model time, mostly at night, plus the pause.
+  - **Not yet verified that eligible rows resume.** The 20:06 X3 count is the next check.
+- **`stall_watch.py` is live:** 9 lines so far, fresh ticks (age 0), positions changing, no alert. It correctly did not fire for the short night shaft.
