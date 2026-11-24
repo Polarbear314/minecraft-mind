@@ -873,3 +873,7 @@ Gates, applied as declared:
   - Ordinary survival pressure, not a stall: no intervention, and outside this authorization.
   - The watcher reports fresh ticks, moving, no alert.
 - X3 still waits for ≥ 30 harm rows, under its pre-declared rule.
+- **21:07 UTC check:** X3 window 12:50-21:02Z: gather 202 (+81 this hour), **hurt 27 (+6)**, quiet 2,331.
+  - The watcher is live: positions changing, no alert. No writer pause since 19:18Z.
+  - The inventory reset to None at 20:53 with 20/20 health and food, which looks like another ordinary respawn.
+  - The X3 test should trigger at the next hourly check if 3 more harm rows arrive.
