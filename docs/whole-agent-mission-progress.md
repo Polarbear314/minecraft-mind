@@ -645,3 +645,29 @@ Gates, applied as declared:
 - **Evidence for what comes next:**
   - Distillation into one student would inherit at best this compromise. **It is not warranted yet.**
   - The revised selector waits for more harm outcomes (see the 12:57 recommendation).
+
+## 15:53 UTC 11-24: DEADLINE REMOVED by the user (brief override: "forget the time constraint and focus on what it deems best for our mission"); work continues in bounded stages
+### PRE-DECLARED 15:53 UTC: stage X2, the real weight-scaling diagnostic (before any scaled score exists)
+- **What it is:**
+  - v5 parts always on, with the frozen G-a3 adapter's update multiplied by s (`Adapter.scale = s·α/r`), for s ∈ {0.25, 0.5, 0.75}.
+  - Scored on the 2,115 dev cases (`cases-dev.jsonl`) with the gates' read-out.
+  - s = 0 (SAFE) and s = 1 (GATHER) come from `scores-dev.jsonl`.
+  - Code: `agent/src/cortex/scale_score.py`.
+  - It interpolates between the two specialists and acquires no new skill.
+- **Budget:** one GPU job via `pausedEval.js`, about 25-30 min with the service paused (logged in the ledger).
+- **Reproducibility check first:** s = 1 is re-scored on the first 300 cases. If fewer than 98 % of picks match `scores-dev.jsonl`, **stop**: the comparison is not valid, and that is investigated before anything else.
+- **Selection:** s is chosen on **val balanced accuracy only**, among {0, 0.25, 0.5, 0.75, 1}.
+- **Stop rule, "both strengths kept"** (for the val-chosen s):
+  - water picks nothing ≥ SAFE − 0.05 (0.707);
+  - diag held ≥ 306 ≥ GATHER − 0.02 (0.755);
+  - retention 74-76 ≥ SAFE − 0.02 (0.635).
+  - Val harm-row accuracy is reported against both specialists (0.429 / 0.246).
+  - Water and diag held are already-seen sets, so a pass here is **dev evidence only**.
+- **If it passes:**
+  - The scaled model becomes the X2 candidate. Before any sandbox run it needs one untouched test, declared in this log before any row after 12:45Z is labelled, under the X1 gates (water included).
+  - The window is shared with G-a4's held window (≥ 12:45Z). Neither trains on it, and the double look is stated.
+- **If it fails:**
+  - Direct weight combination is a compromise, not a way to keep both strengths, so that route stops here.
+  - Distillation is not started, because a student of a compromise inherits the compromise.
+  - Reassess: the learned selector then waits for more harm outcomes.
+- **No further scales or variants in this stage,** whatever the result.
