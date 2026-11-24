@@ -310,3 +310,30 @@ Report `sandbox/report-w3.md`, log `sandbox/run-w3.log`. Writer lock released (c
 - Live views unchanged throughout (`survival` 25, `gather` v5, `make`/`shelter` unedited); writer lock released (checked); Ollama untouched.
 - Added to `logs/layers/patches/`: `survival-a1.pt` + `survivala-current.json` (sandbox-only view `survivala`; no live layer asks it). Removing both files and reloading undoes it.
 - Sandbox data: `sandbox/whole-agent/` (rows, adapters), `sandbox/report-w2.md`, `sandbox/report-w3.md`.
+
+## 07:25 UTC 11-24: CONTINUATION (user: "keep our mission's goal in mind with every progression … Let's go")
+Mission anchor for every step below: (1) learned beats unedited on untouched future days; (2) successive versions accumulate and retain; (3) Survival holds ≥ 0.7 on held-out days over several writes, then beats the hand rules in play (sandbox first); (4) honest and safe, learning solely from the creature's own experience (no hand-written props). Step chosen: **a validated Survival signal**, because W3 showed Survival is where learned weights get authority and S-a1 only reached the hand rules, not past them.
+
+### 07:25 UTC: diagnosis of the old Survival signal (from the 23:42 audit, already-seen days; diagnostic only)
+- Following the past-best act: −0.03 overall, but by recommended act: "stay" +7.3, "place above" +6.9, "dig below" +1.6, "hunt" +1.4; "nothing" −0.28 (61 % of recommendations), "look for food" −1.1. The overall failure is dilution by weak claims.
+- `experience.js` labels an episode with another act when its shrunk mean beats the body's by a fixed 1 point (no account of noise), and otherwise labels it **with what the body did** ("fine"), which is imitation of the hand rules, not outcome learning. That explains S-a1 converging near the hand rules in W3.
+
+### 07:30 UTC: PRE-DECLARED, signal S2 and its validity test V2 (written before any S2 number is computed)
+- **S2 rule (outcome-only, abstaining):** same episodes, groups and 10-min outcome value as `experience.js` (unchanged, not tuned). For an episode, an act k is recommended only if, in the finest group where both k and the body's act have ≥ 5 tries, the one-sided 90 % lower bound of mean(k) − mean(body's act) (Welch, per-act variance) is > 0 and k is the act with the largest such bound. The body's own act is recommended ("confirmed") only if it is itself the act with a positive lower bound over every other act with ≥ 5 tries. Otherwise **no label** (no "fine"/imitation rows).
+- **V2 (primary):** table built from every day before the fresh window; fresh window = ticks after 2026-11-23T23:43Z (days ≥ 307, never used by any audit or table). Among fresh episodes where S2 makes a recommendation, the stratified (coarse group) difference in outcome, followed minus not, with the same day-hour block bootstrap. **Pass: 95 % interval above zero**, with ≥ 100 recommended episodes and ≥ 30 in each arm; otherwise "too small", not a pass.
+- **Secondary (reported, not decisive):** the same on the rolling old held days (already looked at); and per recommended act on the fresh window.
+- **If V2 passes:** S2 rows (≤ day 305 for training, fresh days held) feed S-a2 with the same learner and gates as S-a1, then W3-style sandbox (L vs B vs S-a1 is not added; same 3 arms with S-a2 as L). **If V2 fails:** reported plainly; no Survival training on S2.
+- Observational, not causal (who acted is not randomised). Stated in advance.
+
+### 07:40 UTC: V2 RESULT: **NOT PASSED** (S2 signal not validated; no Survival training on it)
+Script `analysis/whole-agent/s2_validity.js`, output `analysis/whole-agent/s2-validity.json`. Episodes: 11,665 before the fresh window, 1,254 in it (days ≥ 307, 8 clock-hour blocks).
+- **Primary (fresh):** S2 recommended on 793 episodes (309 followed). Followed − not, stratified: **+0.47 (95 % −0.42 to +0.85)**. Enough data by the pre-declared count, interval includes zero → not passed.
+- Per recommended act (fresh, descriptive): "place above" +17.3 (n 28), "stay" +3.9 (65), "hunt" +0.6 (400), "eat" +0.2 (42); "nothing" −0.4 (183), "dig below" −0.4 (60).
+- Secondary (rolling old days, already seen): +0.11 (−0.30 to +0.71), vs −0.03 for the old rule. Better direction, still not valid.
+- **Plainly:** abstaining on weak claims moved the estimate the right way on both windows but did not make the signal demonstrably valid. Only 8 hour-blocks of fresh data exist, so the interval is wide; I will not retune S2 against this window.
+
+### 07:45 UTC: PRE-DECLARED, next steps that need the creature's own new data (no sandbox, no hand-written change)
+- **V2-confirm:** S2 exactly as above, unchanged, scored once on a new window: ticks after **2026-11-24T07:45Z**, run when that window has ≥ 24 clock-hour blocks. Table from everything before 07:45Z. Same pass rule. The 23:43-07:45 window above becomes part of the table (it was a pilot look, labelled as such).
+- **If V2-confirm passes:** S-a2 = S-a1's learner on S2 rows (training ≤ the confirm window), held on the confirm window, gates A1-A3 + "picks stay and nothing on held days" (S-a1's defect), then one W3-style sandbox run (L = S-a2). That is the route to mission point 3.
+- **A6 (point 2, accumulate):** G-a4 = Gather adapter with parent G-a3 (`--parent gather-a3.pt --replay 0.5`), trained on rows up to 07:45Z, held on the new window (same ≥ 30 gather rows rule), gates A1-A4 plus retention on G-a3's held days ≥ G-a3 − 0.02. It tests whether a second version stacks on the first without forgetting.
+- Until then the real creature keeps running untouched; that data is the mission's bottleneck now.
