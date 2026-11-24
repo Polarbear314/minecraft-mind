@@ -179,3 +179,21 @@ Same command as G-a1 plus `--stack-patch gather-v5.pt --version 2` (file `sandbo
 - **Gates (unchanged):** A1; A2 held ≥ unedited + 0.03 and ≥ v5; A3 retention 74-76 ≥ v5 − 0.02; A4 water P(nothing) > v5. **Caveat:** the drowning-loop moments are now inside the training days (≤ 305), so A4 becomes a training-set check (weaker); stated in advance.
 - **If G-a3 passes:** served as `gathera` and run in 3 sandbox L-episodes (`--w2 --run`-equivalent, 15 min, same world/start/rules) and compared with W2's B and U episodes. Not interleaved with them, which is a time confound (the sandbox restores the same snapshot each episode, so the world itself does not drift); reported as such.
 - **A6 (a second cumulative version passing on newer days):** needs a second fresh window after G-a3's; not reachable within this budget unless time remains. Stated now so it is not silently dropped.
+
+### Intervention ledger (this session)
+| UTC | What | Effect on the real creature |
+|---|---|---|
+| 23:58 | Removed the one mock restock line my baseline `simulate.js` run had appended to `logs/world-events.jsonl` (backup kept) | restores the restock clock |
+| 00:17-00:35 | GPU chain (R15b no-exclusion, G1) via `pausedEval.js` | model service paused: live Gather model silent, hand rule covered |
+| 00:35-00:54 | G-a1 training | same |
+| 00:56-01:16 | G-a1b training | same |
+| 01:17-01:27 | W2 smoke: writer lock held | automatic Survival writer could not start (Survival is shadow-only) |
+| 01:27-~04:15 | W2 counted run: writer lock held, sandbox shares the model service | same; live service answers both bots |
+- Model-service restarts reloaded the merged code; the live creature's views (`survival` v25, `gather` v5, `make`/`shelter` unedited) were unchanged after every restart (checked in each "models back" line).
+- No operator rescue, teleport or world change was made by this session.
+
+### Staged, awaiting the user's approval (nothing deployed)
+1. **Night fixes** (`night-fixes-v4b`: no digging down beside water; only solid full blocks count as walls; no deeper digging in an unroofable shaft). Used inside the sandbox in every W1/W2 arm.
+2. **Filling the pocket under the spawn** (about −159, 62-68, 638-641).
+3. **Any learned weights on the real creature.** None has passed every gate yet (G-a1 A2 ✗, G-a1b A4 ✗). If one passes and its sandbox gameplay holds, the deploy step is: copy `sandbox/whole-agent/adapters/gather-aN.pt` to `logs/layers/patches/`, write `gather-current.json` = `{"file": "gather-v5.pt", "adapter": "gather-aN.pt", "version": "v5+aN"}`, POST `/reload {"layers":["gather"]}`. Rollback: restore the previous `gather-current.json` (kept as `gather-current.json.bak-<time>`) and reload.
+4. **Switching Survival's base to the Apache-2.0 Qwen3-1.7B** on the real creature (licence): only after S-a1 and a sandbox test.
