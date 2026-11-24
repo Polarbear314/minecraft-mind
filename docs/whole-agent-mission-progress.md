@@ -910,7 +910,7 @@ Gates, applied as declared:
 - **Service pauses for this:** primary scoring ~22:07-22:15Z; sensitivity scoring 22:15:30-22:20:59Z (models back, patches unchanged: survival 29, gather 5, gatherl v5).
 - **What is left running:** stall watcher (V2-confirm READY at 24 blocks; now 16). No further selector work until ≥ 200 harm training rows.
 
-### 22:45 UTC: SEQUENCING UPDATE (user, recorded at the top of the brief) — sleep-lite deferred; consolidation across all three layers comes first
+### 22:44 UTC: SEQUENCING UPDATE (user, recorded at the top of the brief) — sleep-lite deferred; consolidation across all three layers comes first
 - **Acknowledged.** Sleep-lite is **deferred**, not the automatic next stage after X3. Nothing for it is built or trained.
 - **The aim now:** find out how to combine and consolidate specialists for **each** model layer (Gather, Survival, Make).
   - The three-layer architecture is kept: one base, one adapter per layer.
