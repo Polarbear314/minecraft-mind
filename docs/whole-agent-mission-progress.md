@@ -987,7 +987,7 @@ Gates, applied as declared:
   - **M3, a pre-declared Sunday paired test** of first vs last acting version. Not promised.
 - **Paused:** selectors, distillation, C0-C4, sleep-lite.
 - **Approval needed:** the live mode switch.
-- **23:50 UTC 11-25, tonight's prep for M1:**
+- **23:50 UTC 11-24, tonight's prep for M1:**
   - **Scoreboard baseline** (`analysis/whole-agent/scoreboard.py`, `scoreboard.jsonl`):
     - 11-23: models 1.6 %, 0.86 deaths per in-game day, 10 min stuck, 1,088 items.
     - 11-24: models 1.7 %, 0.50 deaths per in-game day, 175 min stuck, 1,001 items.
