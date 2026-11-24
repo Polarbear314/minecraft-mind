@@ -859,3 +859,17 @@ Gates, applied as declared:
   - That is about 16 min of model time, mostly at night, plus the pause.
   - **Not yet verified that eligible rows resume.** The 20:06 X3 count is the next check.
 - **`stall_watch.py` is live:** 9 lines so far, fresh ticks (age 0), positions changing, no alert. It correctly did not fire for the short night shaft.
+
+### 20:07 UTC: collection verified resumed
+- **X3 hourly count:** window 12:50-20:02Z: gather 121 (+40), hurt 21 (+0), quiet 1,977.
+- **Eligible gather rows per 10 min since the service came back at 19:18Z:**
+  - 19:20 → 0
+  - 19:30 → 17
+  - 19:40 → 13
+  - 19:50 → 10
+  - 20:00 → 3 (partial)
+  - That is about 86 gather rows per hour of free model time; no harm rows yet. **Recovery verified in the labelled data**, not just in uptime.
+- **Creature at 20:02Z:** (−161.5, 68, 636.5), health 10, **food 0** (starving), inventory leather ×3, sheltering at night.
+  - Ordinary survival pressure, not a stall: no intervention, and outside this authorization.
+  - The watcher reports fresh ticks, moving, no alert.
+- X3 still waits for ≥ 30 harm rows, under its pre-declared rule.
