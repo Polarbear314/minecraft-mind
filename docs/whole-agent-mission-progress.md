@@ -604,3 +604,44 @@ Gates, applied as declared:
 - Train it on every row up to a new boundary, including tonight's now-consumed test window.
 - Test it once on a later untouched window with ≥ 30 harm rows, under the same gates (water included).
 - That is a real learned test of point 4's "solely from own experience" route to a safe-and-capable Gather. The confidence rule stays a control only.
+
+## 15:50 UTC 11-24: AUTHORIZED CONTINUATION (brief amendment ~10:49 Eastern): direct-combination scaling diagnostic; checkpoint still 16:00 UTC
+### PRE-DECLARED 15:50 UTC (before any number is computed)
+- **Question:** can one model sit between SAFE and GATHER, so that both strengths are kept without a selector? Concretely, does scaling G-a3's update toward v5 give a better trade-off?
+- **This is not a new skill.** Scaling only interpolates between the two existing specialists.
+- **Real diagnostic (GPU):** score the dev cases with the adapter's update scaled by s ∈ {0.25, 0.5, 0.75}.
+  - `adapter.py` already exposes `Adapter.scale`; the parts are always on. s = 0 is SAFE and s = 1 is GATHER, both already scored.
+  - Each setting takes about 7.5 min of GPU with the service paused, so all three take about 25 min plus loading.
+  - **It cannot finish before the 16:00 UTC checkpoint, so it is NOT launched.** It is recorded as pending, with that time requirement.
+- **What runs now (CPU only, seconds):** a *probability-space proxy*. Each act's probability is mixed as p = (1 − s)·SAFE + s·GATHER, for s ∈ {0, 0.25, 0.5, 0.75, 1}, on the existing `scores-dev.jsonl`.
+  - This is an output ensemble, not weight scaling, and is labelled as such.
+- **Selection:** s is chosen on **val** balanced accuracy only. The report also gives:
+  - val harm-row accuracy;
+  - diagnostic held ≥ 306, retention 74-76, and water picks-nothing (all already seen, so diagnostic only).
+  - The consumed 08:30-12:45Z test is **not used**.
+- **Kill criterion for the direct-combination route:** if no s keeps water picks-nothing ≥ SAFE − 0.05 (0.707) *and* diagnostic held ≥ GATHER − 0.02 (0.755) at the same time, then direct combination is a compromise, not a way to keep both strengths, and is reported as such.
+
+### 15:51 UTC: scaling diagnostic, CPU PROXY RESULT (output mix, not weight scaling; dev / diagnostic sets only)
+`analysis/whole-agent/x2_mix_proxy.py` produced `x2-mix-proxy-dev.json`.
+
+| s (0 = SAFE, 1 = GATHER) | val balanced | val harm rows | diag held ≥ 306 | retention 74-76 | water picks nothing |
+|---|---|---|---|---|---|
+| 0 | 0.665 | 0.429 | 0.680 | 0.655 | 0.762 |
+| 0.25 | 0.679 | 0.405 | 0.725 | 0.720 | 0.735 |
+| **0.5 (val choice)** | **0.696** | 0.365 | **0.770** | **0.780** | 0.698 |
+| 0.75 | 0.688 | 0.286 | 0.780 | 0.785 | 0.646 |
+| 1 | 0.687 | 0.246 | 0.775 | 0.775 | 0.402 |
+
+- **Kill criterion: met, narrowly.** No s keeps both strengths at once.
+  - s = 0.5 keeps Gather's held accuracy (0.770 ≥ 0.755) but water falls to 0.698, just under 0.707.
+  - s = 0.25 keeps water (0.735) but its held accuracy is 0.725.
+  - Harm-row accuracy falls steadily as s rises.
+  - So direct combination is a **compromise**, not a way to keep both strengths, in this proxy. It is better than either specialist on the average and worse than SAFE on harm.
+- **Small disagreement with the earlier table:** the s = 0 water figure (0.762) differs slightly from SAFE's 0.757. The proxy re-picks from the stored probabilities (ties and rounding), while the scorer used its own pick.
+- **Pending, not run (needs a window past the 16:00 UTC checkpoint, and the user's OK to extend):** the real weight-scaling job.
+  - `Adapter.scale` ×{0.25, 0.5, 0.75} on the 2,115 dev cases, about 25-30 min of GPU with the service paused.
+  - Same val-only selection and same kill criterion.
+  - Weight scaling may differ from this output mix, so this proxy does not settle it.
+- **Evidence for what comes next:**
+  - Distillation into one student would inherit at best this compromise. **It is not warranted yet.**
+  - The revised selector waits for more harm outcomes (see the 12:57 recommendation).
