@@ -671,3 +671,7 @@ Gates, applied as declared:
   - Distillation is not started, because a student of a compromise inherits the compromise.
   - Reassess: the learned selector then waits for more harm outcomes.
 - **No further scales or variants in this stage,** whatever the result.
+- **15:53-15:54 UTC, X2 launch deferred by the lock:** the first `pausedEval.js` attempt refused to start, because the live system's own nightly Survival write held the writer lock (pid 15856, started 15:41Z, `nightlyWrite.js --paused --layers survival`).
+  - It was not touched. That write belongs to the live creature.
+  - `analysis/whole-agent/x2_run.sh` (background) waits until no `nightlyWrite.js` is running, then runs the same X2 command, retrying up to 3 times. Its log is `x2-run.log`.
+  - Ledger: model service paused only during that scoring job.
