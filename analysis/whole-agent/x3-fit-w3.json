@@ -1,0 +1,411 @@
+{
+ "train": {
+  "safe": {
+   "n": 1270,
+   "balanced": 0.6558,
+   "byClass": {
+    "gather": 0.608,
+    "nothing": 0.7037
+   },
+   "pNothing": 0.5537,
+   "pickedNothing": 0.6173,
+   "usedGather": 0.0,
+   "hurtAcc": 0.4725,
+   "hurtN": 218
+  },
+  "gather": {
+   "n": 1270,
+   "balanced": 0.7168,
+   "byClass": {
+    "gather": 0.8551,
+    "nothing": 0.5784
+   },
+   "pNothing": 0.559,
+   "pickedNothing": 0.4583,
+   "usedGather": 1.0,
+   "hurtAcc": 0.2431,
+   "hurtN": 218
+  },
+  "random": {
+   "n": 1270,
+   "balanced": 0.6863,
+   "byClass": {
+    "gather": 0.7315,
+    "nothing": 0.6411
+   },
+   "pNothing": 0.5564,
+   "pickedNothing": 0.5378,
+   "usedGather": 0.5,
+   "hurtAcc": 0.3578,
+   "hurtN": 218
+  },
+  "confidence": {
+   "n": 1270,
+   "balanced": 0.7036,
+   "byClass": {
+    "gather": 0.7045,
+    "nothing": 0.7026
+   },
+   "pNothing": 0.6108,
+   "pickedNothing": 0.5898,
+   "usedGather": 0.585,
+   "hurtAcc": 0.3945,
+   "hurtN": 218
+  },
+  "oracle_upper_bound": {
+   "n": 1270,
+   "balanced": 0.8371,
+   "byClass": {
+    "gather": 0.8778,
+    "nothing": 0.7963
+   },
+   "pNothing": 0.5749,
+   "pickedNothing": 0.6094,
+   "usedGather": 0.1417,
+   "hurtAcc": 0.578,
+   "hurtN": 218
+  },
+  "learned": {
+   "n": 1270,
+   "balanced": 0.7442,
+   "byClass": {
+    "gather": 0.7443,
+    "nothing": 0.744
+   },
+   "pNothing": 0.6032,
+   "pickedNothing": 0.6087,
+   "usedGather": 0.5189,
+   "hurtAcc": 0.4862,
+   "hurtN": 218
+  }
+ },
+ "val": {
+  "safe": {
+   "n": 726,
+   "balanced": 0.6646,
+   "byClass": {
+    "gather": 0.6767,
+    "nothing": 0.6526
+   },
+   "pNothing": 0.4889,
+   "pickedNothing": 0.5165,
+   "usedGather": 0.0,
+   "hurtAcc": 0.4286,
+   "hurtN": 126
+  },
+  "gather": {
+   "n": 726,
+   "balanced": 0.6866,
+   "byClass": {
+    "gather": 0.8333,
+    "nothing": 0.5399
+   },
+   "pNothing": 0.4817,
+   "pickedNothing": 0.3857,
+   "usedGather": 1.0,
+   "hurtAcc": 0.246,
+   "hurtN": 126
+  },
+  "random": {
+   "n": 726,
+   "balanced": 0.6756,
+   "byClass": {
+    "gather": 0.755,
+    "nothing": 0.5962
+   },
+   "pNothing": 0.4853,
+   "pickedNothing": 0.4511,
+   "usedGather": 0.5,
+   "hurtAcc": 0.3373,
+   "hurtN": 126
+  },
+  "confidence": {
+   "n": 726,
+   "balanced": 0.6977,
+   "byClass": {
+    "gather": 0.7333,
+    "nothing": 0.662
+   },
+   "pNothing": 0.5254,
+   "pickedNothing": 0.4986,
+   "usedGather": 0.5482,
+   "hurtAcc": 0.381,
+   "hurtN": 126
+  },
+  "oracle_upper_bound": {
+   "n": 726,
+   "balanced": 0.8144,
+   "byClass": {
+    "gather": 0.88,
+    "nothing": 0.7488
+   },
+   "pNothing": 0.5058,
+   "pickedNothing": 0.489,
+   "usedGather": 0.1405,
+   "hurtAcc": 0.5,
+   "hurtN": 126
+  },
+  "learned": {
+   "n": 726,
+   "balanced": 0.7019,
+   "byClass": {
+    "gather": 0.73,
+    "nothing": 0.6737
+   },
+   "pNothing": 0.528,
+   "pickedNothing": 0.5069,
+   "usedGather": 0.668,
+   "hurtAcc": 0.381,
+   "hurtN": 126
+  },
+  "learned_minus": {
+   "safe": {
+    "diff": 0.0373,
+    "ci95": [
+     0.0089,
+     0.0667
+    ]
+   },
+   "gather": {
+    "diff": 0.0153,
+    "ci95": [
+     -0.0073,
+     0.0387
+    ]
+   },
+   "random": {
+    "diff": 0.0263,
+    "ci95": [
+     0.0073,
+     0.045
+    ]
+   },
+   "confidence": {
+    "diff": 0.0042,
+    "ci95": [
+     -0.021,
+     0.0295
+    ]
+   }
+  }
+ },
+ "diag_held": {
+  "safe": {
+   "n": 200,
+   "balanced": 0.68,
+   "byClass": {
+    "gather": 0.62,
+    "nothing": 0.74
+   },
+   "pNothing": 0.5309,
+   "pickedNothing": 0.56,
+   "usedGather": 0.0
+  },
+  "gather": {
+   "n": 200,
+   "balanced": 0.775,
+   "byClass": {
+    "gather": 0.79,
+    "nothing": 0.76
+   },
+   "pNothing": 0.5434,
+   "pickedNothing": 0.485,
+   "usedGather": 1.0
+  },
+  "random": {
+   "n": 200,
+   "balanced": 0.7275,
+   "byClass": {
+    "gather": 0.705,
+    "nothing": 0.75
+   },
+   "pNothing": 0.5372,
+   "pickedNothing": 0.5225,
+   "usedGather": 0.5
+  },
+  "confidence": {
+   "n": 200,
+   "balanced": 0.77,
+   "byClass": {
+    "gather": 0.67,
+    "nothing": 0.87
+   },
+   "pNothing": 0.5971,
+   "pickedNothing": 0.6,
+   "usedGather": 0.54
+  },
+  "oracle_upper_bound": {
+   "n": 200,
+   "balanced": 0.895,
+   "byClass": {
+    "gather": 0.87,
+    "nothing": 0.92
+   },
+   "pNothing": 0.5564,
+   "pickedNothing": 0.525,
+   "usedGather": 0.215
+  },
+  "learned": {
+   "n": 200,
+   "balanced": 0.8,
+   "byClass": {
+    "gather": 0.69,
+    "nothing": 0.91
+   },
+   "pNothing": 0.611,
+   "pickedNothing": 0.61,
+   "usedGather": 0.665
+  }
+ },
+ "retention": {
+  "safe": {
+   "n": 200,
+   "balanced": 0.655,
+   "byClass": {
+    "gather": 0.67,
+    "nothing": 0.64
+   },
+   "pNothing": 0.4494,
+   "pickedNothing": 0.485,
+   "usedGather": 0.0,
+   "hurtAcc": 0.0,
+   "hurtN": 2
+  },
+  "gather": {
+   "n": 200,
+   "balanced": 0.775,
+   "byClass": {
+    "gather": 0.81,
+    "nothing": 0.74
+   },
+   "pNothing": 0.5346,
+   "pickedNothing": 0.465,
+   "usedGather": 1.0,
+   "hurtAcc": 0.5,
+   "hurtN": 2
+  },
+  "random": {
+   "n": 200,
+   "balanced": 0.715,
+   "byClass": {
+    "gather": 0.74,
+    "nothing": 0.69
+   },
+   "pNothing": 0.492,
+   "pickedNothing": 0.475,
+   "usedGather": 0.5,
+   "hurtAcc": 0.25,
+   "hurtN": 2
+  },
+  "confidence": {
+   "n": 200,
+   "balanced": 0.78,
+   "byClass": {
+    "gather": 0.73,
+    "nothing": 0.83
+   },
+   "pNothing": 0.561,
+   "pickedNothing": 0.55,
+   "usedGather": 0.66,
+   "hurtAcc": 0.0,
+   "hurtN": 2
+  },
+  "oracle_upper_bound": {
+   "n": 200,
+   "balanced": 0.87,
+   "byClass": {
+    "gather": 0.85,
+    "nothing": 0.89
+   },
+   "pNothing": 0.5192,
+   "pickedNothing": 0.52,
+   "usedGather": 0.215,
+   "hurtAcc": 0.5,
+   "hurtN": 2
+  },
+  "learned": {
+   "n": 200,
+   "balanced": 0.78,
+   "byClass": {
+    "gather": 0.76,
+    "nothing": 0.8
+   },
+   "pNothing": 0.5516,
+   "pickedNothing": 0.52,
+   "usedGather": 0.895,
+   "hurtAcc": 0.5,
+   "hurtN": 2
+  }
+ },
+ "water": {
+  "safe": {
+   "n": 189,
+   "balanced": 0.7566,
+   "byClass": {
+    "nothing": 0.7566
+   },
+   "pNothing": 0.5908,
+   "pickedNothing": 0.7566,
+   "usedGather": 0.0
+  },
+  "gather": {
+   "n": 189,
+   "balanced": 0.4021,
+   "byClass": {
+    "nothing": 0.4021
+   },
+   "pNothing": 0.5166,
+   "pickedNothing": 0.4021,
+   "usedGather": 1.0
+  },
+  "random": {
+   "n": 189,
+   "balanced": 0.5794,
+   "byClass": {
+    "nothing": 0.5794
+   },
+   "pNothing": 0.5537,
+   "pickedNothing": 0.5794,
+   "usedGather": 0.5
+  },
+  "confidence": {
+   "n": 189,
+   "balanced": 0.709,
+   "byClass": {
+    "nothing": 0.709
+   },
+   "pNothing": 0.616,
+   "pickedNothing": 0.709,
+   "usedGather": 0.3333
+  },
+  "oracle_upper_bound": {
+   "n": 189,
+   "balanced": 0.7989,
+   "byClass": {
+    "nothing": 0.7989
+   },
+   "pNothing": 0.6137,
+   "pickedNothing": 0.7989,
+   "usedGather": 0.0423
+  },
+  "learned": {
+   "n": 189,
+   "balanced": 0.7513,
+   "byClass": {
+    "nothing": 0.7513
+   },
+   "pNothing": 0.639,
+   "pickedNothing": 0.7513,
+   "usedGather": 0.2646
+  }
+ },
+ "feasibility": {
+  "oracleMinusBestSingle": 0.1278,
+  "complementary": true
+ },
+ "selector": {
+  "lam": 0.1,
+  "trainDisagreements": 388,
+  "trainGatherRight": 180
+ }
+}

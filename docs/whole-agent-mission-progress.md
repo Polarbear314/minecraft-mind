@@ -699,7 +699,7 @@ Gates, applied as declared:
   - Distillation is **not started**.
   - No further scales.
 
-### 17:07 UTC: reassessment, and PRE-DECLARED stage X3 (written before any row after 12:50Z is labelled)
+### 17:05 UTC: reassessment, and PRE-DECLARED stage X3 (written before any row after 12:50Z is labelled)
 - **Why X3 is next:**
   - X2 shows that no fixed mix of the two specialists keeps both strengths. Only a *context-dependent* choice can: the oracle needs GATHER on only 9 % of rows.
   - X1 failed for want of harm outcomes, and the creature keeps producing them in live play. More of its own experience is the mission-consistent lever, not a new hand-made feature.
@@ -725,3 +725,29 @@ Gates, applied as declared:
 - **If it passes:** X3-S, the X1-S sandbox design with this selector in place of X1c: arms B / S / C, 9 × 15 min, not exploratory.
 - **If it fails:** the selector route pauses until the creature's own data holds ≥ 200 harm training rows (now about 100). No further variants, and that is reported as the blocker.
 - **Budget:** CPU fit (seconds); one hourly CPU labelling check; one GPU scoring job of about 4 min (`pausedEval.js`, which waits for any live nightly write).
+
+### 17:06 UTC: X3 selector frozen; untouched-test watcher running
+- **Training set:** 1,270 train rows, 218 of them harm (X1 had 200). There are 388 train disagreements, against 262 for X1.
+  - Built in `sandbox/whole-agent/x3/cases-x3.jsonl` and `scores-x3.jsonl` (X1's dev scores plus the consumed test's scores, set to train).
+- **Harm weight, chosen on val:**
+  - W = 1: val 0.692.
+  - **W = 3: val 0.702 (chosen, λ 0.1).**
+  - W = 10: val 0.696.
+- **Frozen:** `sandbox/whole-agent/x3/selector-x3.json` (read-only), sha256 `d0957113…`, with `SELECTOR.SHA256`. Fit reports are `analysis/whole-agent/x3-fit-w{1,3,10}.json`.
+- **Dev and diagnostic sets (already seen; not evidence of a pass):**
+
+| | val bal. | val harm | diag held | retention | water picks nothing |
+|---|---|---|---|---|---|
+| SAFE | 0.665 | 0.429 | 0.680 | 0.655 | 0.757 |
+| GATHER | 0.687 | 0.246 | 0.775 | 0.775 | 0.402 |
+| confidence rule | 0.698 | 0.381 | 0.770 | 0.780 | 0.709 |
+| X3 | **0.702** | 0.381 | **0.800** | **0.780** | **0.751** |
+
+  It is the first learned selector that keeps both strengths on the diagnostic sets. Whether that holds on new data is what the untouched test decides.
+- **Watcher** `analysis/whole-agent/x3_test.sh` (background; log `x3-test-run.log`):
+  - Each hour it relabels into `sandbox/whole-agent/x3/test-rows` and reads only the kind counts.
+  - First check, 17:06Z, window 12:50-17:01Z: gather 81, harm 21, quiet 1,025. That is below 30 harm, so it waits; about 19:00Z is expected.
+  - `x1_sets.py` gained `--from`, `--to`, multi-file `--test` and `--count-only`; X1's defaults are unchanged.
+- **Ledger:**
+  - 16:38-17:04Z: X2 scoring via `pausedEval.js` (model service paused; live Gather model silent, hand rule covered).
+  - The X3 test scoring will pause the service for about 4 min when it runs.
