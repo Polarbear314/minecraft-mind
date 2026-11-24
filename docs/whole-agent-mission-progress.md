@@ -202,3 +202,8 @@ Same command as G-a1 plus `--stack-patch gather-v5.pt --version 2` (file `sandbo
 - Served Gather patch per tick: ep 1 B shadow `5` (505 ticks), ep 2 U `None` (unedited, 537), **ep 3 L `v5` (518)**. The L-view fix holds.
 - Gather model's share of moves: U 3.5 %, L 0.9 %: small authority even when "on" (it is outranked by Make's plans and the reflexes, and asked only by day without hostiles).
 - Fresh rows for G-a3 (fixed labeller over 11-23's local-date log, into `sandbox/whole-agent/gather-rows-fresh-check/`, counts only): 461 rows on days 307-313, 65 "gather". Above the 30 threshold. Final labelling at W2's end.
+
+### 02:20 UTC: authority finding (from W2 episodes 2-3, mechanism only)
+- When Gather's model wanted to gather: U 239 times → acted 20; L 85 → acted 5. Outranked by hand-written **Shelter 115 / 41**, **Make plans 54 / 26**, Survive reflex 27 / 7, Forage 22 / 6; pick no longer on the menu 84 / 30.
+- **Structural reason:** with Survival in shadow, the six-layer order holds (survive > make > shelter > gather > forage > wander), so Exploration only gets the moments nothing above it claims. This is the original design's own order (Exploration lowest).
+- **Consequence for the mission:** meaningful authority for learned weights has to come from the **Survival** layer (it replaces Shelter and Forage, which together choose ~50 % of moves) or from Make. Gather-only learning cannot move whole-agent gameplay much however good it gets. And Survival's learning is exactly where the outcome signal failed its validity test. That is the decisive bottleneck, not the optimiser.
