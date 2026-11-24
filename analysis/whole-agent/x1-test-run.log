@@ -1,0 +1,12 @@
+[x1test] 12:48:29 labelling
+[labels] gather 2026-11-24: 2217 rows {"nothing (did something else, nothing bad came of it)":2022,"gather (gathered, the pack grew, unharmed)":173,"nothing (gathered, then hurt)":22}; asked 2158, rebuilt 59
+{"test/gather": 52, "test/hurt": 18, "test/quiet": 400}
+b6783960d28f65d8e5ddd828c8425d201ed91c25e22dce03d9365be685d4d33b */c/Users/hrisch/Documents/minecraft-mind/sandbox/whole-agent/x1/cases-test.jsonl
+[x1test] 12:48:44 scoring (service paused)
+selector.json: OK
+selector-b.json: OK
+selector-c.json: OK
+[x1test] evaluating selector
+[x1test] evaluating selector-b
+[x1test] evaluating selector-c
+[x1test] 12:55:36 done

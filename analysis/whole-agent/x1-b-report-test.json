@@ -1,0 +1,254 @@
+{
+ "test": {
+  "safe": {
+   "n": 470,
+   "balanced": 0.6627,
+   "byClass": {
+    "gather": 0.5192,
+    "nothing": 0.8062
+   },
+   "pNothing": 0.6811,
+   "pickedNothing": 0.7702,
+   "usedGather": 0.0,
+   "hurtAcc": 0.7778,
+   "hurtN": 18
+  },
+  "gather": {
+   "n": 470,
+   "balanced": 0.7532,
+   "byClass": {
+    "gather": 0.8462,
+    "nothing": 0.6603
+   },
+   "pNothing": 0.6901,
+   "pickedNothing": 0.6043,
+   "usedGather": 1.0,
+   "hurtAcc": 0.1667,
+   "hurtN": 18
+  },
+  "random": {
+   "n": 470,
+   "balanced": 0.708,
+   "byClass": {
+    "gather": 0.6827,
+    "nothing": 0.7333
+   },
+   "pNothing": 0.6856,
+   "pickedNothing": 0.6872,
+   "usedGather": 0.5,
+   "hurtAcc": 0.4722,
+   "hurtN": 18
+  },
+  "confidence": {
+   "n": 470,
+   "balanced": 0.7385,
+   "byClass": {
+    "gather": 0.6923,
+    "nothing": 0.7847
+   },
+   "pNothing": 0.7544,
+   "pickedNothing": 0.7319,
+   "usedGather": 0.666,
+   "hurtAcc": 0.6111,
+   "hurtN": 18
+  },
+  "oracle_upper_bound": {
+   "n": 470,
+   "balanced": 0.8549,
+   "byClass": {
+    "gather": 0.8462,
+    "nothing": 0.8636
+   },
+   "pNothing": 0.7021,
+   "pickedNothing": 0.7851,
+   "usedGather": 0.0872,
+   "hurtAcc": 0.8889,
+   "hurtN": 18
+  },
+  "learned": {
+   "n": 470,
+   "balanced": 0.7375,
+   "byClass": {
+    "gather": 0.7692,
+    "nothing": 0.7057
+   },
+   "pNothing": 0.737,
+   "pickedNothing": 0.6532,
+   "usedGather": 0.8234,
+   "hurtAcc": 0.1667,
+   "hurtN": 18
+  },
+  "learned_minus": {
+   "safe": {
+    "diff": 0.0748,
+    "ci95": [
+     0.0139,
+     0.1383
+    ]
+   },
+   "gather": {
+    "diff": -0.0157,
+    "ci95": [
+     -0.056,
+     0.0192
+    ]
+   },
+   "random": {
+    "diff": 0.0295,
+    "ci95": [
+     -0.0109,
+     0.0701
+    ]
+   },
+   "confidence": {
+    "diff": -0.001,
+    "ci95": [
+     -0.0455,
+     0.0496
+    ]
+   }
+  }
+ },
+ "water": {
+  "safe": {
+   "n": 189,
+   "balanced": 0.7566,
+   "byClass": {
+    "nothing": 0.7566
+   },
+   "pNothing": 0.5908,
+   "pickedNothing": 0.7566,
+   "usedGather": 0.0
+  },
+  "gather": {
+   "n": 189,
+   "balanced": 0.4021,
+   "byClass": {
+    "nothing": 0.4021
+   },
+   "pNothing": 0.5166,
+   "pickedNothing": 0.4021,
+   "usedGather": 1.0
+  },
+  "random": {
+   "n": 189,
+   "balanced": 0.5794,
+   "byClass": {
+    "nothing": 0.5794
+   },
+   "pNothing": 0.5537,
+   "pickedNothing": 0.5794,
+   "usedGather": 0.5
+  },
+  "confidence": {
+   "n": 189,
+   "balanced": 0.709,
+   "byClass": {
+    "nothing": 0.709
+   },
+   "pNothing": 0.616,
+   "pickedNothing": 0.709,
+   "usedGather": 0.3333
+  },
+  "oracle_upper_bound": {
+   "n": 189,
+   "balanced": 0.7989,
+   "byClass": {
+    "nothing": 0.7989
+   },
+   "pNothing": 0.6137,
+   "pickedNothing": 0.7989,
+   "usedGather": 0.0423
+  },
+  "learned": {
+   "n": 189,
+   "balanced": 0.5132,
+   "byClass": {
+    "nothing": 0.5132
+   },
+   "pNothing": 0.5862,
+   "pickedNothing": 0.5132,
+   "usedGather": 0.6508
+  }
+ },
+ "retention": {
+  "safe": {
+   "n": 200,
+   "balanced": 0.655,
+   "byClass": {
+    "gather": 0.67,
+    "nothing": 0.64
+   },
+   "pNothing": 0.4494,
+   "pickedNothing": 0.485,
+   "usedGather": 0.0,
+   "hurtAcc": 0.0,
+   "hurtN": 2
+  },
+  "gather": {
+   "n": 200,
+   "balanced": 0.775,
+   "byClass": {
+    "gather": 0.81,
+    "nothing": 0.74
+   },
+   "pNothing": 0.5346,
+   "pickedNothing": 0.465,
+   "usedGather": 1.0,
+   "hurtAcc": 0.5,
+   "hurtN": 2
+  },
+  "random": {
+   "n": 200,
+   "balanced": 0.715,
+   "byClass": {
+    "gather": 0.74,
+    "nothing": 0.69
+   },
+   "pNothing": 0.492,
+   "pickedNothing": 0.475,
+   "usedGather": 0.5,
+   "hurtAcc": 0.25,
+   "hurtN": 2
+  },
+  "confidence": {
+   "n": 200,
+   "balanced": 0.78,
+   "byClass": {
+    "gather": 0.73,
+    "nothing": 0.83
+   },
+   "pNothing": 0.561,
+   "pickedNothing": 0.55,
+   "usedGather": 0.66,
+   "hurtAcc": 0.0,
+   "hurtN": 2
+  },
+  "oracle_upper_bound": {
+   "n": 200,
+   "balanced": 0.87,
+   "byClass": {
+    "gather": 0.85,
+    "nothing": 0.89
+   },
+   "pNothing": 0.5192,
+   "pickedNothing": 0.52,
+   "usedGather": 0.215,
+   "hurtAcc": 0.5,
+   "hurtN": 2
+  },
+  "learned": {
+   "n": 200,
+   "balanced": 0.775,
+   "byClass": {
+    "gather": 0.79,
+    "nothing": 0.76
+   },
+   "pNothing": 0.5438,
+   "pickedNothing": 0.485,
+   "usedGather": 0.955,
+   "hurtAcc": 0.5,
+   "hurtN": 2
+  }
+ }
+}
