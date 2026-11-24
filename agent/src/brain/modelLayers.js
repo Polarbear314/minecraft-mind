@@ -22,13 +22,15 @@ const { FOOD_DROPS, FOOD_ANIMALS } = require('../vault/inheritance');
 const EVERY = { make: 5, shelter: 2, gather: 1, survival: 1 }; // ticks between questions
 // Which model in the service answers for a layer (docs/design-three-layers-and-a-teacher.md):
 // Survival (STACK=three) is asked on Shelter's model; every other layer on its own.
-const SERVICE = { survival: 'shelter' };
+// SURVIVAL_SERVICE / MAKE_SERVICE (three-layer redesign, sandbox only): ask that layer on another loaded model, e.g.
+// 'gather' (the open Qwen3-1.7B) through its adapter view (SURVIVAL_VIEW=survivala). Unset: as before.
+const SERVICE = { survival: (process.env.SURVIVAL_SERVICE || '').trim() || 'shelter', ...((process.env.MAKE_SERVICE || '').trim() ? { make: process.env.MAKE_SERVICE.trim() } : {}) };
 // The sandbox trial (docs/sandbox-plan-2026-11-22.md): SURVIVAL_VIEW names the service view Survival is asked
 // on (default its own, 'survival'); SURVIVAL_SCORING=act scores each act by its own words (cortex/act_scoring.py).
 // Unset in the real creature's .env, so it is asked exactly as before.
 // GATHER_VIEW (sandbox staged comparison W1, docs/whole-agent-mission-progress.md): the view Gather is asked on
 // (gatheru = unedited, gatherl = the trial's fixed learned patch). Unset in the real creature: 'gather', as before.
-const VIEW = { survival: (process.env.SURVIVAL_VIEW || '').trim() || 'survival', gather: (process.env.GATHER_VIEW || '').trim() || 'gather' };
+const VIEW = { survival: (process.env.SURVIVAL_VIEW || '').trim() || 'survival', gather: (process.env.GATHER_VIEW || '').trim() || 'gather', make: (process.env.MAKE_VIEW || '').trim() || 'make' };
 // SURVIVAL_REACH=border (sandbox trial v4, docs/sandbox-plan-v4-2026-11-23.md): offer Survival the same
 // reachable prey and food drops the hand-written hunt already uses (reflexes.js PREY_BORDER_MARGIN, the
 // 2026-11-16 fix). Without it, Survival is offered prey at the border's edge and the chase loops against

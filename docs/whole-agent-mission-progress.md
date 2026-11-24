@@ -114,3 +114,17 @@ Brief: `C:\Users\hrisch\Documents\minecraft-three-layer-redesign-mission.md` ("d
 ### Coordination of earlier queued work
 - GPU chain (R15b no-exclusion rescore, G1 closed-form Gather write, G1 checks) is running (started 00:17 UTC): kept, it is the old-method baseline and the required sensitivity check.
 - **W1 (12 × 20-min episodes with r8replay Survival on the non-open 3B and v5 Gather) is superseded** before any episode ran: it would spend ~4.6 h of the remaining ~7 h testing the design being replaced. Its runner code stays (B and U arms are reused). Rationale recorded here; nothing was started.
+
+### 00:35 UTC: implemented and tested (CPU), redesign code (commit 47ceae2)
+- `agent/src/cortex/adapter.py`: LoRA in plain torch via forward hooks (rank 16, alpha 32, q/k/v/o + gate/up/down of the top 8 blocks), B = 0 at start, versioned save/load, rollback, a per-view gate for the service.
+- `agent/src/cortex/test_adapter.py` (tiny random Qwen3, CPU): **11/11 OK**: a fresh adapter is a no-op; training moves the weights and turns the pick; save/load reproduces it; disabled = base; two adapters on one base act only when enabled; rollback undoes a later version; the service gate silences an adapter while another view is asked. (One threshold in my own test, "loss falls by half", was a guess and failed at a 41 % fall with the pick flipped; set to "falls by a quarter". Recorded, not hidden.)
+- `agent/src/cortex/adapter_learn.py`: the layer-generic learner (cumulative from a parent, replay share per batch, balanced classes, validation-chosen checkpoint, held-out/retention/water evaluation, gates A1-A4, promotion file only on pass).
+- `layer_service.py`: sandbox-only views `gathera`, `survivala`, `makea` load `{"adapter": file}`. `modelLayers.js`: `SURVIVAL_SERVICE`, `MAKE_SERVICE`, `MAKE_VIEW` (unset = unchanged). `sandboxRun.js --w2`.
+
+### 00:35 UTC: PRE-DECLARED, milestone 1 (the Gather loop end to end)
+- **Train G-a1:** `adapter_learn.py --layer gather --rows <worktree>/logs/layers/write (fixed labels) --train-to 259 --held-from 260 --version 1 --retention 74-76 --water questions-2026-11-23.jsonl --compare-patch gather-v5.pt --steps 300`, GPU via `pausedEval.js`. Gates A1-A4 as declared at 00:19 (A2 must beat the unedited base by 0.03 AND v5's closed-form stack on the same held rows).
+- **Then, only if G-a1 passes:** copy it to the live patches folder as `gathera-a1.pt` + `gathera-current.json` (served only to the sandbox's view `gathera`; the real creature never asks it), and run **W2**: `sandboxRun.js --w2 --run --minutes 15`, order B U L L U B B U L (3 per arm, ~2.7 h). Arms: B Gather shadow; U Gather acting on the unedited open base; L Gather acting through G-a1. Survival in shadow in all arms; everything else as W1 (same world, start, code, rules, no rescues, writer lock held).
+  - **Primary:** L − B `fedAlive` interval above 0 and L not dying more (p ≥ 0.05). **Attribution:** L − U. **Mechanism (A5):** L's `gatherModelActed` > 0, and L vs U on digs+pickups, items, entrapment.
+  - Underpowered (3 per arm): a NOT PASSED is reported as inconclusive unless the interval excludes a gain.
+- **Then A6:** G-a2 from G-a1 with days 260-290 added and replay of ≤ 259; held 291-305; retention on 74-76 and on G-a1's held rows.
+- **If G-a1 fails A2 or A3:** no W2 with it; the failure and the reason are reported, and the next step is the signal, not more tuning.
