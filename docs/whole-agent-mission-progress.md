@@ -221,3 +221,17 @@ Report `sandbox/report-w2.md`, records `sandbox/episodes-w2.jsonl`. Writer lock 
 
 - **Plainly:** letting the Gather model act made the whole agent *worse* fed-and-alive than the hand-written rules, with unedited and learned weights alike (U − B −2.17, L − B −2.19). The learned v5 weights did not beat the unedited base (L − U ≈ 0). Gameplay point 3 is **not** met by the Gather layer.
 - **Mechanism (consistent with the 02:20 authority finding):** the model acts on only 1-7 % of moves, yet the arms with it acting also show more Make-plan moves (20 % vs 12 %) and fewer hand-written ones; three episodes per arm, so this is suggestive only.
+
+### 04:06 UTC: G-a3 RESULT (pre-declared 01:30): **NOT PASSED (A4 water)**; not promoted, no sandbox episodes
+Rows: fixed labeller over the live 11-23 log into `sandbox/whole-agent/gather-rows-fresh/` (3,313 rows; days ≥ 306: 1,192 rows, 143 non-"nothing"), combined with the fixed 11-17..22 rows in `sandbox/whole-agent/gather-rows-g3/`. Adapter `sandbox/whole-agent/adapters/gather-a3.pt/.json`, log `analysis/whole-agent/ga3.log`, GPU 03:48-04:08 (service paused and restored; live views unchanged).
+
+| | unedited 1.7B | v5 (live, closed-form) | **G-a3 (v5 + adapter)** |
+|---|---|---|---|
+| held, fresh days ≥ 306 (first look, n = 200 balanced) | 0.555 | 0.680 | **0.775** |
+| retention days 74-76 | 0.570 | 0.655 | 0.775 |
+| water P(nothing) | 0.465 | 0.591 | 0.517 ✗ |
+| water picks nothing | 68 % | 76 % | 40 % |
+
+- **The positive, plainly:** on days nobody had looked at, the experience-trained adapter agreed with the creature's own later outcomes clearly more often than both the live v5 weights (+0.095) and the unedited open model (+0.22), and kept old skills. So the learning loop *generalises in time* on Gather's labels. That is the strongest learning evidence in this phase.
+- **The failure, plainly:** it still prefers digging at water more than v5 does. Weighting "gathered, then hurt" rows 10× moved water P(nothing) from 0.477 (G-a1b) to 0.517, not past v5's 0.591. The 2-min death rule labels only 51 such rows in 11-23 against 339 "gathered, unharmed"; the harm signal is too sparse for the adapter to learn "don't dig beside water" from experience alone.
+- Per the gate, G-a3 is **not** served and gets no gameplay episodes. (W2 showed Gather's authority is too small to move gameplay anyway.)
