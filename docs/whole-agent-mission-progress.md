@@ -338,3 +338,12 @@ Script `analysis/whole-agent/s2_validity.js`, output `analysis/whole-agent/s2-va
 - **A6 (point 2, accumulate):** G-a4 = Gather adapter with parent G-a3 (`--parent gather-a3.pt --replay 0.5`), trained on rows up to 07:45Z, held on the new window (same ≥ 30 gather rows rule), gates A1-A4 plus retention on G-a3's held days ≥ G-a3 − 0.02. It tests whether a second version stacks on the first without forgetting.
 - Until then the real creature keeps running untouched; that data is the mission's bottleneck now.
 - Correction (07:18 UTC): the five headings above were first written with times 07:25-07:45, ahead of the clock; fixed to the commit times (07:14-07:16). The V2-confirm window start, 07:45Z, is deliberately in the future and unchanged.
+
+### 07:20 UTC: the user is away for the night ("it's all up to you"); run details fixed before any window data exists
+- A read-only watcher (`analysis/whole-agent/watch_window.py`, log `watch-window.log`) checks every 5 min and wakes this session when the window after 07:45Z holds 24 hour-blocks with Survival questions, or if the creature's ticks stop for 20 min, or it stays within 2 blocks for 45 min (possible trap). A trap gets one logged rescue, its rows marked poor, as in the earlier rule; nothing else is changed on the real creature.
+- **Day boundary:** D = the creature's mcDay at 07:45Z. Training uses rows with mcDay ≤ D; held rows have mcDay ≥ D + 1. Rows of day D that come after 07:45Z are therefore in training and not in the held set. This leans conservative, and the same rule applies to every arm.
+- **G-a4 command:** the G-a3 command with `--parent gather-a3.pt --replay 0.5 --version 4 --train-to D --held-from D+1 --retention 306-D`, plus `--stack-patch gather-v5.pt --harm-weight 10 --steps 300 --seed 0`. Rows come from the fixed labeller over the 11-23, 11-24 and 11-25 logs.
+- **Parent comparison:** the same command with `--steps 0` and `--version 30` scores G-a3 unchanged on the same held and retention sets. The `--steps 0` run is not a candidate.
+- **A6 passes if** G-a4 passes A1-A4, its held score is ≥ G-a3's held score + 0.03 on the new window, and its retention on days 306-D is ≥ G-a3's − 0.02.
+- **V2-confirm:** `node analysis/whole-agent/s2_validity.js <logs> s2-validity-confirm.json --fresh 2026-11-24T07:45`.
+
