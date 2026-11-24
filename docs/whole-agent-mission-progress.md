@@ -752,7 +752,7 @@ Gates, applied as declared:
   - 16:38-17:04Z: X2 scoring via `pausedEval.js` (model service paused; live Gather model silent, hand rule covered).
   - The X3 test scoring will pause the service for about 4 min when it runs.
 
-### 18:46 UTC: DIAGNOSIS (requested; read-only; nothing changed): **the live creature is trapped in its own shaft, and eligible Gather experience stopped at 15:36Z**
+### 18:43 UTC: DIAGNOSIS (requested; read-only; nothing changed): **the live creature is trapped in its own shaft, and eligible Gather experience stopped at 15:36Z**
 - **What happened** (from `ticks-2026-11-24.jsonl`):
   - **Death and respawn:** 15:27:58, attacked at (−222.6, 61, 641.3); died 15:28:49; respawned 15:28:51 at (−191.5, 65, 607.5).
   - **The trap:** it fled, then dug straight down at (−222.5, 63 → 60, 595.5) and placed dirt above (15:29:49). At 15:36-15:43, plans "Wall Up And Heal" and the shelter layer dug it further down, to **(−220.5, 45, 597.5)**, about 20 below the surface (~y 66). Dirt went above at 15:42:56 and gravel above at 16:02:41.
