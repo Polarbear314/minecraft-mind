@@ -78,3 +78,39 @@
 - **Also reported per arm:** deaths, minutes alive, eats, health, entrapment (`stuckShareDayAlive`: live daytime ticks that moved < 3 blocks over the previous 5 min), resources (items and kinds carried at the end alive, digs+pickups), night sheltered share, who chose (model-acted shares, plan share, hand share), latency (`modelMsMean`) and model calls per tick.
 - **Power:** 4 episodes per arm is small; earlier 12-vs-12 trials had intervals about ±2 food points. A NOT PASSED here is weak evidence either way and will be reported as such, not as a negative proof.
 - **Retention:** covered offline (G1 retention check; R15b vs r8replay), not by gameplay.
+
+---
+## 00:19 UTC: MISSION AMENDMENT ACKNOWLEDGED, three-layer redesign (implementation authorised)
+Brief: `C:\Users\hrisch\Documents\minecraft-three-layer-redesign-mission.md` ("design and implement a plan around the 3 layer, open source model, weight eating system"). "Weight eating" does not appear in any design doc; read as the experience-driven weight-changing system (the nightly weight write).
+
+### Original design recovered (docs/design-three-layers-and-a-teacher.md, design-subsumption.md)
+- Three model layers under hand-wired reflexes: **Survival** (Qwen2.5-3B: stay alive, fed, closed in at night), **Exploration/Gather** (Qwen3-1.7B: go, find, collect), **Creation/Make** (Qwen3-4B: build, craft, run plans). Each picks a letter from a menu ending in "nothing"; order reflex > Survival > Creation > Exploration; stages off → shadow → on.
+- Learning: a nightly closed-form edit into the second-to-last layer, stacked patches, from a teacher at first, then (2026-11-20) from the creature's own outcomes with the teacher fading. LoRA was named only as the fallback "if Step 1 shows no effect" (three-layers:318-319). No stated reason to prefer closed-form edits over adapters.
+- Success: the scoreboard (deaths, health lost, hungry share, nights closed in) "whatever any label says".
+
+### Verified facts that force changes
+1. **Licences (Hugging Face model cards, read 00:22 UTC):** Qwen3-1.7B apache-2.0; Qwen3-4B-Instruct-2507 apache-2.0; **Qwen2.5-3B-Instruct "qwen-research", not an open-source licence.** Survival's current base does not meet "open source".
+2. **Authority:** learned weights chose 1-10 % of moves; Survival and Make models 0 %.
+3. **Signals:** Survival's best-act labels do not predict better outcomes on later days (−0.03, CI −0.73..+0.59); Gather's day labels do (+1.05, CI 0.45..1.70) once delayed deaths count; Make's plans fail at the motor level (28 % pass).
+4. **Method:** four stacked closed-form Survival writes gave no fourth cumulative gain; the edit touches 256 neurons of one layer from 100 teacher examples per write.
+5. **Hardware:** RTX 3060 12 GB; live service ~6.5 GB; PEFT not installed (I do not download packages; a minimal LoRA is ~100 lines of torch).
+
+### Redesign (what changes, and why)
+- **One open base, three adapters.** All three layers ask **Qwen3-1.7B (Apache-2.0)**, each through its **own LoRA adapter** (rank 16 on the attention and MLP projections of the top 8 blocks), switched per request. One 4-bit base (~1.2 GB) instead of three models frees GPU memory for training beside the service, and removes the non-open Survival base. Make's 4B is retired as a base: it never acted, and the 1.7B fits the 3060 for real fine-tuning. Trade-off: less capacity for Make; reversible (the adapter learner is model-agnostic).
+- **Update method: adapter fine-tuning with replay** instead of the closed-form neuron solve. Gradient descent on the layer's own outcome-labelled decisions (letter cross-entropy over shuffled menus, the format the service asks in), **cumulative**: each version starts from the previous adapter and trains on new rows **plus a replay sample of every earlier day**. Every version is saved (`adapters/<layer>-aN.pt` + manifest with parent, data, scores); `current.json` names the served one; rollback = point back.
+- **Learning signal per layer, only where validated:** Gather: outcome labels with the 2-min death rule (validated by day). Survival: own outcomes, but only for the acts whose label held up on later days; a fresh validity test gates every Survival write. Make: no weight write until its plans fail at choice rather than at the motor level (audit), stated as a blocker.
+- **Authority:** in the sandbox the learned layer acts (`on`); the comparison measures its share of moves, so "affects behaviour" is measured, not assumed. Reflexes stay hand-wired (the original design's own floor); disclosed.
+- **Attribution:** one layer at a time. Milestone 1 = Gather end to end; Survival next with the same loop; never all three trained together.
+
+### Acceptance criteria (decided before training)
+- **A1 weights change:** adapter tensors nonzero after training and the served answer changes on held cases (logged probabilities differ from unedited).
+- **A2 untouched decisions:** on held-out later days (never trained on), adapter balanced accuracy ≥ unedited + 0.03 and ≥ the closed-form v5 stack (G1's chain gives v5's number on the same rows).
+- **A3 retention:** on v5's gate days 74-76, no drop below v5 − 0.02; and version N+1 no more than 0.02 below version N on version N's held days.
+- **A4 water:** drowning-loop questions: P(nothing) above v5's.
+- **A5 behaviour:** in the sandbox, Gather-adapter-acting arm differs from shadow in model-acted share (> 0) and is compared on fedAlive/deaths/items/entrapment with B (hand) and U (unedited 1.7B acting), equal conditions.
+- **A6 cumulative:** a second adapter version trained with new days + replay passes A2 on the newer days and A3 on the older ones.
+- Failure of A2 or A3 stops promotion of that version; failures are reported.
+
+### Coordination of earlier queued work
+- GPU chain (R15b no-exclusion rescore, G1 closed-form Gather write, G1 checks) is running (started 00:17 UTC): kept, it is the old-method baseline and the required sensitivity check.
+- **W1 (12 × 20-min episodes with r8replay Survival on the non-open 3B and v5 Gather) is superseded** before any episode ran: it would spend ~4.6 h of the remaining ~7 h testing the design being replaced. Its runner code stays (B and U arms are reused). Rationale recorded here; nothing was started.
