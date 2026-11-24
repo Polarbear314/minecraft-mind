@@ -949,7 +949,7 @@ Gates, applied as declared:
   - **Sleep-lite:** revisited only after C1-C4 have answers.
 - **Still in place:** the stall watcher and the yield checks; V2-confirm when READY (primary plus disclosed trap-excluded sensitivity); the X3 selector pause (≥ 200 harm rows).
 
-### 23:21 UTC: second shaft trap — STUCK alert, diagnosis, logged rescue, verified
+### 23:20 UTC: second shaft trap — STUCK alert, diagnosis, logged rescue, verified
 - **Alert:** `stall_watch.py` raised **STUCK 45 at (-221.5, 39, 601.5)** on its 23:03Z check. The repaired alert path worked live; it is the first real alert since 18:57.
 - **Diagnosis (ticks):**
   - The creature respawned with an empty inventory around 22:08. At about 22:10 it was at (-221.7, 62, 601.6).
