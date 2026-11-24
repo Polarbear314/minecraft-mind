@@ -128,3 +128,8 @@ Brief: `C:\Users\hrisch\Documents\minecraft-three-layer-redesign-mission.md` ("d
   - Underpowered (3 per arm): a NOT PASSED is reported as inconclusive unless the interval excludes a gain.
 - **Then A6:** G-a2 from G-a1 with days 260-290 added and replay of ≤ 259; held 291-305; retention on 74-76 and on G-a1's held rows.
 - **If G-a1 fails A2 or A3:** no W2 with it; the failure and the reason are reported, and the next step is the signal, not more tuning.
+
+### 00:35 UTC: GPU chain finished (00:17-00:35 UTC; model service paused and restored, patches unchanged)
+- **R15b no-exclusion sensitivity (post hoc, separately labelled):** `logs/layers/eval/survival-confirm-287-302-r15b-noexcl.json`, manifest `survival-eval-287-302-noexcl.json` (new; original manifest's sha verified unchanged). Same window, no exclusions. R15b 0.519 vs unedited (act) 0.286: **+0.223 (0.072 to 0.317)**, primary still passes. **R15b − r8replay −0.041 (−0.082 to +0.003)**, retention still not shown; r8replay 0.566. Conclusion unchanged by the exclusions: no fourth cumulative gain. Controls: random-norm patches +0.000/−0.005, shuffled columns +0.022 (−0.052 to 0.088).
+- **G1 (old closed-form method, fixed Gather labels, sandbox root):** **no setting beat live v5 on validation; nothing saved; not a pass.** On the held days 260-305 with fixed labels: unedited 0.515 (gather 0.33, nothing 0.70), live v5 0.685 (0.53 / 0.84). Rollback check: v5 holds. G1's two extra checks were skipped (no candidate). The old method could not add a further Gather gain from the new days.
+- Bar for the adapter G-a1 (A2): ≥ 0.685 on these held rows, and ≥ unedited + 0.03.
