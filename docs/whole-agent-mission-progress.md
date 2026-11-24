@@ -909,3 +909,42 @@ Gates, applied as declared:
   - **Conclusion unchanged:** X3 does not show a gain over random choice. The trap rows were not what sank it.
 - **Service pauses for this:** primary scoring ~22:07-22:15Z; sensitivity scoring 22:15:30-22:20:59Z (models back, patches unchanged: survival 29, gather 5, gatherl v5).
 - **What is left running:** stall watcher (V2-confirm READY at 24 blocks; now 16). No further selector work until ≥ 200 harm training rows.
+
+### 22:45 UTC: SEQUENCING UPDATE (user, recorded at the top of the brief) — sleep-lite deferred; consolidation across all three layers comes first
+- **Acknowledged.** Sleep-lite is **deferred**, not the automatic next stage after X3. Nothing for it is built or trained.
+- **The aim now:** find out how to combine and consolidate specialists for **each** model layer (Gather, Survival, Make).
+  - The three-layer architecture is kept: one base, one adapter per layer.
+  - Each layer's specialists are kept frozen, and each layer keeps its acceptance history.
+  - The aim is not one undifferentiated model.
+- **Rules carried forward:**
+  - Learning is grounded in the creature's own outcomes.
+  - Gather does not have to be perfect before the other layers are assessed.
+  - X3's failure does not rule out a distinct distillation method; it has to earn its own gates.
+  - This update authorizes **no** unbounded all-layer training, no long trial and no live deployment. Each pilot below keeps its own pre-declared gates and approval point.
+- **Where each layer stands (evidence, not hope):**
+
+| Layer | Frozen specialists | Combination evidence so far | Blocker / open question |
+|---|---|---|---|
+| Gather | SAFE = v5, GATHER = G-a3 | X1 and X3 selectors failed (X3 near miss); X2 weight scaling failed water; oracle 0.878 vs best 0.746, so room exists | harm outcomes sparse (about 100 training rows; 200 needed for the next selector) |
+| Survival | closed-form v1..v29 (live 29), adapter a1, r8replay (sandbox), R15b | R15b beat unedited (+0.22) but did not retain over r8replay (−0.04, CI −0.08 to +0.00): no cumulative gain yet | label validity: V2-confirm pending (16/24 blocks; READY alert armed) |
+| Make | none (4B shadow only; no weight write) | none | 11-23 audit: plans fail at the motor level (28 % pass), not at choice; a weight edit cannot fix that |
+
+- **Proposed sequence (decision points, in order; only C0 is scheduled):**
+  - **C0 — scheduled now, offline, read-only, CPU:** a consolidation feasibility inventory per layer.
+    - Gather: from the already-scored X3 test, what share of rows a single student taught "the specialist that matched the outcome" could reach. This is the oracle-target ceiling and the size of the disagreement set by kind. Reading only, nothing trained.
+    - Survival: the specialist versions and their eval history, and which pairs have shown complementary strengths (oracle − best single on the same rows, if paired scores already exist).
+    - Make: re-run the plan audit on 11-24 to see whether any failures are now at choice level.
+    - Output: a table and a go / no-go per layer for C1. No GPU, no live change.
+  - **C1 — Gather distillation pilot (G-D1), pre-declared before any fit, sandbox only. It needs a go from C0.**
+    - Method: one new Gather adapter, trained on the creature's own outcome-labelled rows. Its targets are the frozen specialist that matched each outcome, and harm rows carry an outcome-severity weight.
+    - It is trained only on consumed windows. The test is a fresh window with ≥ 30 harm rows, never one used before.
+    - Gates: X1's gates (balanced, CI vs random, water, harm, retention), plus "not worse than SAFE on harm rows".
+    - Budget: one GPU fit (about 20-40 min, paused service or writer-free window); one GPU owner.
+    - Distinct from the selector, as the update allows; same evaluation integrity.
+  - **C2 — Survival consolidation: only after V2-confirm says the Survival labels predict outcomes.**
+    - If they do: the same specialist-combination test across Survival specialists (r8replay vs R15b vs a1), offline first.
+    - If they don't: Survival consolidation is blocked on its signal, and that is reported.
+  - **C3 — Make:** stays blocked unless C0 finds choice-level failures. If it does, scope a Make specialist pilot and bring it back for approval.
+  - **C4 — cross-layer:** only after at least one layer shows a consolidated student that passes its gates. It checks that the three adapters together keep each layer's strengths in a sandbox (no live change). It needs approval before it runs.
+  - **Sleep-lite:** revisited only after C1-C4 have answers.
+- **Still in place:** the stall watcher and the yield checks; V2-confirm when READY (primary plus disclosed trap-excluded sensitivity); the X3 selector pause (≥ 200 harm rows).
