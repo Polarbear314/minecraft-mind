@@ -1,0 +1,9714 @@
+{
+ "since": "",
+ "days": {
+  "2026-11-16": {
+   "ticks": 13351,
+   "deaths": 46,
+   "chooser_share": {
+    "None hand-written": 0.994,
+    "make-plan (Claude-written vault plan)": 0.006
+   },
+   "chooser_n": {
+    "None hand-written": 13265,
+    "make-plan (Claude-written vault plan)": 86
+   },
+   "model_spoke": {},
+   "model_agree_with_hand": {},
+   "model_outranked_by_higher_layer": {},
+   "model_gone": {},
+   "model_explored": {},
+   "result_by_chooser": {
+    "None hand-written": {
+     "none": 11763,
+     "ok": 1292,
+     "fail": 210
+    },
+    "make-plan (Claude-written vault plan)": {
+     "none": 83,
+     "fail": 3
+    }
+   },
+   "death_context_last20": {
+    "None hand-written": 914,
+    "make-plan (Claude-written vault plan)": 6
+   }
+  },
+  "2026-11-17": {
+   "ticks": 23053,
+   "deaths": 18,
+   "chooser_share": {
+    "None hand-written": 0.316,
+    "shelter hand-written": 0.303,
+    "make-plan (Claude-written vault plan)": 0.171,
+    "gather hand-written": 0.064,
+    "forage hand-written": 0.053,
+    "wander hand-written": 0.051,
+    "survive hand-written": 0.023,
+    "make hand-written": 0.019
+   },
+   "chooser_n": {
+    "None hand-written": 7294,
+    "make-plan (Claude-written vault plan)": 3936,
+    "make hand-written": 431,
+    "survive hand-written": 538,
+    "forage hand-written": 1212,
+    "shelter hand-written": 6991,
+    "wander hand-written": 1169,
+    "gather hand-written": 1482
+   },
+   "model_spoke": {
+    "make": 9041,
+    "shelter": 9027,
+    "gather": 9041
+   },
+   "model_agree_with_hand": {
+    "make": 4054,
+    "shelter": 5626,
+    "gather": 3602
+   },
+   "model_outranked_by_higher_layer": {
+    "gather": 931,
+    "shelter": 98
+   },
+   "model_gone": {},
+   "model_explored": {},
+   "result_by_chooser": {
+    "None hand-written": {
+     "none": 6187,
+     "ok": 702,
+     "fail": 405
+    },
+    "make-plan (Claude-written vault plan)": {
+     "fail": 190,
+     "none": 3249,
+     "ok": 497
+    },
+    "make hand-written": {
+     "none": 117,
+     "ok": 268,
+     "fail": 46
+    },
+    "survive hand-written": {
+     "none": 447,
+     "ok": 64,
+     "fail": 27
+    },
+    "forage hand-written": {
+     "none": 1002,
+     "ok": 205,
+     "fail": 5
+    },
+    "shelter hand-written": {
+     "ok": 203,
+     "none": 6219,
+     "fail": 569
+    },
+    "wander hand-written": {
+     "none": 985,
+     "ok": 151,
+     "fail": 33
+    },
+    "gather hand-written": {
+     "ok": 519,
+     "none": 963
+    }
+   },
+   "death_context_last20": {
+    "None hand-written": 159,
+    "make-plan (Claude-written vault plan)": 67,
+    "survive hand-written": 71,
+    "make hand-written": 11,
+    "shelter hand-written": 26,
+    "wander hand-written": 7
+   }
+  },
+  "2026-11-18": {
+   "ticks": 10917,
+   "deaths": 9,
+   "chooser_share": {
+    "shelter hand-written": 0.496,
+    "make-plan (Claude-written vault plan)": 0.24,
+    "wander hand-written": 0.085,
+    "gather MODEL (learned weights)": 0.073,
+    "survive hand-written": 0.043,
+    "forage hand-written": 0.043,
+    "gather hand-written": 0.02,
+    "make hand-written": 0.001
+   },
+   "chooser_n": {
+    "gather hand-written": 217,
+    "make-plan (Claude-written vault plan)": 2618,
+    "wander hand-written": 928,
+    "forage hand-written": 464,
+    "shelter hand-written": 5413,
+    "survive hand-written": 474,
+    "make hand-written": 8,
+    "gather MODEL (learned weights)": 795
+   },
+   "model_spoke": {
+    "make": 10363,
+    "shelter": 10341,
+    "gather": 10459
+   },
+   "model_agree_with_hand": {
+    "shelter": 4651,
+    "gather": 6446,
+    "make": 6568
+   },
+   "model_outranked_by_higher_layer": {
+    "gather": 2210,
+    "shelter": 454
+   },
+   "model_gone": {},
+   "model_explored": {
+    "gather": 979
+   },
+   "result_by_chooser": {
+    "gather hand-written": {
+     "ok": 174,
+     "none": 43
+    },
+    "make-plan (Claude-written vault plan)": {
+     "ok": 820,
+     "none": 1721,
+     "fail": 77
+    },
+    "wander hand-written": {
+     "none": 780,
+     "ok": 130,
+     "fail": 18
+    },
+    "forage hand-written": {
+     "ok": 179,
+     "none": 280,
+     "fail": 5
+    },
+    "shelter hand-written": {
+     "ok": 319,
+     "none": 4765,
+     "fail": 329
+    },
+    "survive hand-written": {
+     "none": 453,
+     "ok": 20,
+     "fail": 1
+    },
+    "make hand-written": {
+     "ok": 8
+    },
+    "gather MODEL (learned weights)": {
+     "ok": 290,
+     "fail": 253,
+     "none": 252
+    }
+   },
+   "death_context_last20": {
+    "shelter hand-written": 62,
+    "survive hand-written": 68,
+    "make-plan (Claude-written vault plan)": 29,
+    "forage hand-written": 12,
+    "gather MODEL (learned weights)": 8,
+    "wander hand-written": 1
+   }
+  },
+  "2026-11-19": {
+   "ticks": 30937,
+   "deaths": 22,
+   "chooser_share": {
+    "shelter hand-written": 0.515,
+    "forage hand-written": 0.174,
+    "make-plan (Claude-written vault plan)": 0.139,
+    "gather MODEL (learned weights)": 0.095,
+    "wander hand-written": 0.04,
+    "survive hand-written": 0.022,
+    "gather hand-written": 0.014,
+    "make hand-written": 0.002
+   },
+   "chooser_n": {
+    "make-plan (Claude-written vault plan)": 4293,
+    "shelter hand-written": 15948,
+    "survive hand-written": 684,
+    "gather MODEL (learned weights)": 2929,
+    "forage hand-written": 5376,
+    "make hand-written": 50,
+    "wander hand-written": 1230,
+    "gather hand-written": 427
+   },
+   "model_spoke": {
+    "gather": 23872,
+    "shelter": 14601,
+    "make": 24002,
+    "survival": 9002
+   },
+   "model_agree_with_hand": {
+    "gather": 15004,
+    "shelter": 6713,
+    "make": 12089,
+    "survival": 4978
+   },
+   "model_outranked_by_higher_layer": {
+    "gather": 5867,
+    "shelter": 187
+   },
+   "model_gone": {
+    "shelter": 39,
+    "gather": 1270,
+    "make": 102,
+    "survival": 108
+   },
+   "model_explored": {
+    "gather": 4670
+   },
+   "result_by_chooser": {
+    "make-plan (Claude-written vault plan)": {
+     "ok": 634,
+     "fail": 201,
+     "none": 3458
+    },
+    "shelter hand-written": {
+     "ok": 686,
+     "fail": 1636,
+     "none": 13626
+    },
+    "survive hand-written": {
+     "ok": 96,
+     "fail": 6,
+     "none": 582
+    },
+    "gather MODEL (learned weights)": {
+     "ok": 1265,
+     "none": 987,
+     "fail": 677
+    },
+    "forage hand-written": {
+     "ok": 1196,
+     "none": 4170,
+     "fail": 10
+    },
+    "make hand-written": {
+     "ok": 49,
+     "fail": 1
+    },
+    "wander hand-written": {
+     "fail": 28,
+     "none": 1039,
+     "ok": 163
+    },
+    "gather hand-written": {
+     "none": 163,
+     "ok": 264
+    }
+   },
+   "death_context_last20": {
+    "make-plan (Claude-written vault plan)": 51,
+    "shelter hand-written": 123,
+    "survive hand-written": 68,
+    "wander hand-written": 36,
+    "forage hand-written": 107,
+    "gather MODEL (learned weights)": 54,
+    "make hand-written": 1
+   }
+  },
+  "2026-11-20": {
+   "ticks": 52574,
+   "deaths": 65,
+   "chooser_share": {
+    "shelter hand-written": 0.488,
+    "forage hand-written": 0.21,
+    "make-plan (Claude-written vault plan)": 0.168,
+    "survive hand-written": 0.054,
+    "gather MODEL (learned weights)": 0.04,
+    "wander hand-written": 0.031,
+    "gather hand-written": 0.008,
+    "make hand-written": 0.001
+   },
+   "chooser_n": {
+    "wander hand-written": 1645,
+    "gather MODEL (learned weights)": 2098,
+    "shelter hand-written": 25661,
+    "make-plan (Claude-written vault plan)": 8816,
+    "gather hand-written": 399,
+    "forage hand-written": 11065,
+    "survive hand-written": 2853,
+    "make hand-written": 37
+   },
+   "model_spoke": {
+    "survival": 40024,
+    "make": 40533,
+    "gather": 40271
+   },
+   "model_agree_with_hand": {
+    "make": 25041,
+    "gather": 26832,
+    "survival": 23798
+   },
+   "model_outranked_by_higher_layer": {
+    "gather": 8025
+   },
+   "model_gone": {
+    "survival": 545,
+    "gather": 5368,
+    "make": 395
+   },
+   "model_explored": {
+    "gather": 7890
+   },
+   "result_by_chooser": {
+    "wander hand-written": {
+     "none": 1419,
+     "ok": 218,
+     "fail": 8
+    },
+    "gather MODEL (learned weights)": {
+     "none": 571,
+     "ok": 1527
+    },
+    "shelter hand-written": {
+     "ok": 1949,
+     "none": 23648,
+     "fail": 64
+    },
+    "make-plan (Claude-written vault plan)": {
+     "ok": 1261,
+     "none": 7278,
+     "fail": 277
+    },
+    "gather hand-written": {
+     "ok": 298,
+     "none": 101
+    },
+    "forage hand-written": {
+     "none": 8940,
+     "ok": 2117,
+     "fail": 8
+    },
+    "survive hand-written": {
+     "none": 2492,
+     "ok": 129,
+     "fail": 232
+    },
+    "make hand-written": {
+     "ok": 37
+    }
+   },
+   "death_context_last20": {
+    "survive hand-written": 697,
+    "shelter hand-written": 293,
+    "make-plan (Claude-written vault plan)": 117,
+    "forage hand-written": 135,
+    "gather MODEL (learned weights)": 23,
+    "wander hand-written": 35
+   }
+  },
+  "2026-11-21": {
+   "ticks": 48914,
+   "deaths": 46,
+   "chooser_share": {
+    "shelter hand-written": 0.477,
+    "make-plan (Claude-written vault plan)": 0.208,
+    "forage hand-written": 0.189,
+    "survive hand-written": 0.063,
+    "wander hand-written": 0.028,
+    "gather hand-written": 0.025,
+    "gather MODEL (learned weights)": 0.01,
+    "make hand-written": 0.001
+   },
+   "chooser_n": {
+    "forage hand-written": 9231,
+    "gather MODEL (learned weights)": 469,
+    "shelter hand-written": 23344,
+    "survive hand-written": 3098,
+    "make-plan (Claude-written vault plan)": 10152,
+    "wander hand-written": 1369,
+    "gather hand-written": 1218,
+    "make hand-written": 33
+   },
+   "model_spoke": {
+    "survival": 17265,
+    "make": 19491,
+    "gather": 17519
+   },
+   "model_agree_with_hand": {
+    "survival": 9376,
+    "gather": 12602,
+    "make": 13503
+   },
+   "model_outranked_by_higher_layer": {
+    "gather": 4122
+   },
+   "model_gone": {
+    "gather": 1659,
+    "survival": 597,
+    "make": 164
+   },
+   "model_explored": {
+    "gather": 3134
+   },
+   "result_by_chooser": {
+    "forage hand-written": {
+     "none": 6454,
+     "ok": 2759,
+     "fail": 18
+    },
+    "gather MODEL (learned weights)": {
+     "ok": 293,
+     "none": 176
+    },
+    "shelter hand-written": {
+     "ok": 2223,
+     "none": 21044,
+     "fail": 77
+    },
+    "survive hand-written": {
+     "none": 2943,
+     "ok": 149,
+     "fail": 6
+    },
+    "make-plan (Claude-written vault plan)": {
+     "ok": 1735,
+     "none": 8153,
+     "fail": 264
+    },
+    "wander hand-written": {
+     "none": 1156,
+     "ok": 204,
+     "fail": 9
+    },
+    "gather hand-written": {
+     "ok": 652,
+     "none": 566
+    },
+    "make hand-written": {
+     "ok": 22,
+     "fail": 11
+    }
+   },
+   "death_context_last20": {
+    "shelter hand-written": 251,
+    "survive hand-written": 448,
+    "make-plan (Claude-written vault plan)": 102,
+    "forage hand-written": 90,
+    "wander hand-written": 18,
+    "gather MODEL (learned weights)": 4,
+    "gather hand-written": 7
+   }
+  },
+  "2026-11-22": {
+   "ticks": 10618,
+   "deaths": 0,
+   "chooser_share": {
+    "forage hand-written": 0.663,
+    "shelter hand-written": 0.273,
+    "gather MODEL (learned weights)": 0.064
+   },
+   "chooser_n": {
+    "shelter hand-written": 2897,
+    "forage hand-written": 7040,
+    "gather MODEL (learned weights)": 681
+   },
+   "model_spoke": {
+    "make": 5887,
+    "survival": 5041,
+    "gather": 5030
+   },
+   "model_agree_with_hand": {
+    "make": 5887,
+    "survival": 2976,
+    "gather": 4483
+   },
+   "model_outranked_by_higher_layer": {
+    "gather": 434
+   },
+   "model_gone": {
+    "survival": 14,
+    "gather": 199
+   },
+   "model_explored": {
+    "gather": 963
+   },
+   "result_by_chooser": {
+    "shelter hand-written": {
+     "ok": 998,
+     "none": 1899
+    },
+    "forage hand-written": {
+     "none": 7040
+    },
+    "gather MODEL (learned weights)": {
+     "ok": 681
+    }
+   },
+   "death_context_last20": {}
+  },
+  "2026-11-23": {
+   "ticks": 19022,
+   "deaths": 24,
+   "chooser_share": {
+    "shelter hand-written": 0.408,
+    "make-plan (Claude-written vault plan)": 0.215,
+    "survive hand-written": 0.18,
+    "forage hand-written": 0.107,
+    "wander hand-written": 0.049,
+    "gather hand-written": 0.024,
+    "gather MODEL (learned weights)": 0.016,
+    "make hand-written": 0.001
+   },
+   "chooser_n": {
+    "forage hand-written": 2043,
+    "gather MODEL (learned weights)": 298,
+    "survive hand-written": 3431,
+    "make-plan (Claude-written vault plan)": 4085,
+    "wander hand-written": 928,
+    "shelter hand-written": 7768,
+    "gather hand-written": 457,
+    "make hand-written": 12
+   },
+   "model_spoke": {
+    "make": 11820,
+    "survival": 11054,
+    "gather": 11114
+   },
+   "model_agree_with_hand": {
+    "make": 10061,
+    "survival": 4172,
+    "gather": 7863
+   },
+   "model_outranked_by_higher_layer": {
+    "gather": 2362
+   },
+   "model_gone": {
+    "gather": 901,
+    "survival": 258,
+    "make": 189
+   },
+   "model_explored": {
+    "gather": 2101
+   },
+   "result_by_chooser": {
+    "forage hand-written": {
+     "none": 820,
+     "ok": 1221,
+     "fail": 2
+    },
+    "gather MODEL (learned weights)": {
+     "ok": 200,
+     "none": 98
+    },
+    "survive hand-written": {
+     "none": 3378,
+     "ok": 44,
+     "fail": 9
+    },
+    "make-plan (Claude-written vault plan)": {
+     "ok": 1122,
+     "fail": 112,
+     "none": 2851
+    },
+    "wander hand-written": {
+     "none": 778,
+     "ok": 143,
+     "fail": 7
+    },
+    "shelter hand-written": {
+     "ok": 652,
+     "none": 7105,
+     "fail": 11
+    },
+    "gather hand-written": {
+     "ok": 207,
+     "none": 250
+    },
+    "make hand-written": {
+     "ok": 12
+    }
+   },
+   "death_context_last20": {
+    "survive hand-written": 241,
+    "wander hand-written": 33,
+    "shelter hand-written": 86,
+    "make-plan (Claude-written vault plan)": 55,
+    "gather hand-written": 4,
+    "forage hand-written": 40,
+    "gather MODEL (learned weights)": 21
+   }
+  }
+ },
+ "deaths": [
+  {
+   "ts": "2026-11-16T20:51:26.732Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T20:53:45.429Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T20:54:47.545Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T20:57:56.729Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T21:07:40.242Z",
+   "night": false,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "seekFood",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T21:14:21.289Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T21:15:16.986Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T21:31:33.601Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T21:36:17.498Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T21:38:26.291Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T21:40:10.332Z",
+   "night": false,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T21:53:50.666Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T21:56:07.862Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T21:57:45.806Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T22:18:07.662Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T22:19:09.344Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T22:19:34.506Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T22:19:48.615Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T22:20:33.734Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T22:23:10.989Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T22:24:44.778Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T22:40:27.569Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T22:42:18.468Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T22:43:10.536Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T22:53:52.026Z",
+   "night": false,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "explore",
+    "at": null,
+    "source": "inner voice"
+   }
+  },
+  {
+   "ts": "2026-11-16T23:06:22.110Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T23:07:12.405Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T23:08:29.767Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T23:09:04.131Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T23:10:07.943Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T23:24:52.826Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T23:26:52.688Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T23:27:47.087Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T23:29:31.254Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T23:31:57.554Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T23:48:21.482Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-16T23:50:27.089Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-17T00:18:15.919Z",
+   "night": false,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-17T00:33:17.521Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "returnInside",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-17T00:33:57.579Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-17T00:38:02.735Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-17T01:01:08.516Z",
+   "night": false,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-17T02:05:05.888Z",
+   "night": false,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-17T02:10:15.136Z",
+   "night": false,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "place",
+    "at": "above",
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-17T03:12:26.395Z",
+   "night": false,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-17T03:33:35.671Z",
+   "night": false,
+   "last20": {
+    "make-plan (Claude-written vault plan)": 6,
+    "None hand-written": 14
+   },
+   "last": {
+    "type": "returnInside",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-17T13:20:04.375Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 1
+   },
+   "last": {
+    "type": "returnInside",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-17T15:30:00.921Z",
+   "night": false,
+   "last20": {
+    "make-plan (Claude-written vault plan)": 17,
+    "None hand-written": 3
+   },
+   "last": {
+    "type": "explore",
+    "at": null,
+    "source": "claude"
+   }
+  },
+  {
+   "ts": "2026-11-17T16:40:37.646Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-17T16:42:00.539Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "place",
+    "at": "above",
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-17T17:27:32.214Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "place",
+    "at": "above",
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-17T17:28:08.835Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "idle",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-17T17:29:02.318Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-17T17:29:31.892Z",
+   "night": true,
+   "last20": {
+    "None hand-written": 19,
+    "make-plan (Claude-written vault plan)": 1
+   },
+   "last": {
+    "type": "dig",
+    "at": "below",
+    "source": "instinct"
+   }
+  },
+  {
+   "ts": "2026-11-17T17:29:58.582Z",
+   "night": false,
+   "last20": {
+    "None hand-written": 18,
+    "make-plan (Claude-written vault plan)": 2
+   },
+   "last": {
+    "type": "explore",
+    "at": null,
+    "source": "plan",
+    "plan": "Learn Where The Bed Is"
+   }
+  },
+  {
+   "ts": "2026-11-17T21:52:33.796Z",
+   "night": false,
+   "last20": {
+    "None hand-written": 18,
+    "make-plan (Claude-written vault plan)": 2
+   },
+   "last": {
+    "type": "explore",
+    "at": null,
+    "source": "plan",
+    "plan": "Learn Where The Bed Is"
+   }
+  },
+  {
+   "ts": "2026-11-17T21:55:44.906Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 15,
+    "make hand-written": 5
+   },
+   "last": {
+    "type": "explore",
+    "at": null,
+    "source": "layer:make (plan)",
+    "plan": "Learn Where The Bed Is",
+    "layer": "make",
+    "voices": [
+     "make",
+     "forage",
+     "wander"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-18T01:43:17.657Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 4,
+    "shelter hand-written": 16
+   },
+   "last": {
+    "type": "place",
+    "at": "above",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.68,
+      "hand": "none",
+      "v": 7
+     },
+     "wander": {
+      "pick": "explore",
+      "p": 0.74,
+      "hand": "explore",
+      "v": 5
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "shelter": {
+      "pick": "dig below",
+      "p": 0.88,
+      "hand": "place above",
+      "ms": 436
+     },
+     "gather": {
+      "pick": "dig ahead",
+      "p": 0.5,
+      "hand": "nothing",
+      "ms": 263
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-18T02:12:39.389Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 1,
+    "survive hand-written": 19
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.89,
+      "hand": "none",
+      "v": 8
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.64,
+      "hand": "explore",
+      "v": 6
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "shelter": {
+      "pick": "stay",
+      "p": 0.71,
+      "hand": "place above",
+      "ms": 482
+     },
+     "gather": {
+      "pick": "dig behind",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 235
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-18T02:31:38.488Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 8,
+    "shelter hand-written": 9,
+    "make-plan (Claude-written vault plan)": 3
+   },
+   "last": {
+    "type": "dig",
+    "at": "below",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.8,
+      "hand": "seekFood",
+      "v": 9
+     },
+     "wander": {
+      "pick": "fiddle",
+      "p": 0.51,
+      "hand": "explore",
+      "v": 7
+     },
+     "make": {
+      "pick": "craft planks",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 839
+     },
+     "shelter": {
+      "pick": "place ahead",
+      "p": 0.31,
+      "hand": "dig below",
+      "ms": 569
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.82,
+      "hand": "nothing",
+      "ms": 298
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-18T03:19:56.176Z",
+   "night": false,
+   "last20": {
+    "make-plan (Claude-written vault plan)": 14,
+    "survive hand-written": 6
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.63,
+      "hand": "none",
+      "v": 12
+     },
+     "wander": {
+      "pick": "fiddle",
+      "p": 0.59,
+      "hand": "explore",
+      "v": 10
+     },
+     "make": {
+      "pick": "place table",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 903
+     },
+     "shelter": {
+      "pick": "nothing",
+      "p": 0.62,
+      "hand": "nothing",
+      "ms": 709
+     },
+     "gather": {
+      "pick": "dig ahead",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 568
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-18T04:00:12.071Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 13,
+    "wander hand-written": 7
+   },
+   "last": {
+    "type": "explore",
+    "at": null,
+    "source": "layer:wander",
+    "layer": "wander",
+    "voices": [
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.41,
+      "hand": "none",
+      "v": 14
+     },
+     "wander": {
+      "pick": "fiddle",
+      "p": 0.41,
+      "hand": "explore",
+      "v": 12
+     },
+     "make": {
+      "pick": "place table",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 485
+     },
+     "shelter": {
+      "pick": "nothing",
+      "p": 0.52,
+      "hand": "nothing",
+      "ms": 418
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.5,
+      "hand": "nothing",
+      "ms": 503
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-18T04:02:38.646Z",
+   "night": false,
+   "last20": {
+    "make-plan (Claude-written vault plan)": 14,
+    "make hand-written": 6
+   },
+   "last": {
+    "type": "place",
+    "at": "above",
+    "source": "plan",
+    "plan": "Sink Two And Lay A Plank",
+    "layer": "make",
+    "voices": [
+     "make",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "harvest",
+      "p": 0.96,
+      "hand": "none",
+      "v": 14
+     },
+     "wander": {
+      "pick": "fiddle",
+      "p": 0.56,
+      "hand": "fiddle",
+      "v": 12
+     },
+     "make": {
+      "pick": "place table",
+      "p": 1,
+      "hand": "plan step",
+      "ms": 603
+     },
+     "shelter": {
+      "pick": "nothing",
+      "p": 0.96,
+      "hand": "nothing",
+      "ms": 430
+     },
+     "gather": {
+      "pick": "pickup",
+      "p": 0.47,
+      "hand": "nothing",
+      "ms": 807
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-18T04:37:04.918Z",
+   "night": false,
+   "last20": {
+    "make-plan (Claude-written vault plan)": 14,
+    "survive hand-written": 6
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.31,
+      "hand": "none",
+      "v": 16
+     },
+     "wander": {
+      "pick": "fiddle",
+      "p": 0.6,
+      "hand": "explore",
+      "v": 14
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "shelter": {
+      "pick": "place ahead",
+      "p": 0.39,
+      "hand": "nothing",
+      "ms": 818
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 913
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T00:32:29.857Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 19,
+    "survive hand-written": 1
+   },
+   "last": {
+    "type": "dig",
+    "at": "below",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.95,
+      "hand": "none",
+      "v": 18
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.42,
+      "hand": "fiddle",
+      "v": 16
+     },
+     "make": {
+      "pick": "craft planks",
+      "p": 0.98,
+      "hand": "nothing",
+      "ms": 1255
+     },
+     "shelter": {
+      "pick": "stay",
+      "p": 0.44,
+      "hand": "dig below",
+      "ms": 1130
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null,
+      "gated": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T00:53:12.606Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 20
+   },
+   "last": {
+    "type": "place",
+    "at": "above",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.74,
+      "hand": "none",
+      "v": 19
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.41,
+      "hand": "explore",
+      "v": 17
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "shelter": {
+      "pick": "place above",
+      "p": 0.42,
+      "hand": "place above",
+      "ms": 715
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null,
+      "gated": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T02:05:20.291Z",
+   "night": false,
+   "last20": {
+    "make-plan (Claude-written vault plan)": 20
+   },
+   "last": {
+    "type": "move",
+    "at": "ahead",
+    "source": "plan",
+    "plan": "Climb Out Onto Grass",
+    "layer": "make",
+    "voices": [
+     "make",
+     "gather",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.76,
+      "hand": "none",
+      "v": 21
+     },
+     "wander": {
+      "pick": "fiddle",
+      "p": 0.76,
+      "hand": "fiddle",
+      "v": 20
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "plan step",
+      "ms": 533
+     },
+     "shelter": {
+      "pick": "stay",
+      "p": 0.64,
+      "hand": "nothing",
+      "ms": 419
+     },
+     "gather": {
+      "pick": "dig ahead",
+      "p": 0.5,
+      "hand": "nothing",
+      "ms": 535
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T02:32:28.384Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 12,
+    "gather MODEL (learned weights)": 8
+   },
+   "last": {
+    "type": "seekFood",
+    "at": null,
+    "source": "layer:forage",
+    "layer": "forage",
+    "voices": [
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.93,
+      "hand": "seekFood",
+      "v": 22
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.87,
+      "hand": "explore",
+      "v": 21
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "shelter": {
+      "pick": "place behind",
+      "p": 0.61,
+      "hand": "nothing",
+      "ms": 859
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.82,
+      "hand": "nothing",
+      "ms": 944
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T03:05:06.710Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 16,
+    "shelter hand-written": 4
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.55,
+      "hand": "seekFood",
+      "v": 23
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.89,
+      "hand": "explore",
+      "v": 22
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "shelter": {
+      "pick": "stay",
+      "p": 0.98,
+      "hand": "stay",
+      "ms": 608
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T03:19:01.233Z",
+   "night": false,
+   "last20": {
+    "wander hand-written": 1,
+    "shelter hand-written": 18,
+    "survive hand-written": 1
+   },
+   "last": {
+    "type": "dig",
+    "at": "below",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.61,
+      "hand": "none",
+      "v": 24
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.64,
+      "hand": "explore",
+      "v": 23
+     },
+     "make": {
+      "pick": "craft table",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 1902
+     },
+     "shelter": {
+      "pick": "nothing",
+      "p": 0.45,
+      "hand": "dig below",
+      "ms": 1398
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.97,
+      "hand": "nothing",
+      "ms": 531,
+      "patch": 1
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T03:30:18.781Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 20
+   },
+   "last": {
+    "type": "eat",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.38,
+      "hand": "none",
+      "v": 24
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.75,
+      "hand": "explore",
+      "v": 24
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "shelter": {
+      "pick": "nothing",
+      "p": 0.74,
+      "hand": "nothing",
+      "ms": 728
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.99,
+      "hand": "nothing",
+      "ms": 313,
+      "patch": 2
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T03:45:42.216Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 19,
+    "shelter hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.92,
+      "hand": "none",
+      "v": 24
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.54,
+      "hand": "explore",
+      "v": 24
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "shelter": {
+      "pick": "place left",
+      "p": 0.38,
+      "hand": "dig below",
+      "ms": 530
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.93,
+      "hand": "nothing",
+      "ms": 613,
+      "patch": 2
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T03:48:52.807Z",
+   "night": false,
+   "last20": {
+    "make-plan (Claude-written vault plan)": 9,
+    "survive hand-written": 11
+   },
+   "last": {
+    "type": "returnInside",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "gather",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.43,
+      "hand": "none",
+      "v": 24
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.93,
+      "hand": "fiddle",
+      "v": 24
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "shelter": {
+      "pick": "dig below",
+      "p": 0.87,
+      "hand": "nothing",
+      "ms": 874
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.99,
+      "hand": "nothing",
+      "ms": 267,
+      "patch": 2,
+      "explored": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T14:20:25.777Z",
+   "night": true,
+   "last20": {
+    "make-plan (Claude-written vault plan)": 5,
+    "shelter hand-written": 14,
+    "survive hand-written": 1
+   },
+   "last": {
+    "type": "place",
+    "at": "above",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.95,
+      "hand": "none",
+      "v": 24
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.96,
+      "hand": "explore",
+      "v": 28
+     },
+     "make": {
+      "pick": "place table",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 820
+     },
+     "shelter": {
+      "pick": "nothing",
+      "p": 0.42,
+      "hand": "place above",
+      "ms": 383
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.94,
+      "hand": "nothing",
+      "ms": 475,
+      "patch": 2
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T15:09:35.379Z",
+   "night": false,
+   "last20": {
+    "make-plan (Claude-written vault plan)": 18,
+    "wander hand-written": 1,
+    "survive hand-written": 1
+   },
+   "last": {
+    "type": "place",
+    "at": "above",
+    "source": "plan",
+    "plan": "Wall Up And Heal",
+    "layer": "make",
+    "voices": [
+     "make",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.63,
+      "hand": "none",
+      "v": 24
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.99,
+      "hand": "explore",
+      "v": 30
+     },
+     "make": {
+      "pick": "plan step",
+      "p": 1,
+      "hand": "plan step",
+      "ms": 612
+     },
+     "shelter": {
+      "pick": "dig below",
+      "p": 0.46,
+      "hand": "nothing",
+      "ms": 393
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.83,
+      "hand": "nothing",
+      "ms": 217,
+      "patch": 2
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T15:47:08.537Z",
+   "night": false,
+   "last20": {
+    "shelter hand-written": 11,
+    "forage hand-written": 3,
+    "gather MODEL (learned weights)": 3,
+    "survive hand-written": 3
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.84,
+      "hand": "seekFood",
+      "v": 24
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.52,
+      "hand": "explore",
+      "v": 31
+     },
+     "make": {
+      "pick": "craft planks",
+      "p": 0.5,
+      "hand": "nothing",
+      "ms": 566
+     },
+     "shelter": {
+      "pick": "dig below",
+      "p": 0.52,
+      "hand": "nothing",
+      "ms": 463
+     },
+     "gather": {
+      "pick": "dig ahead",
+      "p": 0.58,
+      "hand": "nothing",
+      "ms": 254,
+      "patch": 5,
+      "explored": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T16:32:15.246Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 2,
+    "wander hand-written": 6,
+    "gather MODEL (learned weights)": 3,
+    "survive hand-written": 7,
+    "make-plan (Claude-written vault plan)": 2
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.54,
+      "hand": "none",
+      "v": 24
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.66,
+      "hand": "explore",
+      "v": 33
+     },
+     "make": {
+      "pick": "place table",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 608
+     },
+     "shelter": {
+      "pick": "place behind",
+      "p": 0.49,
+      "hand": "nothing",
+      "ms": 464
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.91,
+      "hand": "nothing",
+      "ms": 193,
+      "patch": 5
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T16:34:58.740Z",
+   "night": false,
+   "last20": {
+    "wander hand-written": 7,
+    "gather MODEL (learned weights)": 13
+   },
+   "last": {
+    "type": "pickup",
+    "at": null,
+    "source": "layer:gather",
+    "layer": "gather",
+    "voices": [
+     "gather",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "hunt",
+      "p": 0.47,
+      "hand": "none",
+      "v": 24
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.89,
+      "hand": "explore",
+      "v": 33
+     },
+     "make": {
+      "pick": "place table",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 488
+     },
+     "shelter": {
+      "pick": "dig below",
+      "p": 0.84,
+      "hand": "nothing",
+      "ms": 530
+     },
+     "gather": {
+      "pick": "pickup",
+      "p": 0.73,
+      "hand": "nothing",
+      "ms": 205,
+      "patch": 5
+     }
+    },
+    "learned": "gather"
+   }
+  },
+  {
+   "ts": "2026-11-19T17:16:46.007Z",
+   "night": false,
+   "last20": {
+    "wander hand-written": 14,
+    "gather MODEL (learned weights)": 3,
+    "make hand-written": 1,
+    "shelter hand-written": 1,
+    "survive hand-written": 1
+   },
+   "last": {
+    "type": "avoid",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.59,
+      "hand": "none",
+      "v": 24
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.92,
+      "hand": "fiddle",
+      "v": 35
+     },
+     "make": {
+      "pick": "place table",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 1155
+     },
+     "shelter": {
+      "pick": "place right",
+      "p": 0.5,
+      "hand": "place above",
+      "ms": 451
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.94,
+      "hand": "nothing",
+      "ms": 543,
+      "patch": 5
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T17:33:57.808Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 11,
+    "survive hand-written": 9
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.83,
+      "hand": "seekFood",
+      "v": 24
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.93,
+      "hand": "explore",
+      "v": 36
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T18:14:30.595Z",
+   "night": false,
+   "last20": {
+    "wander hand-written": 6,
+    "make-plan (Claude-written vault plan)": 9,
+    "survive hand-written": 5
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.27,
+      "hand": "none",
+      "v": 24
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.92,
+      "hand": "explore",
+      "v": 38
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T18:29:00.159Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 4,
+    "make-plan (Claude-written vault plan)": 16
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.33,
+      "hand": "seekFood",
+      "v": 24
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.72,
+      "hand": "explore",
+      "v": 39
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "shelter": {
+      "pick": "place behind",
+      "p": 0.44,
+      "hand": "nothing",
+      "ms": 550
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.84,
+      "hand": "nothing",
+      "ms": 192,
+      "patch": 5
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T19:08:47.382Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 1,
+    "forage hand-written": 12,
+    "gather MODEL (learned weights)": 7
+   },
+   "last": {
+    "type": "seekFood",
+    "at": null,
+    "source": "layer:forage",
+    "layer": "forage",
+    "voices": [
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.88,
+      "hand": "seekFood",
+      "v": 24
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.27,
+      "hand": "explore",
+      "v": 40
+     },
+     "shelter": {
+      "pick": "dig below",
+      "p": 0.38,
+      "hand": "nothing",
+      "ms": 4229
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T20:38:41.313Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 11,
+    "shelter hand-written": 6,
+    "gather MODEL (learned weights)": 1,
+    "forage hand-written": 2
+   },
+   "last": {
+    "type": "dig",
+    "at": "below",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.9,
+      "hand": "seekFood",
+      "v": 24
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 1,
+      "hand": "explore",
+      "v": 42
+     },
+     "make": {
+      "pick": "craft table",
+      "p": 0.52,
+      "hand": "nothing",
+      "ms": 740
+     },
+     "shelter": {
+      "pick": "place behind",
+      "p": 0.42,
+      "hand": "dig below",
+      "ms": 580
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.94,
+      "hand": "nothing",
+      "ms": 326,
+      "patch": 5
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T21:49:45.938Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 11,
+    "gather MODEL (learned weights)": 9
+   },
+   "last": {
+    "type": "seekFood",
+    "at": null,
+    "source": "layer:forage",
+    "layer": "forage",
+    "voices": [
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.92,
+      "hand": "seekFood",
+      "v": 24
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.79,
+      "hand": "explore",
+      "v": 44
+     },
+     "make": {
+      "pick": "craft planks",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 488
+     },
+     "shelter": {
+      "pick": "dig below",
+      "p": 0.54,
+      "hand": "nothing",
+      "ms": 389
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.34,
+      "hand": "nothing",
+      "ms": 587,
+      "patch": 5
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T22:40:50.942Z",
+   "night": true,
+   "last20": {
+    "wander hand-written": 2,
+    "shelter hand-written": 18
+   },
+   "last": {
+    "type": "place",
+    "at": "above",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "gather",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.81,
+      "hand": "none",
+      "v": 24
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 1,
+      "hand": "explore",
+      "v": 45
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "shelter": {
+      "pick": "stay",
+      "p": 0.76,
+      "hand": "place above",
+      "ms": 499,
+      "q": "2026-11-19T22:40:49.571Z"
+     },
+     "gather": {
+      "pick": "pickup",
+      "p": 0.63,
+      "hand": "nothing",
+      "ms": 627,
+      "patch": 5,
+      "q": "2026-11-19T22:40:49.697Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T23:30:02.996Z",
+   "night": false,
+   "last20": {
+    "gather MODEL (learned weights)": 2,
+    "forage hand-written": 18
+   },
+   "last": {
+    "type": "swingAt",
+    "at": null,
+    "source": "layer:forage",
+    "layer": "forage",
+    "voices": [
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.86,
+      "hand": "hunt",
+      "v": 24
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 1,
+      "hand": "hunt",
+      "ms": 464,
+      "q": "2026-11-19T23:30:01.180Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.77,
+      "hand": "explore",
+      "v": 47
+     },
+     "make": {
+      "pick": "craft planks",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 963,
+      "q": "2026-11-19T23:29:57.171Z"
+     },
+     "gather": {
+      "pick": "dig ahead",
+      "p": 0.52,
+      "hand": "nothing",
+      "ms": 544,
+      "patch": 5,
+      "q": "2026-11-19T23:30:01.277Z",
+      "gone": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T00:20:43.349Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 18,
+    "forage hand-written": 2
+   },
+   "last": {
+    "type": "seekFood",
+    "at": null,
+    "source": "layer:forage",
+    "layer": "forage",
+    "voices": [
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.86,
+      "hand": "seekFood",
+      "v": 24
+     },
+     "survival": {
+      "pick": "dig below",
+      "p": 0.93,
+      "hand": "look for food",
+      "ms": 559,
+      "q": "2026-11-20T00:20:41.529Z",
+      "gone": true
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.9,
+      "hand": "fiddle",
+      "v": 48
+     },
+     "make": {
+      "pick": "craft planks",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 1118,
+      "q": "2026-11-20T00:20:39.088Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.77,
+      "hand": "nothing",
+      "ms": 748,
+      "patch": 5,
+      "q": "2026-11-20T00:20:41.728Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T00:22:55.180Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 15,
+    "shelter hand-written": 5
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.73,
+      "hand": "none",
+      "v": 24
+     },
+     "survival": {
+      "pick": "dig below",
+      "p": 0.82,
+      "hand": "stay",
+      "ms": 594,
+      "q": "2026-11-20T00:22:51.186Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.98,
+      "hand": "explore",
+      "v": 48
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.78,
+      "hand": "nothing",
+      "ms": 399,
+      "patch": 5,
+      "q": "2026-11-20T00:22:51.009Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T00:59:17.522Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 14,
+    "gather MODEL (learned weights)": 2,
+    "survive hand-written": 3,
+    "make-plan (Claude-written vault plan)": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.71,
+      "hand": "seekFood",
+      "v": 24
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 0.5,
+      "hand": "look for food",
+      "ms": 943,
+      "q": "2026-11-20T00:59:17.145Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.92,
+      "hand": "explore",
+      "v": 49
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.56,
+      "hand": "nothing",
+      "ms": 727,
+      "patch": 5,
+      "q": "2026-11-20T00:59:16.923Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T01:20:08.320Z",
+   "night": false,
+   "last20": {
+    "shelter hand-written": 20
+   },
+   "last": {
+    "type": "idle",
+    "at": null,
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.61,
+      "hand": "seekFood",
+      "v": 24
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 0.62,
+      "hand": "stay",
+      "ms": 469,
+      "q": "2026-11-20T01:20:06.949Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 1,
+      "hand": "explore",
+      "v": 49
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.91,
+      "hand": "nothing",
+      "ms": 575,
+      "patch": 5,
+      "q": "2026-11-20T01:20:07.067Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T03:27:07.948Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 7,
+    "shelter hand-written": 13
+   },
+   "last": {
+    "type": "idle",
+    "at": null,
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.84,
+      "hand": "seekFood",
+      "v": 24
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.99,
+      "hand": "explore",
+      "v": 54
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T04:09:33.323Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 19,
+    "gather MODEL (learned weights)": 1
+   },
+   "last": {
+    "type": "seekFood",
+    "at": null,
+    "source": "layer:forage",
+    "layer": "forage",
+    "voices": [
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.81,
+      "hand": "seekFood",
+      "v": 24
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 0.97,
+      "hand": "look for food",
+      "ms": 450,
+      "q": "2026-11-20T04:09:31.187Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.67,
+      "hand": "explore",
+      "v": 56
+     },
+     "make": {
+      "pick": "place table",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 760,
+      "q": "2026-11-20T04:09:30.027Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.62,
+      "hand": "nothing",
+      "ms": 540,
+      "patch": 5,
+      "q": "2026-11-20T04:09:31.287Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T04:15:25.277Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 10,
+    "gather MODEL (learned weights)": 10
+   },
+   "last": {
+    "type": "seekFood",
+    "at": null,
+    "source": "layer:forage",
+    "layer": "forage",
+    "voices": [
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.79,
+      "hand": "seekFood",
+      "v": 24
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 0.94,
+      "hand": "look for food",
+      "ms": 456,
+      "q": "2026-11-20T04:15:23.052Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.98,
+      "hand": "fiddle",
+      "v": 56
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "dig ahead",
+      "p": 0.58,
+      "hand": "nothing",
+      "ms": 548,
+      "patch": 5,
+      "q": "2026-11-20T04:15:23.152Z",
+      "explored": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T04:58:45.527Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 3,
+    "shelter hand-written": 17
+   },
+   "last": {
+    "type": "dig",
+    "at": "below",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "gather",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.81,
+      "hand": "seekFood",
+      "v": 24
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 0.48,
+      "hand": "dig below",
+      "ms": 382,
+      "q": "2026-11-20T04:58:43.553Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 1,
+      "hand": "explore",
+      "v": 57
+     },
+     "make": {
+      "pick": "craft planks",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 738,
+      "q": "2026-11-20T04:58:39.386Z"
+     },
+     "gather": {
+      "pick": "dig ahead",
+      "p": 0.67,
+      "hand": "nothing",
+      "ms": 472,
+      "patch": 5,
+      "q": "2026-11-20T04:58:43.653Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T05:21:05.183Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 12,
+    "shelter hand-written": 8
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.81,
+      "hand": "seekFood",
+      "v": 24
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.95,
+      "hand": "explore",
+      "v": 57
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T05:28:57.764Z",
+   "night": false,
+   "last20": {
+    "shelter hand-written": 9,
+    "make-plan (Claude-written vault plan)": 11
+   },
+   "last": {
+    "type": "place",
+    "at": "above",
+    "source": "plan",
+    "plan": "Wall Up And Heal",
+    "layer": "make",
+    "voices": [
+     "make",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.25,
+      "hand": "none",
+      "v": 24
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.99,
+      "hand": "explore",
+      "v": 58
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T05:29:33.660Z",
+   "night": false,
+   "last20": {
+    "shelter hand-written": 9,
+    "make-plan (Claude-written vault plan)": 11
+   },
+   "last": {
+    "type": "place",
+    "at": "above",
+    "source": "plan",
+    "plan": "Wall Up And Heal",
+    "layer": "make",
+    "voices": [
+     "make",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.25,
+      "hand": "none",
+      "v": 24
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.99,
+      "hand": "explore",
+      "v": 58
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T05:38:57.326Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 3,
+    "shelter hand-written": 17
+   },
+   "last": {
+    "type": "dig",
+    "at": "below",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "gather",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.76,
+      "hand": "seekFood",
+      "v": 24
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 1,
+      "hand": "dig below",
+      "ms": 447,
+      "q": "2026-11-20T05:38:55.298Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 1,
+      "hand": "explore",
+      "v": 58
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "dig ahead",
+      "p": 0.63,
+      "hand": "nothing",
+      "ms": 533,
+      "patch": 5,
+      "q": "2026-11-20T05:38:55.392Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T06:35:21.259Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 19,
+    "gather MODEL (learned weights)": 1
+   },
+   "last": {
+    "type": "dig",
+    "at": "behind",
+    "source": "layer:gather",
+    "layer": "gather",
+    "voices": [
+     "gather",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.94,
+      "hand": "seekFood",
+      "v": 24
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 1,
+      "hand": "look for food",
+      "ms": 750,
+      "q": "2026-11-20T06:35:17.610Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.97,
+      "hand": "fiddle",
+      "v": 59
+     },
+     "make": {
+      "pick": "craft planks",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 937,
+      "q": "2026-11-20T06:35:17.807Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.85,
+      "hand": "nothing",
+      "ms": 579,
+      "patch": 5,
+      "q": "2026-11-20T06:35:17.433Z",
+      "explored": true
+     }
+    },
+    "learned": "gather"
+   }
+  },
+  {
+   "ts": "2026-11-20T07:51:12.775Z",
+   "night": false,
+   "last20": {
+    "make-plan (Claude-written vault plan)": 19,
+    "survive hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.5,
+      "hand": "seekFood",
+      "v": 24
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 0.94,
+      "hand": "look for food",
+      "ms": 348,
+      "q": "2026-11-20T07:51:11.077Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.83,
+      "hand": "explore",
+      "v": 61
+     },
+     "make": {
+      "pick": "plan step",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 936,
+      "q": "2026-11-20T07:51:08.698Z",
+      "gone": true
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T07:58:37.475Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 4,
+    "shelter hand-written": 16
+   },
+   "last": {
+    "type": "dig",
+    "at": "below",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.76,
+      "hand": "seekFood",
+      "v": 24
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 0.96,
+      "hand": "dig below",
+      "ms": 675,
+      "q": "2026-11-20T07:58:35.503Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 1,
+      "hand": "explore",
+      "v": 61
+     },
+     "make": {
+      "pick": "craft planks",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 850,
+      "q": "2026-11-20T07:58:35.698Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.52,
+      "hand": "nothing",
+      "ms": 538,
+      "patch": 5,
+      "q": "2026-11-20T07:58:35.359Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T08:58:37.922Z",
+   "night": false,
+   "last20": {
+    "gather MODEL (learned weights)": 1,
+    "forage hand-written": 1,
+    "shelter hand-written": 18
+   },
+   "last": {
+    "type": "dig",
+    "at": "below",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.81,
+      "hand": "seekFood",
+      "v": 74
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 0.71,
+      "hand": "dig below",
+      "ms": 382,
+      "q": "2026-11-20T08:58:36.767Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 1,
+      "hand": "fiddle",
+      "v": 64
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.59,
+      "hand": "nothing",
+      "ms": 475,
+      "patch": 5,
+      "q": "2026-11-20T08:58:36.865Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T09:27:07.967Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 12,
+    "gather MODEL (learned weights)": 8
+   },
+   "last": {
+    "type": "dig",
+    "at": "behind",
+    "source": "layer:gather",
+    "layer": "gather",
+    "voices": [
+     "gather",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.89,
+      "hand": "seekFood",
+      "v": 75
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 0.96,
+      "hand": "look for food",
+      "ms": 494,
+      "q": "2026-11-20T09:27:06.969Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.87,
+      "hand": "fiddle",
+      "v": 65
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "dig behind",
+      "p": 0.55,
+      "hand": "nothing",
+      "ms": 289,
+      "patch": 5,
+      "q": "2026-11-20T09:27:06.816Z"
+     }
+    },
+    "learned": "gather"
+   }
+  },
+  {
+   "ts": "2026-11-20T10:09:37.641Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 2,
+    "gather MODEL (learned weights)": 2,
+    "shelter hand-written": 16
+   },
+   "last": {
+    "type": "dig",
+    "at": "below",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "gather",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.81,
+      "hand": "seekFood",
+      "v": 75
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.49,
+      "hand": "dig below",
+      "ms": 450,
+      "q": "2026-11-20T10:09:35.890Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 1,
+      "hand": "explore",
+      "v": 66
+     },
+     "make": {
+      "pick": "craft table",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 941,
+      "q": "2026-11-20T10:09:30.377Z"
+     },
+     "gather": {
+      "pick": "pickup",
+      "p": 0.81,
+      "hand": "nothing",
+      "ms": 545,
+      "patch": 5,
+      "q": "2026-11-20T10:09:35.992Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T10:49:37.372Z",
+   "night": false,
+   "last20": {
+    "shelter hand-written": 13,
+    "gather MODEL (learned weights)": 1,
+    "forage hand-written": 6
+   },
+   "last": {
+    "type": "dig",
+    "at": "below",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "gather",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.79,
+      "hand": "seekFood",
+      "v": 79
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 0.82,
+      "hand": "dig below",
+      "ms": 447,
+      "q": "2026-11-20T10:49:35.716Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 1,
+      "hand": "explore",
+      "v": 67
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "pickup",
+      "p": 0.49,
+      "hand": "nothing",
+      "ms": 529,
+      "patch": 5,
+      "q": "2026-11-20T10:49:35.808Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T11:08:41.981Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 12,
+    "gather MODEL (learned weights)": 1,
+    "make-plan (Claude-written vault plan)": 7
+   },
+   "last": {
+    "type": "explore",
+    "at": null,
+    "source": "plan",
+    "plan": "Gravel Ring On Firm Grass",
+    "layer": "make",
+    "voices": [
+     "make",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.62,
+      "hand": "seekFood",
+      "v": 79
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 0.99,
+      "hand": "look for food",
+      "ms": 553,
+      "q": "2026-11-20T11:08:40.038Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 1,
+      "hand": "explore",
+      "v": 67
+     },
+     "make": {
+      "pick": "place table",
+      "p": 1,
+      "hand": "plan step",
+      "ms": 784,
+      "q": "2026-11-20T11:08:35.754Z"
+     },
+     "gather": {
+      "pick": "dig ahead",
+      "p": 0.81,
+      "hand": "nothing",
+      "ms": 379,
+      "patch": 5,
+      "q": "2026-11-20T11:08:39.860Z",
+      "gone": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T11:47:54.802Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 10,
+    "forage hand-written": 10
+   },
+   "last": {
+    "type": "seekFood",
+    "at": null,
+    "source": "layer:forage",
+    "layer": "forage",
+    "voices": [
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.89,
+      "hand": "seekFood",
+      "v": 79
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.73,
+      "hand": "fiddle",
+      "v": 68
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T12:19:46.067Z",
+   "night": false,
+   "last20": {
+    "shelter hand-written": 8,
+    "gather MODEL (learned weights)": 1,
+    "forage hand-written": 6,
+    "survive hand-written": 5
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.91,
+      "hand": "seekFood",
+      "v": 79
+     },
+     "survival": {
+      "pick": "nothing",
+      "p": 0.46,
+      "hand": "look for food",
+      "ms": 444,
+      "q": "2026-11-20T12:19:44.489Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.92,
+      "hand": "fiddle",
+      "v": 69
+     },
+     "make": {
+      "pick": "place table",
+      "p": 0.76,
+      "hand": "nothing",
+      "ms": 984,
+      "q": "2026-11-20T12:19:42.045Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.98,
+      "hand": "nothing",
+      "ms": 533,
+      "patch": 5,
+      "q": "2026-11-20T12:19:44.584Z",
+      "explored": true,
+      "gone": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T12:29:36.099Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 3,
+    "shelter hand-written": 17
+   },
+   "last": {
+    "type": "dig",
+    "at": "below",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "gather",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.75,
+      "hand": "seekFood",
+      "v": 79
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 0.86,
+      "hand": "dig below",
+      "ms": 485,
+      "q": "2026-11-20T12:29:34.134Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.99,
+      "hand": "explore",
+      "v": 70
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "dig behind",
+      "p": 0.73,
+      "hand": "nothing",
+      "ms": 340,
+      "patch": 5,
+      "q": "2026-11-20T12:29:33.989Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T13:40:33.403Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 18,
+    "survive hand-written": 2
+   },
+   "last": {
+    "type": "seekFood",
+    "at": null,
+    "source": "layer:forage",
+    "layer": "forage",
+    "voices": [
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.89,
+      "hand": "seekFood",
+      "v": 85
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 0.57,
+      "hand": "look for food",
+      "ms": 725,
+      "q": "2026-11-20T13:40:32.164Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.77,
+      "hand": "explore",
+      "v": 73
+     },
+     "make": {
+      "pick": "craft planks",
+      "p": 0.69,
+      "hand": "nothing",
+      "ms": 893,
+      "q": "2026-11-20T13:40:32.364Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.91,
+      "hand": "nothing",
+      "ms": 573,
+      "patch": 5,
+      "q": "2026-11-20T13:40:31.993Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T14:00:35.713Z",
+   "night": false,
+   "last20": {
+    "shelter hand-written": 10,
+    "forage hand-written": 10
+   },
+   "last": {
+    "type": "seekFood",
+    "at": null,
+    "source": "layer:forage",
+    "layer": "forage",
+    "voices": [
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.78,
+      "hand": "seekFood",
+      "v": 85
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.46,
+      "hand": "explore",
+      "v": 73
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T14:41:22.311Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 16,
+    "survive hand-written": 3,
+    "gather MODEL (learned weights)": 1
+   },
+   "last": {
+    "type": "seekFood",
+    "at": null,
+    "source": "layer:forage",
+    "layer": "forage",
+    "voices": [
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.9,
+      "hand": "seekFood",
+      "v": 85
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 0.85,
+      "hand": "look for food",
+      "ms": 560,
+      "q": "2026-11-20T14:41:20.180Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.68,
+      "hand": "explore",
+      "v": 75
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "pickup",
+      "p": 0.57,
+      "hand": "nothing",
+      "ms": 388,
+      "patch": 5,
+      "q": "2026-11-20T14:41:20.004Z",
+      "gone": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T14:54:57.754Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 12,
+    "survive hand-written": 8
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.53,
+      "hand": "seekFood",
+      "v": 85
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.93,
+      "hand": "fiddle",
+      "v": 75
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T15:57:53.115Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 17,
+    "survive hand-written": 3
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.58,
+      "hand": "seekFood",
+      "v": 89
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.81,
+      "hand": "fiddle",
+      "v": 76
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T17:44:16.114Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 20
+   },
+   "last": {
+    "type": "returnInside",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.84,
+      "hand": "seekFood",
+      "v": 89
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.99,
+      "hand": "fiddle",
+      "v": 79
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T18:20:28.372Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 1,
+    "survive hand-written": 4,
+    "make-plan (Claude-written vault plan)": 15
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.78,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 719,
+      "q": "2026-11-20T18:20:27.506Z"
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.64,
+      "hand": "explore",
+      "v": 80
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 0.52,
+      "hand": "nothing",
+      "ms": 911,
+      "q": "2026-11-20T18:20:23.226Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.74,
+      "hand": "nothing",
+      "ms": 807,
+      "patch": 5,
+      "q": "2026-11-20T18:20:27.624Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T19:07:44.438Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 12,
+    "gather MODEL (learned weights)": 2,
+    "forage hand-written": 2,
+    "wander hand-written": 4
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.44,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 0.72,
+      "hand": "nothing",
+      "ms": 530,
+      "q": "2026-11-20T19:07:42.554Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.95,
+      "hand": "explore",
+      "v": 81
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.67,
+      "hand": "nothing",
+      "ms": 341,
+      "patch": 5,
+      "q": "2026-11-20T19:07:42.383Z",
+      "explored": true,
+      "gone": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T19:08:20.236Z",
+   "night": false,
+   "last20": {
+    "make-plan (Claude-written vault plan)": 4,
+    "survive hand-written": 16
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.47,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "place ahead",
+      "p": 0.66,
+      "hand": "nothing",
+      "ms": 434,
+      "q": "2026-11-20T19:08:18.609Z",
+      "gone": true
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.95,
+      "hand": "explore",
+      "v": 81
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T19:09:12.294Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 17,
+    "wander hand-written": 2,
+    "gather MODEL (learned weights)": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "gather",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.55,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "place behind",
+      "p": 0.41,
+      "hand": "dig below",
+      "ms": 530,
+      "q": "2026-11-20T19:09:10.801Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 1,
+      "hand": "explore",
+      "v": 81
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 362,
+      "patch": 5,
+      "q": "2026-11-20T19:09:10.626Z",
+      "explored": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T19:10:57.735Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 1,
+    "survive hand-written": 18,
+    "wander hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.95,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.99,
+      "hand": "use bed",
+      "ms": 476,
+      "q": "2026-11-20T19:10:56.306Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.95,
+      "hand": "fiddle",
+      "v": 81
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.5,
+      "hand": "nothing",
+      "ms": 570,
+      "patch": 5,
+      "q": "2026-11-20T19:10:56.410Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T19:12:02.026Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.95,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.99,
+      "hand": "place above",
+      "ms": 903,
+      "q": "2026-11-20T19:12:00.087Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.92,
+      "hand": "explore",
+      "v": 81
+     },
+     "make": {
+      "pick": "craft planks",
+      "p": 0.99,
+      "hand": "nothing",
+      "ms": 741,
+      "q": "2026-11-20T19:11:59.914Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.5,
+      "hand": "nothing",
+      "ms": 568,
+      "patch": 5,
+      "q": "2026-11-20T19:11:59.714Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T19:13:00.437Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 19,
+    "shelter hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "gather",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.94,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.91,
+      "hand": "dig below",
+      "ms": 459,
+      "q": "2026-11-20T19:12:58.397Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.95,
+      "hand": "explore",
+      "v": 81
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "pickup",
+      "p": 0.67,
+      "hand": "nothing",
+      "ms": 528,
+      "patch": 5,
+      "q": "2026-11-20T19:12:58.501Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T19:13:36.509Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 5,
+    "survive hand-written": 14,
+    "wander hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "gather",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.98,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "nothing",
+      "p": 0.6,
+      "hand": "dig below",
+      "ms": 447,
+      "q": "2026-11-20T19:13:27.118Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.91,
+      "hand": "explore",
+      "v": 81
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "pickup",
+      "p": 0.48,
+      "hand": "nothing",
+      "ms": 360,
+      "patch": 5,
+      "q": "2026-11-20T19:13:26.943Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T19:14:35.186Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 17,
+    "shelter hand-written": 3
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.87,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.53,
+      "hand": "dig below",
+      "ms": 469,
+      "q": "2026-11-20T19:14:32.911Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.98,
+      "hand": "explore",
+      "v": 81
+     },
+     "make": {
+      "pick": "craft planks",
+      "p": 0.98,
+      "hand": "nothing",
+      "ms": 1018,
+      "q": "2026-11-20T19:14:31.975Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.52,
+      "hand": "nothing",
+      "ms": 558,
+      "patch": 5,
+      "q": "2026-11-20T19:14:33.009Z",
+      "explored": true,
+      "gone": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T19:15:35.138Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 4,
+    "survive hand-written": 16
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.96,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 1,
+      "hand": "stay",
+      "ms": 471,
+      "q": "2026-11-20T19:15:33.185Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.97,
+      "hand": "explore",
+      "v": 81
+     },
+     "make": {
+      "pick": "craft planks",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 773,
+      "q": "2026-11-20T19:15:31.990Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.54,
+      "hand": "nothing",
+      "ms": 571,
+      "patch": 5,
+      "q": "2026-11-20T19:15:33.296Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T19:16:58.837Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.53,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.71,
+      "hand": "use bed",
+      "ms": 487,
+      "q": "2026-11-20T19:16:57.667Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.99,
+      "hand": "explore",
+      "v": 81
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.55,
+      "hand": "nothing",
+      "ms": 592,
+      "patch": 5,
+      "q": "2026-11-20T19:16:57.772Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T19:18:27.874Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 12,
+    "shelter hand-written": 6,
+    "wander hand-written": 2
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.9,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.84,
+      "hand": "dig below",
+      "ms": 443,
+      "q": "2026-11-20T19:18:26.493Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.97,
+      "hand": "explore",
+      "v": 81
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.86,
+      "hand": "nothing",
+      "ms": 518,
+      "patch": 5,
+      "q": "2026-11-20T19:18:26.589Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T19:19:38.821Z",
+   "night": false,
+   "last20": {
+    "make-plan (Claude-written vault plan)": 2,
+    "shelter hand-written": 3,
+    "survive hand-written": 15
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.36,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "place ahead",
+      "p": 0.5,
+      "hand": "nothing",
+      "ms": 531,
+      "q": "2026-11-20T19:19:37.233Z",
+      "gone": true
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.95,
+      "hand": "explore",
+      "v": 81
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "dig ahead-down",
+      "p": 0.67,
+      "hand": "nothing",
+      "ms": 363,
+      "patch": 5,
+      "q": "2026-11-20T19:19:37.059Z",
+      "gone": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T19:20:03.932Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 13,
+    "make-plan (Claude-written vault plan)": 2,
+    "forage hand-written": 4,
+    "gather MODEL (learned weights)": 1
+   },
+   "last": {
+    "type": "swingAt",
+    "at": null,
+    "source": "layer:forage",
+    "layer": "forage",
+    "voices": [
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.42,
+      "hand": "hunt",
+      "v": 89
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.79,
+      "hand": "explore",
+      "v": 82
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T19:20:53.720Z",
+   "night": false,
+   "last20": {
+    "make-plan (Claude-written vault plan)": 7,
+    "survive hand-written": 13
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "gather",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.5,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 0.98,
+      "hand": "nothing",
+      "ms": 401,
+      "q": "2026-11-20T19:20:52.537Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.93,
+      "hand": "explore",
+      "v": 82
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.56,
+      "hand": "nothing",
+      "ms": 492,
+      "patch": 5,
+      "q": "2026-11-20T19:20:52.633Z",
+      "explored": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T20:15:10.834Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 14,
+    "shelter hand-written": 5,
+    "wander hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.94,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.67,
+      "hand": "dig below",
+      "ms": 440,
+      "q": "2026-11-20T20:15:08.429Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.96,
+      "hand": "explore",
+      "v": 83
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.5,
+      "hand": "nothing",
+      "ms": 528,
+      "patch": 5,
+      "q": "2026-11-20T20:15:08.529Z",
+      "explored": true,
+      "gone": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T20:54:22.174Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.77,
+      "hand": "eat",
+      "v": 89
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.71,
+      "hand": "use bed",
+      "ms": 703,
+      "q": "2026-11-20T20:54:21.196Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.9,
+      "hand": "fiddle",
+      "v": 85
+     },
+     "make": {
+      "pick": "craft table",
+      "p": 0.94,
+      "hand": "nothing",
+      "ms": 1002,
+      "q": "2026-11-20T20:54:21.524Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.51,
+      "hand": "nothing",
+      "ms": 789,
+      "patch": 5,
+      "q": "2026-11-20T20:54:21.289Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T21:33:06.036Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 14,
+    "shelter hand-written": 5,
+    "forage hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.25,
+      "hand": "seekFood",
+      "v": 89
+     },
+     "survival": {
+      "pick": "hunt",
+      "p": 0.52,
+      "hand": "use bed",
+      "ms": 460,
+      "q": "2026-11-20T21:33:04.556Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.52,
+      "hand": "fiddle",
+      "v": 87
+     },
+     "make": {
+      "pick": "place table",
+      "p": 0.99,
+      "hand": "nothing",
+      "ms": 952,
+      "q": "2026-11-20T21:33:00.515Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.9,
+      "hand": "nothing",
+      "ms": 540,
+      "patch": 5,
+      "q": "2026-11-20T21:33:04.647Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T21:47:26.890Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 16,
+    "shelter hand-written": 3,
+    "wander hand-written": 1
+   },
+   "last": {
+    "type": "returnInside",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.92,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "dig below",
+      "p": 1,
+      "hand": "dig below",
+      "ms": 587,
+      "q": "2026-11-20T21:47:25.638Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.9,
+      "hand": "explore",
+      "v": 88
+     },
+     "make": {
+      "pick": "place table",
+      "p": 0.5,
+      "hand": "nothing",
+      "ms": 825,
+      "q": "2026-11-20T21:47:25.872Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T21:48:03.899Z",
+   "night": true,
+   "last20": {
+    "wander hand-written": 3,
+    "survive hand-written": 16,
+    "shelter hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.96,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "dig below",
+      "p": 0.82,
+      "hand": "use bed",
+      "ms": 475,
+      "q": "2026-11-20T21:48:01.697Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.85,
+      "hand": "fiddle",
+      "v": 88
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "pickup",
+      "p": 0.54,
+      "hand": "nothing",
+      "ms": 547,
+      "patch": 5,
+      "q": "2026-11-20T21:48:01.781Z",
+      "explored": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T21:50:14.899Z",
+   "night": true,
+   "last20": {
+    "wander hand-written": 2,
+    "shelter hand-written": 7,
+    "survive hand-written": 11
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.83,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.96,
+      "hand": "dig below",
+      "ms": 352,
+      "q": "2026-11-20T21:50:12.982Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.96,
+      "hand": "explore",
+      "v": 88
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T22:10:26.840Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 5,
+    "survive hand-written": 14,
+    "wander hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.93,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "dig below",
+      "p": 0.65,
+      "hand": "dig below",
+      "ms": 720,
+      "patch": 6,
+      "q": "2026-11-20T22:10:26.016Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.85,
+      "hand": "explore",
+      "v": 89
+     },
+     "make": {
+      "pick": "place table",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 1026,
+      "q": "2026-11-20T22:10:26.358Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.57,
+      "hand": "nothing",
+      "ms": 821,
+      "patch": 5,
+      "q": "2026-11-20T22:10:26.122Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T22:11:19.589Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 4,
+    "shelter hand-written": 14,
+    "gather MODEL (learned weights)": 1,
+    "wander hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.61,
+      "hand": "none",
+      "v": 89
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.52,
+      "hand": "explore",
+      "v": 89
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T22:32:00.315Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 18,
+    "shelter hand-written": 2
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "gather",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.43,
+      "hand": "none",
+      "v": 89
+     },
+     "survival": {
+      "pick": "nothing",
+      "p": 0.55,
+      "hand": "nothing",
+      "ms": 448,
+      "patch": 6,
+      "q": "2026-11-20T22:31:59.153Z"
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.71,
+      "hand": "explore",
+      "v": 90
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "dig behind",
+      "p": 0.42,
+      "hand": "nothing",
+      "ms": 512,
+      "patch": 5,
+      "q": "2026-11-20T22:31:59.246Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T22:37:13.329Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 12,
+    "forage hand-written": 2,
+    "gather MODEL (learned weights)": 2,
+    "make-plan (Claude-written vault plan)": 4
+   },
+   "last": {
+    "type": "explore",
+    "at": null,
+    "source": "plan",
+    "plan": "Strike A Cow And Eat",
+    "layer": "make",
+    "voices": [
+     "make",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.72,
+      "hand": "seekFood",
+      "v": 89
+     },
+     "survival": {
+      "pick": "place right",
+      "p": 0.38,
+      "hand": "look for food",
+      "ms": 439,
+      "patch": 6,
+      "q": "2026-11-20T22:37:10.901Z",
+      "gone": true
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.49,
+      "hand": "explore",
+      "v": 91
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 0.5,
+      "hand": "plan step",
+      "ms": 776,
+      "q": "2026-11-20T22:37:06.731Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.49,
+      "hand": "nothing",
+      "ms": 521,
+      "patch": 5,
+      "q": "2026-11-20T22:37:11.000Z",
+      "explored": true,
+      "gone": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-20T22:41:46.918Z",
+   "night": false,
+   "last20": {
+    "wander hand-written": 12,
+    "survive hand-written": 5,
+    "shelter hand-written": 3
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.04,
+      "hand": "eat",
+      "v": 89
+     },
+     "survival": {
+      "pick": "nothing",
+      "p": 0.33,
+      "hand": "place above",
+      "ms": 426,
+      "patch": 6,
+      "q": "2026-11-20T22:41:44.842Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.96,
+      "hand": "explore",
+      "v": 91
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.98,
+      "hand": "nothing",
+      "ms": 519,
+      "patch": 5,
+      "q": "2026-11-20T22:41:44.934Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T00:14:29.159Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 12,
+    "make-plan (Claude-written vault plan)": 8
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.55,
+      "hand": "seekFood",
+      "v": 111
+     },
+     "survival": {
+      "pick": "nothing",
+      "p": 0.82,
+      "hand": "look for food",
+      "ms": 429,
+      "patch": 6,
+      "q": "2026-11-21T00:14:23.196Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.51,
+      "hand": "fiddle",
+      "v": 96
+     },
+     "make": {
+      "pick": "place table",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 956,
+      "q": "2026-11-21T00:14:22.277Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.94,
+      "hand": "nothing",
+      "ms": 538,
+      "patch": 5,
+      "q": "2026-11-21T00:14:23.303Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T01:06:20.737Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 16,
+    "wander hand-written": 1,
+    "shelter hand-written": 3
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.85,
+      "hand": "none",
+      "v": 111
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.74,
+      "hand": "explore",
+      "v": 97
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T01:07:06.924Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 18,
+    "shelter hand-written": 2
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.88,
+      "hand": "none",
+      "v": 111
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.23,
+      "hand": "fiddle",
+      "v": 97
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T01:09:14.264Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 16,
+    "shelter hand-written": 4
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.82,
+      "hand": "none",
+      "v": 111
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.83,
+      "hand": "explore",
+      "v": 97
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T01:24:36.661Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 1,
+    "survive hand-written": 19
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "gather",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.48,
+      "hand": "seekFood",
+      "v": 111
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.28,
+      "hand": "look for food",
+      "ms": 456,
+      "patch": 8,
+      "q": "2026-11-21T01:24:35.559Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.88,
+      "hand": "explore",
+      "v": 98
+     },
+     "make": {
+      "pick": "craft table",
+      "p": 0.94,
+      "hand": "nothing",
+      "ms": 784,
+      "q": "2026-11-21T01:24:29.866Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.8,
+      "hand": "nothing",
+      "ms": 564,
+      "patch": 5,
+      "q": "2026-11-21T01:24:35.664Z",
+      "explored": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T01:46:47.897Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 14,
+    "shelter hand-written": 5,
+    "forage hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.62,
+      "hand": "seekFood",
+      "v": 111
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.42,
+      "hand": "look for food",
+      "ms": 477,
+      "patch": 8,
+      "q": "2026-11-21T01:46:46.879Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.73,
+      "hand": "fiddle",
+      "v": 99
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "dig right-down",
+      "p": 0.43,
+      "hand": "nothing",
+      "ms": 558,
+      "patch": 5,
+      "q": "2026-11-21T01:46:46.998Z",
+      "gone": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T01:49:06.709Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.92,
+      "hand": "none",
+      "v": 111
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.67,
+      "hand": "dig below",
+      "ms": 434,
+      "patch": 8,
+      "q": "2026-11-21T01:49:04.706Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.71,
+      "hand": "explore",
+      "v": 99
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.85,
+      "hand": "nothing",
+      "ms": 541,
+      "patch": 5,
+      "q": "2026-11-21T01:49:04.805Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T01:51:01.910Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 13,
+    "shelter hand-written": 7
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "gather",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.39,
+      "hand": "none",
+      "v": 111
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 0.24,
+      "hand": "nothing",
+      "ms": 447,
+      "patch": 8,
+      "q": "2026-11-21T01:50:59.917Z"
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.59,
+      "hand": "explore",
+      "v": 99
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "pickup",
+      "p": 0.8,
+      "hand": "nothing",
+      "ms": 540,
+      "patch": 5,
+      "q": "2026-11-21T01:51:00.010Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T02:11:31.653Z",
+   "night": false,
+   "last20": {
+    "shelter hand-written": 5,
+    "make-plan (Claude-written vault plan)": 9,
+    "survive hand-written": 6
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.54,
+      "hand": "none",
+      "v": 120
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.51,
+      "hand": "fiddle",
+      "v": 101
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T02:28:14.721Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 9,
+    "survive hand-written": 10,
+    "wander hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.78,
+      "hand": "none",
+      "v": 120
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.61,
+      "hand": "dig below",
+      "ms": 566,
+      "patch": 8,
+      "q": "2026-11-21T02:28:13.620Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.88,
+      "hand": "explore",
+      "v": 101
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "pickup",
+      "p": 0.48,
+      "hand": "nothing",
+      "ms": 370,
+      "patch": 5,
+      "q": "2026-11-21T02:28:13.444Z",
+      "explored": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T02:41:15.282Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.3,
+      "hand": "eat",
+      "v": 120
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.78,
+      "hand": "eat",
+      "ms": 545,
+      "patch": 8,
+      "q": "2026-11-21T02:41:13.012Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.72,
+      "hand": "explore",
+      "v": 102
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 363,
+      "patch": 5,
+      "q": "2026-11-21T02:41:12.840Z",
+      "explored": true,
+      "gone": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T03:17:43.279Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 8,
+    "survive hand-written": 10,
+    "forage hand-written": 2
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.64,
+      "hand": "seekFood",
+      "v": 120
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.64,
+      "hand": "dig below",
+      "ms": 447,
+      "patch": 8,
+      "q": "2026-11-21T03:17:37.444Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.88,
+      "hand": "explore",
+      "v": 104
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.88,
+      "hand": "nothing",
+      "ms": 546,
+      "patch": 5,
+      "q": "2026-11-21T03:17:37.541Z",
+      "explored": true,
+      "gone": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T03:32:50.722Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 19,
+    "shelter hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.72,
+      "hand": "seekFood",
+      "v": 120
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.37,
+      "hand": "dig below",
+      "ms": 433,
+      "patch": 8,
+      "q": "2026-11-21T03:32:48.936Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.84,
+      "hand": "fiddle",
+      "v": 104
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.97,
+      "hand": "nothing",
+      "ms": 526,
+      "patch": 5,
+      "q": "2026-11-21T03:32:49.031Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T03:33:20.517Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 18,
+    "shelter hand-written": 2
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.94,
+      "hand": "none",
+      "v": 120
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.68,
+      "hand": "dig below",
+      "ms": 531,
+      "patch": 8,
+      "q": "2026-11-21T03:33:19.244Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.81,
+      "hand": "explore",
+      "v": 104
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.94,
+      "hand": "nothing",
+      "ms": 366,
+      "patch": 5,
+      "q": "2026-11-21T03:33:19.071Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T03:34:17.685Z",
+   "night": false,
+   "last20": {
+    "shelter hand-written": 2,
+    "make-plan (Claude-written vault plan)": 18
+   },
+   "last": {
+    "type": "explore",
+    "at": null,
+    "source": "plan",
+    "plan": "Wander To The Herd",
+    "layer": "make",
+    "voices": [
+     "make",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.72,
+      "hand": "none",
+      "v": 120
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.72,
+      "hand": "explore",
+      "v": 104
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T03:54:23.605Z",
+   "night": false,
+   "last20": {
+    "shelter hand-written": 1,
+    "survive hand-written": 19
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.62,
+      "hand": "none",
+      "v": 120
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.73,
+      "hand": "explore",
+      "v": 106
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T04:46:39.738Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 2,
+    "survive hand-written": 18
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.42,
+      "hand": "seekFood",
+      "v": 120
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.7,
+      "hand": "explore",
+      "v": 107
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T04:47:52.099Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 15,
+    "wander hand-written": 2,
+    "shelter hand-written": 3
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.95,
+      "hand": "none",
+      "v": 120
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.69,
+      "hand": "explore",
+      "v": 107
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T05:11:46.891Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 18,
+    "survive hand-written": 2
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.74,
+      "hand": "seekFood",
+      "v": 120
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.43,
+      "hand": "stay",
+      "ms": 676,
+      "patch": 8,
+      "q": "2026-11-21T05:11:45.384Z"
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.08,
+      "hand": "explore",
+      "v": 107
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 0.52,
+      "hand": "nothing",
+      "ms": 950,
+      "q": "2026-11-21T05:11:45.681Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.98,
+      "hand": "nothing",
+      "ms": 761,
+      "patch": 5,
+      "q": "2026-11-21T05:11:45.476Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T05:14:48.086Z",
+   "night": false,
+   "last20": {
+    "shelter hand-written": 3,
+    "survive hand-written": 14,
+    "make-plan (Claude-written vault plan)": 3
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.84,
+      "hand": "none",
+      "v": 120
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.83,
+      "hand": "fiddle",
+      "v": 107
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T05:29:45.668Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 1,
+    "survive hand-written": 18,
+    "forage hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.72,
+      "hand": "seekFood",
+      "v": 120
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.55,
+      "hand": "dig below",
+      "ms": 599,
+      "patch": 8,
+      "q": "2026-11-21T05:29:43.828Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.74,
+      "hand": "explore",
+      "v": 107
+     },
+     "make": {
+      "pick": "place table",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 948,
+      "q": "2026-11-21T05:29:39.662Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.91,
+      "hand": "nothing",
+      "ms": 426,
+      "patch": 5,
+      "q": "2026-11-21T05:29:43.651Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T06:28:38.709Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 13,
+    "shelter hand-written": 3,
+    "forage hand-written": 4
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.69,
+      "hand": "seekFood",
+      "v": 130
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.72,
+      "hand": "look for food",
+      "ms": 558,
+      "patch": 8,
+      "q": "2026-11-21T06:28:37.250Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.57,
+      "hand": "explore",
+      "v": 109
+     },
+     "make": {
+      "pick": "craft planks",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 924,
+      "q": "2026-11-21T06:28:34.631Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T06:29:34.277Z",
+   "night": true,
+   "last20": {
+    "wander hand-written": 1,
+    "shelter hand-written": 1,
+    "gather MODEL (learned weights)": 1,
+    "survive hand-written": 17
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "gather",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.92,
+      "hand": "none",
+      "v": 130
+     },
+     "survival": {
+      "pick": "dig below",
+      "p": 0.32,
+      "hand": "dig below",
+      "ms": 440,
+      "patch": 8,
+      "q": "2026-11-21T06:29:33.061Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.82,
+      "hand": "explore",
+      "v": 109
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "pickup",
+      "p": 0.52,
+      "hand": "nothing",
+      "ms": 532,
+      "patch": 5,
+      "q": "2026-11-21T06:29:33.153Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T06:32:16.391Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 18,
+    "wander hand-written": 1,
+    "shelter hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "gather",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.97,
+      "hand": "none",
+      "v": 130
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.79,
+      "hand": "dig below",
+      "ms": 520,
+      "patch": 8,
+      "q": "2026-11-21T06:32:15.147Z"
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.5,
+      "hand": "explore",
+      "v": 109
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "pickup",
+      "p": 0.72,
+      "hand": "nothing",
+      "ms": 357,
+      "patch": 5,
+      "q": "2026-11-21T06:32:14.975Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T06:33:10.490Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "gather",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.83,
+      "hand": "none",
+      "v": 130
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.56,
+      "hand": "dig below",
+      "ms": 433,
+      "patch": 8,
+      "q": "2026-11-21T06:33:09.360Z"
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.88,
+      "hand": "explore",
+      "v": 109
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "pickup",
+      "p": 0.79,
+      "hand": "nothing",
+      "ms": 521,
+      "patch": 5,
+      "q": "2026-11-21T06:33:09.452Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T07:22:20.854Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 20
+   },
+   "last": {
+    "type": "seekFood",
+    "at": null,
+    "source": "layer:forage",
+    "layer": "forage",
+    "voices": [
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.72,
+      "hand": "seekFood",
+      "v": 130
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 0.58,
+      "hand": "look for food",
+      "ms": 384,
+      "patch": 8,
+      "q": "2026-11-21T07:22:18.574Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.48,
+      "hand": "explore",
+      "v": 112
+     },
+     "make": {
+      "pick": "place table",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 934,
+      "q": "2026-11-21T07:22:13.111Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.58,
+      "hand": "nothing",
+      "ms": 457,
+      "patch": 5,
+      "q": "2026-11-21T07:22:18.672Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T07:30:14.104Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 10,
+    "survive hand-written": 10
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.96,
+      "hand": "none",
+      "v": 130
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.44,
+      "hand": "use bed",
+      "ms": 943,
+      "patch": 8,
+      "q": "2026-11-21T07:30:12.624Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.77,
+      "hand": "explore",
+      "v": 112
+     },
+     "make": {
+      "pick": "craft table",
+      "p": 0.86,
+      "hand": "nothing",
+      "ms": 766,
+      "q": "2026-11-21T07:30:12.443Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.86,
+      "hand": "nothing",
+      "ms": 578,
+      "patch": 5,
+      "q": "2026-11-21T07:30:12.242Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T07:31:49.468Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 5,
+    "gather MODEL (learned weights)": 1,
+    "wander hand-written": 2,
+    "shelter hand-written": 12
+   },
+   "last": {
+    "type": "dig",
+    "at": "below",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "gather",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.95,
+      "hand": "none",
+      "v": 130
+     },
+     "survival": {
+      "pick": "dig below",
+      "p": 0.43,
+      "hand": "dig below",
+      "ms": 540,
+      "patch": 8,
+      "q": "2026-11-21T07:31:47.355Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.97,
+      "hand": "explore",
+      "v": 112
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "dig ahead",
+      "p": 0.42,
+      "hand": "nothing",
+      "ms": 369,
+      "patch": 5,
+      "q": "2026-11-21T07:31:47.178Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T07:34:38.258Z",
+   "night": false,
+   "last20": {
+    "make-plan (Claude-written vault plan)": 14,
+    "survive hand-written": 6
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.35,
+      "hand": "seekFood",
+      "v": 130
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.52,
+      "hand": "fiddle",
+      "v": 112
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T08:10:36.031Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 11,
+    "survive hand-written": 9
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.88,
+      "hand": "none",
+      "v": 130
+     },
+     "survival": {
+      "pick": "dig below",
+      "p": 0.48,
+      "hand": "place ahead",
+      "ms": 454,
+      "patch": 14,
+      "q": "2026-11-21T08:10:34.236Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.75,
+      "hand": "explore",
+      "v": 114
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "dig ahead",
+      "p": 0.8,
+      "hand": "nothing",
+      "ms": 563,
+      "patch": 5,
+      "q": "2026-11-21T08:10:34.342Z",
+      "explored": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T08:58:19.458Z",
+   "night": false,
+   "last20": {
+    "gather hand-written": 7,
+    "make-plan (Claude-written vault plan)": 12,
+    "survive hand-written": 1
+   },
+   "last": {
+    "type": "eat",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "eat",
+      "p": 0.48,
+      "hand": "none",
+      "v": 130
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.78,
+      "hand": "explore",
+      "v": 116
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T09:23:04.675Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.85,
+      "hand": "none",
+      "v": 130
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.74,
+      "hand": "use bed",
+      "ms": 452,
+      "patch": 14,
+      "q": "2026-11-21T09:23:03.571Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.97,
+      "hand": "explore",
+      "v": 117
+     },
+     "make": {
+      "pick": "craft table",
+      "p": 0.94,
+      "hand": "nothing",
+      "ms": 995,
+      "q": "2026-11-21T09:23:01.123Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.59,
+      "hand": "nothing",
+      "ms": 527,
+      "patch": 5,
+      "q": "2026-11-21T09:23:03.661Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T09:39:02.747Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 3,
+    "make-plan (Claude-written vault plan)": 16,
+    "wander hand-written": 1
+   },
+   "last": {
+    "type": "explore",
+    "at": null,
+    "source": "plan",
+    "plan": "Wander To The Herd",
+    "layer": "make",
+    "voices": [
+     "make",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.45,
+      "hand": "none",
+      "v": 130
+     },
+     "wander": {
+      "pick": "fiddle",
+      "p": 0.32,
+      "hand": "explore",
+      "v": 118
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T10:05:49.380Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 14,
+    "survive hand-written": 6
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.85,
+      "hand": "none",
+      "v": 130
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.51,
+      "hand": "dig below",
+      "ms": 453,
+      "patch": 14,
+      "q": "2026-11-21T10:05:47.198Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.52,
+      "hand": "explore",
+      "v": 119
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.73,
+      "hand": "nothing",
+      "ms": 542,
+      "patch": 5,
+      "q": "2026-11-21T10:05:47.301Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T10:24:11.312Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 15,
+    "shelter hand-written": 5
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "gather",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.77,
+      "hand": "seekFood",
+      "v": 130
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.54,
+      "hand": "dig below",
+      "ms": 538,
+      "patch": 14,
+      "q": "2026-11-21T10:24:09.440Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.73,
+      "hand": "explore",
+      "v": 120
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "dig ahead",
+      "p": 0.56,
+      "hand": "nothing",
+      "ms": 360,
+      "patch": 5,
+      "q": "2026-11-21T10:24:09.266Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T10:52:32.100Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 12,
+    "shelter hand-written": 4,
+    "make-plan (Claude-written vault plan)": 4
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "eat",
+      "p": 0.73,
+      "hand": "none",
+      "v": 130
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.64,
+      "hand": "explore",
+      "v": 122
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T10:53:29.671Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 16,
+    "make-plan (Claude-written vault plan)": 4
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.45,
+      "hand": "none",
+      "v": 130
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.55,
+      "hand": "explore",
+      "v": 122
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T11:25:04.542Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 7,
+    "survive hand-written": 13
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.58,
+      "hand": "seekFood",
+      "v": 130
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.21,
+      "hand": "dig below",
+      "ms": 457,
+      "patch": 14,
+      "q": "2026-11-21T11:25:03.368Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.87,
+      "hand": "explore",
+      "v": 122
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.51,
+      "hand": "nothing",
+      "ms": 526,
+      "patch": 5,
+      "q": "2026-11-21T11:25:03.462Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T11:26:16.580Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 17,
+    "shelter hand-written": 3
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.91,
+      "hand": "none",
+      "v": 130
+     },
+     "survival": {
+      "pick": "dig below",
+      "p": 0.36,
+      "hand": "stay",
+      "ms": 450,
+      "patch": 14,
+      "q": "2026-11-21T11:26:14.304Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.79,
+      "hand": "explore",
+      "v": 122
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "dig ahead",
+      "p": 0.56,
+      "hand": "nothing",
+      "ms": 539,
+      "patch": 5,
+      "q": "2026-11-21T11:26:14.398Z",
+      "explored": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T11:28:13.430Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 17,
+    "shelter hand-written": 3
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.22,
+      "hand": "none",
+      "v": 130
+     },
+     "survival": {
+      "pick": "place above",
+      "p": 0.25,
+      "hand": "place above",
+      "ms": 538,
+      "patch": 14,
+      "q": "2026-11-21T11:28:11.218Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.95,
+      "hand": "explore",
+      "v": 122
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.77,
+      "hand": "nothing",
+      "ms": 369,
+      "patch": 5,
+      "q": "2026-11-21T11:28:11.043Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T11:30:23.227Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 3,
+    "survive hand-written": 15,
+    "wander hand-written": 2
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.36,
+      "hand": "none",
+      "v": 130
+     },
+     "survival": {
+      "pick": "dig below",
+      "p": 0.32,
+      "hand": "nothing",
+      "ms": 456,
+      "patch": 14,
+      "q": "2026-11-21T11:30:20.909Z",
+      "gone": true
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.3,
+      "hand": "explore",
+      "v": 122
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T12:03:23.259Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 20
+   },
+   "last": {
+    "type": "dig",
+    "at": "below",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.92,
+      "hand": "none",
+      "v": 130
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.98,
+      "hand": "fiddle",
+      "v": 124
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T12:24:44.948Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 9,
+    "make-plan (Claude-written vault plan)": 2,
+    "shelter hand-written": 7,
+    "forage hand-written": 2
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.86,
+      "hand": "seekFood",
+      "v": 130
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.56,
+      "hand": "dig below",
+      "ms": 441,
+      "patch": 14,
+      "q": "2026-11-21T12:24:44.094Z"
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.72,
+      "hand": "fiddle",
+      "v": 125
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.65,
+      "hand": "nothing",
+      "ms": 534,
+      "patch": 5,
+      "q": "2026-11-21T12:24:44.186Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T12:31:37.843Z",
+   "night": false,
+   "last20": {
+    "shelter hand-written": 2,
+    "survive hand-written": 12,
+    "make-plan (Claude-written vault plan)": 2,
+    "gather MODEL (learned weights)": 1,
+    "forage hand-written": 3
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.42,
+      "hand": "seekFood",
+      "v": 130
+     },
+     "survival": {
+      "pick": "nothing",
+      "p": 0.34,
+      "hand": "look for food",
+      "ms": 456,
+      "patch": 14,
+      "q": "2026-11-21T12:31:35.924Z"
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.73,
+      "hand": "explore",
+      "v": 125
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.88,
+      "hand": "nothing",
+      "ms": 579,
+      "patch": 5,
+      "q": "2026-11-21T12:31:36.042Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T14:04:39.354Z",
+   "night": false,
+   "last20": {
+    "shelter hand-written": 2,
+    "forage hand-written": 17,
+    "survive hand-written": 1
+   },
+   "last": {
+    "type": "seekFood",
+    "at": null,
+    "source": "layer:forage",
+    "layer": "forage",
+    "voices": [
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.66,
+      "hand": "seekFood",
+      "v": 130
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.79,
+      "hand": "explore",
+      "v": 128
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T15:04:41.102Z",
+   "night": false,
+   "last20": {
+    "shelter hand-written": 10,
+    "make-plan (Claude-written vault plan)": 10
+   },
+   "last": {
+    "type": "explore",
+    "at": null,
+    "source": "plan",
+    "plan": "Strike A Cow And Eat",
+    "layer": "make",
+    "voices": [
+     "make",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.27,
+      "hand": "none",
+      "v": 130
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.39,
+      "hand": "explore",
+      "v": 129
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T15:17:15.767Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 4,
+    "survive hand-written": 12,
+    "wander hand-written": 3,
+    "forage hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.86,
+      "hand": "seekFood",
+      "v": 130
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.78,
+      "hand": "explore",
+      "v": 130
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T15:21:48.392Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 3,
+    "survive hand-written": 15,
+    "wander hand-written": 2
+   },
+   "last": {
+    "type": "explore",
+    "at": null,
+    "source": "layer:wander",
+    "layer": "wander",
+    "voices": [
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.9,
+      "hand": "none",
+      "v": 130
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.53,
+      "hand": "nothing",
+      "ms": 513,
+      "patch": 17,
+      "q": "2026-11-21T15:21:46.830Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.84,
+      "hand": "explore",
+      "v": 130
+     },
+     "make": {
+      "pick": "place table",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 717,
+      "q": "2026-11-21T15:21:40.987Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T15:42:26.887Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 14,
+    "survive hand-written": 6
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.97,
+      "hand": "seekFood",
+      "v": 130
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.72,
+      "hand": "use bed",
+      "ms": 452,
+      "patch": 17,
+      "q": "2026-11-21T15:42:24.514Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.61,
+      "hand": "fiddle",
+      "v": 131
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 552,
+      "patch": 5,
+      "q": "2026-11-21T15:42:24.616Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T15:59:40.502Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 3,
+    "make-plan (Claude-written vault plan)": 16,
+    "wander hand-written": 1
+   },
+   "last": {
+    "type": "explore",
+    "at": null,
+    "source": "plan",
+    "plan": "Wander To The Herd",
+    "layer": "make",
+    "voices": [
+     "make",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.31,
+      "hand": "none",
+      "v": 130
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.42,
+      "hand": "explore",
+      "v": 132
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T17:24:36.283Z",
+   "night": false,
+   "last20": {
+    "shelter hand-written": 19,
+    "forage hand-written": 1
+   },
+   "last": {
+    "type": "dig",
+    "at": "below",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.6,
+      "hand": "seekFood",
+      "v": 130
+     },
+     "survival": {
+      "pick": "nothing",
+      "p": 0.34,
+      "hand": "dig below",
+      "ms": 508,
+      "patch": 17,
+      "q": "2026-11-21T17:24:34.813Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.98,
+      "hand": "explore",
+      "v": 135
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "pickup",
+      "p": 0.74,
+      "hand": "nothing",
+      "ms": 364,
+      "patch": 5,
+      "q": "2026-11-21T17:24:34.663Z",
+      "explored": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T17:45:42.453Z",
+   "night": false,
+   "last20": {
+    "make-plan (Claude-written vault plan)": 12,
+    "shelter hand-written": 1,
+    "gather MODEL (learned weights)": 1,
+    "survive hand-written": 6
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.31,
+      "hand": "none",
+      "v": 130
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.56,
+      "hand": "explore",
+      "v": 135
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T18:04:30.901Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 1,
+    "survive hand-written": 18,
+    "forage hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "eat",
+      "p": 0.42,
+      "hand": "none",
+      "v": 161
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.91,
+      "hand": "explore",
+      "v": 135
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T18:55:33.355Z",
+   "night": false,
+   "last20": {
+    "shelter hand-written": 12,
+    "survive hand-written": 8
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "gather",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.36,
+      "hand": "seekFood",
+      "v": 163
+     },
+     "survival": {
+      "pick": "hunt",
+      "p": 0.56,
+      "hand": "look for food",
+      "ms": 452,
+      "patch": 17,
+      "q": "2026-11-21T18:55:32.298Z"
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.73,
+      "hand": "explore",
+      "v": 136
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "pickup",
+      "p": 0.5,
+      "hand": "nothing",
+      "ms": 557,
+      "patch": 5,
+      "q": "2026-11-21T18:55:32.408Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T19:46:59.097Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 18,
+    "survive hand-written": 2
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.81,
+      "hand": "seekFood",
+      "v": 163
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.77,
+      "hand": "explore",
+      "v": 137
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T20:02:34.546Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 15,
+    "wander hand-written": 1,
+    "shelter hand-written": 4
+   },
+   "last": {
+    "type": "returnInside",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.52,
+      "hand": "none",
+      "v": 163
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.79,
+      "hand": "explore",
+      "v": 138
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T20:07:31.531Z",
+   "night": false,
+   "last20": {
+    "shelter hand-written": 13,
+    "wander hand-written": 4,
+    "make-plan (Claude-written vault plan)": 3
+   },
+   "last": {
+    "type": "jump",
+    "at": null,
+    "source": "plan",
+    "plan": "Rise And Reach The Bank",
+    "layer": "make",
+    "voices": [
+     "make",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.01,
+      "hand": "none",
+      "v": 163
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.76,
+      "hand": "fiddle",
+      "v": 138
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T20:44:10.350Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 18,
+    "forage hand-written": 2
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "pickup",
+      "p": 0.29,
+      "hand": "pickup",
+      "v": 163
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.83,
+      "hand": "explore",
+      "v": 139
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T22:00:10.033Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 4,
+    "survive hand-written": 15,
+    "make-plan (Claude-written vault plan)": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.88,
+      "hand": "none",
+      "v": 163
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.86,
+      "hand": "fiddle",
+      "v": 141
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T22:36:06.114Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 18,
+    "survive hand-written": 2
+   },
+   "last": {
+    "type": "seekFood",
+    "at": null,
+    "source": "layer:forage",
+    "layer": "forage",
+    "voices": [
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.58,
+      "hand": "seekFood",
+      "v": 163
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.39,
+      "hand": "explore",
+      "v": 143
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T23:05:17.853Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 15,
+    "survive hand-written": 5
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.89,
+      "hand": "none",
+      "v": 174
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.72,
+      "hand": "explore",
+      "v": 143
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T23:24:03.093Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 16,
+    "shelter hand-written": 3,
+    "forage hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.5,
+      "hand": "seekFood",
+      "v": 174
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.7,
+      "hand": "fiddle",
+      "v": 144
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-21T23:24:41.175Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.92,
+      "hand": "none",
+      "v": 174
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.42,
+      "hand": "use bed",
+      "ms": 470,
+      "patch": 17,
+      "q": "2026-11-21T23:24:39.810Z"
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.54,
+      "hand": "explore",
+      "v": 144
+     },
+     "make": {
+      "pick": "place table",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 1011,
+      "q": "2026-11-21T23:24:35.950Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.98,
+      "hand": "nothing",
+      "ms": 562,
+      "patch": 5,
+      "q": "2026-11-21T23:24:39.911Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-22T00:09:18.556Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 1,
+    "forage hand-written": 16,
+    "make-plan (Claude-written vault plan)": 3
+   },
+   "last": {
+    "type": "place",
+    "at": "above",
+    "source": "plan",
+    "plan": "Wall Up And Heal",
+    "layer": "make",
+    "voices": [
+     "make",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.04,
+      "hand": "none",
+      "v": 174
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.82,
+      "hand": "explore",
+      "v": 144
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T15:16:48.098Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 11,
+    "wander hand-written": 2,
+    "shelter hand-written": 7
+   },
+   "last": {
+    "type": "dig",
+    "at": "below",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "gather",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.93,
+      "hand": "none",
+      "v": 174
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.38,
+      "hand": "dig below",
+      "ms": 654,
+      "patch": 21,
+      "q": "2026-11-23T15:16:46.975Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.98,
+      "hand": "explore",
+      "v": 152
+     },
+     "make": {
+      "pick": "place table",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 900,
+      "q": "2026-11-23T15:16:47.270Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.87,
+      "hand": "nothing",
+      "ms": 729,
+      "patch": 5,
+      "q": "2026-11-23T15:16:47.070Z",
+      "explored": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T15:42:35.340Z",
+   "night": false,
+   "last20": {
+    "make-plan (Claude-written vault plan)": 13,
+    "survive hand-written": 6,
+    "gather hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "eat",
+      "p": 0.77,
+      "hand": "none",
+      "v": 174
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.63,
+      "hand": "explore",
+      "v": 153
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T17:04:45.540Z",
+   "night": false,
+   "last20": {
+    "make-plan (Claude-written vault plan)": 13,
+    "wander hand-written": 2,
+    "gather hand-written": 3,
+    "shelter hand-written": 1,
+    "survive hand-written": 1
+   },
+   "last": {
+    "type": "eat",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "eat",
+      "p": 0.49,
+      "hand": "none",
+      "v": 174
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.8,
+      "hand": "explore",
+      "v": 155
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T17:19:06.786Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 13,
+    "forage hand-written": 4,
+    "make-plan (Claude-written vault plan)": 2,
+    "wander hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.11,
+      "hand": "none",
+      "v": 174
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.38,
+      "hand": "explore",
+      "v": 155
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T18:56:27.411Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 15,
+    "shelter hand-written": 4,
+    "wander hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.64,
+      "hand": "none",
+      "v": 174
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.95,
+      "hand": "explore",
+      "v": 156
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T19:35:53.596Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 9,
+    "survive hand-written": 11
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "eat",
+      "p": 0.44,
+      "hand": "none",
+      "v": 174
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.46,
+      "hand": "nothing",
+      "ms": 527,
+      "patch": 25,
+      "q": "2026-11-23T19:35:52.523Z"
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.95,
+      "hand": "explore",
+      "v": 157
+     },
+     "make": {
+      "pick": "craft table",
+      "p": 1,
+      "hand": "nothing",
+      "ms": 915,
+      "q": "2026-11-23T19:35:48.308Z"
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.81,
+      "hand": "nothing",
+      "ms": 303,
+      "patch": 5,
+      "q": "2026-11-23T19:35:52.343Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T19:49:23.444Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.89,
+      "hand": "none",
+      "v": 174
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.85,
+      "hand": "fiddle",
+      "v": 158
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T20:30:20.008Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 17,
+    "shelter hand-written": 3
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.85,
+      "hand": "none",
+      "v": 174
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.42,
+      "hand": "dig below",
+      "ms": 565,
+      "patch": 25,
+      "q": "2026-11-23T20:30:17.794Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.8,
+      "hand": "explore",
+      "v": 159
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "pickup",
+      "p": 0.85,
+      "hand": "nothing",
+      "ms": 399,
+      "patch": 5,
+      "q": "2026-11-23T20:30:17.618Z",
+      "gone": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T20:31:51.708Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 17,
+    "shelter hand-written": 3
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.94,
+      "hand": "none",
+      "v": 174
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.65,
+      "hand": "nothing",
+      "ms": 462,
+      "patch": 25,
+      "q": "2026-11-23T20:31:49.675Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.64,
+      "hand": "explore",
+      "v": 159
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.99,
+      "hand": "nothing",
+      "ms": 323,
+      "patch": 5,
+      "q": "2026-11-23T20:31:49.530Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T20:38:09.355Z",
+   "night": false,
+   "last20": {
+    "make-plan (Claude-written vault plan)": 9,
+    "survive hand-written": 11
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "seekFood",
+      "p": 0.42,
+      "hand": "none",
+      "v": 174
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.86,
+      "hand": "explore",
+      "v": 160
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T20:59:48.535Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 1,
+    "survive hand-written": 10,
+    "make-plan (Claude-written vault plan)": 9
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.37,
+      "hand": "none",
+      "v": 174
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.69,
+      "hand": "explore",
+      "v": 160
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T21:18:04.307Z",
+   "night": false,
+   "last20": {
+    "shelter hand-written": 9,
+    "survive hand-written": 11
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.58,
+      "hand": "none",
+      "v": 174
+     },
+     "wander": {
+      "pick": "none",
+      "p": 0.55,
+      "hand": "explore",
+      "v": 160
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T21:20:09.881Z",
+   "night": false,
+   "last20": {
+    "survive hand-written": 1,
+    "make-plan (Claude-written vault plan)": 1,
+    "gather MODEL (learned weights)": 4,
+    "forage hand-written": 14
+   },
+   "last": {
+    "type": "swingAt",
+    "at": null,
+    "source": "layer:forage",
+    "layer": "forage",
+    "voices": [
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "hunt",
+      "p": 0.96,
+      "hand": "hunt",
+      "v": 174
+     },
+     "survival": {
+      "pick": "hunt",
+      "p": 0.53,
+      "hand": "hunt",
+      "ms": 424,
+      "patch": 25,
+      "q": "2026-11-23T21:20:07.870Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.75,
+      "hand": "explore",
+      "v": 160
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.52,
+      "hand": "nothing",
+      "ms": 511,
+      "patch": 5,
+      "q": "2026-11-23T21:20:07.964Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T21:34:52.372Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 20
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.93,
+      "hand": "none",
+      "v": 174
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.32,
+      "hand": "use bed",
+      "ms": 452,
+      "patch": 25,
+      "q": "2026-11-23T21:34:50.807Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.93,
+      "hand": "explore",
+      "v": 160
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.89,
+      "hand": "nothing",
+      "ms": 563,
+      "patch": 5,
+      "q": "2026-11-23T21:34:50.925Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T21:58:50.659Z",
+   "night": false,
+   "last20": {
+    "make-plan (Claude-written vault plan)": 8,
+    "gather MODEL (learned weights)": 5,
+    "wander hand-written": 7
+   },
+   "last": {
+    "type": "explore",
+    "at": null,
+    "source": "layer:wander",
+    "layer": "wander",
+    "voices": [
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.26,
+      "hand": "none",
+      "v": 174
+     },
+     "survival": {
+      "pick": "eat",
+      "p": 0.4,
+      "hand": "nothing",
+      "ms": 368,
+      "patch": 25,
+      "q": "2026-11-23T21:58:48.375Z"
+     },
+     "wander": {
+      "pick": "fiddle",
+      "p": 0.01,
+      "hand": "explore",
+      "v": 160
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.9,
+      "hand": "nothing",
+      "ms": 471,
+      "patch": 5,
+      "q": "2026-11-23T21:58:48.472Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T21:59:51.062Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 2,
+    "wander hand-written": 13,
+    "gather MODEL (learned weights)": 5
+   },
+   "last": {
+    "type": "jump",
+    "at": null,
+    "source": "layer:wander",
+    "layer": "wander",
+    "voices": [
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.24,
+      "hand": "none",
+      "v": 174
+     },
+     "survival": {
+      "pick": "eat",
+      "p": 0.57,
+      "hand": "nothing",
+      "ms": 508,
+      "patch": 25,
+      "q": "2026-11-23T21:59:48.830Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.94,
+      "hand": "fiddle",
+      "v": 160
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.89,
+      "hand": "nothing",
+      "ms": 373,
+      "patch": 5,
+      "q": "2026-11-23T21:59:48.686Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T22:02:35.311Z",
+   "night": false,
+   "last20": {
+    "wander hand-written": 7,
+    "forage hand-written": 2,
+    "gather MODEL (learned weights)": 2,
+    "shelter hand-written": 8,
+    "survive hand-written": 1
+   },
+   "last": {
+    "type": "dig",
+    "at": "below",
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.64,
+      "hand": "none",
+      "v": 174
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.3,
+      "hand": "dig below",
+      "ms": 477,
+      "patch": 25,
+      "q": "2026-11-23T22:02:31.622Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.99,
+      "hand": "explore",
+      "v": 160
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.64,
+      "hand": "nothing",
+      "ms": 333,
+      "patch": 5,
+      "q": "2026-11-23T22:02:31.476Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T22:51:29.602Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 14,
+    "shelter hand-written": 6
+   },
+   "last": {
+    "type": "use",
+    "at": null,
+    "source": "layer:shelter",
+    "layer": "shelter",
+    "voices": [
+     "shelter",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.53,
+      "hand": "seekFood",
+      "v": 174
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.96,
+      "hand": "explore",
+      "v": 160
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T23:05:52.523Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 15,
+    "forage hand-written": 2,
+    "shelter hand-written": 3
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "gather",
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.6,
+      "hand": "seekFood",
+      "v": 174
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.5,
+      "hand": "dig below",
+      "ms": 531,
+      "patch": 25,
+      "q": "2026-11-23T23:05:51.295Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.94,
+      "hand": "explore",
+      "v": 160
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "pickup",
+      "p": 0.47,
+      "hand": "nothing",
+      "ms": 367,
+      "patch": 5,
+      "q": "2026-11-23T23:05:51.122Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T23:06:42.341Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 6,
+    "survive hand-written": 14
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.95,
+      "hand": "none",
+      "v": 174
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.31,
+      "hand": "dig below",
+      "ms": 462,
+      "patch": 25,
+      "q": "2026-11-23T23:06:41.025Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.94,
+      "hand": "explore",
+      "v": 160
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.88,
+      "hand": "nothing",
+      "ms": 572,
+      "patch": 5,
+      "q": "2026-11-23T23:06:41.133Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T23:27:22.642Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 5,
+    "survive hand-written": 15
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.81,
+      "hand": "none",
+      "v": 174
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.25,
+      "hand": "place above",
+      "ms": 481,
+      "patch": 25,
+      "q": "2026-11-23T23:27:20.766Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.99,
+      "hand": "explore",
+      "v": 160
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.95,
+      "hand": "nothing",
+      "ms": 607,
+      "patch": 5,
+      "q": "2026-11-23T23:27:20.889Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T23:30:27.477Z",
+   "night": true,
+   "last20": {
+    "shelter hand-written": 19,
+    "survive hand-written": 1
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.9,
+      "hand": "none",
+      "v": 174
+     },
+     "survival": {
+      "pick": "stay",
+      "p": 0.42,
+      "hand": "stay",
+      "ms": 451,
+      "patch": 25,
+      "q": "2026-11-23T23:30:25.110Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.73,
+      "hand": "explore",
+      "v": 160
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.92,
+      "hand": "nothing",
+      "ms": 539,
+      "patch": 5,
+      "q": "2026-11-23T23:30:25.207Z"
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T23:31:17.125Z",
+   "night": true,
+   "last20": {
+    "survive hand-written": 17,
+    "shelter hand-written": 3
+   },
+   "last": {
+    "type": "flee",
+    "at": null,
+    "source": "layer:survive",
+    "layer": "survive",
+    "voices": [
+     "survive",
+     "shelter",
+     "gather",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "none",
+      "p": 0.97,
+      "hand": "none",
+      "v": 174
+     },
+     "survival": {
+      "pick": "nothing",
+      "p": 0.3,
+      "hand": "stay",
+      "ms": 543,
+      "patch": 25,
+      "q": "2026-11-23T23:31:14.934Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.56,
+      "hand": "fiddle",
+      "v": 160
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.84,
+      "hand": "nothing",
+      "ms": 378,
+      "patch": 5,
+      "q": "2026-11-23T23:31:14.760Z",
+      "explored": true
+     }
+    }
+   }
+  },
+  {
+   "ts": "2026-11-23T23:37:03.228Z",
+   "night": false,
+   "last20": {
+    "forage hand-written": 15,
+    "gather MODEL (learned weights)": 5
+   },
+   "last": {
+    "type": "swingAt",
+    "at": null,
+    "source": "layer:forage",
+    "layer": "forage",
+    "voices": [
+     "forage",
+     "wander"
+    ],
+    "shadow": {
+     "forage": {
+      "pick": "hunt",
+      "p": 0.69,
+      "hand": "hunt",
+      "v": 174
+     },
+     "survival": {
+      "pick": "look for food",
+      "p": 0.37,
+      "hand": "hunt",
+      "ms": 494,
+      "patch": 25,
+      "q": "2026-11-23T23:37:00.903Z"
+     },
+     "wander": {
+      "pick": "idle",
+      "p": 0.92,
+      "hand": "fiddle",
+      "v": 161
+     },
+     "make": {
+      "pick": "nothing",
+      "p": 1,
+      "hand": "nothing",
+      "ms": null
+     },
+     "gather": {
+      "pick": "nothing",
+      "p": 0.82,
+      "hand": "nothing",
+      "ms": 565,
+      "patch": 5,
+      "q": "2026-11-23T23:37:01.004Z"
+     }
+    }
+   }
+  }
+ ]
+}

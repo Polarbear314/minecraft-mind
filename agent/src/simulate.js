@@ -2363,6 +2363,17 @@ async function main() {
     && gOutcome(gDig('grass block', 'dirt x3', 0), 0, true) === null
     && gOutcome([gTick({ action: { type: 'dig', at: 'ahead' }, result: { ok: false, reason: 'there was only air ahead' } }), ...gGood.slice(1)], 0, true) === 'refused',
     'Gather\'s labels credit only what the act yields (the dug block\'s drop), stop at a gap in the log, and a refused act teaches nothing');
+  {
+    // 2026-11-24: a dig that lets water in drowns the body a minute later (the 2026-11-23 22:00 loop).
+    const gT = (k, over) => gTick({ ts: new Date(Date.parse('2026-11-20T10:00:00.000Z') + 1500 * k).toISOString(), ...over });
+    const drown = [gT(0, { action: { type: 'dig', at: 'ahead' }, result: { ok: true, did: 'breaking the stone ahead' } }),
+      ...Array.from({ length: 60 }, (_, k) => gT(k + 1, { inv: 'dirt x2, cobblestone x1', health: k < 30 ? 20 : Math.max(1, 20 - (k - 30)) })),
+      ...Array.from({ length: 30 }, (_, k) => gT(k + 61, { inv: 'dirt x2', health: 20 }))];
+    const late = [...drown.slice(0, 1), ...Array.from({ length: 120 }, (_, k) => gT(k + 1, { inv: 'dirt x2, cobblestone x1', health: k < 100 ? 20 : 3 }))];
+    late.push(gT(121, { inv: '', health: 20 }));
+    dreamCheck(gOutcome(drown, 0, true) === 'bad' && gOutcome(late, 0, true) === 'good',
+      'Gather\'s labels: a death within 2 minutes of a gather makes it bad (water let in by a dig), a death later does not');
+  }
   const nightlyWriteMod = require('./learn/nightlyWrite');
   const { runNightlyWrite, due: writeDue } = nightlyWriteMod;
   {

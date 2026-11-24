@@ -36,19 +36,30 @@ const EPISODES = path.join(SB, 'episodes');
 const V4B = process.argv.includes('--v4b');
 const V4 = V4B || process.argv.includes('--v4');
 const V3 = V4 || process.argv.includes('--v3');
-const V2 = V3 || process.argv.includes('--v2');
-const TAG = V4B ? 'v4b' : V4 ? 'v4' : V3 ? 'v3' : 'v2';
-const LOG = path.join(SB, V4B ? 'episodes-v4b.jsonl' : V4 ? 'episodes-v4.jsonl' : V3 ? 'episodes-v3.jsonl' : V2 ? 'episodes-v2.jsonl' : 'episodes.jsonl');
+// --whole (docs/whole-agent-mission-progress.md, staged comparison W1): v2's start and primary measure, three arms:
+//   B = the hand-written layers and the vault's plans (both model layers in shadow), U = the same with Survival and
+//   Gather acting on UNEDITED weights, L = the same with the LEARNED weights acting (Survival r8replay, Gather's
+//   learned patch, fixed for the trial). U and L share every setting but the weights. 12 episodes BULLUB x 2.
+const WHOLE = process.argv.includes('--whole');
+const V2 = WHOLE || V3 || process.argv.includes('--v2');
+const TAG = WHOLE ? 'whole' : V4B ? 'v4b' : V4 ? 'v4' : V3 ? 'v3' : 'v2';
+const LOG = path.join(SB, WHOLE ? 'episodes-whole.jsonl' : V4B ? 'episodes-v4b.jsonl' : V4 ? 'episodes-v4.jsonl' : V3 ? 'episodes-v3.jsonl' : V2 ? 'episodes-v2.jsonl' : 'episodes.jsonl');
 const PORT = 25566;
 const RCON_PORT = 25576;
 const START_TIME = process.argv.includes('--time') ? Number(process.argv[process.argv.indexOf('--time') + 1]) : (V2 ? 1000 : 11000); // --time: smoke tests only
 const START_POS = V2 ? '-157.6 71 634.4' : null; // v2: the grass by its bed, where pigs and cows graze (seen in v1 episode 1)
 const BOT = 'MindBot';
-const ARMS = {
+const COMMON = { STACK: 'three', MIND: 'layers', GATHER_RULE: 'off', SURVIVAL_SCORING: 'act', SURVIVAL_NIGHT: 'hand', SURVIVAL_REACH: 'border' };
+const WHOLE_ARMS = {
+  B: { ...COMMON, SURVIVAL_MODE: 'shadow', GATHER_MODE: 'shadow' },
+  U: { ...COMMON, SURVIVAL_MODE: 'on', SURVIVAL_VIEW: 'sandboxu', GATHER_MODE: 'on', GATHER_VIEW: 'gatheru' },
+  L: { ...COMMON, SURVIVAL_MODE: 'on', SURVIVAL_VIEW: 'sandbox', GATHER_MODE: 'on', GATHER_VIEW: 'gatherl' },
+};
+const ARMS = WHOLE ? WHOLE_ARMS : {
   H: { SURVIVAL_MODE: 'shadow' },
   L: { SURVIVAL_MODE: 'on', SURVIVAL_VIEW: 'sandbox', SURVIVAL_SCORING: 'act', ...(V3 ? { SURVIVAL_NIGHT: 'hand' } : {}), ...(V4 ? { SURVIVAL_REACH: 'border' } : {}) },
 };
-const ORDER = (V3 ? 'HLLH'.repeat(6) : 'HLLHHLLHHLLHHLLH').split('');
+const ORDER = (WHOLE ? 'BULLUB'.repeat(2) : V3 ? 'HLLH'.repeat(6) : 'HLLHHLLHHLLHHLLH').split('');
 const has = (f) => process.argv.includes(`--${f}`);
 const arg = (f, d) => { const i = process.argv.indexOf(`--${f}`); return i >= 0 ? process.argv[i + 1] : d; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -120,7 +131,28 @@ async function setup() {
   say('agent, vault, .env, layer files and the sandbox patch in place');
 }
 
+// ---------------------------------------------------------------- the real writer's lock (W1)
+// The real creature's automatic writer pauses the shared model service for ~25 min; mid-episode that would
+// silence U's and L's models and not B's. During W1 the runner holds the writer's own lock (refreshed every
+// episode; learn/nightlyWrite.js skips a due write while a lock is under an hour old) and frees it at the end.
+// It never takes a lock another process holds: it waits for that write to finish.
+const WRITE_LOCK = path.join(ROOT, 'logs', 'layers', 'write', 'write.lock');
+const LOCK_NOTE = 'sandbox staged comparison W1 (docs/whole-agent-mission-progress.md): writer paused for the trial';
+async function holdWriterLock() {
+  for (;;) {
+    let held = null; try { held = JSON.parse(fs.readFileSync(WRITE_LOCK, 'utf8')); } catch (_) { /* none */ }
+    if (!held || held.note === LOCK_NOTE || Date.now() - Date.parse(held.ts) >= 60 * 60 * 1000) break;
+    say(`the real writer holds its lock (pid ${held.pid}, since ${held.ts}): waiting`);
+    await sleep(60000);
+  }
+  fs.writeFileSync(WRITE_LOCK, JSON.stringify({ pid: process.pid, ts: new Date().toISOString(), note: LOCK_NOTE }));
+}
+function releaseWriterLock() {
+  try { const held = JSON.parse(fs.readFileSync(WRITE_LOCK, 'utf8')); if (held.note === LOCK_NOTE) { fs.unlinkSync(WRITE_LOCK); say('writer lock released'); } } catch (_) { /* none */ }
+}
+
 // ---------------------------------------------------------------- one episode
+
 function killTree(pid) { try { execSync(`taskkill /PID ${pid} /T /F`, { stdio: 'ignore' }); } catch (_) { /* gone */ } }
 
 async function waitFor(fn, ms, every = 2000) {
@@ -134,7 +166,8 @@ async function episode(n, arm, minutes, dir) {
   const world = path.join(SERVER, 'terrarium');
   if (fs.existsSync(world)) fs.renameSync(world, path.join(dir, 'world-left-before'));
   copyDir(SNAP, world);
-  const rec = { n, arm, minutes, dir: path.relative(ROOT, dir), start: stamp(), restarts: 0, errors: [] };
+  if (WHOLE) await holdWriterLock();
+  const rec = { n, arm, minutes, dir: path.relative(ROOT, dir), start: stamp(), restarts: 0, errors: [], ...(WHOLE ? { env: ARMS[arm] } : {}) };
   const srvOut = fs.openSync(path.join(dir, 'server.log'), 'a');
   const java = spawn('java', ['-Xms1G', '-Xmx2G', '-jar', 'server.jar', 'nogui'], { cwd: SERVER, stdio: ['pipe', srvOut, srvOut] });
   let agent = null;
@@ -261,13 +294,74 @@ function measure(rec) {
     swungShare: hunts ? r(ts.filter((t) => t.action && t.action.type === 'swingAt' && t.result && /^swung at/.test(t.result.did || '')).length / hunts) : null,
     survivalPatch: [...new Set(surv.map((t) => t.action.shadow.survival.patch).filter(Boolean))],
     survivalMeanP: r(mean(surv.map((t) => t.action.shadow.survival.p))),
+    ...(WHOLE ? wholeMeasures(ts, alive, r, mean) : {}),
   };
 }
 
-const summaryOf = (r) => ({ ticks: r.ticks, deaths: r.deaths, fedAlive: r.fedAlive, eatsAlive: r.eatsAlive, meanFood: r.meanFood, eats: r.eats, acted: r.survivalActed, patch: r.survivalPatch, errors: r.errors });
+// W1: who chose each move, entrapment, what was gathered, and the models' latency.
+function wholeMeasures(ts, alive, r, mean) {
+  const n = ts.length || 1;
+  const share = (f) => r(ts.filter(f).length / n);
+  const learnedBy = (l) => (t) => t.action && t.action.learned === l;
+  // Entrapment: a live daytime tick whose position stayed within 3 blocks over the previous 200 ticks (5 min).
+  let stuck = 0; let dayAlive = 0;
+  for (let i = 0; i < alive.length; i++) {
+    const t = alive[i]; if (t.isDay === false || !t.pos) continue;
+    dayAlive += 1; if (i < 200) continue;
+    let far = 0; for (let k = i - 200; k < i; k++) { const p = alive[k].pos; if (p) far = Math.max(far, Math.hypot(p.x - t.pos.x, p.y - t.pos.y, p.z - t.pos.z)); }
+    if (far < 3) stuck += 1;
+  }
+  const inv = (x) => String(x || '').split(',').reduce((m, y) => { const g = y.trim().match(/^(.+) x(\d+)$/); if (g) m[g[1]] = (m[g[1]] || 0) + Number(g[2]); return m; }, {});
+  const last = alive.length ? inv(alive[alive.length - 1].inv) : {};
+  const ms = ts.flatMap((t) => Object.values((t.action && t.action.shadow) || {}).map((s) => s && s.ms).filter((x) => typeof x === 'number'));
+  return {
+    survivalModelActed: share(learnedBy('survival')), gatherModelActed: share(learnedBy('gather')),
+    planShare: share((t) => t.action && t.action.source === 'plan'), handShare: share((t) => t.action && !t.action.learned && t.action.source !== 'plan'),
+    stuckShareDayAlive: dayAlive ? r(stuck / dayAlive) : null,
+    itemsAtEndAlive: Object.values(last).reduce((a, b) => a + b, 0), kindsAtEndAlive: Object.keys(last).length,
+    gatherDigsPickups: ts.filter((t) => t.action && (t.action.type === 'pickup' || (t.action.type === 'dig' && t.result && t.result.ok))).length,
+    modelMsMean: r(mean(ms), 0), modelCallsPerTick: r(ms.length / n),
+  };
+}
+
+const summaryOf = (r) =>  ({ ticks: r.ticks, deaths: r.deaths, fedAlive: r.fedAlive, eatsAlive: r.eatsAlive, meanFood: r.meanFood, eats: r.eats, acted: r.survivalActed, ...(WHOLE ? { gatherActed: r.gatherModelActed, stuck: r.stuckShareDayAlive } : {}), patch: r.survivalPatch, errors: r.errors });
 
 // ---------------------------------------------------------------- report
+// W1's pre-declared report: three arms, pairwise differences per episode measure with 95% bootstrap intervals.
+function reportWhole() {
+  const recs = fs.existsSync(LOG) ? fs.readFileSync(LOG, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((r) => !r.smoke) : [];
+  const counted = recs.filter((r) => r.ticks > 0 && !r.errors.some((e) => /did not start/.test(e)));
+  const by = { B: counted.filter((r) => r.arm === 'B'), U: counted.filter((r) => r.arm === 'U'), L: counted.filter((r) => r.arm === 'L') };
+  const mean = (xs) => xs.reduce((s, x) => s + x, 0) / (xs.length || 1);
+  let seed = 11; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const boot = (a, b) => { const ds = []; for (let i = 0; i < 10000; i++) ds.push(mean(b.map(() => b[Math.floor(rnd() * b.length)])) - mean(a.map(() => a[Math.floor(rnd() * a.length)]))); ds.sort((x, y) => x - y); return [ds[249], ds[9749]]; };
+  const permMore = (a, b) => { const all = a.concat(b); const obs = mean(b) - mean(a); let k = 0; for (let i = 0; i < 10000; i++) { const s2 = all.slice().sort(() => rnd() - 0.5); if (mean(s2.slice(a.length)) - mean(s2.slice(0, a.length)) >= obs) k += 1; } return k / 10000; };
+  const keys = ['fedAlive', 'deaths', 'minutesAlive', 'survivedAll', 'eatsAlive', 'meanHealthAlive', 'stuckShareDayAlive', 'itemsAtEndAlive', 'kindsAtEndAlive', 'gatherDigsPickups', 'nightShelteredShare', 'starvingShare', 'survivalModelActed', 'gatherModelActed', 'planShare', 'handShare', 'modelMsMean', 'modelCallsPerTick'];
+  const vals = (arm, k) => by[arm].map((r) => r[k]).filter((x) => x != null);
+  const pair = (a, b, k) => { const x = vals(a, k); const y = vals(b, k); return x.length && y.length ? { d: mean(y) - mean(x), ci: x.length > 1 && y.length > 1 ? boot(x, y) : null } : null; };
+  const f = (x, k = 3) => (x == null ? '-' : Number(x).toFixed(k));
+  const pd = (p) => (p ? `${p.d >= 0 ? '+' : ''}${f(p.d)}${p.ci ? ` (${f(p.ci[0])} to ${f(p.ci[1])})` : ''}` : '-');
+  const lb = pair('B', 'L', 'fedAlive');
+  const pDeaths = vals('B', 'deaths').length && vals('L', 'deaths').length ? permMore(vals('B', 'deaths'), vals('L', 'deaths')) : null;
+  const verdict = lb && lb.ci ? (lb.ci[0] > 0 && (pDeaths == null || pDeaths >= 0.05) ? 'PASSED' : 'NOT PASSED') : 'no data';
+  const lu = pair('U', 'L', 'fedAlive');
+  const lines = [`# Sandbox staged whole-agent comparison W1 (${stamp()})`, '',
+    `Counted episodes: B ${by.B.length}, U ${by.U.length}, L ${by.L.length} (of ${recs.length}).`, '',
+    '| Measure (per episode) | B hand+plans | U unedited acting | L learned acting | L - B (95%) | U - B (95%) | L - U (95%) |', '|---|---|---|---|---|---|---|',
+    ...keys.map((k) => `| ${k} | ${f(mean(vals('B', k)))} | ${f(mean(vals('U', k)))} | ${f(mean(vals('L', k)))} | ${pd(pair('B', 'L', k))} | ${pd(pair('B', 'U', k))} | ${pd(pair('U', 'L', k))} |`), '',
+    `Deaths, one-sided permutation test that L dies more than B: p = ${f(pDeaths)}.`, '',
+    `**Pre-declared primary verdict: ${verdict}** (L - B fedAlive interval above zero, and L not dying significantly more than B).`,
+    `Attribution (pre-declared secondary): L - U fedAlive ${pd(lu)}; above zero would credit the learned weights, not merely letting model layers act.`, '',
+    '| # | Arm | Ticks | Deaths | fedAlive | Eats alive | Min alive | Stuck | Items | Surv acted | Gather acted | Plan | Errors |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|',
+    ...recs.map((r) => `| ${r.n} | ${r.arm} | ${r.ticks} | ${r.deaths} | ${f(r.fedAlive, 2)} | ${r.eatsAlive ?? '-'} | ${f(r.minutesAlive, 1)} | ${f(r.stuckShareDayAlive, 2)} | ${r.itemsAtEndAlive ?? '-'} | ${f(r.survivalModelActed, 2)} | ${f(r.gatherModelActed, 2)} | ${f(r.planShare, 2)} | ${(r.errors || []).join('; ')} |`)];
+  const out = path.join(SB, 'report-whole.md');
+  fs.writeFileSync(out, lines.join('\n') + '\n');
+  console.log(lines.join('\n'));
+  return { verdict, out };
+}
+
 function report() {
+  if (WHOLE) return reportWhole();
   const recs = fs.readFileSync(LOG, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((r) => !r.smoke);
   const counted = recs.filter((r) => r.ticks > 0 && !r.errors.some((e) => /did not start/.test(e)));
   const excluded = recs.filter((r) => !counted.includes(r));
@@ -320,12 +414,13 @@ async function main() {
   fs.mkdirSync(EPISODES, { recursive: true });
   if (has('smoke')) {
     const mins = Number(arg('minutes', 4));
-    for (const arm of ['L', 'H']) {
+    for (const arm of WHOLE ? ['L', 'U', 'B'] : ['L', 'H']) {
       const r = await episode(0, arm, mins, path.join(EPISODES, `${V2 ? TAG + '-' : ''}smoke-${arm}-${Date.now()}`));
       const lines = fs.readFileSync(LOG, 'utf8').trim().split('\n');
       lines[lines.length - 1] = JSON.stringify({ ...r, smoke: true });
       fs.writeFileSync(LOG, lines.join('\n') + '\n');
     }
+    if (WHOLE) releaseWriterLock();
     return;
   }
   if (has('run')) {
@@ -334,6 +429,7 @@ async function main() {
     for (let i = done; i < ORDER.length; i++) { // resumable: continues after the last finished episode
       await episode(i + 1, ORDER[i], mins, path.join(EPISODES, `${V2 ? TAG + '-' : ''}${String(i + 1).padStart(2, '0')}-${ORDER[i]}`));
     }
+    if (WHOLE) releaseWriterLock();
     const { verdict } = report();
     say(`all ${ORDER.length} episodes done; verdict ${verdict}`);
     if (has('restore-real')) say('restore-real: note that windows started from a background shell can close with it; check the real creature');
