@@ -40,18 +40,23 @@ const V3 = V4 || process.argv.includes('--v3');
 //   B = the hand-written layers and the vault's plans (both model layers in shadow), U = the same with Survival and
 //   Gather acting on UNEDITED weights, L = the same with the LEARNED weights acting (Survival r8replay, Gather's
 //   learned patch, fixed for the trial). U and L share every setting but the weights. 12 episodes BULLUB x 2.
-const WHOLE = process.argv.includes('--whole') || process.argv.includes('--w2') || process.argv.includes('--w3');
+const WHOLE = process.argv.includes('--whole') || process.argv.includes('--w2') || process.argv.includes('--w3') || process.argv.includes('--x1');
 // --w2 (three-layer redesign, milestone 1, docs/whole-agent-mission-progress.md): the Gather loop alone. Survival in
 // shadow in every arm (attribution: one learned layer at a time); B = Gather in shadow, U = Gather acting on the
 // unedited open base (view gatheru), L = Gather acting through its experience-trained adapter (view gathera).
 const W3 = process.argv.includes('--w3');
+// --x1 (specialist isolation X1-S, pre-declared 08:38 UTC 11-24; exploratory): every arm talks to the sandbox-only
+// proxy agent/src/cortex/x1_proxy.py on port 3011 (CORTEX_PORT), which answers the Gather views x1safe / x1sel with
+// the frozen specialists and forwards everything else to the live service. B = Gather shadow (x1sel), U = SAFE (v5)
+// acting, L = the learned combination acting. Report: W2's (L - U is the exploratory primary C - S).
+const X1S = process.argv.includes('--x1');
 // --w3 (three-layer redesign, milestone 2, pre-declared 04:35 UTC): the Survival layer on the open Qwen3-1.7B. Gather in
 // shadow in every arm; B = Survival in shadow, U = Survival acting on the unedited base (view gatheru),
 // L = Survival acting through its experience-trained adapter S-a1 (view survivala). Uses W2's measures and report.
-const W2 = process.argv.includes('--w2') || W3;
+const W2 = process.argv.includes('--w2') || W3 || X1S;
 const V2 = WHOLE || V3 || process.argv.includes('--v2');
-const TAG = W3 ? 'w3' : W2 ? 'w2' : WHOLE ? 'whole' : V4B ? 'v4b' : V4 ? 'v4' : V3 ? 'v3' : 'v2';
-const LOG = path.join(SB, W3 ? 'episodes-w3.jsonl' : W2 ? 'episodes-w2.jsonl' : WHOLE ? 'episodes-whole.jsonl' : V4B ? 'episodes-v4b.jsonl' : V4 ? 'episodes-v4.jsonl' : V3 ? 'episodes-v3.jsonl' : V2 ? 'episodes-v2.jsonl' : 'episodes.jsonl');
+const TAG = X1S ? 'x1s' : W3 ? 'w3' : W2 ? 'w2' : WHOLE ? 'whole' : V4B ? 'v4b' : V4 ? 'v4' : V3 ? 'v3' : 'v2';
+const LOG = path.join(SB, X1S ? 'episodes-x1s.jsonl' : W3 ? 'episodes-w3.jsonl' : W2 ? 'episodes-w2.jsonl' : WHOLE ? 'episodes-whole.jsonl' : V4B ? 'episodes-v4b.jsonl' : V4 ? 'episodes-v4.jsonl' : V3 ? 'episodes-v3.jsonl' : V2 ? 'episodes-v2.jsonl' : 'episodes.jsonl');
 const PORT = 25566;
 const RCON_PORT = 25576;
 const START_TIME = process.argv.includes('--time') ? Number(process.argv[process.argv.indexOf('--time') + 1]) : (V2 ? 1000 : 11000); // --time: smoke tests only
@@ -73,7 +78,12 @@ const W3_ARMS = {
   U: { ...COMMON, SURVIVAL_MODE: 'on', GATHER_MODE: 'shadow', SURVIVAL_SERVICE: 'gather', SURVIVAL_VIEW: 'gatheru' },
   L: { ...COMMON, SURVIVAL_MODE: 'on', GATHER_MODE: 'shadow', SURVIVAL_SERVICE: 'gather', SURVIVAL_VIEW: 'survivala' },
 };
-const ARMS = W3 ? W3_ARMS : W2 ? W2_ARMS : WHOLE ? WHOLE_ARMS : {
+const X1S_ARMS = {
+  B: { ...COMMON, CORTEX_PORT: '3011', SURVIVAL_MODE: 'shadow', GATHER_MODE: 'shadow', GATHER_VIEW: 'x1sel' },
+  U: { ...COMMON, CORTEX_PORT: '3011', SURVIVAL_MODE: 'shadow', GATHER_MODE: 'on', GATHER_VIEW: 'x1safe' },
+  L: { ...COMMON, CORTEX_PORT: '3011', SURVIVAL_MODE: 'shadow', GATHER_MODE: 'on', GATHER_VIEW: 'x1sel' },
+};
+const ARMS = X1S ? X1S_ARMS : W3 ? W3_ARMS : W2 ? W2_ARMS : WHOLE ? WHOLE_ARMS : {
   H: { SURVIVAL_MODE: 'shadow' },
   L: { SURVIVAL_MODE: 'on', SURVIVAL_VIEW: 'sandbox', SURVIVAL_SCORING: 'act', ...(V3 ? { SURVIVAL_NIGHT: 'hand' } : {}), ...(V4 ? { SURVIVAL_REACH: 'border' } : {}) },
 };
@@ -363,7 +373,7 @@ function reportWhole() {
   const pDeaths = vals('B', 'deaths').length && vals('L', 'deaths').length ? permMore(vals('B', 'deaths'), vals('L', 'deaths')) : null;
   const verdict = lb && lb.ci ? (lb.ci[0] > 0 && (pDeaths == null || pDeaths >= 0.05) ? 'PASSED' : 'NOT PASSED') : 'no data';
   const lu = pair('U', 'L', 'fedAlive');
-  const lines = [`# Sandbox ${W3 ? 'W3: the Survival adapter on the open base (three-layer redesign, milestone 2)' : W2 ? 'W2: the Gather adapter loop (three-layer redesign, milestone 1)' : 'staged whole-agent comparison W1'} (${stamp()})`, '',
+  const lines = [`# Sandbox ${X1S ? 'X1-S (EXPLORATORY): Gather specialists, U = SAFE v5 acting, L = learned combination acting, via the sandbox proxy' : W3 ? 'W3: the Survival adapter on the open base (three-layer redesign, milestone 2)' : W2 ? 'W2: the Gather adapter loop (three-layer redesign, milestone 1)' : 'staged whole-agent comparison W1'} (${stamp()})`, '',
     `Counted episodes: B ${by.B.length}, U ${by.U.length}, L ${by.L.length} (of ${recs.length}).`, '',
     '| Measure (per episode) | B hand+plans | U unedited acting | L learned acting | L - B (95%) | U - B (95%) | L - U (95%) |', '|---|---|---|---|---|---|---|',
     ...keys.map((k) => `| ${k} | ${f(mean(vals('B', k)))} | ${f(mean(vals('U', k)))} | ${f(mean(vals('L', k)))} | ${pd(pair('B', 'L', k))} | ${pd(pair('B', 'U', k))} | ${pd(pair('U', 'L', k))} |`), '',
@@ -372,7 +382,7 @@ function reportWhole() {
     `Attribution (pre-declared secondary): L - U fedAlive ${pd(lu)}; above zero would credit the learned weights, not merely letting model layers act.`, '',
     '| # | Arm | Ticks | Deaths | fedAlive | Eats alive | Min alive | Stuck | Items | Surv acted | Gather acted | Plan | Errors |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|',
     ...recs.map((r) => `| ${r.n} | ${r.arm} | ${r.ticks} | ${r.deaths} | ${f(r.fedAlive, 2)} | ${r.eatsAlive ?? '-'} | ${f(r.minutesAlive, 1)} | ${f(r.stuckShareDayAlive, 2)} | ${r.itemsAtEndAlive ?? '-'} | ${f(r.survivalModelActed, 2)} | ${f(r.gatherModelActed, 2)} | ${f(r.planShare, 2)} | ${(r.errors || []).join('; ')} |`)];
-  const out = path.join(SB, W3 ? 'report-w3.md' : W2 ? 'report-w2.md' : 'report-whole.md');
+  const out = path.join(SB, X1S ? 'report-x1s.md' : W3 ? 'report-w3.md' : W2 ? 'report-w2.md' : 'report-whole.md');
   fs.writeFileSync(out, lines.join('\n') + '\n');
   console.log(lines.join('\n'));
   return { verdict, out };

@@ -479,3 +479,15 @@ Scope, safety and reporting are unchanged, and the running test job is untouched
   - **Exploratory primary:** C − S fedAlive with a 95 % interval, and C not dying more than S (permutation test).
   - With 3 episodes per arm, only a large effect could show. A null result is the expected outcome and is reported as such.
 
+### 08:40 UTC: X1-S built and smoke-tested (not run; it waits on the test's condition)
+- **Correction to 08:36:** there is no read-out mismatch. The agent's `modelLayers.ask` already asks twice with shuffled menus and averages (PASSES = 2), the same as `steer_trial.score_case` (PASSES = 2, same prompt).
+- **Proxy** `agent/src/cortex/x1_proxy.py`:
+  - A new file that no live code imports. It loads its own Qwen3-1.7B (4-bit) with the frozen v5 parts and G-a3 adapter, plus `selector-c.json`.
+  - It answers the views `x1safe` and `x1sel`, forwards everything else to port 3010, and refuses `/reload`. Each decision is logged (which specialist was used, both P(nothing)).
+- **Smoke test:**
+  - It started on 3011 in 26 s. On water questions it returned SAFE with P(nothing) 0.574, identical to the offline score. On val gather rows it chose GATHER.
+  - Elsewhere it differs from offline only by the shuffled-order noise.
+  - `/health` was forwarded.
+  - Stopped afterwards; GPU memory back to its earlier level.
+- **Runner:** `sandboxRun.js --x1` gives arms B / U = SAFE acting / L = combination acting, all with `CORTEX_PORT=3011`. It reuses W2's measures and report (`report-x1s.md`), so W2's "L − U" is the exploratory primary C − S.
+
