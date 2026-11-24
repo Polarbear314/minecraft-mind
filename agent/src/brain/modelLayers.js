@@ -26,7 +26,9 @@ const SERVICE = { survival: 'shelter' };
 // The sandbox trial (docs/sandbox-plan-2026-11-22.md): SURVIVAL_VIEW names the service view Survival is asked
 // on (default its own, 'survival'); SURVIVAL_SCORING=act scores each act by its own words (cortex/act_scoring.py).
 // Unset in the real creature's .env, so it is asked exactly as before.
-const VIEW = { survival: (process.env.SURVIVAL_VIEW || '').trim() || 'survival' };
+// GATHER_VIEW (sandbox staged comparison W1, docs/whole-agent-mission-progress.md): the view Gather is asked on
+// (gatheru = unedited, gatherl = the trial's fixed learned patch). Unset in the real creature: 'gather', as before.
+const VIEW = { survival: (process.env.SURVIVAL_VIEW || '').trim() || 'survival', gather: (process.env.GATHER_VIEW || '').trim() || 'gather' };
 // SURVIVAL_REACH=border (sandbox trial v4, docs/sandbox-plan-v4-2026-11-23.md): offer Survival the same
 // reachable prey and food drops the hand-written hunt already uses (reflexes.js PREY_BORDER_MARGIN, the
 // 2026-11-16 fix). Without it, Survival is offered prey at the border's edge and the chase loops against

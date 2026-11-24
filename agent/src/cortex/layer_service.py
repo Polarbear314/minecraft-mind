@@ -45,7 +45,12 @@ MODELS = {
 VIEWS = {"survival": "shelter",
          # docs/sandbox-plan-2026-11-22.md: a sandbox-only Survival with its own patch (sandbox-current.json);
          # asked only by the sandbox bot (SURVIVAL_VIEW=sandbox), never by the real creature.
-         "sandbox": "shelter"}
+         "sandbox": "shelter",
+         # docs/whole-agent-mission-progress.md, staged comparison W1 (sandbox bot only): arm U asks Survival
+         # and Gather unedited ("sandboxu", "gatheru": never patched), arm L asks Gather with a fixed copy of
+         # its learned patch ("gatherl", gatherl-current.json). The real creature never names these views.
+         "sandboxu": "shelter", "gatheru": "gather", "gatherl": "gather"}
+UNEDITED_VIEWS = {"sandboxu", "gatheru"}  # a patch file for these is ignored: they are the unedited baseline
 LETTERS = "ABCDEFGHIJKL"
 PORT = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 3010
 WANT = sys.argv[sys.argv.index("--layers") + 1].split(",") if "--layers" in sys.argv else list(MODELS)
@@ -72,7 +77,7 @@ def apply_patch(view):
         h.remove()
     V["hooks"], V["patch"] = [], None
     cur = os.path.join(PATCHES, f"{view}-current.json")
-    if not os.path.exists(cur):
+    if view in UNEDITED_VIEWS or not os.path.exists(cur):
         return None
     try:
         with open(cur, encoding="utf8") as f:
