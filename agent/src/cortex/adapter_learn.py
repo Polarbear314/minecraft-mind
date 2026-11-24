@@ -48,6 +48,10 @@ WATER = arg("water")
 COMPARE = arg("compare-patch")
 STACK = arg("stack-patch")  # cumulative on the live closed-form patch: it stays on under the adapter
 SEED = int(arg("seed", 0))
+# --harm-weight W (G-a1b finding, docs/whole-agent-mission-progress.md 01:16): a row whose label says the creature was
+# hurt or died after acting ("gathered, then hurt") weighs W in the loss, so rare deaths are not outvoted by many
+# safe gathers. 1 = off (as G-a1, G-a1b).
+HARM_W = float(arg("harm-weight", 1))
 MARGIN, MAX_DROP = 0.03, 0.02
 random.seed(SEED)
 torch.manual_seed(SEED)
@@ -233,7 +237,7 @@ def batch():
 t0 = time.time()
 report = {"layer": LAYER, "version": VERSION, "base": st.NAME, "baseLicence": "apache-2.0 (Hugging Face card, read 2026-11-24)",
           "parent": os.path.basename(PARENT) if PARENT else None, "trainTo": TRAIN_TO, "heldFrom": HELD_FROM, "heldTo": HELD_TO if HELD_TO < 10 ** 9 else None,
-          "replay": REPLAY, "stackPatch": os.path.basename(STACK) if STACK else None, "steps": STEPS, "batch": BATCH, "lr": LR, "adapter": {"r": A.r, "alpha": A.alpha, "blocks": A.block_ids}, "counts": counts}
+          "replay": REPLAY, "harmWeight": HARM_W, "stackPatch": os.path.basename(STACK) if STACK else None, "steps": STEPS, "batch": BATCH, "lr": LR, "adapter": {"r": A.r, "alpha": A.alpha, "blocks": A.block_ids}, "counts": counts}
 say("unedited base ...")
 report["unedited"] = full_eval(enabled=False)
 say("unedited", json.dumps(report["unedited"]))
@@ -259,7 +263,8 @@ for step in range(1, STEPS + 1):
         l = loss_of(c)
         if l is None:
             continue
-        (l / BATCH).backward()
+        w = HARM_W if "hurt" in str(c.get("why", "")) else 1.0
+        (w * l / BATCH).backward()
         tot += l.item(); n += 1
     torch.nn.utils.clip_grad_norm_(A.parameters(), 1.0)
     opt.step()

@@ -62,7 +62,7 @@ const WHOLE_ARMS = {
 const W2_ARMS = {
   B: { ...COMMON, SURVIVAL_MODE: 'shadow', GATHER_MODE: 'shadow' },
   U: { ...COMMON, SURVIVAL_MODE: 'shadow', GATHER_MODE: 'on', GATHER_VIEW: 'gatheru' },
-  L: { ...COMMON, SURVIVAL_MODE: 'shadow', GATHER_MODE: 'on', GATHER_VIEW: 'gathera' },
+  L: { ...COMMON, SURVIVAL_MODE: 'shadow', GATHER_MODE: 'on', GATHER_VIEW: (process.argv.includes('--l-view') ? process.argv[process.argv.indexOf('--l-view') + 1] : 'gathera') }, // --l-view: which learned Gather (rule at 00:58 UTC)
 };
 const ARMS = W2 ? W2_ARMS : WHOLE ? WHOLE_ARMS : {
   H: { SURVIVAL_MODE: 'shadow' },
