@@ -1,0 +1,43 @@
+[write] 2026-11-24T00:17:52.555Z models paused; writing eval
+[eval] 2026-11-24T00:17:57.561Z running ../../../.claude/worktrees/whole-agent-204f60/analysis/whole-agent/gpu_chain.py
+[chain] 19:17:57 noexcl: C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\whole-agent-204f60\analysis\whole-agent\confirm_noexcl.py --rows C:\Users\hrisch\Documents\minecraft-mind\logs\layers\eval\r15b-noexcl-rows-rebuilt-225030
+[noexcl] manifest C:\Users\hrisch\Documents\minecraft-mind\logs\layers\eval\survival-eval-287-302-noexcl.json: 192 cases (35 beyond the 157), dups 4
+[confirm] 192 cases, days 287-302, answers {'nothing': 25, 'hunt': 55, 'eat': 30, 'pickup': 3, 'dig below': 31, 'stay': 35, 'place above': 6, 'look for food': 7} (balanced over ['dig below', 'eat', 'hunt', 'look for food', 'nothing', 'place above', 'stay']); frozen C:\Users\hrisch\Documents\minecraft-mind\logs\layers\eval\survival-eval-287-302-noexcl.json sha f3b36407563c510b
+[confirm] unedited (letters): balanced 0.247 {'dig below': 0.03, 'eat': 0.07, 'hunt': 0.45, 'look for food': 0.0, 'nothing': 0.12, 'place above': 0.17, 'stay': 0.89} (68s)
+[confirm] v25 live (letters): balanced 0.230 {'dig below': 0.06, 'eat': 0.17, 'hunt': 0.51, 'look for food': 0.0, 'nothing': 0.04, 'place above': 0.0, 'stay': 0.83} (68s)
+[confirm] unedited (act scoring): balanced 0.286 {'dig below': 0.03, 'eat': 0.03, 'hunt': 0.93, 'look for food': 0.0, 'nothing': 0.12, 'place above': 0.0, 'stay': 0.89} (54s)
+[confirm] r8replay (3 sequential writes, replay): balanced 0.566 {'dig below': 0.61, 'eat': 0.9, 'hunt': 0.82, 'look for food': 0.0, 'nothing': 0.0, 'place above': 1.0, 'stay': 0.63} (54s)
+[confirm] r15b (4th sequential write, replay 1.0): balanced 0.519 {'dig below': 0.26, 'eat': 0.9, 'hunt': 0.76, 'look for food': 0.0, 'nothing': 0.0, 'place above': 1.0, 'stay': 0.71} (54s)
+[confirm] control: random of r8replay's norm (seed 0): balanced 0.286 {'dig below': 0.03, 'eat': 0.03, 'hunt': 0.93, 'look for food': 0.0, 'nothing': 0.12, 'place above': 0.0, 'stay': 0.89} (57s)
+[confirm] control: random of r8replay's norm (seed 1): balanced 0.281 {'dig below': 0.03, 'eat': 0.0, 'hunt': 0.93, 'look for food': 0.0, 'nothing': 0.12, 'place above': 0.0, 'stay': 0.89} (53s)
+[confirm] control: r8replay columns shuffled: balanced 0.313 {'dig below': 0.74, 'eat': 0.63, 'hunt': 0.62, 'look for food': 0.0, 'nothing': 0.08, 'place above': 0.0, 'stay': 0.11} (52s)
+[confirm] SECONDARY r15b vs r8replay: {'ci': (0.409, 0.638), 'diffFromRef': -0.041, 'diffCi': (-0.082, 0.003), 'pBetter': 0.037}
+[confirm] table (group majority, days < from): 0.617 95% (0.553, 0.747), vs unedited (act) +0.335 (0.253, 0.43) P(better) 1.0
+[confirm] body (what the hand-written layers did): 0.298 95% (0.195, 0.493), vs unedited (act) +0.028 (-0.105, 0.196) P(better) 0.607
+[confirm] unedited (letters): 0.247 95% (0.189, 0.317), vs unedited (act) -0.045 (-0.096, 0.005) P(better) 0.041
+[confirm] v25 live (letters): 0.230 95% (0.185, 0.307), vs unedited (act) -0.054 (-0.103, -0.004) P(better) 0.017
+[confirm] unedited (act scoring): 0.286 95% (0.25, 0.354), vs unedited (act) +0.000 (0.0, 0.0) P(better) 0.0
+[confirm] r8replay (3 sequential writes, replay): 0.566 95% (0.429, 0.713), vs unedited (act) +0.264 (0.095, 0.387) P(better) 0.998
+[confirm] r15b (4th sequential write, replay 1.0): 0.519 95% (0.409, 0.638), vs unedited (act) +0.223 (0.072, 0.317) P(better) 0.998
+[confirm] control: random of r8replay's norm (seed 0): 0.286 95% (0.25, 0.354), vs unedited (act) +0.000 (0.0, 0.0) P(better) 0.0
+[confirm] control: random of r8replay's norm (seed 1): 0.281 95% (0.247, 0.347), vs unedited (act) -0.005 (-0.02, 0.0) P(better) 0.0
+[confirm] control: r8replay columns shuffled: 0.313 95% (0.239, 0.391), vs unedited (act) +0.022 (-0.052, 0.088) P(better) 0.75
+[confirm] PRIMARY r15b (4th sequential write, replay 1.0): {'balanced': 0.519, 'ci': (0.409, 0.638), 'diffFromRef': 0.223, 'diffCi': (0.072, 0.317), 'pBetter': 0.998, 'success': True, 'reaches0.70': False}
+[confirm] saved C:\Users\hrisch\Documents\minecraft-mind\logs\layers\eval\survival-confirm-287-302-r15b-noexcl.json in 8.4 min
+[noexcl] original manifest unchanged
+[chain] noexcl exit 0
+[chain] 19:26:27 g1write: C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\whole-agent-204f60\agent\src\cortex\nightly_write.py --layer gather
+[write] rollback check: {'live': 0.685, 'unedited': 0.515, 'v2': 0.595} (live v5 holds (0.685 vs best other v2 0.595))
+[write] live v5: validation {'p': 0.6092, 'pBy': {'gather': 0.5874, 'nothing': 0.631}, 'balanced': 0.62, 'n': 100, 'gather': 0.6, 'nothing': 0.64, 'pGather': 0.5874, 'pNothing': 0.631}, held-out {'balanced': 0.685, 'n': 200, 'gather': 0.53, 'nothing': 0.84}
+[write] targets for 200 teacher examples in 91s
+[write] all lam 1.0 dose 0.5: plain KL 0.0036, validation {'p': 0.5757, 'pBy': {'gather': 0.5839, 'nothing': 0.5676}, 'balanced': 0.67, 'n': 100, 'gather': 0.66, 'nothing': 0.68, 'pGather': 0.5839, 'pNothing': 0.5676}
+[write] all lam 1.0 dose 1.0: plain KL 0.0129, validation {'p': 0.5461, 'pBy': {'gather': 0.5671, 'nothing': 0.525}, 'balanced': 0.62, 'n': 100, 'gather': 0.6, 'nothing': 0.64, 'pGather': 0.5671, 'pNothing': 0.525}
+[write] all lam 10.0 dose 0.5: plain KL 0.0010, validation {'p': 0.5739, 'pBy': {'gather': 0.587, 'nothing': 0.5608}, 'balanced': 0.62, 'n': 100, 'gather': 0.62, 'nothing': 0.62, 'pGather': 0.587, 'pNothing': 0.5608}
+[write] all lam 10.0 dose 1.0: plain KL 0.0015, validation {'p': 0.5427, 'pBy': {'gather': 0.5812, 'nothing': 0.5041}, 'balanced': 0.6, 'n': 100, 'gather': 0.62, 'nothing': 0.58, 'pGather': 0.5812, 'pNothing': 0.5041}
+[write] all lam 10.0 dose 1.5: plain KL 0.0025, validation {'p': 0.529, 'pBy': {'gather': 0.5795, 'nothing': 0.4784}, 'balanced': 0.59, 'n': 100, 'gather': 0.6, 'nothing': 0.58, 'pGather': 0.5795, 'pNothing': 0.4784}
+[write] all lam 10.0 dose 2.0: plain KL 0.0039, validation {'p': 0.5222, 'pBy': {'gather': 0.5796, 'nothing': 0.4647}, 'balanced': 0.53, 'n': 100, 'gather': 0.6, 'nothing': 0.46, 'pGather': 0.5796, 'pNothing': 0.4647}
+[write] RESULT {"layer": "gather", "only": null, "picked": null, "tests": null, "version": null, "passed": false, "reason": "no setting did better on validation than the layer as it is, without lowering one answer (not tested on the held-out days)", "heldUnedited": {"balanced": 0.515, "n": 200, "gather": 0.33, "nothing": 0.7}, "heldLive": {"balanced": 0.685, "n": 200, "gather": 0.53, "nothing": 0.84}, "heldEdited": null, "plainKL": null, "stack": null, "baselines": null, "rollback": {"from": 5, "to": null, "scores": {"live": 0.685, "unedited": 0.515, "v2": 0.595}, "why": "live v5 holds (0.685 vs best other v2 0.595)"}, "applied": null, "timing": {"load": 20, "heldUnedited": 38, "heldLive": 0, "targets": 91, "candidates": 124}, "secs": 373}
+[chain] g1write exit 0
+[chain] no new Gather version was saved (the write chose nothing): checks skipped
+[eval] 2026-11-24T00:32:47.321Z exit 0
+[write] 2026-11-24T00:34:57.498Z models back: patches {"make":null,"shelter":null,"survival":25,"sandbox":"r8replay","sandboxu":null,"gather":5,"gatheru":null,"gatherl":null}

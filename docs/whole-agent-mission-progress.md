@@ -207,3 +207,17 @@ Same command as G-a1 plus `--stack-patch gather-v5.pt --version 2` (file `sandbo
 - When Gather's model wanted to gather: U 239 times → acted 20; L 85 → acted 5. Outranked by hand-written **Shelter 115 / 41**, **Make plans 54 / 26**, Survive reflex 27 / 7, Forage 22 / 6; pick no longer on the menu 84 / 30.
 - **Structural reason:** with Survival in shadow, the six-layer order holds (survive > make > shelter > gather > forage > wander), so Exploration only gets the moments nothing above it claims. This is the original design's own order (Exploration lowest).
 - **Consequence for the mission:** meaningful authority for learned weights has to come from the **Survival** layer (it replaces Shelter and Forage, which together choose ~50 % of moves) or from Make. Gather-only learning cannot move whole-agent gameplay much however good it gets. And Survival's learning is exactly where the outcome signal failed its validity test. That is the decisive bottleneck, not the optimiser.
+
+### 03:47 UTC: W2 RESULT (counted, 9 × 15 min, B U L L U B B U L): **NOT PASSED**
+Report `sandbox/report-w2.md`, records `sandbox/episodes-w2.jsonl`. Writer lock released at the end (checked: no `write.lock`); live views unchanged (`survival` 25, `gather` 5, `gatherl` v5).
+
+| per episode | B (Gather shadow) | U (unedited acting) | L (v5 acting) | L − B (95 %) | L − U (95 %) |
+|---|---|---|---|---|---|
+| fedAlive (primary) | 12.37 | 10.20 | 10.18 | **−2.19 (−3.86 to −0.53)** | −0.02 (−1.33 to 1.28) |
+| deaths | 0 | 0 | 0.33 (1 in ep 4) | +0.33, perm. p = 0.61 | |
+| eats | 8.7 | 7.7 | 10.0 | +1.3 (−1.0 to 4.0) | +2.3 (0.7 to 4.3) |
+| items at end | 17.7 | 23.3 | 6.0 | −11.7 (−18.7 to −4.7) | −17.3 (−33.7 to −3.3) |
+| Gather model acted | 0 | 6.5 % | 1.4 % | | |
+
+- **Plainly:** letting the Gather model act made the whole agent *worse* fed-and-alive than the hand-written rules, with unedited and learned weights alike (U − B −2.17, L − B −2.19). The learned v5 weights did not beat the unedited base (L − U ≈ 0). Gameplay point 3 is **not** met by the Gather layer.
+- **Mechanism (consistent with the 02:20 authority finding):** the model acts on only 1-7 % of moves, yet the arms with it acting also show more Make-plan moves (20 % vs 12 %) and fewer hand-written ones; three episodes per arm, so this is suggestive only.
