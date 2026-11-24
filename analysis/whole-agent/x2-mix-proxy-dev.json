@@ -1,0 +1,102 @@
+{
+ "0.0": {
+  "val": {
+   "balanced": 0.665,
+   "pickedNothing": 0.517,
+   "hurtAcc": 0.429
+  },
+  "diag_held": {
+   "balanced": 0.68,
+   "pickedNothing": 0.56
+  },
+  "retention": {
+   "balanced": 0.655,
+   "pickedNothing": 0.485,
+   "hurtAcc": 0.0
+  },
+  "water": {
+   "balanced": 0.762,
+   "pickedNothing": 0.762
+  }
+ },
+ "0.25": {
+  "val": {
+   "balanced": 0.679,
+   "pickedNothing": 0.514,
+   "hurtAcc": 0.405
+  },
+  "diag_held": {
+   "balanced": 0.725,
+   "pickedNothing": 0.575
+  },
+  "retention": {
+   "balanced": 0.72,
+   "pickedNothing": 0.5,
+   "hurtAcc": 0.0
+  },
+  "water": {
+   "balanced": 0.735,
+   "pickedNothing": 0.735
+  }
+ },
+ "0.5": {
+  "val": {
+   "balanced": 0.696,
+   "pickedNothing": 0.493,
+   "hurtAcc": 0.365
+  },
+  "diag_held": {
+   "balanced": 0.77,
+   "pickedNothing": 0.6
+  },
+  "retention": {
+   "balanced": 0.78,
+   "pickedNothing": 0.55,
+   "hurtAcc": 0.0
+  },
+  "water": {
+   "balanced": 0.698,
+   "pickedNothing": 0.698
+  }
+ },
+ "0.75": {
+  "val": {
+   "balanced": 0.688,
+   "pickedNothing": 0.441,
+   "hurtAcc": 0.286
+  },
+  "diag_held": {
+   "balanced": 0.78,
+   "pickedNothing": 0.56
+  },
+  "retention": {
+   "balanced": 0.785,
+   "pickedNothing": 0.495,
+   "hurtAcc": 0.0
+  },
+  "water": {
+   "balanced": 0.646,
+   "pickedNothing": 0.646
+  }
+ },
+ "1.0": {
+  "val": {
+   "balanced": 0.687,
+   "pickedNothing": 0.386,
+   "hurtAcc": 0.246
+  },
+  "diag_held": {
+   "balanced": 0.775,
+   "pickedNothing": 0.485
+  },
+  "retention": {
+   "balanced": 0.775,
+   "pickedNothing": 0.465,
+   "hurtAcc": 0.5
+  },
+  "water": {
+   "balanced": 0.402,
+   "pickedNothing": 0.402
+  }
+ }
+}
