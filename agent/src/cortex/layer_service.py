@@ -49,7 +49,10 @@ VIEWS = {"survival": "shelter",
          # docs/whole-agent-mission-progress.md, staged comparison W1 (sandbox bot only): arm U asks Survival
          # and Gather unedited ("sandboxu", "gatheru": never patched), arm L asks Gather with a fixed copy of
          # its learned patch ("gatherl", gatherl-current.json). The real creature never names these views.
-         "sandboxu": "shelter", "gatheru": "gather", "gatherl": "gather"}
+         "sandboxu": "shelter", "gatheru": "gather", "gatherl": "gather",
+         # Three-layer redesign (sandbox only): a layer asked through its own LoRA adapter on the open Qwen3-1.7B
+         # base (cortex/adapter.py). <view>-current.json names {"adapter": file}; the adapter acts only for its view.
+         "gathera": "gather", "survivala": "gather", "makea": "gather"}
 UNEDITED_VIEWS = {"sandboxu", "gatheru"}  # a patch file for these is ignored: they are the unedited baseline
 LETTERS = "ABCDEFGHIJKL"
 PORT = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 3010
@@ -82,15 +85,21 @@ def apply_patch(view):
     try:
         with open(cur, encoding="utf8") as f:
             meta = json.load(f)
-        p = torch.load(os.path.join(PATCHES, meta["file"]))
+        p = torch.load(os.path.join(PATCHES, meta["file"])) if meta.get("file") else {"parts": []}
         for part in p["parts"]:
             ci = torch.tensor(part["cols"], device="cuda")
             dW = part["dW"].half().cuda()
             mlp = L["model"].model.layers[part["layer"]].mlp
             V["hooks"].append(mlp.down_proj.register_forward_hook(
                 lambda m, inp, out, ci=ci, dW=dW, view=view: out + inp[0][..., ci] @ dW.T if L.get("active") == view else out))
+        if meta.get("adapter"):  # a LoRA adapter (three-layer redesign; on top of the parts, if any), gated on this view
+            import adapter as ad
+            A = ad.load(L["model"], os.path.join(PATCHES, meta["adapter"]), name=view)
+            A.gate = lambda L=L, view=view: L.get("active") == view
+            V["hooks"].append(type("H", (), {"remove": lambda self, A=A: A.detach()})())
         V["patch"] = meta.get("version")
-        print(f"[cortex] {view}: patch v{V['patch']} applied ({meta['file']}, {len(p['parts'])} layer(s))", flush=True)
+        print(f"[cortex] {view}: patch v{V['patch']} applied ({meta.get('file')}, {len(p['parts'])} layer(s)"
+              + (f", adapter {meta['adapter']}" if meta.get("adapter") else "") + ")", flush=True)
     except Exception as err:  # a bad patch must not stop the layer: it runs unedited
         for h in V["hooks"]:
             h.remove()

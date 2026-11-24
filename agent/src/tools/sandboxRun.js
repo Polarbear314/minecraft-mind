@@ -40,10 +40,14 @@ const V3 = V4 || process.argv.includes('--v3');
 //   B = the hand-written layers and the vault's plans (both model layers in shadow), U = the same with Survival and
 //   Gather acting on UNEDITED weights, L = the same with the LEARNED weights acting (Survival r8replay, Gather's
 //   learned patch, fixed for the trial). U and L share every setting but the weights. 12 episodes BULLUB x 2.
-const WHOLE = process.argv.includes('--whole');
+const WHOLE = process.argv.includes('--whole') || process.argv.includes('--w2');
+// --w2 (three-layer redesign, milestone 1, docs/whole-agent-mission-progress.md): the Gather loop alone. Survival in
+// shadow in every arm (attribution: one learned layer at a time); B = Gather in shadow, U = Gather acting on the
+// unedited open base (view gatheru), L = Gather acting through its experience-trained adapter (view gathera).
+const W2 = process.argv.includes('--w2');
 const V2 = WHOLE || V3 || process.argv.includes('--v2');
-const TAG = WHOLE ? 'whole' : V4B ? 'v4b' : V4 ? 'v4' : V3 ? 'v3' : 'v2';
-const LOG = path.join(SB, WHOLE ? 'episodes-whole.jsonl' : V4B ? 'episodes-v4b.jsonl' : V4 ? 'episodes-v4.jsonl' : V3 ? 'episodes-v3.jsonl' : V2 ? 'episodes-v2.jsonl' : 'episodes.jsonl');
+const TAG = W2 ? 'w2' : WHOLE ? 'whole' : V4B ? 'v4b' : V4 ? 'v4' : V3 ? 'v3' : 'v2';
+const LOG = path.join(SB, W2 ? 'episodes-w2.jsonl' : WHOLE ? 'episodes-whole.jsonl' : V4B ? 'episodes-v4b.jsonl' : V4 ? 'episodes-v4.jsonl' : V3 ? 'episodes-v3.jsonl' : V2 ? 'episodes-v2.jsonl' : 'episodes.jsonl');
 const PORT = 25566;
 const RCON_PORT = 25576;
 const START_TIME = process.argv.includes('--time') ? Number(process.argv[process.argv.indexOf('--time') + 1]) : (V2 ? 1000 : 11000); // --time: smoke tests only
@@ -55,11 +59,16 @@ const WHOLE_ARMS = {
   U: { ...COMMON, SURVIVAL_MODE: 'on', SURVIVAL_VIEW: 'sandboxu', GATHER_MODE: 'on', GATHER_VIEW: 'gatheru' },
   L: { ...COMMON, SURVIVAL_MODE: 'on', SURVIVAL_VIEW: 'sandbox', GATHER_MODE: 'on', GATHER_VIEW: 'gatherl' },
 };
-const ARMS = WHOLE ? WHOLE_ARMS : {
+const W2_ARMS = {
+  B: { ...COMMON, SURVIVAL_MODE: 'shadow', GATHER_MODE: 'shadow' },
+  U: { ...COMMON, SURVIVAL_MODE: 'shadow', GATHER_MODE: 'on', GATHER_VIEW: 'gatheru' },
+  L: { ...COMMON, SURVIVAL_MODE: 'shadow', GATHER_MODE: 'on', GATHER_VIEW: 'gathera' },
+};
+const ARMS = W2 ? W2_ARMS : WHOLE ? WHOLE_ARMS : {
   H: { SURVIVAL_MODE: 'shadow' },
   L: { SURVIVAL_MODE: 'on', SURVIVAL_VIEW: 'sandbox', SURVIVAL_SCORING: 'act', ...(V3 ? { SURVIVAL_NIGHT: 'hand' } : {}), ...(V4 ? { SURVIVAL_REACH: 'border' } : {}) },
 };
-const ORDER = (WHOLE ? 'BULLUB'.repeat(2) : V3 ? 'HLLH'.repeat(6) : 'HLLHHLLHHLLHHLLH').split('');
+const ORDER = (W2 ? 'BULLUBBUL' : WHOLE ? 'BULLUB'.repeat(2) : V3 ? 'HLLH'.repeat(6) : 'HLLHHLLHHLLHHLLH').split('');
 const has = (f) => process.argv.includes(`--${f}`);
 const arg = (f, d) => { const i = process.argv.indexOf(`--${f}`); return i >= 0 ? process.argv[i + 1] : d; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -345,7 +354,7 @@ function reportWhole() {
   const pDeaths = vals('B', 'deaths').length && vals('L', 'deaths').length ? permMore(vals('B', 'deaths'), vals('L', 'deaths')) : null;
   const verdict = lb && lb.ci ? (lb.ci[0] > 0 && (pDeaths == null || pDeaths >= 0.05) ? 'PASSED' : 'NOT PASSED') : 'no data';
   const lu = pair('U', 'L', 'fedAlive');
-  const lines = [`# Sandbox staged whole-agent comparison W1 (${stamp()})`, '',
+  const lines = [`# Sandbox ${W2 ? 'W2: the Gather adapter loop (three-layer redesign, milestone 1)' : 'staged whole-agent comparison W1'} (${stamp()})`, '',
     `Counted episodes: B ${by.B.length}, U ${by.U.length}, L ${by.L.length} (of ${recs.length}).`, '',
     '| Measure (per episode) | B hand+plans | U unedited acting | L learned acting | L - B (95%) | U - B (95%) | L - U (95%) |', '|---|---|---|---|---|---|---|',
     ...keys.map((k) => `| ${k} | ${f(mean(vals('B', k)))} | ${f(mean(vals('U', k)))} | ${f(mean(vals('L', k)))} | ${pd(pair('B', 'L', k))} | ${pd(pair('B', 'U', k))} | ${pd(pair('U', 'L', k))} |`), '',
@@ -354,7 +363,7 @@ function reportWhole() {
     `Attribution (pre-declared secondary): L - U fedAlive ${pd(lu)}; above zero would credit the learned weights, not merely letting model layers act.`, '',
     '| # | Arm | Ticks | Deaths | fedAlive | Eats alive | Min alive | Stuck | Items | Surv acted | Gather acted | Plan | Errors |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|',
     ...recs.map((r) => `| ${r.n} | ${r.arm} | ${r.ticks} | ${r.deaths} | ${f(r.fedAlive, 2)} | ${r.eatsAlive ?? '-'} | ${f(r.minutesAlive, 1)} | ${f(r.stuckShareDayAlive, 2)} | ${r.itemsAtEndAlive ?? '-'} | ${f(r.survivalModelActed, 2)} | ${f(r.gatherModelActed, 2)} | ${f(r.planShare, 2)} | ${(r.errors || []).join('; ')} |`)];
-  const out = path.join(SB, 'report-whole.md');
+  const out = path.join(SB, W2 ? 'report-w2.md' : 'report-whole.md');
   fs.writeFileSync(out, lines.join('\n') + '\n');
   console.log(lines.join('\n'));
   return { verdict, out };
