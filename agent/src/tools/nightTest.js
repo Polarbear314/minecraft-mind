@@ -32,9 +32,9 @@ const snapOf = (seed) => path.join(SB, 'snapshot', `n1-${seed}`);
 const RCON_PORT = 25576;
 const BOT = 'MindBot';
 const SEEDS = ['1125001', '1125002', '1125003'];
-// Each new world has its own centre: the real world's (-192, 608) is ocean in a new seed. --worlds finds safe land
-// near the world's spawn (spreadplayers of a probe), keeps it in the snapshot's center.json, and every episode in that
-// world sets the sandbox agent's nature.fixedCenter (border, restock, mob cap) to it and starts the bot there.
+// Each new world has its own centre: the real world's (-192, 608) is ocean in a new seed. --worlds takes the world's
+// spawn point from its level.dat (on land), keeps it in the snapshot's center.json, and every episode in that world
+// sets the sandbox agent's nature.fixedCenter (border, restock, mob cap) to it and starts the bot there.
 const centerOf = (seed) => JSON.parse(fs.readFileSync(path.join(snapOf(seed), 'center.json'), 'utf8'));
 const START_TIME = 11500; // dusk
 const MINUTES = 12;
@@ -100,39 +100,34 @@ async function stopServer(java, rcon) {
 }
 
 // ---------------------------------------------------------------- the untouched worlds
+async function spawnOf(dir) {
+  // The world's spawn point from its level.dat: vanilla puts it on land, and the bot joins there.
+  const nbt = require('prismarine-nbt');
+  const { parsed } = await nbt.parse(fs.readFileSync(path.join(dir, 'level.dat')));
+  const d = parsed.value.Data.value;
+  return [d.SpawnX.value, d.SpawnZ.value];
+}
+
 async function worlds() {
   if (await portOpen(25566)) throw new Error('something already serves the sandbox port 25566');
   const world = path.join(SERVER, 'terrarium');
   moveAside(world, path.join(EPISODES, `n1-before-${Date.now()}`), 'terrarium');
   for (const seed of SEEDS) {
-    if (fs.existsSync(path.join(snapOf(seed), 'center.json'))) { say(`world ${seed}: snapshot and centre exist`); continue; }
-    const dir = path.join(EPISODES, `n1-gen-${seed}-${Date.now()}`); fs.mkdirSync(dir, { recursive: true });
-    const hadSnap = fs.existsSync(snapOf(seed));
-    if (hadSnap) copyDir(snapOf(seed), world); else setProp('level-seed', seed);
-    const { java, rcon } = await startServer(path.join(dir, 'server.log'));
-    let center = null;
-    try {
-      // A safe dry spot near the world's spawn (spreadplayers refuses liquids): the border centre for this world.
-      await rcon.command('summon minecraft:armor_stand 0 120 0 {Tags:["n1probe"],NoGravity:1b,Invisible:1b}').catch(() => {});
-      const sp = String(await rcon.command('spreadplayers 0 0 0 64 false @e[tag=n1probe]').catch((e) => `error ${e.message}`));
-      const pos = String(await rcon.command('data get entity @e[tag=n1probe,limit=1] Pos').catch(() => ''));
-      await rcon.command('kill @e[tag=n1probe]').catch(() => {});
-      const xyz = ((pos.match(/\[([^\]]+)\]/) || [])[1] || '').split(',').map((v) => parseFloat(v));
-      if (/Could not/i.test(sp) || xyz.length !== 3 || xyz.some((v) => !Number.isFinite(v))) throw new Error(`world ${seed}: no safe centre (spread: ${sp.slice(0, 100)}; pos: ${pos.slice(0, 100)})`);
-      center = [Math.floor(xyz[0]), Math.floor(xyz[2])];
-      // Generate the border area once, so every episode starts from the same terrain.
-      const [x, z] = center;
-      // The server can be too busy generating to answer RCON in time: a slow reply is not a failure here.
-      await rcon.command(`forceload add ${x - 48} ${z - 48} ${x + 48} ${z + 48}`).catch((e) => say(`world ${seed}: forceload reply: ${e.message}`));
-      await sleep(60000);
-      await rcon.command('forceload remove all').catch((e) => say(`world ${seed}: forceload remove reply: ${e.message}`));
-      await sleep(5000);
-    } finally { await stopServer(java, rcon); }
-    if (hadSnap) moveAside(snapOf(seed), dir, 'snapshot-without-centre'); // kept, never deleted
-    copyDir(world, snapOf(seed));
-    fs.writeFileSync(path.join(snapOf(seed), 'center.json'), JSON.stringify(center));
-    moveAside(world, dir, 'world-generated');
-    say(`world ${seed}: generated and snapshotted, centre ${center}`);
+    if (!fs.existsSync(snapOf(seed))) {
+      setProp('level-seed', seed);
+      const dir = path.join(EPISODES, `n1-gen-${seed}-${Date.now()}`); fs.mkdirSync(dir, { recursive: true });
+      const { java, rcon } = await startServer(path.join(dir, 'server.log'));
+      await sleep(20000); // the spawn area is generated with the world
+      await stopServer(java, rcon);
+      copyDir(world, snapOf(seed));
+      moveAside(world, dir, 'world-generated');
+      say(`world ${seed}: generated and snapshotted`);
+    }
+    if (!fs.existsSync(path.join(snapOf(seed), 'center.json'))) {
+      const center = await spawnOf(snapOf(seed));
+      fs.writeFileSync(path.join(snapOf(seed), 'center.json'), JSON.stringify(center));
+      say(`world ${seed}: centre (its spawn) ${center}`);
+    }
   }
   setProp('level-seed', '');
 }
