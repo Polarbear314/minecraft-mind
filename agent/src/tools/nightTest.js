@@ -107,7 +107,8 @@ async function worlds() {
   for (const seed of SEEDS) {
     if (fs.existsSync(path.join(snapOf(seed), 'center.json'))) { say(`world ${seed}: snapshot and centre exist`); continue; }
     const dir = path.join(EPISODES, `n1-gen-${seed}-${Date.now()}`); fs.mkdirSync(dir, { recursive: true });
-    if (fs.existsSync(snapOf(seed))) { copyDir(snapOf(seed), world); moveAside(snapOf(seed), dir, 'snapshot-without-centre'); } else setProp('level-seed', seed);
+    const hadSnap = fs.existsSync(snapOf(seed));
+    if (hadSnap) copyDir(snapOf(seed), world); else setProp('level-seed', seed);
     const { java, rcon } = await startServer(path.join(dir, 'server.log'));
     let center = null;
     try {
@@ -116,9 +117,9 @@ async function worlds() {
       const sp = String(await rcon.command('spreadplayers 0 0 0 64 false @e[tag=n1probe]').catch((e) => `error ${e.message}`));
       const pos = String(await rcon.command('data get entity @e[tag=n1probe,limit=1] Pos').catch(() => ''));
       await rcon.command('kill @e[tag=n1probe]').catch(() => {});
-      const m = pos.match(/\[(-?[\d.]+)d, (-?[\d.]+)d, (-?[\d.]+)d\]/);
-      if (/Could not/i.test(sp) || !m) throw new Error(`world ${seed}: no safe centre (${sp.slice(0, 120)})`);
-      center = [Math.floor(Number(m[1])), Math.floor(Number(m[3]))];
+      const xyz = ((pos.match(/\[([^\]]+)\]/) || [])[1] || '').split(',').map((v) => parseFloat(v));
+      if (/Could not/i.test(sp) || xyz.length !== 3 || xyz.some((v) => !Number.isFinite(v))) throw new Error(`world ${seed}: no safe centre (spread: ${sp.slice(0, 100)}; pos: ${pos.slice(0, 100)})`);
+      center = [Math.floor(xyz[0]), Math.floor(xyz[2])];
       // Generate the border area once, so every episode starts from the same terrain.
       const [x, z] = center;
       // The server can be too busy generating to answer RCON in time: a slow reply is not a failure here.
@@ -127,6 +128,7 @@ async function worlds() {
       await rcon.command('forceload remove all').catch((e) => say(`world ${seed}: forceload remove reply: ${e.message}`));
       await sleep(5000);
     } finally { await stopServer(java, rcon); }
+    if (hadSnap) moveAside(snapOf(seed), dir, 'snapshot-without-centre'); // kept, never deleted
     copyDir(world, snapOf(seed));
     fs.writeFileSync(path.join(snapOf(seed), 'center.json'), JSON.stringify(center));
     moveAside(world, dir, 'world-generated');
