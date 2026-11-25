@@ -46,6 +46,13 @@ const NOTHING_SAMPLE = 5;
 const LESSON_TRIES = 5; // a finding becomes a note with this many tries of both acts
 const LESSON_MARGIN = 2;
 const ACTING = ['shelter', 'forage', 'survival'];
+// --layer make (mission plan, 11-25): the same own-outcome labels for Creation. Its tries are what Make did (or
+// "nothing" when another layer had the body), judged by the same value() of how life went after; like moments are
+// grouped by what bears on making things (time of day, wood and a table carried, hunger). Default: survival.
+const ACTING_BY = { survival: ACTING, make: ['make'] };
+// Make's tries count from when its menu became the body's recipe book (deployed 2026-11-25T01:55:28Z); before,
+// its choices were Claude-written "plan step"s, which no longer exist and teach the new menu nothing.
+const FROM_BY = { make: '2026-11-25T01:55:28Z' };
 
 const phase = (t) => (t.tod == null ? (t.isDay === false ? 'night' : 'day') : t.tod < 11500 || t.tod >= 23000 ? 'day' : t.tod < 13000 ? 'dusk' : 'night');
 const isDark = (t) => phase(t) !== 'day';
@@ -94,7 +101,15 @@ function value(ticks, i) {
 }
 
 /** What the body could feel at tick t: the fine group, and a coarser one. */
-function groups(t) {
+function groups(t, layer = 'survival') {
+  if (layer === 'make') {
+    const inv = String(t.inv || '');
+    const wood = /_log|_stem|_planks/.test(inv) ? 'wood' : 'nowood';
+    const table = /crafting_table/.test(inv) ? 'table' : 'notable';
+    const food = t.food == null ? '?' : t.food <= 6 ? 'hungry' : t.food <= 14 ? 'peckish' : 'fed';
+    const coarse = [phase(t), wood].join('|');
+    return { fine: [coarse, table, food].join('|'), coarse };
+  }
   const health = t.health == null ? '?' : t.health <= 6 ? 'low' : t.health <= 14 ? 'hurt' : 'well';
   const food = t.food == null ? '?' : t.food <= 6 ? 'hungry' : t.food <= 14 ? 'peckish' : 'fed';
   const carry = t.foodCarried > 0 ? 'food' : 'nofood';
@@ -108,7 +123,7 @@ function groups(t) {
 const WORDS = {
   day: 'by day', dusk: 'at dusk', night: 'at night', hungry: 'hungry', peckish: 'a little hungry', fed: 'fed',
   sealed: 'closed in on every side', roofed: 'under a roof but open at the sides', open: 'out in the open',
-  food: 'carrying food', nofood: 'carrying no food', low: 'badly hurt', hurt: 'hurt', well: 'healthy', foe: 'a hostile near', calm: 'nothing hostile near',
+  food: 'carrying food', nofood: 'carrying no food', wood: 'carrying wood', nowood: 'carrying no wood', table: 'carrying a crafting table', notable: 'no crafting table carried', low: 'badly hurt', hurt: 'hurt', well: 'healthy', foe: 'a hostile near', calm: 'nothing hostile near',
 };
 const words = (g) => g.split('|').map((x) => WORDS[x] || x).join(', ');
 
@@ -116,20 +131,21 @@ const words = (g) => g.split('|').map((x) => WORDS[x] || x).join(', ');
  * episodes({ ticks, questions }) -> one per try: back-to-back Survival questions where the body
  * did the same act in the same fine group. { id, ts, q, first question, chose, fine, coarse, v, i }.
  */
-function episodes({ ticks, questions }) {
+function episodes({ ticks, questions, layer = 'survival' }) {
   const { keyOf } = require('../brain/layers');
-  const byQ = new Map(questions.filter((q) => q.layer === 'survival').map((q) => [q.ts, q]));
+  const acting = ACTING_BY[layer] || ACTING;
+  const byQ = new Map(questions.filter((q) => q.layer === layer).map((q) => [q.ts, q]));
   const seen = new Set();
   const out = [];
   let cur = null;
   ticks.forEach((t, i) => {
-    const sh = t.action && t.action.shadow && t.action.shadow.survival;
+    const sh = t.action && t.action.shadow && t.action.shadow[layer];
     if (!sh || !sh.q || seen.has(sh.q) || !byQ.has(sh.q)) return;
     seen.add(sh.q);
     const q = byQ.get(sh.q);
-    const chose = ACTING.includes(t.action.layer) ? keyOf(t.action) : 'nothing';
+    const chose = acting.includes(t.action.layer) ? keyOf(t.action) : 'nothing';
     if (!q.keys.includes(chose)) return;
-    const g = groups(t);
+    const g = groups(t, layer);
     const o = value(ticks, i);
     if (!o) return;
     if (cur && cur.chose === chose && cur.fine === g.fine && i - cur.last <= 10) { cur.vs.push(o.v); cur.last = i; return; }
@@ -293,6 +309,8 @@ function main() {
   const logs = arg('logs', path.join(ROOT, 'logs'));
   const vault = arg('vault', process.env.VAULT_PATH);
   const dry = process.argv.includes('--dry');
+  const LAYER = arg('layer', 'survival');
+  const surv = LAYER === 'survival';
   const days = fs.readdirSync(logs).map((f) => (f.match(/^questions-(\d{4}-\d\d-\d\d)\.jsonl$/) || [])[1]).filter(Boolean).sort();
   const mc = new Map();
   try { const { splitDays, readTicks } = require('../tools/days'); splitDays(readTicks(logs)).forEach((d, k) => { for (const t of d) mc.set(t.ts, k + 1); }); } catch (_) { /* no Minecraft days */ }
@@ -304,21 +322,34 @@ function main() {
   // one. The scoreboard keeps every day, so before and after can be set side by side.
   for (const day of days) {
     const ticks = readJsonl(path.join(logs, `ticks-${day}.jsonl`)).filter((t) => t.action);
-    const eps = episodes({ ticks, questions: readJsonl(path.join(logs, `questions-${day}.jsonl`)) });
+    const eps = episodes({ ticks, questions: readJsonl(path.join(logs, `questions-${day}.jsonl`)), layer: LAYER });
     byDay.set(day, eps);
     all = all.concat(eps);
     allTicks = allTicks.concat(ticks);
   }
   const exp = readExperiment();
   if (exp) all = all.filter((e) => e.ts >= exp.from);
+  if (FROM_BY[LAYER]) all = all.filter((e) => e.ts >= FROM_BY[LAYER]);
   const { rows, tally, tab } = experienceRows({ eps: all, mcDayOf });
   if (exp) console.log(`[experience] experiment "${exp.name}" since ${exp.from}: ${all.length} tries so far`);
   const board = scoreboard(allTicks, mcDayOf);
-  console.log(`[experience] survival: ${JSON.stringify(tally)}`);
+  console.log(`[experience] ${LAYER}: ${JSON.stringify(tally)}`);
   for (const f of findings(tab)) console.log(`[experience] finding: ${words(f.group)} -> ${f.best.k} (${f.best.mean.toFixed(1)} over ${f.best.n}) vs ${f.others.map((a) => `${a.k} ${a.mean.toFixed(1)} over ${a.n}`).join(', ')}`);
   const recent = board.slice(-6);
   console.log(`[experience] scoreboard, last Minecraft days: ${recent.map((d) => `day ${d.mcDay}: ${d.deaths} deaths, ${d.healthLost} health lost, hungry ${Math.round(100 * d.hungryShare)}%`).join('; ')}`);
   if (dry) return;
+  if (!surv) { // Make (and any other layer): its rows and marker only; findings notes, scoreboard and fixed tests stay Survival's
+    const out = path.join(logs, 'layers', 'write');
+    fs.mkdirSync(out, { recursive: true });
+    for (const day of days) {
+      const ids = new Set(byDay.get(day).map((e) => e.id));
+      const rs = rows.filter((r) => ids.has(r.id) && r.mcDay);
+      if (!rs.length && !fs.existsSync(path.join(out, `${LAYER}-rows-experience-${day}.jsonl`))) continue;
+      fs.writeFileSync(path.join(out, `${LAYER}-rows-experience-${day}.jsonl`), rs.map((r) => JSON.stringify(r)).join('\n') + (rs.length ? '\n' : ''));
+    }
+    fs.writeFileSync(path.join(out, `${LAYER}-experience.json`), JSON.stringify({ experiment: exp ? exp.name : null, from: exp ? exp.from : null, tries: all.length, rows: rows.length, ts: new Date().toISOString() }));
+    return;
+  }
   const out = path.join(logs, 'layers', 'write');
   fs.mkdirSync(out, { recursive: true });
   for (const day of days) {
