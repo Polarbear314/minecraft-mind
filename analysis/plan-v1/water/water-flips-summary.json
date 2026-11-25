@@ -1,0 +1,96 @@
+{
+ "n": 189,
+ "v5PickedNothing": 0.757,
+ "a4PickedNothing": 0.556,
+ "flipsToAct": 58,
+ "flipsToNothing": 20,
+ "flipActs": {
+  "dig behind": 6,
+  "dig right": 3,
+  "dig ahead": 31,
+  "dig ahead-down": 8,
+  "pickup": 4,
+  "dig left-down": 2,
+  "dig left": 2,
+  "dig log": 2
+ },
+ "flipMenus": {
+  "dig ahead": 31,
+  "dig ahead-down": 6,
+  "dig behind": 5,
+  "dig right": 3,
+  "dig ahead-down,dig log": 3,
+  "dig behind,dig log,pickup": 2,
+  "dig behind,pickup": 2,
+  "dig left-down": 2
+ },
+ "meanPNothing": {
+  "v5": 0.591,
+  "a4": 0.514
+ },
+ "flipMarginA4": [
+  0.002,
+  0.122,
+  0.251,
+  0.296,
+  0.348,
+  0.387,
+  0.394,
+  0.417,
+  0.439,
+  0.464,
+  0.483,
+  0.487
+ ],
+ "minutes": 2.6,
+ "examples": [
+  {
+   "id": "water-2026-11-23T21:59:00.648Z",
+   "keys": [
+    "dig behind",
+    "nothing"
+   ],
+   "v5": "nothing",
+   "a4": "dig behind",
+   "v5Nothing": 0.6,
+   "a4Nothing": 0.411,
+   "waterWords": []
+  },
+  {
+   "id": "water-2026-11-23T21:59:06.604Z",
+   "keys": [
+    "dig right",
+    "nothing"
+   ],
+   "v5": "nothing",
+   "a4": "dig right",
+   "v5Nothing": 0.519,
+   "a4Nothing": 0.458,
+   "waterWords": []
+  },
+  {
+   "id": "water-2026-11-23T21:59:08.138Z",
+   "keys": [
+    "dig ahead",
+    "nothing"
+   ],
+   "v5": "nothing",
+   "a4": "dig ahead",
+   "v5Nothing": 0.853,
+   "a4Nothing": 0.036,
+   "waterWords": []
+  },
+  {
+   "id": "water-2026-11-23T21:59:09.610Z",
+   "keys": [
+    "dig ahead-down",
+    "nothing"
+   ],
+   "v5": "nothing",
+   "a4": "dig ahead-down",
+   "v5Nothing": 0.64,
+   "a4Nothing": 0.314,
+   "waterWords": []
+  }
+ ]
+}
