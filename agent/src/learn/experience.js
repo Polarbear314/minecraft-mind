@@ -60,6 +60,8 @@ const ACTING_BY = { survival: ACTING, make: ['make'] };
 // Make's tries count from when its menu became the body's recipe book (deployed 2026-11-25T01:55:28Z); before,
 // its choices were Claude-written "plan step"s, which no longer exist and teach the new menu nothing.
 const FROM_BY = { make: '2026-11-25T01:55:28Z' };
+// Plan v1.7: Make is judged by its Creation outcome (creationOutcome); --make-signal survival = the v1.5 behaviour.
+const MAKE_SIGNAL = (process.argv.includes('--make-signal') ? process.argv[process.argv.indexOf('--make-signal') + 1] : 'creation');
 
 const phase = (t) => (t.tod == null ? (t.isDay === false ? 'night' : 'day') : t.tod < 11500 || t.tod >= 23000 ? 'day' : t.tod < 13000 ? 'dusk' : 'night');
 const isDark = (t) => phase(t) !== 'day';
@@ -137,6 +139,48 @@ function value(ticks, i) {
   return { v: Math.round(v * 100) / 100, died, lost, fed, picked, stuck: stuckTicks, enclosed: night >= 10 ? closed / night : null };
 }
 
+/**
+ * Plan v1.7: Make's Creation outcome for the act at tick i (human-designed definition, disclosed in the plan):
+ * judged from the act's own result text and the inventory trace, not from hunger or later unrelated survival.
+ *   failed act -1 | crafted (and its count rose) 0 | crafted and later used (count fell, not by a death) +1 |
+ *   placed 0 (what a placed block did later is not logged) | a death within 2 min -1 (safety cost; also for "nothing")
+ *   lost (death before any use) and unknown (the log ends first): censored -> null (not labelled).
+ *   A third craft of the same item within 10 min without a use in between counts 0 (no count inflation).
+ * Returns { v, cls, item } or null (censored). "nothing" tries: 0, or -1 if a death follows within 2 min.
+ */
+const CREATE_HORIZON = 400; const CREATE_HARM = 80; // ticks (~10 min, ~2 min)
+const invCount = (t, item) => { const m = String(t.inv || '').match(new RegExp(`(?:^|, )${item} x([0-9]+)`)); return m ? Number(m[1]) : 0; };
+const isDeath = (p, c) => p.health != null && c.health != null && p.health <= 6 && c.health === 20;
+function creationOutcome(ticks, i, chose, recent = null) {
+  const t = ticks[i];
+  let deathAt = null;
+  for (let k = i + 1; k < Math.min(ticks.length, i + 1 + CREATE_HORIZON); k++) if (isDeath(ticks[k - 1], ticks[k]) || ticks[k].health === 0) { deathAt = k; break; }
+  const harm = deathAt != null && deathAt - i <= CREATE_HARM ? -1 : 0;
+  if (chose === 'nothing') return { v: harm, cls: harm ? 'nothing, died soon' : 'nothing' };
+  const r = t.result || {};
+  if (r.ok === false) return { v: -1 + harm, cls: 'failed', reason: r.reason };
+  const did = String(r.did || '');
+  const made = did.match(/^made an? (.+)$/); const set = did.match(/^set (.+?) down/);
+  const norm = (x) => x.trim().replace(/ /g, '_');
+  if (set) return { v: harm, cls: 'placed', item: norm(set[1]) };
+  if (!made) return { v: null, cls: 'unknown result', did };
+  const item = norm(made[1]);
+  const before = invCount(t, item);
+  let rose = null;
+  for (let k = i + 1; k < Math.min(ticks.length, i + 6); k++) if (invCount(ticks[k], item) > before) { rose = k; break; }
+  if (rose == null) return { v: -1 + harm, cls: 'crafted, nothing gained', item };
+  if (recent) { const key = item; const prev = (recent.get(key) || []).filter((j) => i - j <= CREATE_HORIZON); prev.push(i); recent.set(key, prev); if (prev.length >= 3) return { v: harm, cls: 'repeat craft', item }; }
+  let peak = invCount(ticks[rose], item);
+  for (let k = rose + 1; k < Math.min(ticks.length, i + 1 + CREATE_HORIZON); k++) {
+    if (deathAt != null && k >= deathAt) return null; // lost to a death before any use: censored
+    const n = invCount(ticks[k], item);
+    if (n < peak) return { v: 1 + harm, cls: 'crafted, used', item, usedAfter: k - i };
+    peak = Math.max(peak, n);
+  }
+  if (i + CREATE_HORIZON >= ticks.length) return null; // the log ends first: unknown, censored
+  return { v: harm, cls: 'crafted, kept unused', item };
+}
+
 /** What the body could feel at tick t: the fine group, and a coarser one. */
 function groups(t, layer = 'survival') {
   if (layer === 'make') {
@@ -198,7 +242,8 @@ function executedKey(t, layer, q, keyOf, acting) {
  * episodes({ ticks, questions }) -> one per try: back-to-back Survival questions where the body
  * did the same act in the same fine group. { id, ts, q, first question, chose, fine, coarse, v, i }.
  */
-function episodes({ ticks, questions, layer = 'survival', stats = null }) {
+function episodes({ ticks, questions, layer = 'survival', stats = null, makeSignal = MAKE_SIGNAL }) {
+  const recent = new Map();
   const { keyOf } = require('../brain/layers');
   const acting = ACTING_BY[layer] || ACTING;
   const byQ = new Map(questions.filter((q) => q.layer === layer).map((q) => [q.ts, q]));
@@ -215,7 +260,13 @@ function episodes({ ticks, questions, layer = 'survival', stats = null }) {
     const chose = ex.key;
     if (!chose || !q.keys.includes(chose)) { if (stats && chose) stats['key not on the question menu'] = (stats['key not on the question menu'] || 0) + 1; return; }
     const g = groups(t, layer);
-    const o = value(ticks, i);
+    let o;
+    if (layer === 'make' && makeSignal === 'creation') {
+      const c = creationOutcome(ticks, i, chose, recent);
+      if (stats) { const k = `creation: ${c ? c.cls : 'censored (death before use, or log ends)'}`; stats[k] = (stats[k] || 0) + 1; }
+      if (!c || c.v == null) return;
+      o = { v: c.v, died: false, creation: c };
+    } else o = value(ticks, i);
     if (!o) return;
     if (cur && cur.chose === chose && cur.fine === g.fine && i - cur.last <= 10) { cur.vs.push(o.v); cur.last = i; return; }
     cur = { id: `exp-${t.ts}`, ts: t.ts, i, last: i, q, chose, fine: g.fine, coarse: g.coarse, vs: [o.v], o };
@@ -262,7 +313,10 @@ function label(e, tab, quiet = { n: 0 }) {
   if (best && best.x.est >= base + MARGIN) {
     return { label: best.k, kind: 'better', why: `in ${best.x.n} ${best.x.where}, "${best.k}" was followed by ${best.x.mean.toFixed(1)} on average; "${e.chose}" (what the body did) by ${own ? own.mean.toFixed(1) : e.v.toFixed(1)}` };
   }
-  if (e.v >= 0 && (e.chose !== 'nothing' || quiet.n++ % NOTHING_SAMPLE === 0)) {
+  // v1.7: under Make's Creation outcome only a positive outcome (a crafted thing that was used) is "fine";
+  // a 0 (crafted but unused, placed, or a quiet "nothing") is not proof of useful creation.
+  const creation = !!(e.o && e.o.creation);
+  if ((creation ? e.v > 0 : e.v >= 0) && (e.chose !== 'nothing' || quiet.n++ % NOTHING_SAMPLE === 0)) {
     return { label: e.chose, kind: 'fine', why: `the body did "${e.chose}" and it went fine (${e.v.toFixed(1)})` };
   }
   return null;
@@ -456,4 +510,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { executedKey, makeTests, value, stuckFlags, groups, episodes, table, expect, label, experienceRows, findings, writeFindings, scoreboard, words };
+module.exports = { executedKey, creationOutcome, makeTests, value, stuckFlags, groups, episodes, table, expect, label, experienceRows, findings, writeFindings, scoreboard, words };
