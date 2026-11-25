@@ -45,7 +45,8 @@ const MAKE_CHOICES = 6; // craftable things offered to Make at once (besides pla
 const PASSES = 2; // each question asked this many times, options shuffled, probabilities averaged
 
 const JOB = {
-  make: 'I am the part of MindBot that makes things and carries out plans: wood into planks, planks into a crafting table, wheat into bread, and the plans I wrote for myself in dreams.',
+  // 11-25: plans are gone (plans off, OWN_LIFE); Make's menu is the body's recipe book (loop.js scanCraftable).
+  make: 'I am the part of MindBot that makes things: from what I carry, the tools, blocks and food my body knows how to craft, and setting down what I made.',
   shelter: 'I am the part of MindBot that keeps it safe at night: digging in at dusk, sealing the roof and the open sides, lying in a bed, and staying put until morning.',
   gather: 'I am the part of MindBot that gathers by day: picking up what lies about, breaking wood, keeping enough blocks to build a shelter.',
   survival: 'I am the part of MindBot that keeps it alive: finding food and eating when it is needed, and at dusk digging in, sealing the roof and the open sides, lying in a bed, and staying put until morning.',
