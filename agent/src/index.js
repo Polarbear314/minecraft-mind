@@ -32,6 +32,10 @@ const brain = loadBrainMap();
 const claudeMode = config.decisionMode === 'claude-code';
 // MIND=layers: the behaviour stack decides by day; Claude only dreams.
 const layersMode = config.mind === 'layers';
+// OWN_LIFE=on (mission plan, docs/mission-plan-deadline-2026-11-29.md, 11-25): it learns from nothing but its own
+// life. No Claude dream notes, no Opus review or teacher, no Claude narration; sleep (consolidation, forgetting) and
+// the nightly own-outcome weight write still run every dawn. Unset: unchanged.
+const ownLife = layersMode && (process.env.OWN_LIFE || '').trim().toLowerCase() === 'on';
 
 // The blackboard every region reads and writes, all at once (brain/blackboard.js).
 // It also writes logs/brain-live.json every second for the brain view.
@@ -107,7 +111,7 @@ const planRunner = (claudeMode || layersMode) && nature.plans !== false
   : null;
 // MIND=layers with Claude available: Claude narrates (the stream of thought)
 // but never decides (brain/narrator.js).
-const narrator = layersMode && claudeMode
+const narrator = layersMode && claudeMode && !ownLife
   ? createNarrator({ provider: regionProvider(brain, 'cortex', { timeoutMs: 60000 }), blackboard, logDir: config.decisionLogDir })
   : null;
 // Stage 6: Make, Shelter and Gather as language models (4B/3B/2B), each
@@ -126,6 +130,8 @@ const modelLayers = layersMode && (config.upperLayers !== 'off' || Object.values
   const { appendJsonLine } = require('./decision/decisionLog');
   return createModelLayers({
     endpoint: `http://127.0.0.1:${config.cortexPort}`, memory, mode: config.upperLayers,
+    // OWN_LIFE: recall only what it lived (Experiences and the Gists sleep folds them into), no Claude-written notes.
+    memoryKinds: ownLife ? ['experience', 'gist'] : null,
     modes: config.layerModes, gatherRule: config.gatherRule, explore: config.explore,
     // Every question the model layers are asked (logs/questions-<date>.jsonl), for nightly learning.
     logQuestion: config.decisionLogDir ? (q) => appendJsonLine(config.decisionLogDir, 'questions', q) : null,
@@ -150,7 +156,7 @@ const layerStack = layersMode ? createLayerStack({
 // Talking with people in chat (brain/conversation.js): MindBot answers, and asks a
 // nearby person about what went wrong; an answer to its question is kept with the
 // question as one memory, for the teacher's lessons. Never moves the body. CONVERSE=off to stop.
-const conversation = layersMode && claudeMode && (process.env.CONVERSE || 'on').trim().toLowerCase() !== 'off' ? (() => {
+const conversation = layersMode && claudeMode && !ownLife && (process.env.CONVERSE || 'on').trim().toLowerCase() !== 'off' ? (() => {
   const { createConversation } = require('./brain/conversation');
   const { logExperience } = require('./vault/experienceLog');
   const { appendJsonLine } = require('./decision/decisionLog');
@@ -167,7 +173,7 @@ const decideFn = layersMode
   : claudeMode && llmDecideFn
     ? createArbiter({ decide: llmDecideFn, blackboard, toAction, planRunner })
     : llmDecideFn;
-if (layersMode) console.log(`[mind] MIND=layers: the behaviour stack decides (survive > make > shelter > gather > forage > wander); Claude ${narrator ? 'narrates and dreams, but never decides' : 'only dreams'}. Learned layers: ${config.learnedLayers}. Model layers: ${(config.stack === 'three' ? ['survival', 'make', 'gather'] : ['make', 'shelter', 'gather']).map((l) => `${l} ${config.layerModes[l] || config.upperLayers}`).join(', ')}${config.stack === 'three' ? ' (STACK=three: Survival stands in for Shelter and Forage)' : ''}${config.gatherRule ? '' : '; the Gather day/no-hostile rule OFF'}${Object.values(config.layerModes).includes('on') ? `; exploring ${Math.round(config.explore * 100)}%` : ''}.`);
+if (layersMode) console.log(`[mind] MIND=layers: the behaviour stack decides (survive > make > shelter > gather > forage > wander); ${ownLife ? 'OWN_LIFE: no Claude dreams, review, teacher or narration; it learns only from its own outcomes' : `Claude ${narrator ? 'narrates and dreams, but never decides' : 'only dreams'}`}. Learned layers: ${config.learnedLayers}. Model layers: ${(config.stack === 'three' ? ['survival', 'make', 'gather'] : ['make', 'shelter', 'gather']).map((l) => `${l} ${config.layerModes[l] || config.upperLayers}`).join(', ')}${config.stack === 'three' ? ' (STACK=three: Survival stands in for Shelter and Forage)' : ''}${config.gatherRule ? '' : '; the Gather day/no-hostile rule OFF'}${Object.values(config.layerModes).includes('on') ? `; exploring ${Math.round(config.explore * 100)}%` : ''}.`);
 
 // Always-on regions on the local model, each its own loop (brain/regions.js).
 const localMind = brain.local && brain.local.model
@@ -187,7 +193,7 @@ const dreamProvider = claudeMode ? regionProvider(brain, 'hippocampus', { timeou
 // Stage 5 (MIND=layers): every sleep, Opus reviews each learned layer's day,
 // then the layers are retrained and gated (learn/nightly.js). The time of the
 // last review survives restarts (logs/layers/last-review.json).
-const nightly = layersMode && dreamProvider && config.learnedLayers !== 'off' ? (() => {
+const nightly = layersMode && (dreamProvider || ownLife) && config.learnedLayers !== 'off' ? (() => {
   const { nightlyLearning } = require('./learn/nightly');
   const trainer = require('./tools/trainLayers');
   const { readTicks } = require('./tools/days');
@@ -210,7 +216,7 @@ const nightly = layersMode && dreamProvider && config.learnedLayers !== 'off' ? 
     const route = nights % 2 === 1 ? 'edit' : 'train';
     const now = new Date();
     const summary = await nightlyLearning({
-      ticks: readTicks().filter((t) => t.action && t.action.layer), since, provider: dreamProvider, dir: trainer.DIR,
+      ticks: readTicks().filter((t) => t.action && t.action.layer), since, provider: ownLife ? null : dreamProvider, dir: trainer.DIR,
       vaultPath: config.vaultPath, fitLayer: trainer.fitLayer, save: trainer.save, gate, route, embed,
       learned: layerStack ? learnedLoader(trainer.DIR) : () => ({}), now,
     });
@@ -227,7 +233,7 @@ const nightly = layersMode && dreamProvider && config.learnedLayers !== 'off' ? 
     // used to kill it mid-run), which then starts the write: the loop's order is kept, the
     // layer acts -> what happened -> the teacher's verdicts -> rows (only with
     // TEACHER_TRAIN=on) -> the write -> the gate.
-    const teachLayers = (process.env.TEACHER || '').split(',').map((x) => x.trim()).filter(Boolean);
+    const teachLayers = ownLife ? [] : (process.env.TEACHER || '').split(',').map((x) => x.trim()).filter(Boolean);
     const endpoint = `http://127.0.0.1:${config.cortexPort}`;
     if (teachLayers.length) {
       try {
@@ -253,12 +259,13 @@ const nightly = layersMode && dreamProvider && config.learnedLayers !== 'off' ? 
     return summary;
   };
 })() : null;
-const dreamer = dreamProvider
+const dreamer = dreamProvider || ownLife
   ? createDreamer({
     vaultPath: config.vaultPath,
     provider: dreamProvider,
-    intervalMs: config.dreamIntervalMs,
-    minNewExperiences: brain.hippocampus.minNewExperiences || 0,
+    // OWN_LIFE: never enough for a written dream, so every dawn is sleep + the own-outcome write only.
+    intervalMs: ownLife ? 0 : config.dreamIntervalMs,
+    minNewExperiences: ownLife ? Infinity : (brain.hippocampus.minNewExperiences || 0),
     logDir: config.decisionLogDir,
     // Day or night as last seen, kept across restarts: a reconnect at dawn still wakes it.
     lightFile: config.decisionLogDir ? path.join(config.decisionLogDir, 'last-light.json') : null,
