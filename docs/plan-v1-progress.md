@@ -8,7 +8,7 @@ Engineering repairs, weight learning and gameplay results are reported separatel
 - N1 (session whole-agent-204f60) is at episode 11 of 18 (05:39Z). It holds the sandbox. Its report `sandbox/report-n1.md` does not exist yet. No GPU or sandbox job from this session until it does.
 - Order of work: CPU-only first (0.5 label fixes + v1.1 death record, 0.4 nightly adapter runner + v1.2, v1.3 manifest), then GPU work after N1 (0.3 one-base service, 0.6 Gather start, 0.7 dry run), then Stage 1.
 
-## 2026-11-25 06:10 UTC: Stage 0.4 / 0.5 and v1.1-v1.3 code (CPU only; commit fbe5055) — engineering, not learning
+## 2026-11-25 05:56 UTC: Stage 0.4 / 0.5 and v1.1-v1.3 code (CPU only; commit fbe5055) — engineering, not learning
 - **v1.1 death record** (`reflection/bodyJournal.js`, `index.js`): each death note now carries the last 2 min of its own trace (health, food, dark/open-sky/enclosed shares, hostiles seen with closest distance, acts and which layer chose them, the last 5 acts, blocks moved) and the server's death line if heard; a `deaths-*.jsonl` log line too. No model writes it. Smoke-tested on a temp vault.
 - **0.5 label fixes** (`learn/experience.js`): 3a daytime stuck (x and z each within 2 blocks for 5 min, alive) costs -0.025 a tick like hunger; 3b quiet "nothing" tries kept in full. Unit checks pass (stuck after 5 min by day; not when moving; not at night).
   - Dry relabel of all days, Survival (before -> after): fine 1,723 -> 2,511; "nothing" labels 1,252 -> 2,116; "stay" 2,038 -> 1,994; better 7,014 -> 7,010; no row 7,374 -> 6,596. Make: 14 tries since its recipe menu, 0 rows (deciding, not yet learning). Files `analysis/plan-v1/labels-*.out`.
