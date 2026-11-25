@@ -165,10 +165,40 @@ const WORDS = {
 const words = (g) => g.split('|').map((x) => WORDS[x] || x).join(', ');
 
 /**
+ * executedKey(t, layer, q, keyOf, acting) -> { key, why }: which of the layer's menu keys the body actually did at
+ * tick t (key null = this tick is not a usable try). Plan v1.5 (2026-11-25): for Make, the tick log keeps the
+ * model's pick (action.shadow.make) but not the act's item, so keyOf(action) gives "place ahead" / "craft " and
+ * never Make's menu key ("place table", "craft oak_button"); every Make act was dropped. When Make's model acted
+ * (action.learned === 'make'), the executed key is the pick actFor() executed: its first choice, or its second
+ * when it explored (from the question's own probabilities). It is used only if the executed act's type matches
+ * the key (craft -> craft, place -> place); a failed act stays a try (its outcome is what followed). Other
+ * layers, and hand-written Make acts, keep keyOf (unchanged).
+ */
+function executedKey(t, layer, q, keyOf, acting) {
+  const a = t.action || {};
+  if (!acting.includes(a.layer)) return { key: 'nothing', why: 'another layer had the body' };
+  if (layer !== 'make') return { key: keyOf(a), why: 'acted (keyOf)' };
+  const sh = (a.shadow || {}).make;
+  if (a.learned !== 'make' || !sh) return { key: keyOf(a), why: 'make acted by hand (keyOf)' };
+  // The question must be the one this act answered, not a stale standing answer (Make is asked every 5 ticks).
+  if (!q || (t.ts && sh.q && Date.parse(t.ts) - Date.parse(sh.q) > 60000)) return { key: null, why: 'stale or missing question' };
+  let key = sh.pick;
+  if (sh.explored) {
+    const ranked = q && q.probs ? Object.entries(q.probs).sort((x, y) => y[1] - x[1]) : [];
+    key = ranked[1] ? ranked[1][0] : null;
+    if (!key) return { key: null, why: 'explored, but the question has no second choice' };
+  }
+  if (!key || key === 'nothing') return { key: null, why: 'make acted, but its pick was nothing' };
+  const want = key.startsWith('craft ') ? 'craft' : key.startsWith('place ') ? 'place' : null;
+  if (want && a.type !== want) return { key: null, why: 'executed act does not match the pick' };
+  return { key, why: t.result && t.result.ok === false ? 'make acted (model pick), act failed' : 'make acted (model pick)' };
+}
+
+/**
  * episodes({ ticks, questions }) -> one per try: back-to-back Survival questions where the body
  * did the same act in the same fine group. { id, ts, q, first question, chose, fine, coarse, v, i }.
  */
-function episodes({ ticks, questions, layer = 'survival' }) {
+function episodes({ ticks, questions, layer = 'survival', stats = null }) {
   const { keyOf } = require('../brain/layers');
   const acting = ACTING_BY[layer] || ACTING;
   const byQ = new Map(questions.filter((q) => q.layer === layer).map((q) => [q.ts, q]));
@@ -180,8 +210,10 @@ function episodes({ ticks, questions, layer = 'survival' }) {
     if (!sh || !sh.q || seen.has(sh.q) || !byQ.has(sh.q)) return;
     seen.add(sh.q);
     const q = byQ.get(sh.q);
-    const chose = acting.includes(t.action.layer) ? keyOf(t.action) : 'nothing';
-    if (!q.keys.includes(chose)) return;
+    const ex = executedKey(t, layer, q, keyOf, acting);
+    if (stats) stats[ex.why] = (stats[ex.why] || 0) + 1;
+    const chose = ex.key;
+    if (!chose || !q.keys.includes(chose)) { if (stats && chose) stats['key not on the question menu'] = (stats['key not on the question menu'] || 0) + 1; return; }
     const g = groups(t, layer);
     const o = value(ticks, i);
     if (!o) return;
@@ -357,13 +389,13 @@ function main() {
   try { const { splitDays, readTicks } = require('../tools/days'); splitDays(readTicks(logs)).forEach((d, k) => { for (const t of d) mc.set(t.ts, k + 1); }); } catch (_) { /* no Minecraft days */ }
   const mcDayOf = (ts) => mc.get(ts) || null;
   const byDay = new Map();
-  let all = []; let allTicks = [];
+  let all = []; let allTicks = []; const attribution = {};
   // An experiment (brain-map.json nature.experiment { name, from }): only tries since it began are
   // compared. Tries in another world (a bigger one, one without the animals) say little about this
   // one. The scoreboard keeps every day, so before and after can be set side by side.
   for (const day of days) {
     const ticks = readJsonl(path.join(logs, `ticks-${day}.jsonl`)).filter((t) => t.action);
-    const eps = episodes({ ticks, questions: readJsonl(path.join(logs, `questions-${day}.jsonl`)), layer: LAYER });
+    const eps = episodes({ ticks, questions: readJsonl(path.join(logs, `questions-${day}.jsonl`)), layer: LAYER, stats: attribution });
     byDay.set(day, eps);
     all = all.concat(eps);
     allTicks = allTicks.concat(ticks);
@@ -375,6 +407,7 @@ function main() {
   if (exp) console.log(`[experience] experiment "${exp.name}" since ${exp.from}: ${all.length} tries so far`);
   const board = scoreboard(allTicks, mcDayOf);
   console.log(`[experience] ${LAYER}: ${JSON.stringify(tally)}`);
+  console.log(`[experience] ${LAYER} attribution (question-ticks, all days): ${JSON.stringify(attribution)}`);
   for (const f of findings(tab)) console.log(`[experience] finding: ${words(f.group)} -> ${f.best.k} (${f.best.mean.toFixed(1)} over ${f.best.n}) vs ${f.others.map((a) => `${a.k} ${a.mean.toFixed(1)} over ${a.n}`).join(', ')}`);
   const recent = board.slice(-6);
   console.log(`[experience] scoreboard, last Minecraft days: ${recent.map((d) => `day ${d.mcDay}: ${d.deaths} deaths, ${d.healthLost} health lost, hungry ${Math.round(100 * d.hungryShare)}%`).join('; ')}`);
@@ -423,4 +456,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { makeTests, value, stuckFlags, groups, episodes, table, expect, label, experienceRows, findings, writeFindings, scoreboard, words };
+module.exports = { executedKey, makeTests, value, stuckFlags, groups, episodes, table, expect, label, experienceRows, findings, writeFindings, scoreboard, words };
