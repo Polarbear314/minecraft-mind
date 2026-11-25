@@ -23,3 +23,8 @@ Engineering repairs, weight learning and gameplay results are reported separatel
 - Applied: `setworldspawn -192 72 608` (top block y 71 checked solid, not leaves/water/lava, open sky above) and `gamerule spawnRadius 0`. Rollback in plan section 10. No terrain, items, time, health or position changed.
 - Stage 1 baseline (scoreboard, models on since 00:54Z): 00:54-05:00Z 39 deaths in 12.3 in-game days (3.17 per day), models 55 % of decisions (Survival 51 %, Gather 3.4 %, Make 0.25 %), floor 25 %; 05:00-06:00Z 1 death in 3 days, models 85 %. File `analysis/plan-v1/baseline-pre-stage1.jsonl`. The Stage 1 gate stays as declared (<= 5.1 deaths per in-game day).
 - Simulator on this branch: identical to `mindbot-phase2` (the same 2 FAIL lines, both the known "skill feeds back").
+
+## 2026-11-25 07:19 UTC: N1 verdict (Stage 0.2) — gameplay result, negative
+- `sandbox/report-n1.md`, 18 of 18 episodes. Deaths per night: U (unedited 1.7B) 5.17, L (S-a1) 5.83, C (3B v29) 6.17. L - U = +0.667 (95 % 0.167 to 1.333, 6 pairs): **S-a1 is worse than the unedited base** with the CI excluding 0. L - C = -0.333 (95 % -1.5 to 0.83). Pre-declared verdict: NOT PASSED.
+- Plan rule (section "Stage 0", line 86) applies: **Survival starts from the unedited base** (empty adapter); S-a1 kept as a reference only. Not a plan change; the branch was pre-declared.
+- Side note: S-a1 said "nothing" in 1.5 % of its turns vs 4.2 % unedited (the known defect the yields gate targets).
