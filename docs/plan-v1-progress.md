@@ -57,3 +57,6 @@ Engineering repairs, weight learning and gameplay results are reported separatel
 
 ## 2026-11-25 10:18 UTC: Stage 1 at +2 h — gameplay snapshot (starting adapters, no learning yet)
 - 08:17-10:18Z: 4,548 decisions; models 71 % (Survival 68.9 %, Gather 1.7 %, Make 0.5 %), floor 15 %, hand 14 %. 12 deaths in 6.1 in-game days = **1.97 per in-game day** (baseline 3.17; gate <= 5.1). Stuck 0 min. Items gained 215. Service steady (one base, 3.7 GB GPU).
+
+## 2026-11-25 12:19 UTC: Stage 1 at +4 h — gameplay snapshot (starting adapters)
+- 08:17-12:19Z: 9,011 decisions; models 70 % (Survival 67.3 %, Gather 2.2 %, Make 0.4 %), floor 15.5 %. 24 deaths in 12.1 in-game days = **1.98 per in-game day** (baseline 3.17; gate <= 5.1). Stuck 0 min. Items 469. Service steady.
