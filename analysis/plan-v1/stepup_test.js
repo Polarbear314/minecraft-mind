@@ -61,7 +61,7 @@ async function main() {
       await cmd(`fill ${CX - 8} 149 ${CZ - 8} ${CX + 8} 180 ${CZ + 8} air`);
       await cmd(`fill ${CX - 6} 150 ${CZ - 6} ${CX + 6} 175 ${CZ + 6} ${mat}`);
       await cmd(`fill ${CX} 151 ${CZ} ${CX} 180 ${CZ} air`);
-      await cmd(`tp StepTest ${CX}.5 151 ${CZ}.5`);
+      await cmd(`tp StepTest ${CX + 0.5} 151 ${CZ + 0.5}`);
       await sleep(1500);
       await bot.look(Math.PI, 0, true);
       const cells = { step: resolve(bot, 'ahead'), head: resolve(bot, 'ahead-up') };
@@ -75,28 +75,36 @@ async function main() {
       for (let k = 0; k < maxCalls; k++) {
         await bot.look(Math.PI, 0, true); // keep the same facing
         const ys = []; const iv = setInterval(() => ys.push(Math.round(bot.entity.position.y * 100) / 100), 100);
+        // run 3: what the bot sees vs what the server has, in the cells the step passes through (before each call)
+        if (name.startsWith('V3')) {
+          const f0 = { x: Math.floor(bot.entity.position.x), y: Math.floor(bot.entity.position.y), z: Math.floor(bot.entity.position.z) };
+          const cells = [[0, 2, 0], [0, 0, 1], [0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 3, 0]].map(([dx, dy, dz]) => ({ x: f0.x + dx, y: f0.y + dy, z: f0.z + dz }));
+          const view = cells.map((p) => (bot.blockAt(new Vec3(p.x, p.y, p.z)) || {}).name);
+          const srv = []; for (const p of cells) srv.push(/passed/i.test(String(await cmd(`execute if block ${p.x} ${p.y} ${p.z} air`))) ? 'air' : 'solid');
+          say(`  cells (roof, step, head, over, over+1, roof+1) bot ${JSON.stringify(view)} server ${JSON.stringify(srv)} feet ${JSON.stringify(f0)}`);
+        }
         const r = await actions.stepUp(bot);
         clearInterval(iv);
-        if (!r.ok && /did not get up/.test(r.reason)) say(`  jump trace y: ${ys.join(' ')}; pos ${JSON.stringify(bot.entity.position)}`);
+        if (!r.ok && /did not get (up|onto)/.test(r.reason)) say(`  jump trace y: ${ys.join(' ')}; pos ${JSON.stringify(bot.entity.position)}`);
         calls.push(r.ok ? r.did : `FAIL ${r.reason}`);
         if (!r.ok) break;
         if (/breaking|still breaking/.test(r.did)) await sleep(1200); else await sleep(400);
-        if (bot.entity.position.y - y0 >= wantRise) break;
+        if (bot.entity.position.y - y0 >= wantRise - 0.01 && bot.entity.onGround) break;
       }
       const rise = Math.round((bot.entity.position.y - y0) * 10) / 10;
-      const rec = { name, y0, y1: Math.round(bot.entity.position.y * 10) / 10, rise, calls: calls.length, last: calls[calls.length - 1], steps: calls.filter((c) => /stepped up/.test(c)).length, failedJumps: calls.filter((c) => /did not get up/.test(c)).length, inv: bot.inventory.items().map((i) => `${i.name}x${i.count}`) };
+      const rec = { name, y0, y1: Math.round(bot.entity.position.y * 10) / 10, rise, calls: calls.length, last: calls[calls.length - 1], steps: calls.filter((c) => /stepped up/.test(c)).length, failedJumps: calls.filter((c) => /did not get (up|onto)/.test(c)).length, inv: bot.inventory.items().map((i) => `${i.name}x${i.count}`) };
       results.push(rec); say(`${name}: ${JSON.stringify(rec)}`);
       return rec;
     }
     const at = (p) => `${p.x} ${p.y} ${p.z}`;
-    await arena('stone'); await run('stone shaft, no pickaxe: slow but rises (want +2)', 80, 2);
-    await arena('dirt'); await run('dirt shaft, empty inventory: climbs out (want +4) [run 4: second]', 60, 4);
-    await arena('dirt'); await run('dirt shaft again, empty inventory (want +4) [run 4: repeat]', 60, 4);
+    await arena('dirt'); await run('V3 dirt shaft FIRST after spawn+teleport, empty inventory (want +4)', 60, 4);
+    await arena('stone'); await run('V3 stone shaft, no pickaxe (want +2)', 80, 2);
+    await arena('dirt'); await run('V3 dirt shaft again, ordinary operation (want +4)', 60, 4);
     await arena('dirt', (c) => [`setblock ${at(c.head)} bedrock`]); await run('unbreakable block at head height ahead: refuses', 5, 1);
     await arena('dirt', (c) => [`setblock ${at(c.head)} water`]); await run('water ahead at head height: refuses', 5, 1);
     await arena('dirt', (c) => [`setblock ${at(c.over)} lava`]); await run('lava above the step: refuses', 5, 1);
     await arena('dirt', (c) => [`setblock ${at(c.step)} air`]); await run('no solid step ahead: refuses', 5, 1);
-    await arena('dirt', () => [`worldborder center ${CX}.5 ${CZ}.5`, 'worldborder set 3']); await sleep(1500);
+    await arena('dirt', () => [`worldborder center ${CX + 0.5} ${CZ + 0.5}`, 'worldborder set 3']); await sleep(1500);
     await run('world border right ahead: refuses', 5, 1);
     await cmd('worldborder set 59999968'); await cmd(`worldborder center 0 0`);
     const possible = (() => { return null; })();

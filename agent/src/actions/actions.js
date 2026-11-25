@@ -268,19 +268,21 @@ async function stepUp(bot, waitMs = 900) {
   try {
     if (typeof bot.lookAt === 'function' && Vec3) await bot.lookAt(new Vec3(c.step.x + 0.5, c.step.y + 1.6, c.step.z + 0.5), true);
   } catch (_) { /* keep the facing */ }
-  // Jump straight up first; only once the feet clear the step, lean forward onto it (forward held against the
-  // step from the start stalled the jump at +0.4 in the sandbox test, 19:53Z).
+  // Forward and jump together, as a player steps up a block. (The 19:53Z "jump first" change answered a test
+  // artifact: the test had put the body inside the wall, jump diagnosis 20:47Z; reverted in v1.9.)
+  bot.setControlState('forward', true);
   bot.setControlState('jump', true);
   try {
-    const t0 = Date.now();
-    while (Date.now() - t0 < 700 && bot.entity.position.y < startY + 1.05) await new Promise((r) => setTimeout(r, 20));
-    bot.setControlState('forward', true);
-    await new Promise((r) => setTimeout(r, Math.max(300, waitMs - (Date.now() - t0))));
+    await new Promise((r) => setTimeout(r, waitMs));
   } finally {
     try { bot.setControlState('jump', false); bot.setControlState('forward', false); } catch (_) { /* fine */ }
   }
-  const rose = bot.entity.position.y - startY;
-  return rose >= 0.9 ? done(`stepped up one block (y ${startY.toFixed(1)} -> ${bot.entity.position.y.toFixed(1)})`) : fail(`I jumped but did not get up the step (y ${startY.toFixed(1)} -> ${bot.entity.position.y.toFixed(1)})`);
+  // v1.9 fix (jump diagnosis 20:48Z): judge the step only once the body has landed, and only as standing in the
+  // step's column one block up (a mid-air height was reported as success before, and the next call then failed).
+  for (let k = 0; k < 25 && bot.entity.onGround === false; k++) await new Promise((r) => setTimeout(r, 40));
+  const end = bot.entity.position; const fe = feetOf(bot);
+  const onStep = !!fe && fe.x === c.step.x && fe.z === c.step.z && fe.y === c.step.y + 1;
+  return onStep ? done(`stepped up one block (y ${startY.toFixed(1)} -> ${end.y.toFixed(1)})`) : fail(`I jumped but did not get onto the step (y ${startY.toFixed(1)} -> ${end.y.toFixed(1)})`);
 }
 
 /** Work a block with the hand: open a door, lie in a bed, flip a lever. */
