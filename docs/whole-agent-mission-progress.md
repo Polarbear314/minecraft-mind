@@ -1121,8 +1121,8 @@ Gates, applied as declared:
 - Recovery was verified: the bot was moving on the surface (y 67) at 19:34:02 UTC. The watcher was restarted.
 - This is the second confirmed trap within 24 h since the v1.4 spawn fix (05:50 and 19:17 UTC), so trigger T2 applies again. Plan v1 owns the response; the plan-v1 session has been notified. This interval must be excluded from or disclosed in Stage-1 and Stage-2 measurements, and the stuck-time label fix (3a) should count it against "dig below".
 
-## 2026-11-25 20:34 UTC: fifth logged rescue (live, Stage 1), eight minutes after the fourth
+## 2026-11-25 20:34 UTC: fifth logged rescue (live, Stage 1), one hour after the fourth
 - The stall watcher fired STUCK at 20:29 UTC. After the 19:33 rescue, MindBot left the rescue spot. From 19:41:53 UTC it stood at (-160.5, y, 631.5), where the Survival model again chose "dig below" (and "look for food"). It dug a new shaft from y 65 down to y 40, with an empty inventory. Its food bar was empty and its health was 7.2.
 - A logged rescue ran at in-game dawn, 20:33:23 UTC (`logs/rescue-2026-11-25c.js` / `.log`). It teleported MindBot to the checked spot (-195.5, 68, 615.5); the first candidate was rejected. Nothing else was changed, and the food bar is still empty.
 - Recovery was verified: MindBot was moving at y 66 by 20:34:04 UTC. The watcher was restarted.
-- This is three confirmed traps in under 15 hours. The traps dug by the model happen at about 1 per hour of night play. The plan-v1 session has been told: the up-move amendment v1.6 is waiting on the user. Exclude or disclose 19:41-20:34 UTC as well.
+- This is three confirmed traps in under 15 hours. The plan-v1 session has been told: the up-move amendment v1.6 is waiting on the user. Exclude or disclose 19:41-20:34 UTC as well.
