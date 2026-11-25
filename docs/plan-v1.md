@@ -1,5 +1,5 @@
 # MindBot Plan v1: one open base, three learned layers, a nightly dream
-Status: **PROPOSED, awaiting the user's review.** Once the user approves, it is frozen as v1. It is changed only as section 9 allows, and every change is logged in section 10.
+Status: **FROZEN as v1 (approved by the user 2026-11-25).** Proposed amendments v1.1-v1.3 (section 10) await the user's decision before Stage 0.3 starts. It is changed only as section 9 allows, and every change is logged in section 10.
 Written 2026-11-25 ~04:45 UTC. It supersedes `docs/mission-plan-deadline-2026-11-29.md` and its Sunday deadline: the user removed the time constraint for a new angle. There is **no wall-clock deadline**. Each stage has its own budget.
 Evidence base: `docs/retrospective-2026-11-25.md`.
 
@@ -146,3 +146,8 @@ Every change becomes v1.1, v1.2, …, with an entry in section 10: date, trigger
 
 ## 10. Change log
 - v1 (proposed 2026-11-25): initial version.
+- v1 FROZEN (2026-11-25 ~05:30 UTC): approved by the user ("you may proceed"), with three questions to answer first (vault clean-up, code clean-up, death-triggered reflection). Answers: `C:/Users/hrisch/Documents/mindbot-cleanup-and-death-reflection-response.md`. Progress log: `docs/whole-agent-mission-progress.md`.
+- **Proposed, NOT adopted (trigger T4 only if the user says yes):**
+  - v1.1 Stage 0.5 adds a factual death record: at each death, write into the death note the last 2 min of its own trace (health, food, light, nearest hostiles, last actions and which layer chose them, covered or not, the server's death message if it can be captured). No model writes it. It changes recalled context, not weights.
+  - v1.2 Section 3.2: every training row from the 2 min before a death is always kept in the night's training sample (never subsampled), and the count is reported. Gates unchanged.
+  - v1.3 Stage 0.8 housekeeping: a keep/retire manifest; the stale embedding cache pruned (with a backup) at the Stage 1 restart; retired code moved to `attic/` in one revertible commit only after the Stage 1 health gate passes. Nothing deleted.
