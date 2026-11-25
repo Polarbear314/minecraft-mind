@@ -1039,7 +1039,7 @@ Gates, applied as declared:
     - The hand-written forage it replaced hunted reachable prey. SURVIVAL_REACH=border (sandbox v4: offer only reachable prey) is not set live.
     - This is Survival's own lesson for the nightly write, and a menu (body affordance) question for the Make/menu work. Not changed tonight; it goes to the user with the 11-25 Make build-out.
 
-### 02:03 UTC 11-25: AUTONOMY (user is away; decisions delegated, toward the mission). Make menu + reachable prey deployed
+### 02:00 UTC 11-25: AUTONOMY (user is away; decisions delegated, toward the mission). Make menu + reachable prey deployed
 - **The user's latest instruction:** all decisions are mine while they are away, made with the mission in mind. The Make build-out and the reachable-prey fix are approved.
   - Scope kept: the Sunday deadline (2026-11-30 05:00 UTC); raw data, worlds and checkpoints; rollback; acceptance gates; one GPU owner.
   - Not authorized: unrelated changes, purchases, destructive data loss or external publishing.
