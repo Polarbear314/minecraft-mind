@@ -1017,3 +1017,14 @@ Gates, applied as declared:
   - The nightly own-outcome weight write is triggered from that same dream path, so turning Claude off would also stop the write.
   - Fix: a small code change that keeps the own-outcome write and sleep consolidation but drops the Opus dream notes, teacher and review. Simulator-tested first, then a restart.
 - **Write cadence:** nightly writes v32 and v33 tonight were *not served* (gate: no gain on held-out days). Writer pauses (40-56 min, several per real day) send decisions back to hand layers, which costs M1 share; revisit cadence (once per real night) with the decoupling change.
+- **00:53 UTC 11-25: OWN_LIFE on (M2 prerequisite) and restart.**
+  - Code (commit b780661, merged): with `OWN_LIFE=on` the agent keeps sleep (consolidation, forgetting) and the own-outcome nightly weight write at every dawn. It drops:
+    - Claude dream notes (the dreamer never calls Opus);
+    - the Opus review/edit of the small learned layers;
+    - the Opus teacher (TEACHER is ignored);
+    - Claude narration and conversation.
+    - The model layers recall only Experiences and Gists (no Claude-written Plans, Insights, Skills, Strategies or Lessons).
+    - Unset = unchanged.
+  - Checks: unit check of the recall filter; simulator 388 OK, the same single pre-existing FAIL.
+  - `agent/.env`: `OWN_LIFE=on` added. Restarted at 00:53:36Z. Startup line: "OWN_LIFE: no Claude dreams, review, teacher or narration…; survival on, make on, gather on"; "plans off".
+  - Still to do for M2: a Gather nightly write (NIGHTLY_WRITE is survival only), the write cadence (each write pauses the models 40-56 min), and a Make writer.
