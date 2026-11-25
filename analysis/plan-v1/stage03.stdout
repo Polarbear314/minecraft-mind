@@ -1,0 +1,8 @@
+[0.3] 2026-11-25T07:20:07.792Z live service: {"make":"Qwen/Qwen3-4B-Instruct-2507","shelter":"Qwen/Qwen2.5-3B-Instruct","gather":"Qwen/Qwen3-1.7B"}; GPU 8508 MiB
+[0.3] 2026-11-25T07:20:16.988Z live service stopped; GPU 1153 MiB
+[0.3] 2026-11-25T07:21:17.179Z one-base service: {"loaded":{"gather":"Qwen/Qwen3-1.7B"},"patches":{"gather":5,"gatheru":null,"gatherl":"v5","gathera":"v5+a0","survivala":"a1","makea":null},"gpuGB":1.47}; GPU 3652 MiB
+[0.3] 2026-11-25T07:21:24.909Z latency idle (ms): {"survivala":{"n":30,"p50":110,"p95":142,"max":489},"gathera":{"n":30,"p50":110,"p95":133,"max":141},"makea":{"n":5,"p50":100,"p95":104,"max":104}}
+[0.3] 2026-11-25T07:21:31.191Z 0.6 stack check: {"n":30,"samePick":30,"maxProbDiff":0,"patchShown":{"gather":5,"gatheru":null,"gatherl":"v5","gathera":"v5+a0","survivala":"a1","makea":null}}
+[0.3] 2026-11-25T07:24:23.106Z train beside: {"exit":0,"oom":false,"minutes":2.9,"gpuPeakMiB":6296,"asked":101,"errors":0,"p50":114,"p95":147,"max":194,"result":"[adapter] 02:24:20 RESULT {\"layer\": \"survival\", \"version\": 900, \"passed\": false, \"gates\": {\"A0_weightsMoved\": true, \"A1_heldOut\": false, \"A3_drift\": true, \"yields\": true}, \"held\": 0.334, \"unedited\": 0.3, \"minutes\": 2.4}\r"}; 0.3 PASS
+[0.3] 2026-11-25T07:26:12.558Z restored: {"make":null,"shelter":null,"survival":29,"sandbox":"r8replay","sandboxu":null,"gather":5,"gatheru":null,"gatherl":"v5","gathera":"v5+a0","survivala":"a1","makea":null}; same patches as before: false
+[0.3] 2026-11-25T07:26:12.560Z done

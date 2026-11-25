@@ -52,6 +52,18 @@ SEED = int(arg("seed", 0))
 # hurt or died after acting ("gathered, then hurt") weighs W in the loss, so rare deaths are not outvoted by many
 # safe gathers. 1 = off (as G-a1, G-a1b).
 HARM_W = float(arg("harm-weight", 1))
+# Plan v1 (docs/plan-v1.md section 3): --gates v1 uses the plan's pre-declared gates instead of A1-A4 above:
+#   A1 held >= parent - 0.01 and >= unedited + 0.05; A2 retention >= parent - 0.02; A3 plain-text KL <= 0.03;
+#   Gather: picked "nothing" at the 11-23 water edge >= live - 0.05; Survival: "nothing" picked on >= 25 % of held
+#   rows labelled "nothing".
+GATES = arg("gates", "legacy")
+# --rows-prefix: which row files are this layer's own-outcome rows (default "<layer>-rows-"; Survival's nightly dream
+# uses "survival-rows-experience-" so starter and teacher rows are never trained on).
+ROWS_PREFIX = arg("rows-prefix", f"{LAYER}-rows-")
+# Plan v1.2: --deaths <json list of ISO times>: every training row from the --pre-death-secs before a death is always
+# in the "new" pool (never replay-subsampled); counts reported.
+DEATHS = arg("deaths")
+PRE_DEATH = float(arg("pre-death-secs", 120))
 MARGIN, MAX_DROP = 0.03, 0.02
 random.seed(SEED)
 torch.manual_seed(SEED)
@@ -74,7 +86,7 @@ def read(p):
 
 
 rows = {}
-for f in sorted(glob.glob(os.path.join(ROWS, f"{LAYER}-rows-*.jsonl"))):
+for f in sorted(glob.glob(os.path.join(ROWS, f"{ROWS_PREFIX}*.jsonl"))):
     for r in read(f):
         if r.get("mcDay"):
             rows[r["id"]] = r
@@ -116,8 +128,22 @@ PARENT_TO = parent_meta.get("trainTo") if parent_meta else None
 train_all = [case(r, "train") for r in rows if r["mcDay"] <= TRAIN_TO]
 val = [c for c in train_all if hval(c) % 10 == 0]
 train = [c for c in train_all if hval(c) % 10 != 0]
-new = [c for c in train if PARENT_TO is None or c["mcDay"] > PARENT_TO]
-old = [c for c in train if PARENT_TO is not None and c["mcDay"] <= PARENT_TO]
+death_ms = []
+if DEATHS:
+    from datetime import datetime
+    def _ms(t):
+        return datetime.fromisoformat(t.replace("Z", "+00:00")).timestamp() * 1000
+    death_ms = sorted(_ms(t) for t in json.load(open(DEATHS, encoding="utf8")))
+    import bisect
+    def pre_death(c):
+        t = _ms(c["ts"])
+        j = bisect.bisect_left(death_ms, t)
+        return j < len(death_ms) and death_ms[j] - t <= PRE_DEATH * 1000
+else:
+    def pre_death(c):
+        return False
+new = [c for c in train if PARENT_TO is None or c["mcDay"] > PARENT_TO or pre_death(c)]
+old = [c for c in train if PARENT_TO is not None and c["mcDay"] <= PARENT_TO and not pre_death(c)]
 held_all = [case(r, "held") for r in rows if HELD_FROM <= r["mcDay"] <= HELD_TO]
 held = [c for k in sorted(by_cls(held_all)) for c in spread(by_cls(held_all)[k], HELD_PER)]
 val = [c for k in sorted(by_cls(val)) for c in spread(by_cls(val)[k], VAL_PER)]
@@ -135,7 +161,9 @@ if WATER:
 assert not ({c["id"] for c in held} & {c["id"] for c in train}), "a held-out row is in training"
 counts = {"train": {k: len(v) for k, v in by_cls(train).items()}, "new": {k: len(v) for k, v in by_cls(new).items()},
           "replayPool": {k: len(v) for k, v in by_cls(old).items()}, "val": len(val), "held": {k: len(v) for k, v in by_cls(held).items()},
-          "retention": len(ret), "water": len(water)}
+          "retention": len(ret), "water": len(water),
+          "preDeath": {"train": sum(pre_death(c) for c in train), "fromOlderDays": sum(1 for c in new if PARENT_TO is not None and c["mcDay"] <= PARENT_TO),
+                       "held": sum(pre_death(c) for c in held_all), "deathsKnown": len(death_ms), "secs": PRE_DEATH}}
 say(f"{LAYER} v{VERSION}: {json.dumps(counts)}; parent {os.path.basename(PARENT) if PARENT else 'none'} (trained to {PARENT_TO})")
 
 
@@ -194,6 +222,37 @@ def balanced(rs):
 
 def p_nothing(rs):
     return round(sum(r["probs"].get("nothing", 0) for r in rs) / max(1, len(rs)), 4)
+
+
+def stack_only_eval():
+    """The live reference when there is no parent: the closed-form stack on, no adapter."""
+    A.enabled = False
+    try:
+        model.eval()
+        with torch.no_grad():
+            out = {"held": balanced([st.score_case(c) for c in held])}
+            if water:
+                w = [st.score_case(c) for c in water]
+                out["waterPickedNothing"] = round(sum(r["pick"] == "nothing" for r in w) / len(w), 3)
+            return out
+    finally:
+        A.enabled = True
+
+
+def plain_kl_now():
+    """Plan v1 A3: KL on plain English, the whole stack (closed-form + adapter) vs the model as downloaded."""
+    import decision_write as dw
+    model.eval()
+    A.enabled = False
+    if stack:
+        stack.on = False
+    with torch.no_grad():
+        base = dw.plain_logprobs()
+    A.enabled = True
+    if stack:
+        stack.on = True
+    with torch.no_grad():
+        return round(dw.plain_kl(base), 4)
 
 
 def full_eval(enabled=True, extra=None):
@@ -296,6 +355,21 @@ if ret:
 if water:
     ref_w = report["closedForm"]["waterPNothing"] if COMPARE else u["waterPNothing"]
     gates["A4_water"] = nw["waterPNothing"] > ref_w
+if GATES == "v1":
+    pb = report["parentScores"]["held"]["balanced"] if PARENT else None
+    gates = {"A0_weightsMoved": report["norm"] > 0 and best["step"] > 0,
+             "A1_heldOut": nw["held"]["balanced"] >= u["held"]["balanced"] + 0.05 and (pb is None or nw["held"]["balanced"] >= pb - 0.01)}
+    if ret and PARENT:
+        gates["A2_retention"] = nw["retention"]["balanced"] >= report["parentScores"]["retention"]["balanced"] - 0.02
+    report["plainKL"] = plain_kl_now()
+    gates["A3_drift"] = report["plainKL"] <= 0.03
+    if water:
+        live = report["parentScores"] if PARENT else (stack_only_eval() if STACK else u)
+        report["waterLive"] = live.get("waterPickedNothing")
+        gates["water"] = nw["waterPickedNothing"] >= live["waterPickedNothing"] - 0.05
+    if LAYER == "survival" and "nothing" in nw["held"]["byClass"]:
+        gates["yields"] = nw["held"]["byClass"]["nothing"] >= 0.25
+report["gateSet"] = GATES
 report["gates"] = gates
 report["passed"] = all(gates.values())
 report["minutes"] = round((time.time() - t0) / 60, 1)

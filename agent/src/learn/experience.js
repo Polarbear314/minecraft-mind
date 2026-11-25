@@ -42,7 +42,14 @@ const MIN_AFTER = 40; // ticks that must follow a moment to judge it (unless it 
 const PRIOR = 3; // tries of weight on the group's mean
 const MIN_TRIES = 5; // (3 let 4 quiet daytime tries make "place above" the answer when badly hurt)
 const MARGIN = 1; // how much better another act must have done (about one health point)
-const NOTHING_SAMPLE = 5;
+// Plan v1 3b (2026-11-25): "nothing" tries where another layer had the body and it went fine are kept in full
+// (was 1 in 5). A layer can only learn to yield if yielding is labelled.
+const NOTHING_SAMPLE = 1;
+// Plan v1 3a (2026-11-25): by day, time spent stuck (alive, x and z each within STUCK_SPAN blocks over the last
+// STUCK_SECS) counts against a try as hunger does (-0.025 a tick). Traps cost hours and were invisible to value().
+const STUCK_SECS = 300;
+const STUCK_SPAN = 2;
+const STUCK_COST = 0.025;
 const LESSON_TRIES = 5; // a finding becomes a note with this many tries of both acts
 const LESSON_MARGIN = 2;
 const ACTING = ['shelter', 'forage', 'survival'];
@@ -77,10 +84,39 @@ function readJsonl(file) {
  * (Until 2026-11-20 evening: a flat look one minute ahead, two at dusk and at night. Hunger,
  * the bot's main trouble, comes too slowly for that to see.)
  */
+/** stuckFlags(ticks) -> Uint8Array: 1 where the body, by day and alive, had stayed within STUCK_SPAN for STUCK_SECS. */
+function stuckFlags(ticks) {
+  const out = new Uint8Array(ticks.length);
+  let lo = 0;
+  for (let i = 0; i < ticks.length; i++) {
+    const c = ticks[i];
+    if (i > 0) {
+      const p = ticks[i - 1];
+      const gap = Date.parse(c.ts) - Date.parse(p.ts) > 30000;
+      const died = p.health != null && c.health != null && p.health <= 6 && c.health === 20;
+      if (gap || died) lo = i; // the window restarts after a gap or a respawn
+    }
+    const now = Date.parse(c.ts);
+    while (lo < i && now - Date.parse(ticks[lo].ts) > STUCK_SECS * 1000) lo += 1;
+    if (phase(c) !== 'day' || !c.pos || lo === i || now - Date.parse(ticks[lo].ts) < STUCK_SECS * 1000 - 30000) continue;
+    let x0 = Infinity; let x1 = -Infinity; let z0 = Infinity; let z1 = -Infinity; let ok = true;
+    for (let k = lo; k <= i; k++) {
+      const q = ticks[k].pos;
+      if (!q) { ok = false; break; }
+      if (q.x < x0) x0 = q.x; if (q.x > x1) x1 = q.x; if (q.z < z0) z0 = q.z; if (q.z > z1) z1 = q.z;
+      if (x1 - x0 >= STUCK_SPAN || z1 - z0 >= STUCK_SPAN) { ok = false; break; }
+    }
+    if (ok) out[i] = 1;
+  }
+  return out;
+}
+
 function value(ticks, i) {
   const t = ticks[i];
+  if (!ticks._stuck) Object.defineProperty(ticks, '_stuck', { value: stuckFlags(ticks), enumerable: false });
+  const stuck = ticks._stuck;
   let v = 0; let lost = 0; let died = false; let fed = 0; let picked = 0; let n = 0; let w = 1;
-  let night = 0; let closed = 0;
+  let night = 0; let closed = 0; let stuckTicks = 0;
   for (let k = i + 1; k <= i + HORIZON && k < ticks.length; k++) {
     const p = ticks[k - 1]; const c = ticks[k];
     if (Date.parse(c.ts) - Date.parse(p.ts) > 30000) break; // a gap: the bot was off
@@ -95,9 +131,10 @@ function value(ticks, i) {
     }
     if (phase(c) === 'night') { night += 1; const enc = !!(c.aff && c.aff.enclosed); if (enc) closed += 1; v += (enc ? 0.025 : -0.025) * w; }
     if (c.food != null && c.food <= 3) v -= 0.025 * w;
+    if (stuck[k]) { v -= STUCK_COST * w; stuckTicks += 1; }
   }
   if (!died && n < MIN_AFTER) return null;
-  return { v: Math.round(v * 100) / 100, died, lost, fed, picked, enclosed: night >= 10 ? closed / night : null };
+  return { v: Math.round(v * 100) / 100, died, lost, fed, picked, stuck: stuckTicks, enclosed: night >= 10 ? closed / night : null };
 }
 
 /** What the body could feel at tick t: the fine group, and a coarser one. */
@@ -310,6 +347,10 @@ function main() {
   const vault = arg('vault', process.env.VAULT_PATH);
   const dry = process.argv.includes('--dry');
   const LAYER = arg('layer', 'survival');
+  // --out: where the rows go (plan v1 nightly dream: its own folder, so the live writer's rows are never touched).
+  // --rows-only: rows (and the marker) only: no scoreboard, fixed tests or Lessons notes.
+  const OUT = arg('out', path.join(logs, 'layers', 'write'));
+  const rowsOnly = process.argv.includes('--rows-only');
   const surv = LAYER === 'survival';
   const days = fs.readdirSync(logs).map((f) => (f.match(/^questions-(\d{4}-\d\d-\d\d)\.jsonl$/) || [])[1]).filter(Boolean).sort();
   const mc = new Map();
@@ -338,8 +379,8 @@ function main() {
   const recent = board.slice(-6);
   console.log(`[experience] scoreboard, last Minecraft days: ${recent.map((d) => `day ${d.mcDay}: ${d.deaths} deaths, ${d.healthLost} health lost, hungry ${Math.round(100 * d.hungryShare)}%`).join('; ')}`);
   if (dry) return;
-  if (!surv) { // Make (and any other layer): its rows and marker only; findings notes, scoreboard and fixed tests stay Survival's
-    const out = path.join(logs, 'layers', 'write');
+  if (!surv || rowsOnly) { // Make (and any other layer): its rows and marker only; findings notes, scoreboard and fixed tests stay Survival's
+    const out = OUT;
     fs.mkdirSync(out, { recursive: true });
     for (const day of days) {
       const ids = new Set(byDay.get(day).map((e) => e.id));
@@ -382,4 +423,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { makeTests, value, groups, episodes, table, expect, label, experienceRows, findings, writeFindings, scoreboard, words };
+module.exports = { makeTests, value, stuckFlags, groups, episodes, table, expect, label, experienceRows, findings, writeFindings, scoreboard, words };

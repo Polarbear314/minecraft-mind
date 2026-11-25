@@ -21,7 +21,8 @@ const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
 
-const ROOT = path.resolve(__dirname, '..', '..', '..');
+// MINDBOT_ROOT: run this code against another checkout's venv, launchers and data (a worktree has none).
+const ROOT = process.env.MINDBOT_ROOT ? path.resolve(process.env.MINDBOT_ROOT) : path.resolve(__dirname, '..', '..', '..');
 // Survival's rows: its starter rows (what the hand-written Shelter and Forage did, from
 // days in shadow). The teacher's rows join them in the same folder with TEACHER_TRAIN=on.
 const LABELLERS = { gather: path.join(__dirname, 'gatherLabels.js'), survival: path.join(__dirname, 'starter.js'), make: path.join(__dirname, 'experience.js') };
@@ -143,7 +144,8 @@ function serviceProcs() {
 
 const live = {
   stop() { const ids = serviceProcs(); for (const id of ids) { try { process.kill(id); } catch (_) { /* gone */ } } return ids.length > 0; },
-  start() { const p = spawn('cmd.exe', ['/c', path.join(ROOT, 'windows', 'start-cortex.bat')], { cwd: ROOT, detached: true, windowsHide: true, stdio: 'ignore' }); p.unref(); },
+  // CORTEX_BAT (plan v1 Stage 1): which launcher brings the service back (start-cortex-onebase.bat = Qwen3-1.7B only).
+  start() { const p = spawn('cmd.exe', ['/c', path.join(ROOT, 'windows', (process.env.CORTEX_BAT || 'start-cortex.bat').trim())], { cwd: ROOT, detached: true, windowsHide: true, stdio: 'ignore' }); p.unref(); },
   async healthy(endpoint) { try { const r = await fetch(`${endpoint}/health`, { signal: AbortSignal.timeout(5000) }); return r.ok ? await r.json() : null; } catch (_) { return null; } },
   write(layer, python) {
     const env = { ...process.env, TRANSFORMERS_VERBOSITY: 'error', HF_HUB_DISABLE_PROGRESS_BARS: '1', PYTHONUNBUFFERED: '1' };

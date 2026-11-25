@@ -1,5 +1,5 @@
 # MindBot Plan v1: one open base, three learned layers, a nightly dream
-Status: **PROPOSED, awaiting the user's review.** Once the user approves, it is frozen as v1. It is changed only as section 9 allows, and every change is logged in section 10.
+Status: **FROZEN; current version v1.4** (v1 approved by the user 2026-11-25; v1.1-v1.3 adopted 2026-11-25 05:50 UTC by the user's instruction, trigger T4). See section 10. It is changed only as section 9 allows, and every change is logged in section 10.
 Written 2026-11-25 ~04:45 UTC. It supersedes `docs/mission-plan-deadline-2026-11-29.md` and its Sunday deadline: the user removed the time constraint for a new angle. There is **no wall-clock deadline**. Each stage has its own budget.
 Evidence base: `docs/retrospective-2026-11-25.md`.
 
@@ -146,3 +146,10 @@ Every change becomes v1.1, v1.2, …, with an entry in section 10: date, trigger
 
 ## 10. Change log
 - v1 (proposed 2026-11-25): initial version.
+- v1 FROZEN (2026-11-25 ~05:30 UTC): approved by the user ("you may proceed"), with three questions to answer first (vault clean-up, code clean-up, death-triggered reflection). Answers: `C:/Users/hrisch/Documents/mindbot-cleanup-and-death-reflection-response.md`. Progress log: `docs/plan-v1-progress.md` (successor of `docs/whole-agent-mission-progress.md`, which stays with session whole-agent-204f60 and its N1 record).
+- **v1.1-v1.3 ADOPTED 2026-11-25 05:50 UTC.** Trigger T4: the user said "ok tell it to get started" after reading the assessment that recommended exactly these three. Evidence: the response file above (death notes carry no cause; deaths are a small share of rows; 512 MB stale cache, 96 % stale). Not adopted: model-written death reflection, per-death retraining, deleting downloaded models, cosmetic vault moves.
+  - v1.1 Stage 0.5 adds a factual death record: at each death, write into the death note the last 2 min of its own trace (health, food, light, nearest hostiles, last actions and which layer chose them, covered or not, the server's death message if it can be captured). No model writes it. It changes recalled context, not weights.
+  - v1.2 Section 3.2: every training row from the 2 min before a death is always kept in the night's training sample (never subsampled), and the count is reported. Gates unchanged.
+  - v1.3 Stage 0.8 housekeeping: a keep/retire manifest; the stale embedding cache pruned (with a backup) at the Stage 1 restart; retired code moved to `attic/` in one revertible commit only after the Stage 1 health gate passes. Nothing deleted.
+- **v1.4 (2026-11-25 06:01 UTC), trigger T2 (a trap the watcher confirmed twice in 24 h: 11-24 23:03 and 11-25 05:50).** Evidence: after the 05:05:36Z death the creature respawned at (-198.5, -61, 600.5) in a sealed cave pocket (RCON: air at y -60, solid rock at y 0, 40 and 60 in that column; no bed spawn) and sat there 49 min with an empty inventory until the third logged rescue. Cause: vanilla respawn picks a random spot within spawnRadius 10 of the world spawn (-192, 100, 608) and can place it underground. Change (world setting, not a behaviour rule): world spawn moved to the checked open-sky surface block (-192, 72, 608) and spawnRadius 0. Script and log: `logs/plan-v1-spawnfix-2026-11-25.js/.log`. Rollback: `setworldspawn -192 100 608`, `gamerule spawnRadius 10`. Approved under the user's delegation of routine decisions while away (11-25 05:48Z); reported at the first checkpoint.
+
