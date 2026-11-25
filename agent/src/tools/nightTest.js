@@ -109,9 +109,11 @@ async function worlds() {
     try {
       // Generate the border area once, so every episode starts from the same terrain.
       const [x, z] = CENTER;
-      await rcon.command(`forceload add ${x - 48} ${z - 48} ${x + 48} ${z + 48}`);
-      await sleep(30000);
-      await rcon.command('forceload remove all');
+      // The server can be too busy generating to answer RCON in time: a slow reply is not a failure here.
+      await rcon.command(`forceload add ${x - 48} ${z - 48} ${x + 48} ${z + 48}`).catch((e) => say(`world ${seed}: forceload reply: ${e.message}`));
+      await sleep(60000);
+      await rcon.command('forceload remove all').catch((e) => say(`world ${seed}: forceload remove reply: ${e.message}`));
+      await sleep(5000);
     } finally { await stopServer(java, rcon); }
     copyDir(world, snapOf(seed));
     moveAside(world, dir, 'world-generated');
