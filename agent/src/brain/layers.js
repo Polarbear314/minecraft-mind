@@ -71,7 +71,7 @@ const keyOf = (p) => (!p ? 'nothing' : p.plan ? 'plan step' : p.type === 'idle' 
   : p.type === 'craft' ? `craft ${String(p.item || '').replace(/^.*_planks$/, 'planks').replace('crafting_table', 'table')}`
     : p.type === 'dig' && p.harvest ? 'harvest'
       : p.type === 'dig' && p.target && /_(log|stem)$/.test(p.target.name || '') ? 'dig log'
-        : p.type === 'swingAt' ? 'hunt' : p.type === 'seekFood' ? 'look for food'
+        : p.type === 'swingAt' ? 'hunt' : p.type === 'seekFood' ? 'look for food' : p.type === 'stepUp' ? 'step up'
           : p.type === 'place' && p.item === 'crafting_table' ? 'place table' : `${p.type}${p.at ? ` ${p.at}` : p.target && p.target === 'bed' ? ' bed' : ''}`);
 
 const count = (o, test) => (o.inventory || []).filter((i) => test(i.name)).reduce((n, i) => n + (i.count || 1), 0);

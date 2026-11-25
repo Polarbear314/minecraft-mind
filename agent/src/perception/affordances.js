@@ -113,6 +113,8 @@ function senseAffordances(bot) {
     standingOn: below ? below.name : null,
     canDigBelow: isDiggable(below),
     canDig,
+    // Plan v1.6 candidate: could the body take one staircase step up here? (computed only with ACT_STEP_UP=on)
+    ...((process.env.ACT_STEP_UP || '').trim().toLowerCase() === 'on' ? { canStepUp: require('../actions/actions').stepUpPossible(bot) } : {}),
     canPlace: placeable.length ? canPlace : [],
     placeable: [...new Set(placeable)],
     ...nearbyUsable(bot, feet),

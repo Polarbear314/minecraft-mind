@@ -222,6 +222,67 @@ async function climbUp(bot) {
   return done(`climbed, setting ${pretty(item.name)} under my feet`);
 }
 
+/**
+ * Plan v1.6 candidate (sandbox only until a declared post-baseline switch): one staircase step up, the mirror of
+ * the existing "dig ahead-down". Needs a solid block ahead at the feet (the step) and no liquid in the four cells
+ * the body passes through; diggable blocks among them are broken first, one per call (call again to go on). Then
+ * jump forward and report whether the feet actually rose. Purpose-free: no trap detection, no choice of when.
+ */
+const stepCells = (bot) => ({ step: resolve(bot, 'ahead'), head: resolve(bot, 'ahead-up'), over: (() => { const p = resolve(bot, 'ahead-up'); return p && { x: p.x, y: p.y + 1, z: p.z }; })(), roof: resolve(bot, 'above') });
+function stepUpPossible(bot) {
+  const c = stepCells(bot);
+  if (!c.step || !c.head) return false;
+  const B = (p) => blockAtXYZ(bot, p);
+  if (!isSolid(B(c.step))) return false;
+  for (const p of [c.head, c.over, c.roof]) { const b = B(p); if (b && LIQUID.has(b.name)) return false; if (!isOpen(b) && !isDiggable(b)) return false; }
+  const border = borderOf(bot);
+  if (border && (Math.abs(c.step.x + 0.5 - border.x) > border.half - 1 || Math.abs(c.step.z + 0.5 - border.z) > border.half - 1)) return false;
+  return true;
+}
+async function stepUp(bot, waitMs = 900) {
+  const pos = bot.entity && bot.entity.position;
+  if (!pos) return fail('my legs would not answer');
+  const c = stepCells(bot);
+  const B = (p) => blockAtXYZ(bot, p);
+  if (!c.step || !isSolid(B(c.step))) return fail('there was no solid block ahead to step onto');
+  const border = borderOf(bot);
+  if (border && (Math.abs(c.step.x + 0.5 - border.x) > border.half - 1 || Math.abs(c.step.z + 0.5 - border.z) > border.half - 1)) return fail('the step ahead was at the world border');
+  for (const [name, p] of [['over my head', c.roof], ['ahead at head height', c.head], ['above the step', c.over]]) {
+    const b = B(p);
+    if (b && LIQUID.has(b.name)) return fail(`there was ${pretty(b.name)} ${name}`);
+    if (!isOpen(b)) {
+      if (!isDiggable(b)) return fail(`the ${pretty(b && b.name)} ${name} would not break`);
+      if (typeof bot.dig !== 'function') return fail('my hands would not answer');
+      if (isDiggingAt(bot, b)) return done(`still breaking the ${pretty(b.name)} ${name}`);
+      if (bot.pathfinder && typeof bot.pathfinder.setGoal === 'function') bot.pathfinder.setGoal(null);
+      fireAndForget(bot.dig(b));
+      return done(`breaking the ${pretty(b.name)} ${name} to step up`);
+    }
+  }
+  if (typeof bot.setControlState !== 'function') return fail('my legs would not answer');
+  // A dig still finishing, or the body in the air, swallows the jump (sandbox test 19:51Z): wait for both.
+  for (let k = 0; k < 20 && (bot.targetDigBlock || (bot.entity && bot.entity.onGround === false)); k++) await new Promise((r) => setTimeout(r, 100));
+  if (bot.targetDigBlock) return done('still breaking a block before stepping up');
+  if (bot.pathfinder && typeof bot.pathfinder.setGoal === 'function') bot.pathfinder.setGoal(null);
+  const startY = pos.y;
+  try {
+    if (typeof bot.lookAt === 'function' && Vec3) await bot.lookAt(new Vec3(c.step.x + 0.5, c.step.y + 1.6, c.step.z + 0.5), true);
+  } catch (_) { /* keep the facing */ }
+  // Jump straight up first; only once the feet clear the step, lean forward onto it (forward held against the
+  // step from the start stalled the jump at +0.4 in the sandbox test, 19:53Z).
+  bot.setControlState('jump', true);
+  try {
+    const t0 = Date.now();
+    while (Date.now() - t0 < 700 && bot.entity.position.y < startY + 1.05) await new Promise((r) => setTimeout(r, 20));
+    bot.setControlState('forward', true);
+    await new Promise((r) => setTimeout(r, Math.max(300, waitMs - (Date.now() - t0))));
+  } finally {
+    try { bot.setControlState('jump', false); bot.setControlState('forward', false); } catch (_) { /* fine */ }
+  }
+  const rose = bot.entity.position.y - startY;
+  return rose >= 0.9 ? done(`stepped up one block (y ${startY.toFixed(1)} -> ${bot.entity.position.y.toFixed(1)})`) : fail(`I jumped but did not get up the step (y ${startY.toFixed(1)} -> ${bot.entity.position.y.toFixed(1)})`);
+}
+
 /** Work a block with the hand: open a door, lie in a bed, flip a lever. */
 async function useBlock(bot, action) {
   const pos = bot.entity && bot.entity.position;
@@ -469,6 +530,10 @@ async function execute(bot, action) {
       // Up one block out of a hole (jump + a block under the feet); a roof first.
       return climbUp(bot);
 
+    case 'stepUp':
+      // Plan v1.6 candidate: one staircase step up (clear head room, then jump onto the block ahead).
+      return stepUp(bot);
+
     case 'jump': {
       if (typeof bot.setControlState !== 'function') return fail('my legs would not answer');
       bot.setControlState('jump', true);
@@ -517,4 +582,4 @@ async function execute(bot, action) {
   }
 }
 
-module.exports = { execute, digAt, placeAt, useBlock };
+module.exports = { execute, digAt, placeAt, useBlock, stepUp, stepUpPossible };
