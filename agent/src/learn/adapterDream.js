@@ -22,7 +22,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = path.resolve(__dirname, '..', '..', '..');
+// MINDBOT_ROOT: run this code against another checkout's venv, launchers and data (a worktree has none).
+const ROOT = process.env.MINDBOT_ROOT ? path.resolve(process.env.MINDBOT_ROOT) : path.resolve(__dirname, '..', '..', '..');
 const SRC = path.resolve(__dirname, '..');
 const arg = (n, d) => (process.argv.includes(`--${n}`) ? process.argv[process.argv.indexOf(`--${n}`) + 1] : d);
 
@@ -165,6 +166,8 @@ async function dream({ layers = ['survival', 'gather', 'make'], dry = false, mod
   try { const held = JSON.parse(fs.readFileSync(lock, 'utf8')); if (Date.now() - Date.parse(held.ts) < 3 * 3600 * 1000) { report.error = `write.lock held by pid ${held.pid} since ${held.ts}`; log(`[dream] ${report.error}: not training`); finish(); return report; } } catch (_) { /* free */ }
   fs.mkdirSync(path.dirname(lock), { recursive: true });
   fs.writeFileSync(lock, JSON.stringify({ pid: process.pid, ts: new Date().toISOString(), by: 'adapterDream' }));
+  // Heartbeat: the old closed-form writer takes a lock older than 60 min as dead; keep ours fresh.
+  const beat = setInterval(() => { try { fs.writeFileSync(lock, JSON.stringify({ pid: process.pid, ts: new Date().toISOString(), by: 'adapterDream' })); } catch (_) { /* fine */ } }, 10 * 60 * 1000);
   let wasUp = false;
   try {
     if (mode === 'paused') { wasUp = ops.stop(); log(`[dream] ${wasUp ? 'models paused' : 'model service was not running'}`); await ops.sleep(5000); }
@@ -215,6 +218,7 @@ async function dream({ layers = ['survival', 'gather', 'make'], dry = false, mod
       const want = Object.entries(report.layers).filter(([, x]) => x.promoted).map(([l]) => VIEW[l]);
       if (want.length) { try { await fetch(`${endpoint}/reload`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ layers: want }) }); } catch (err) { log(`[dream] reload failed: ${err.message}`); } }
     }
+    clearInterval(beat);
     try { fs.unlinkSync(lock); } catch (_) { /* gone */ }
   }
   finish();

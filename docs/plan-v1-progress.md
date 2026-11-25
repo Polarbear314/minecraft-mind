@@ -28,3 +28,11 @@ Engineering repairs, weight learning and gameplay results are reported separatel
 - `sandbox/report-n1.md`, 18 of 18 episodes. Deaths per night: U (unedited 1.7B) 5.17, L (S-a1) 5.83, C (3B v29) 6.17. L - U = +0.667 (95 % 0.167 to 1.333, 6 pairs): **S-a1 is worse than the unedited base** with the CI excluding 0. L - C = -0.333 (95 % -1.5 to 0.83). Pre-declared verdict: NOT PASSED.
 - Plan rule (section "Stage 0", line 86) applies: **Survival starts from the unedited base** (empty adapter); S-a1 kept as a reference only. Not a plan change; the branch was pre-declared.
 - Side note: S-a1 said "nothing" in 1.5 % of its turns vs 4.2 % unedited (the known defect the yields gate targets).
+
+## 2026-11-25 07:27 UTC: Stage 0.3 and 0.6 PASS (GPU check 07:20-07:26Z) — engineering
+- `analysis/plan-v1/stage03.js` (output `stage03.json`, `stage03.log`, `stage03-train.log`). The live service was paused 6 min (the creature played on hand layers) and restored with the same live patches (survival v29, gather v5; only the sandbox-only `gathera` view differs, as intended).
+- **0.3 one base:** Qwen3-1.7B alone uses 3.65 GB GPU (live three-model service: 8.5 GB). Idle latency p95: survivala 142 ms, gathera 133 ms, makea 104 ms. **Training beside it** (40-step Survival adapter): peak 6.3 GB, 101 questions answered during training with 0 errors, p95 147 ms (max 194), no OOM. Gate p95 <= 1000 ms: PASS. So the nightly dream can run beside the service at Stage 1 (DREAM_GPU=beside) on the one-base launcher.
+- **0.6 Gather start:** v5 stacked under an empty adapter answers exactly as v5 alone: same pick on 30 of 30 questions, max probability difference 0. PASS: Gather starts as v5 + adapter (plan line 80).
+- Survival's sandbox-only view `survivala` now points at an empty adapter (`survival-a0-empty.pt`, B = 0) per the N1 verdict; the S-a1 pointer is kept in `survivala-current.before-planv1-n1.json`.
+- Engineering fix found while preparing 0.7: `adapterDream.js` / `nightlyWrite.js` take an optional `MINDBOT_ROOT` (venv, launchers, data of the main checkout when run from a worktree; unset = unchanged), and the dream refreshes `write.lock` every 10 min (the old closed-form writer treats a lock older than 60 min as dead).
+- 0.7 dry run started 07:28Z, paused mode, nothing promoted.

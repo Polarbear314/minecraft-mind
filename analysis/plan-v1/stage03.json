@@ -1,0 +1,115 @@
+{
+ "started": "2026-11-25T07:20:06.804Z",
+ "questions": {
+  "survivala": 30,
+  "gathera": 30,
+  "makea": 5
+ },
+ "before": {
+  "loaded": {
+   "make": "Qwen/Qwen3-4B-Instruct-2507",
+   "shelter": "Qwen/Qwen2.5-3B-Instruct",
+   "gather": "Qwen/Qwen3-1.7B"
+  },
+  "patches": {
+   "make": null,
+   "shelter": null,
+   "survival": 29,
+   "sandbox": "r8replay",
+   "sandboxu": null,
+   "gather": 5,
+   "gatheru": null,
+   "gatherl": "v5",
+   "gathera": null,
+   "survivala": "a1",
+   "makea": null
+  },
+  "gpuGB": 6.52
+ },
+ "gpuBefore": 8508,
+ "gpuEmpty": 1153,
+ "oneBase": {
+  "loaded": {
+   "gather": "Qwen/Qwen3-1.7B"
+  },
+  "patches": {
+   "gather": 5,
+   "gatheru": null,
+   "gatherl": "v5",
+   "gathera": "v5+a0",
+   "survivala": "a1",
+   "makea": null
+  },
+  "gpuGB": 1.47
+ },
+ "gpuOneBase": 3652,
+ "latencyIdle": {
+  "survivala": {
+   "n": 30,
+   "p50": 110,
+   "p95": 142,
+   "max": 489
+  },
+  "gathera": {
+   "n": 30,
+   "p50": 110,
+   "p95": 133,
+   "max": 141
+  },
+  "makea": {
+   "n": 5,
+   "p50": 100,
+   "p95": 104,
+   "max": 104
+  }
+ },
+ "stack06": {
+  "n": 30,
+  "samePick": 30,
+  "maxProbDiff": 0,
+  "patchShown": {
+   "gather": 5,
+   "gatheru": null,
+   "gatherl": "v5",
+   "gathera": "v5+a0",
+   "survivala": "a1",
+   "makea": null
+  }
+ },
+ "beside": {
+  "exit": 0,
+  "oom": false,
+  "minutes": 2.9,
+  "gpuPeakMiB": 6296,
+  "asked": 101,
+  "errors": 0,
+  "p50": 114,
+  "p95": 147,
+  "max": 194,
+  "result": "[adapter] 02:24:20 RESULT {\"layer\": \"survival\", \"version\": 900, \"passed\": false, \"gates\": {\"A0_weightsMoved\": true, \"A1_heldOut\": false, \"A3_drift\": true, \"yields\": true}, \"held\": 0.334, \"unedited\": 0.3, \"minutes\": 2.4}\r"
+ },
+ "pass03": true,
+ "after": {
+  "loaded": {
+   "make": "Qwen/Qwen3-4B-Instruct-2507",
+   "shelter": "Qwen/Qwen2.5-3B-Instruct",
+   "gather": "Qwen/Qwen3-1.7B"
+  },
+  "patches": {
+   "make": null,
+   "shelter": null,
+   "survival": 29,
+   "sandbox": "r8replay",
+   "sandboxu": null,
+   "gather": 5,
+   "gatheru": null,
+   "gatherl": "v5",
+   "gathera": "v5+a0",
+   "survivala": "a1",
+   "makea": null
+  },
+  "gpuGB": 6.52
+ },
+ "restored": false,
+ "ended": "2026-11-25T07:26:12.560Z"
+}

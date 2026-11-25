@@ -21,7 +21,8 @@ const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
 
-const ROOT = path.resolve(__dirname, '..', '..', '..');
+// MINDBOT_ROOT: run this code against another checkout's venv, launchers and data (a worktree has none).
+const ROOT = process.env.MINDBOT_ROOT ? path.resolve(process.env.MINDBOT_ROOT) : path.resolve(__dirname, '..', '..', '..');
 // Survival's rows: its starter rows (what the hand-written Shelter and Forage did, from
 // days in shadow). The teacher's rows join them in the same folder with TEACHER_TRAIN=on.
 const LABELLERS = { gather: path.join(__dirname, 'gatherLabels.js'), survival: path.join(__dirname, 'starter.js'), make: path.join(__dirname, 'experience.js') };
