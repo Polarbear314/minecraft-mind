@@ -24,7 +24,10 @@ const { spawn } = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..', '..');
 // Survival's rows: its starter rows (what the hand-written Shelter and Forage did, from
 // days in shadow). The teacher's rows join them in the same folder with TEACHER_TRAIN=on.
-const LABELLERS = { gather: path.join(__dirname, 'gatherLabels.js'), survival: path.join(__dirname, 'starter.js') };
+const LABELLERS = { gather: path.join(__dirname, 'gatherLabels.js'), survival: path.join(__dirname, 'starter.js'), make: path.join(__dirname, 'experience.js') };
+// Make (mission plan, 11-25) has no starter rows: its only rows are its own tries (experience.js --layer make).
+const LABEL_ARGS = { make: ['--max-old-space-size=8192'] };
+const LABEL_TAIL = { make: ['--layer', 'make'] };
 // Survival also learns from what came of its own tries (learn/experience.js): those rows,
 // not the starter's, are what nightly_write.py teaches once they exist.
 const EXPERIENCE = { survival: path.join(__dirname, 'experience.js') };
@@ -82,7 +85,7 @@ async function runNightlyWrite({ layers = ['gather'], now = new Date(), endpoint
   for (const layer of layers) {
     if (!LABELLERS[layer]) { results.push({ layer, error: 'no outcome labels for this layer yet' }); continue; }
     const days = [...(fs.existsSync(path.join(WRITE_LOGS, `${layer}-rows-${yesterday}.jsonl`)) ? [] : [yesterday]), localDate(now)];
-    const lab = await run(process.execPath, [LABELLERS[layer], '--days', days.join(',')], { spawnImpl });
+    const lab = await run(process.execPath, [...(LABEL_ARGS[layer] || []), LABELLERS[layer], ...(LABEL_TAIL[layer] || []), '--days', days.join(',')], { spawnImpl });
     if (lab.code !== 0) { results.push({ layer, error: `labelling failed: ${lab.out.slice(-300)}` }); continue; }
     if (EXPERIENCE[layer]) { // what came of the body's own tries, relabelled from every day (learn/experience.js)
       const ex = await run(process.execPath, ['--max-old-space-size=8192', EXPERIENCE[layer]], { spawnImpl });
