@@ -59,3 +59,36 @@ MindBot is a Minecraft creature run by three open models stacked by job: Surviva
 - Never push. Preserve raw data, worlds and checkpoints. One GPU owner. Untouched tests stay untouched. No unvalidated weights live without their gate.
 - Rescues only to keep data flowing, logged; a trap stays in the data as a bad outcome (it is now Survival's lesson).
 - Report negatives plainly.
+
+## Current status and next step per layer (updated 2026-11-25 ~02:50 UTC; the user: "improve the system as a whole little by little", not perfect one part)
+**Live since 11-25 00:39-02:01Z:**
+- All three model layers act. Claude plans are off. OWN_LIFE is on (no Claude dreams, teacher or narration; recall only own Experiences/Gists).
+- Make's menu is the game's recipe book. Survival is offered only reachable prey. Writes every 36 in-game days.
+- Models made about 56 % of decisions (floor about 24 %, hand wander about 15 %).
+- Deaths: 3.4 per in-game day (mostly night).
+
+| Layer | Next bounded step | Gate / stop |
+|---|---|---|
+| **Survival** | **N1: S-a1 night test** in the sandbox. See the design below. | One run, fixed budget. Live L1 (S-a1 acting) still needs the user's explicit OK, whatever N1 shows. |
+| **Exploration / Gather** | (a) Measure why it decides only 3 %: how often it says "nothing" versus how often others pre-empt it. (b) A gated own-outcome Gather write with the water check as a gate, so the 11-23 water-edge failure cannot be promoted. | Gather's write is turned on only after its water gate is in code and simulator-tested. |
+| **Creation / Make** | (a) Its job text still promises "plans I wrote for myself in dreams", which no longer exist; fix it to describe its recipe-book menu. (b) Turn on its nightly write once it has ≥ 30 own tries since 01:55:28Z. (c) Check that the 4B write fits the GPU before the first real one. | The write runs only with ≥ 30 tries; same gates as Survival's. |
+
+### N1: S-a1 night test (pre-declared; no helper, no hand night rule)
+- **Arms** (sandbox only, Survival acting day and night; Gather and Make in shadow in every arm):
+  - U = unedited Qwen3-1.7B;
+  - L = S-a1 adapter on the same base;
+  - C = the live 3B v29.
+- **Worlds:** 3 sandbox worlds from new seeds that no run has seen. Each is generated once, snapshotted and restored for every episode.
+- **Episode:** starts at dusk (time 11500), 12 min (through dawn).
+- **Same for every arm:** the same vault copy, restored every episode; OWN_LIFE on; the same agent code as live.
+- **Design:** 3 worlds × 3 arms × 2 = 18 episodes, arm order balanced within each world.
+- **Attribution logged per arm:** model, floor and hand-wander shares. The emergency floor and the wander fallback are identical in all arms.
+- **Primary:** deaths per episode (one night).
+- **Secondary:** health lost, food at dawn, alive at dawn.
+- **Pass:** L − U < 0 with a 95 % CI excluding 0 across episodes, and L not worse than C by more than the CI.
+- **Budget:** about 5 h of sandbox play beside the live creature (shared model service; the writer lock is held for the run).
+- **Stop / reassess:**
+  - The run is done once.
+  - If L fails, at most one more adapter (outcome-comparison labels only, on the same helper-era rows) is tried in the same design, and only if there is time before Saturday.
+  - Otherwise Survival work stops until the M3 test.
+  - No live promotion from N1 without the user's OK.
