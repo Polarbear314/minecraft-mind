@@ -54,3 +54,6 @@ Engineering repairs, weight learning and gameplay results are reported separatel
 - Noted: the agent reconnects every 20 min (:13/:33/:53), all of 11-24 and 11-25; this is the baseline, not a crash loop.
 - Not done: C2 embedding-cache prune (deferred; housekeeping, no effect on learning).
 - Health gate due 2026-11-26 08:17Z: no crash loop; models >= 60 %; deaths <= 5.1 per in-game day.
+
+## 2026-11-25 10:18 UTC: Stage 1 at +2 h — gameplay snapshot (starting adapters, no learning yet)
+- 08:17-10:18Z: 4,548 decisions; models 71 % (Survival 68.9 %, Gather 1.7 %, Make 0.5 %), floor 15 %, hand 14 %. 12 deaths in 6.1 in-game days = **1.97 per in-game day** (baseline 3.17; gate <= 5.1). Stuck 0 min. Items gained 215. Service steady (one base, 3.7 GB GPU).
