@@ -89,8 +89,9 @@ async function main() {
       return rec;
     }
     const at = (p) => `${p.x} ${p.y} ${p.z}`;
-    await arena('dirt'); await run('dirt shaft, empty inventory: climbs out (want +4)', 60, 4);
     await arena('stone'); await run('stone shaft, no pickaxe: slow but rises (want +2)', 80, 2);
+    await arena('dirt'); await run('dirt shaft, empty inventory: climbs out (want +4) [run 4: second]', 60, 4);
+    await arena('dirt'); await run('dirt shaft again, empty inventory (want +4) [run 4: repeat]', 60, 4);
     await arena('dirt', (c) => [`setblock ${at(c.head)} bedrock`]); await run('unbreakable block at head height ahead: refuses', 5, 1);
     await arena('dirt', (c) => [`setblock ${at(c.head)} water`]); await run('water ahead at head height: refuses', 5, 1);
     await arena('dirt', (c) => [`setblock ${at(c.over)} lava`]); await run('lava above the step: refuses', 5, 1);

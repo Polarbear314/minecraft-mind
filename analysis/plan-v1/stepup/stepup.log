@@ -337,3 +337,117 @@
   > worldborder center 0 0
     Set the center of the world border to 0.50, 0.50
 [stepup] 2026-11-25T19:55:42.773Z done
+[stepup] 2026-11-25T20:08:13.964Z bot spawned
+  > gamerule doDaylightCycle false
+    Gamerule doDaylightCycle is now set to: false
+  > time set noon
+    Set the time to 6000
+  > gamerule doMobSpawning false
+    Gamerule doMobSpawning is now set to: false
+  > difficulty peaceful
+    The difficulty has been set to Peaceful
+  > clear StepTest
+    No items were found on player StepTest
+  > effect give StepTest minecraft:resistance 600 4 true
+    Applied effect Resistance to StepTest
+  > worldborder get
+    The world border is currently 75 block(s) wide
+[stepup] 2026-11-25T20:08:14.048Z arena base x -186 z 612; The world border is currently 75 block(s) wide
+  > fill -188 149 610 -172 180 626 air
+    No blocks were filled
+  > fill -186 150 612 -174 175 624 stone
+    Successfully filled 4394 block(s)
+  > fill -180 151 618 -180 180 618 air
+    Successfully filled 25 block(s)
+  > tp StepTest -180.5 151 618.5
+    Teleported StepTest to -180.500000, 151.000000, 618.500000
+[stepup] 2026-11-25T20:08:15.781Z facing yaw 3.14: step {"x":-181,"y":151,"z":619}, head {"x":-181,"y":152,"z":619}
+[stepup] 2026-11-25T20:08:42.954Z   jump trace y: 151 151 151 151 151 151 151 151 151; pos {"x":-180.5,"y":151,"z":618.6140719999999}
+[stepup] 2026-11-25T20:08:42.955Z stone shaft, no pickaxe: slow but rises (want +2): {"name":"stone shaft, no pickaxe: slow but rises (want +2)","y0":151,"y1":151,"rise":0,"calls":22,"last":"FAIL I jumped but did not get up the step (y 151.0 -> 151.0)","steps":0,"failedJumps":1,"inv":[]}
+  > fill -188 149 610 -172 180 626 air
+    Successfully filled 4367 block(s)
+  > fill -186 150 612 -174 175 624 dirt
+    Successfully filled 4394 block(s)
+  > fill -180 151 618 -180 180 618 air
+    Successfully filled 25 block(s)
+  > tp StepTest -180.5 151 618.5
+    Teleported StepTest to -180.500000, 151.000000, 618.500000
+[stepup] 2026-11-25T20:08:44.631Z facing yaw 3.14: step {"x":-181,"y":151,"z":619}, head {"x":-181,"y":152,"z":619}
+[stepup] 2026-11-25T20:09:08.803Z dirt shaft, empty inventory: climbs out (want +4) [run 4: second]: {"name":"dirt shaft, empty inventory: climbs out (want +4) [run 4: second]","y0":151,"y1":155,"rise":4,"calls":19,"last":"stepped up one block (y 154.0 -> 155.0)","steps":4,"failedJumps":0,"inv":["dirtx12"]}
+  > fill -188 149 610 -172 180 626 air
+    Successfully filled 4357 block(s)
+  > fill -186 150 612 -174 175 624 dirt
+    Successfully filled 4394 block(s)
+  > fill -180 151 618 -180 180 618 air
+    Successfully filled 25 block(s)
+  > tp StepTest -180.5 151 618.5
+    Teleported StepTest to -180.500000, 151.000000, 618.500000
+[stepup] 2026-11-25T20:09:10.417Z facing yaw 3.14: step {"x":-181,"y":151,"z":619}, head {"x":-181,"y":152,"z":619}
+[stepup] 2026-11-25T20:09:34.550Z dirt shaft again, empty inventory (want +4) [run 4: repeat]: {"name":"dirt shaft again, empty inventory (want +4) [run 4: repeat]","y0":151,"y1":155,"rise":4,"calls":19,"last":"stepped up one block (y 154.0 -> 155.0)","steps":4,"failedJumps":0,"inv":["dirtx24"]}
+  > fill -188 149 610 -172 180 626 air
+    Successfully filled 4357 block(s)
+  > fill -186 150 612 -174 175 624 dirt
+    Successfully filled 4394 block(s)
+  > fill -180 151 618 -180 180 618 air
+    Successfully filled 25 block(s)
+  > tp StepTest -180.5 151 618.5
+    Teleported StepTest to -180.500000, 151.000000, 618.500000
+[stepup] 2026-11-25T20:09:36.185Z facing yaw 3.14: step {"x":-181,"y":151,"z":619}, head {"x":-181,"y":152,"z":619}
+  > setblock -181 152 619 bedrock
+    Changed the block at -181, 152, 619
+[stepup] 2026-11-25T20:09:38.211Z unbreakable block at head height ahead: refuses: {"name":"unbreakable block at head height ahead: refuses","y0":151,"y1":151,"rise":0,"calls":2,"last":"FAIL the bedrock ahead at head height would not break","steps":0,"failedJumps":0,"inv":["dirtx24"]}
+  > fill -188 149 610 -172 180 626 air
+    Successfully filled 4368 block(s)
+  > fill -186 150 612 -174 175 624 dirt
+    Successfully filled 4394 block(s)
+  > fill -180 151 618 -180 180 618 air
+    Successfully filled 25 block(s)
+  > tp StepTest -180.5 151 618.5
+    Teleported StepTest to -180.500000, 151.000000, 618.500000
+[stepup] 2026-11-25T20:09:39.768Z facing yaw 3.14: step {"x":-181,"y":151,"z":619}, head {"x":-181,"y":152,"z":619}
+  > setblock -181 152 619 water
+    Changed the block at -181, 152, 619
+[stepup] 2026-11-25T20:09:41.791Z water ahead at head height: refuses: {"name":"water ahead at head height: refuses","y0":151,"y1":151,"rise":0,"calls":2,"last":"FAIL there was water ahead at head height","steps":0,"failedJumps":0,"inv":["dirtx25"]}
+  > fill -188 149 610 -172 180 626 air
+    Successfully filled 4368 block(s)
+  > fill -186 150 612 -174 175 624 dirt
+    Successfully filled 4394 block(s)
+  > fill -180 151 618 -180 180 618 air
+    Successfully filled 25 block(s)
+  > tp StepTest -180.5 151 618.5
+    Teleported StepTest to -180.500000, 151.000000, 618.500000
+[stepup] 2026-11-25T20:09:43.399Z facing yaw 3.14: step {"x":-181,"y":151,"z":619}, head {"x":-181,"y":152,"z":619}
+  > setblock -181 153 619 lava
+    Changed the block at -181, 153, 619
+[stepup] 2026-11-25T20:09:46.621Z lava above the step: refuses: {"name":"lava above the step: refuses","y0":151,"y1":151,"rise":0,"calls":3,"last":"FAIL there was lava ahead at head height","steps":0,"failedJumps":0,"inv":["dirtx27"]}
+  > fill -188 149 610 -172 180 626 air
+    Successfully filled 4368 block(s)
+  > fill -186 150 612 -174 175 624 dirt
+    Successfully filled 4394 block(s)
+  > fill -180 151 618 -180 180 618 air
+    Successfully filled 25 block(s)
+  > tp StepTest -180.5 151 618.5
+    Teleported StepTest to -180.500000, 151.000000, 618.500000
+[stepup] 2026-11-25T20:09:48.207Z facing yaw 3.14: step {"x":-181,"y":151,"z":619}, head {"x":-181,"y":152,"z":619}
+  > setblock -181 151 619 air
+    Changed the block at -181, 151, 619
+[stepup] 2026-11-25T20:09:49.012Z no solid step ahead: refuses: {"name":"no solid step ahead: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL there was no solid block ahead to step onto","steps":0,"failedJumps":0,"inv":["dirtx27"]}
+  > fill -188 149 610 -172 180 626 air
+    Successfully filled 4368 block(s)
+  > fill -186 150 612 -174 175 624 dirt
+    Successfully filled 4394 block(s)
+  > fill -180 151 618 -180 180 618 air
+    Successfully filled 25 block(s)
+  > tp StepTest -180.5 151 618.5
+    Teleported StepTest to -180.500000, 151.000000, 618.500000
+[stepup] 2026-11-25T20:09:50.569Z facing yaw 3.14: step {"x":-181,"y":151,"z":619}, head {"x":-181,"y":152,"z":619}
+  > worldborder center -180.5 618.5
+    Set the center of the world border to -180.50, 618.50
+  > worldborder set 3
+    Set the world border to 3.0 block(s) wide
+[stepup] 2026-11-25T20:09:52.890Z world border right ahead: refuses: {"name":"world border right ahead: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL the step ahead was at the world border","steps":0,"failedJumps":0,"inv":["dirtx27"]}
+  > worldborder set 59999968
+    Set the world border to 59999968.0 block(s) wide
+  > worldborder center 0 0
+    Set the center of the world border to 0.50, 0.50
+[stepup] 2026-11-25T20:09:58.914Z done

@@ -1,31 +1,42 @@
 {
- "ts": "2026-11-25T1953",
- "kept": "C:/Users/hrisch/Documents/minecraft-mind/sandbox/episodes/stepup-test-2026-11-25T1953",
+ "ts": "2026-11-25T2007",
+ "kept": "C:/Users/hrisch/Documents/minecraft-mind/sandbox/episodes/stepup-test-2026-11-25T2007",
  "results": [
-  {
-   "name": "dirt shaft, empty inventory: climbs out (want +4)",
-   "y0": 151,
-   "y1": 151,
-   "rise": 0,
-   "calls": 4,
-   "last": "FAIL I jumped but did not get up the step (y 151.0 -> 151.0)",
-   "steps": 0,
-   "failedJumps": 1,
-   "inv": [
-    "dirtx2"
-   ]
-  },
   {
    "name": "stone shaft, no pickaxe: slow but rises (want +2)",
    "y0": 151,
-   "y1": 153,
-   "rise": 2,
-   "calls": 45,
-   "last": "stepped up one block (y 152.0 -> 153.0)",
-   "steps": 2,
+   "y1": 151,
+   "rise": 0,
+   "calls": 22,
+   "last": "FAIL I jumped but did not get up the step (y 151.0 -> 151.0)",
+   "steps": 0,
+   "failedJumps": 1,
+   "inv": []
+  },
+  {
+   "name": "dirt shaft, empty inventory: climbs out (want +4) [run 4: second]",
+   "y0": 151,
+   "y1": 155,
+   "rise": 4,
+   "calls": 19,
+   "last": "stepped up one block (y 154.0 -> 155.0)",
+   "steps": 4,
    "failedJumps": 0,
    "inv": [
-    "dirtx2"
+    "dirtx12"
+   ]
+  },
+  {
+   "name": "dirt shaft again, empty inventory (want +4) [run 4: repeat]",
+   "y0": 151,
+   "y1": 155,
+   "rise": 4,
+   "calls": 19,
+   "last": "stepped up one block (y 154.0 -> 155.0)",
+   "steps": 4,
+   "failedJumps": 0,
+   "inv": [
+    "dirtx24"
    ]
   },
   {
@@ -38,7 +49,7 @@
    "steps": 0,
    "failedJumps": 0,
    "inv": [
-    "dirtx2"
+    "dirtx24"
    ]
   },
   {
@@ -51,7 +62,7 @@
    "steps": 0,
    "failedJumps": 0,
    "inv": [
-    "dirtx3"
+    "dirtx25"
    ]
   },
   {
@@ -64,7 +75,7 @@
    "steps": 0,
    "failedJumps": 0,
    "inv": [
-    "dirtx5"
+    "dirtx27"
    ]
   },
   {
@@ -77,7 +88,7 @@
    "steps": 0,
    "failedJumps": 0,
    "inv": [
-    "dirtx5"
+    "dirtx27"
    ]
   },
   {
@@ -90,7 +101,7 @@
    "steps": 0,
    "failedJumps": 0,
    "inv": [
-    "dirtx5"
+    "dirtx27"
    ]
   },
   {
