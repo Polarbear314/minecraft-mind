@@ -1,0 +1,11 @@
+[dream] survival: labelled (exit 0) [experience] finding: at night, a little hungry, closed in on every side, carrying food -> stay (0.4 over 214) vs nothing -9.6 over 22 | [experience] finding: by day, hungry, out in the open, carrying food -> nothing (2.8 over 61) vs eat -0.7 over 8 | [experience] finding: at night, fed, closed in on every side, carrying no food -> dig below (0.0 over 13) vs stay -2.6 over 124, nothing -8.7 over 1
+[dream] gather: labelled (exit 0) [labels] gather 2026-11-20: 8368 rows {"nothing (did something else, nothing bad came of it)":6814,"gather (gathered, the pack grew, unharmed)":1336,"nothing (gathered, then hurt)":218}; asked 7972, rebuilt 396 | [labels] gather 2026-11-21: 3295 rows {"nothing (did something else, nothing bad came of it)":2929,"gather (gathered, the pack grew, unharmed)":341,"nothing (gathered, then hurt)":25}; as
+[dream] make: labelled (exit 0) [experience] experiment "village-75-night10" since 2026-11-20T19:39:16Z: 22 tries so far | [experience] make: {"episodes":22,"better":0,"fine":0,"none":22,"labels":{}} | [experience] scoreboard, last Minecraft days: day 395: 0 deaths, 0 health lost, hungry 0%; day 396: 3 deaths, 54 health lost, hungry 49%; day 397: 1 deaths, 42 health lost, hungry 35%; day 398: 1 deaths, 26 health lost, hungry 63%
+[dream] survival: train to day 398, held from 399, retention none, {"rows":10249,"held":229,"newRows":10020,"days":184}; parent survival-a0-empty.pt
+[dream] gather: train to day 398, held from 399, retention none, {"rows":31258,"held":179,"newRows":31079,"days":328}; parent gather-a0-empty.pt (stack gather-v5.pt)
+[dream] make: not training: rows on 0 Minecraft day(s); need 2 or more; parent none
+[dream] models paused
+[dream] survival-a2: exit 0, passed true, held 0.502 vs unedited 0.228, gates {"A0_weightsMoved":true,"A1_heldOut":true,"A3_drift":true,"yields":true}
+[dream] gather-a4: exit 0, passed false, held 0.867 vs unedited 0.595, gates {"A0_weightsMoved":true,"A1_heldOut":false,"A3_drift":true,"water":false}
+[dream] models back
+[dream] report: C:\Users\hrisch\Documents\minecraft-mind\logs\layers\dream\dry-2026-11-25T0727\report.md

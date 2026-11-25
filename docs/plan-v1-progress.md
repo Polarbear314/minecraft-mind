@@ -36,3 +36,21 @@ Engineering repairs, weight learning and gameplay results are reported separatel
 - Survival's sandbox-only view `survivala` now points at an empty adapter (`survival-a0-empty.pt`, B = 0) per the N1 verdict; the S-a1 pointer is kept in `survivala-current.before-planv1-n1.json`.
 - Engineering fix found while preparing 0.7: `adapterDream.js` / `nightlyWrite.js` take an optional `MINDBOT_ROOT` (venv, launchers, data of the main checkout when run from a worktree; unset = unchanged), and the dream refreshes `write.lock` every 10 min (the old closed-form writer treats a lock older than 60 min as dead).
 - 0.7 dry run started 07:28Z, paused mode, nothing promoted.
+
+## 2026-11-25 08:06 UTC: Stage 0.7 dry run — weight learning (offline), nothing promoted
+- `logs/layers/dream/dry-2026-11-25T0727/report.md` (copy: `analysis/plan-v1/stage07-report.md`). Paused mode, 39.2 min (budget 45). 321 deaths known; pre-death rows kept: Survival 1,867, Gather 721.
+- **Survival a2** (from the unedited base; 10,020 training rows to Minecraft day 398, held day 399, 229 rows): held balanced 0.502 vs unedited 0.228; plain KL 0.004; yields gate: picks "nothing" on 78 % of held "nothing" rows. **All gates pass** (dry: not promoted). Caveat, reported honestly: on held "stay" rows it scores 0 % (unedited 95 %); "look for food" 23 % (unedited 50 %). Balanced accuracy rose because "nothing", "dig below", "place above/ahead" rose much more.
+- **Gather a4** (on v5): held 0.867 vs v5 0.895 (needs >= 0.885) and water picked-nothing 0.556 vs v5 0.757 (needs >= 0.707): **fails A1 and water**, so Gather stays v5. The gates did their job.
+- **Make:** 22 tries, 0 labelled rows: "deciding, not yet learning" (no train).
+- **Stage 0 PASSES** (simulator = baseline; 0.3 decided: beside; 0.7 gated reports for all three layers in <= 45 min).
+
+## 2026-11-25 08:17 UTC: Stage 1 live switch — engineering (basis: the user's 05:48Z delegation of staged runtime changes once their gates pass; Stage 0 passed)
+- Rollback recorded first: `logs/plan-v1-stage1-rollback/` (`env.before`, every `*-current.json`, health, mindbot-phase2 head). Rollback = restore `agent/.env` from `env.before`, start `windows/start-cortex.bat` instead of the one-base launcher, restart the agent.
+- Merged this branch into `mindbot-phase2` (36d14e7; user's files untouched).
+- `.env`: SURVIVAL_SERVICE=gather, SURVIVAL_VIEW=survivala, MAKE_SERVICE=gather, MAKE_VIEW=makea, GATHER_VIEW=gathera, NIGHTLY_DREAM=on, DREAM_GPU=beside, CORTEX_BAT=start-cortex-onebase.bat; NIGHTLY_WRITE removed (closed-form write off).
+- Views: survivala = `survival-a0-empty.pt` (unedited, per N1), gathera = v5 + `gather-a0-empty.pt` (per 0.6), makea = `make-a0-empty.pt`.
+- Service: one base (Qwen3-1.7B) since 08:16Z, health `{gathera: v5+a0, survivala: a0, makea: a0}`, GPU 1.5 GB. Agent restarted 08:13:46Z (its regular 20-min reconnect) with the new settings; questions at 08:17Z answer with patch `a0` (Survival) and `v5+a0` (Gather).
+- First real dream: `logs/layers/dream/last-dream.json` seeded so it cannot start before 2026-11-26 08:17Z, when the 24 h health gate closes (then local 03:17-07:00 window). Stage 1 is measured on the starting adapters only. Nights left before the 11-30 05:00Z deadline: 4 (plan budget 5).
+- Noted: the agent reconnects every 20 min (:13/:33/:53), all of 11-24 and 11-25; this is the baseline, not a crash loop.
+- Not done: C2 embedding-cache prune (deferred; housekeeping, no effect on learning).
+- Health gate due 2026-11-26 08:17Z: no crash loop; models >= 60 %; deaths <= 5.1 per in-game day.
