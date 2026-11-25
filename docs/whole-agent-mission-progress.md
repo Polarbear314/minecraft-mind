@@ -1056,3 +1056,13 @@ Gates, applied as declared:
   1. Check that the Survival nightly write learns from the new on-policy outcomes (starvation deaths become its rows).
   2. Turn on Gather's nightly write and move writes to once per real night.
   3. Make outcome labels, checked on past days before any Make write.
+- **02:05 UTC 11-25, M2 groundwork:**
+  - **Write cadence:** `WRITE_EVERY` 3 → **36** in-game days (restart 02:01:36Z). The old setting wrote about hourly, and each write paused all models for 40-56 min. Now about 2 writes per real day, each gated on about 12 h of new days.
+  - **Survival's write is own-outcome only:** `experience.js` rows; the old teacher share faded to 0 (it started fading at in-game day 150, gone after 30 in-game days; now about 384). Its writes failed the gate tonight (v32, v33) because the gain was tiny; the gate was on about 1 in-game day.
+  - **Gather's write stays off.** Own-outcome training made Gather dig at the water's edge (the 11-23 negative), and Gather is 3 % of decisions. Re-enabling it without a water gate would risk that again.
+  - **Make labels** (commit 175c1f1): `experience.js --layer make`.
+    - Same life-outcome value: deaths, health, food, closing in at night. No list of right answers.
+    - Make's like moments: time of day, wood carried, table carried, hunger.
+    - Tries count only since the recipe menu (01:55:28Z): the 985 earlier tries were Claude "plan step"s. Since then: 0 tries, because nothing craftable has been carried yet.
+    - The runner can write Make; `NIGHTLY_WRITE` adds make once it has tries.
+    - Survival labels unchanged: 12,215 tries. Simulator 388 OK, the same single pre-existing FAIL.
