@@ -134,7 +134,8 @@ function menuFor(layer, o, { planStep = null } = {}) {
  *   .consider(layer, o, drives, extra) -> { key, p, act, ms, model } | null  (latest standing answer)
  *   .tick() -> advance the per-layer tick counters (call once per decide)
  */
-function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, mode = 'shadow', modes = {}, gatherRule = true, explore = 0, fetchImpl = (...a) => fetch(...a), now = () => Date.now(), every = EVERY, random = Math.random, logQuestion = null } = {}) {
+// memoryKinds (OWN_LIFE, 11-25): which vault notes a layer may recall (null = all; own life = ['experience', 'gist']).
+function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, memoryKinds = null, mode = 'shadow', modes = {}, gatherRule = true, explore = 0, fetchImpl = (...a) => fetch(...a), now = () => Date.now(), every = EVERY, random = Math.random, logQuestion = null } = {}) {
   // Each layer's own mode (modes.gather = 'on' ...), else the shared one.
   const modeOf = (layer) => modes[layer] || mode;
   const state = { make: {}, shelter: {}, gather: {}, survival: {} };
@@ -151,7 +152,7 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
       const situation = situationWords(o, drives) + (isEvening(o) ? ' Evening is here or coming.' : '') + (layer === 'gather' || layer === 'survival' ? itemsWords(o) : '');
       let memories = [];
       if (memory) {
-        try { memories = (await memory.retrieve(situation, { layer, k: MEMORIES })).map((h) => `${h.title}: ${h.text.replace(/\s+/g, ' ').slice(0, 160)}`); } catch (_) { /* none */ }
+        try { memories = (await memory.retrieve(situation, { layer, k: MEMORIES, ...(memoryKinds ? { kinds: memoryKinds } : {}) })).map((h) => `${h.title}: ${h.text.replace(/\s+/g, ' ').slice(0, 160)}`); } catch (_) { /* none */ }
       }
       // Asked PASSES times, the options shuffled each time, and the
       // probabilities averaged per act: small models favour some letter
