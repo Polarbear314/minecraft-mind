@@ -28,10 +28,14 @@ const PRISTINE = path.join(SB, 'vault-n1-pristine');
 const EPISODES = path.join(SB, 'episodes');
 const LOG = path.join(SB, 'episodes-n1.jsonl');
 const REPORT = path.join(SB, 'report-n1.md');
+const snapOf = (seed) => path.join(SB, 'snapshot', `n1-${seed}`);
 const RCON_PORT = 25576;
 const BOT = 'MindBot';
 const SEEDS = ['1125001', '1125002', '1125003'];
-const CENTER = [-192, 608]; // brain-map.json nature.fixedCenter (the border the agent holds)
+// Each new world has its own centre: the real world's (-192, 608) is ocean in a new seed. --worlds finds safe land
+// near the world's spawn (spreadplayers of a probe), keeps it in the snapshot's center.json, and every episode in that
+// world sets the sandbox agent's nature.fixedCenter (border, restock, mob cap) to it and starts the bot there.
+const centerOf = (seed) => JSON.parse(fs.readFileSync(path.join(snapOf(seed), 'center.json'), 'utf8'));
 const START_TIME = 11500; // dusk
 const MINUTES = 12;
 const COMMON = { STACK: 'three', MIND: 'layers', GATHER_RULE: 'off', SURVIVAL_REACH: 'border', OWN_LIFE: 'on', GATHER_MODE: 'shadow', MAKE_MODE: 'shadow', SURVIVAL_MODE: 'on', EXPLORE: '0' };
@@ -45,7 +49,6 @@ const has = (f) => process.argv.includes(`--${f}`);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const stamp = () => new Date().toISOString();
 const say = (...a) => console.log(`[n1] ${stamp()}`, ...a);
-const snapOf = (seed) => path.join(SB, 'snapshot', `n1-${seed}`);
 
 function copyDir(src, dst, skip = () => false) {
   fs.mkdirSync(dst, { recursive: true });
@@ -102,13 +105,22 @@ async function worlds() {
   const world = path.join(SERVER, 'terrarium');
   moveAside(world, path.join(EPISODES, `n1-before-${Date.now()}`), 'terrarium');
   for (const seed of SEEDS) {
-    if (fs.existsSync(snapOf(seed))) { say(`world ${seed}: snapshot exists`); continue; }
-    setProp('level-seed', seed);
-    const dir = path.join(EPISODES, `n1-gen-${seed}`); fs.mkdirSync(dir, { recursive: true });
+    if (fs.existsSync(path.join(snapOf(seed), 'center.json'))) { say(`world ${seed}: snapshot and centre exist`); continue; }
+    const dir = path.join(EPISODES, `n1-gen-${seed}-${Date.now()}`); fs.mkdirSync(dir, { recursive: true });
+    if (fs.existsSync(snapOf(seed))) { copyDir(snapOf(seed), world); moveAside(snapOf(seed), dir, 'snapshot-without-centre'); } else setProp('level-seed', seed);
     const { java, rcon } = await startServer(path.join(dir, 'server.log'));
+    let center = null;
     try {
+      // A safe dry spot near the world's spawn (spreadplayers refuses liquids): the border centre for this world.
+      await rcon.command('summon minecraft:armor_stand 0 120 0 {Tags:["n1probe"],NoGravity:1b,Invisible:1b}').catch(() => {});
+      const sp = String(await rcon.command('spreadplayers 0 0 0 64 false @e[tag=n1probe]').catch((e) => `error ${e.message}`));
+      const pos = String(await rcon.command('data get entity @e[tag=n1probe,limit=1] Pos').catch(() => ''));
+      await rcon.command('kill @e[tag=n1probe]').catch(() => {});
+      const m = pos.match(/\[(-?[\d.]+)d, (-?[\d.]+)d, (-?[\d.]+)d\]/);
+      if (/Could not/i.test(sp) || !m) throw new Error(`world ${seed}: no safe centre (${sp.slice(0, 120)})`);
+      center = [Math.floor(Number(m[1])), Math.floor(Number(m[3]))];
       // Generate the border area once, so every episode starts from the same terrain.
-      const [x, z] = CENTER;
+      const [x, z] = center;
       // The server can be too busy generating to answer RCON in time: a slow reply is not a failure here.
       await rcon.command(`forceload add ${x - 48} ${z - 48} ${x + 48} ${z + 48}`).catch((e) => say(`world ${seed}: forceload reply: ${e.message}`));
       await sleep(60000);
@@ -116,8 +128,9 @@ async function worlds() {
       await sleep(5000);
     } finally { await stopServer(java, rcon); }
     copyDir(world, snapOf(seed));
+    fs.writeFileSync(path.join(snapOf(seed), 'center.json'), JSON.stringify(center));
     moveAside(world, dir, 'world-generated');
-    say(`world ${seed}: generated and snapshotted`);
+    say(`world ${seed}: generated and snapshotted, centre ${center}`);
   }
   setProp('level-seed', '');
 }
@@ -141,6 +154,11 @@ async function episode(n, seed, arm, minutes, dir, smoke = false) {
   copyDir(snapOf(seed), world);
   moveAside(VAULT, dir, 'vault-left-before');
   copyDir(PRISTINE, VAULT);
+  // This world's centre for the border, restock and mob cap (the rest of nature as the real creature's).
+  const center = centerOf(seed);
+  const bm = JSON.parse(fs.readFileSync(path.join(ROOT, 'agent', 'brain-map.json'), 'utf8'));
+  bm.nature = { ...(bm.nature || {}), fixedCenter: center };
+  fs.writeFileSync(path.join(AGENT, 'brain-map.json'), JSON.stringify(bm, null, 2));
   await holdWriterLock();
   const rec = { n, seed, arm, minutes, smoke, dir: path.relative(ROOT, dir), start: stamp(), restarts: 0, errors: [], env: ARMS[arm] };
   let agent = null; let java = null; let rcon = null;
@@ -154,9 +172,10 @@ async function episode(n, seed, arm, minutes, dir, smoke = false) {
     const startAgent = () => { const out = fs.openSync(agentLog, 'a'); agent = spawn(process.execPath, ['src/index.js'], { cwd: AGENT, env, stdio: ['ignore', out, out] }); };
     startAgent();
     if (!(await waitFor(async () => fs.existsSync(agentLog) && /\[tick\]/.test(fs.readFileSync(agentLog, 'utf8')), 180000))) throw new Error('the bot did not start ticking in 3 minutes');
-    const [x, z] = CENTER;
-    const spread = String(await rcon.command(`spreadplayers ${x} ${z} 0 30 false ${BOT}`).catch((e) => `error ${e.message}`));
-    if (!/Spread/i.test(spread)) rec.errors.push(`spreadplayers: ${spread.slice(0, 100)}`);
+    const [x, z] = center;
+    const spread = String(await rcon.command(`spreadplayers ${x} ${z} 0 10 false ${BOT}`).catch((e) => `error ${e.message}`));
+    if (!/^Spread/i.test(spread.trim())) rec.errors.push(`spreadplayers failed: ${spread.slice(0, 100)}`);
+    rec.center = center;
     await rcon.command(`time set ${START_TIME}`).catch((e) => rec.errors.push(`rcon time: ${e.message}`));
     rec.startPos = String(await rcon.command(`data get entity ${BOT} Pos`).catch(() => '')).slice(0, 120);
     await sleep(3000);
@@ -266,7 +285,7 @@ async function main() {
   fs.mkdirSync(EPISODES, { recursive: true });
   if (has('worlds')) return worlds();
   if (await portOpen(25566)) throw new Error('something already serves the sandbox port 25566');
-  for (const s of SEEDS) if (!fs.existsSync(snapOf(s))) throw new Error(`world ${s} has no snapshot: run --worlds first`);
+  for (const s of SEEDS) if (!fs.existsSync(path.join(snapOf(s), 'center.json'))) throw new Error(`world ${s} has no snapshot with a centre: run --worlds first`);
   syncAgent();
   try {
     if (has('smoke')) {
