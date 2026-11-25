@@ -119,9 +119,11 @@ function createBodyJournal({ vaultPath, logDir = null, hostileRange = 10, onNigh
         aff: a ? {
           sky: a.skyOverhead, roof: a.roof, walls: a.walls, enclosed: a.enclosed,
           door: a.door ? a.door.distance : null, bed: a.bed ? a.bed.distance : null, blocks: a.placeable.length,
+          ...((process.env.OBS_SCHEMA || '').trim() === 'v2' ? { obs: 'v2', canDig: a.canDig || [], ...(a.liquid ? { liquid: a.liquid } : {}),
+            water: ((o.nearbyBlocks || []).find((b) => b.name === 'water') || {}).distance ?? null, lava: ((o.nearbyBlocks || []).find((b) => b.name === 'lava') || {}).distance ?? null } : {}),
         } : null,
         hostiles,
-        action: { type: action.type, at: action.at || null, source: action.source || null, ...(action.plan ? { plan: action.plan } : {}), ...(action.layer ? { layer: action.layer, voices: action.voices || [] } : {}), ...(action.harvest ? { harvest: action.harvest } : {}), ...(action.shadow ? { shadow: action.shadow } : {}), ...(action.learned ? { learned: action.learned } : {}) },
+        action: { type: action.type, at: action.at || null, ...((process.env.OBS_SCHEMA || '').trim() === 'v2' && action.item ? { item: action.item } : {}), source: action.source || null, ...(action.plan ? { plan: action.plan } : {}), ...(action.layer ? { layer: action.layer, voices: action.voices || [] } : {}), ...(action.harvest ? { harvest: action.harvest } : {}), ...(action.shadow ? { shadow: action.shadow } : {}), ...(action.learned ? { learned: action.learned } : {}) },
         result: action.result || null,
         tookDamage: !!tookDamage,
         drives: drives || null,
