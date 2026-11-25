@@ -1099,3 +1099,9 @@ Gates, applied as declared:
     - L (S-a1) mostly "look for food": 1 death.
     - C (3B) mostly "dig below".
   - The writer lock is held for the run, so the live nightly write waits for it to end.
+
+## 2026-11-25 05:58 UTC: third logged rescue (live)
+- The stall watcher fired STUCK at about 05:50 UTC. MindBot died at 05:05:36 UTC, then sat at (-198.5, -61, 600.6) with an empty inventory for 49 min. Survival kept choosing "look for food" (194 of the last 300 ticks); otherwise it idled.
+- A logged rescue ran at 05:55:07 UTC (`logs/rescue-2026-11-25.js` / `.log`), using the same procedure as 11-24b: it was daylight; the bot was teleported to the checked surface spot (-185.5, 69, 638.5). Nothing else was changed.
+- Recovery was verified from the ticks: the bot was moving at y 64 by 05:55:34. The watcher was restarted.
+- This is the second confirmed trap within 24 h (23:03 on 11-24 and 05:50 on 11-25). That meets plan v1's change trigger T2. The plan-v1 session should log it, if plan v1 is approved, as a stability incident (the motor defect: empty-inventory respawn, then no way out). This interval must be excluded from or disclosed in any evaluation.
