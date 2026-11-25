@@ -60,3 +60,6 @@ Engineering repairs, weight learning and gameplay results are reported separatel
 
 ## 2026-11-25 12:19 UTC: Stage 1 at +4 h — gameplay snapshot (starting adapters)
 - 08:17-12:19Z: 9,011 decisions; models 70 % (Survival 67.3 %, Gather 2.2 %, Make 0.4 %), floor 15.5 %. 24 deaths in 12.1 in-game days = **1.98 per in-game day** (baseline 3.17; gate <= 5.1). Stuck 0 min. Items 469. Service steady.
+
+## 2026-11-25 14:19 UTC: Stage 1 at +6 h — gameplay snapshot (starting adapters)
+- 08:17-14:19Z: 13,470 decisions; models 67.5 % (Survival 64.8 %, Gather 2.4 %, Make 0.3 %), floor 17.5 %. 40 deaths in 18.1 in-game days = **2.21 per in-game day** (baseline 3.17; gate <= 5.1). Stuck 0 min. Items 663. Model share is drifting down slowly (78 -> 71 -> 70 -> 67.5 %) as the floor share rises; still above the 60 % gate.
