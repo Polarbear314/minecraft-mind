@@ -1028,3 +1028,13 @@ Gates, applied as declared:
   - Checks: unit check of the recall filter; simulator 388 OK, the same single pre-existing FAIL.
   - `agent/.env`: `OWN_LIFE=on` added. Restarted at 00:53:36Z. Startup line: "OWN_LIFE: no Claude dreams, review, teacher or narration…; survival on, make on, gather on"; "plans off".
   - Still to do for M2: a Gather nightly write (NIGHTLY_WRITE is survival only), the write cadence (each write pauses the models 40-56 min), and a Make writer.
+- **01:45 UTC 11-25, first-hour stability check (since the 00:53 restart):**
+  - **Running:** ticks fresh. One connection drop (ECONNABORTED) at 01:33Z, reconnected automatically by the supervisor loop (as on earlier days). No crash in the new code; no stall alert.
+  - **M1:** models 56.1 % of 2,419 decisions (Survival 52.3 %, Gather 3.4 %, Make 0.4 %); floor 24 %; hand wander 17.5 %. Excluding the floor: 73.8 %.
+  - **Deaths:** 9 in 3.25 in-game days (2.8 per in-game day, vs 0.50 on 11-24). Items gained: 152.
+  - **Main failure: starvation.**
+    - Food falls 20 → 0 within about 8 min of each respawn.
+    - 5 of 6 deaths 01:08-01:44 came with food 0-2.
+    - The Survival model picks "look for food" (seekFood, 795 times) but ate only 18 times.
+    - The hand-written forage it replaced hunted reachable prey. SURVIVAL_REACH=border (sandbox v4: offer only reachable prey) is not set live.
+    - This is Survival's own lesson for the nightly write, and a menu (body affordance) question for the Make/menu work. Not changed tonight; it goes to the user with the 11-25 Make build-out.
