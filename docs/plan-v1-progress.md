@@ -63,3 +63,8 @@ Engineering repairs, weight learning and gameplay results are reported separatel
 
 ## 2026-11-25 14:19 UTC: Stage 1 at +6 h — gameplay snapshot (starting adapters)
 - 08:17-14:19Z: 13,470 decisions; models 67.5 % (Survival 64.8 %, Gather 2.4 %, Make 0.3 %), floor 17.5 %. 40 deaths in 18.1 in-game days = **2.21 per in-game day** (baseline 3.17; gate <= 5.1). Stuck 0 min. Items 663. Model share is drifting down slowly (78 -> 71 -> 70 -> 67.5 %) as the floor share rises; still above the 60 % gate.
+
+## 2026-11-25 16:19 UTC: Stage 1 at +8 h — gameplay snapshot (starting adapters)
+- 08:17-16:19Z: 17,920 decisions; models 65.9 % cumulative (Survival 63.1 %, Gather 2.4 %, Make 0.3 %), floor 18.5 %. 54 deaths in 24.1 in-game days = **2.24 per in-game day** (baseline 3.17; gate <= 5.1). Stuck 0 min. Items 821.
+- **Watch:** model share per 2-h window is falling: 71 % -> 69 % -> 63 % -> 61 % (last window), as the hunger/health floor rises (15 -> 18.5 % cumulative). The gate is cumulative over 24 h (>= 60 %); on this trend it should hold, but narrowly.
+- **Hunger is worse than before the switch:** food bar at 0 on 36 % of ticks since 08:17Z (hourly 24-43 %, no upward trend), mean food 8.6; before the switch (00:54-08:00Z, 3B Survival v29) 26 % and 10.8. Deaths are lower (2.24 vs 3.17 per in-game day). The unedited 1.7B Survival seeks food less well than v29; the labels carry the hunger cost, so this is for the dream to learn (no hand fix, per the learning-only rule).
