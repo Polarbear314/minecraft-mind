@@ -998,3 +998,22 @@ Gates, applied as declared:
     - restart the agent.
     - The Opus "Deep Dream" scheduled task shows no next run and stays untouched.
   - **Waiting for the user's approval.**
+
+### 00:51 UTC 11-25: M1 LIVE SWITCH DONE (user-approved: "Yes, switch it")
+- **Config edits** (main checkout; old values recorded so rollback is the same lines):
+  - `agent/.env`: SURVIVAL_MODE shadow → **on**, MAKE_MODE (unset → shadow) → **on**, GATHER_MODE on (unchanged).
+  - `agent/brain-map.json`: nature.plans true → **false** (no Claude-written plans act).
+  - Agent node process restarted at 00:39:26Z by its supervisor loop (`windows/start-agent.ps1`); new pid 22972 started 00:39:41Z.
+  - Startup line: "Model layers: survival on, make on, gather on (STACK=three…)"; "plans off".
+  - Running nightly write (pid 50336) and model service untouched.
+- **First 10 min (00:40-00:50Z, 400 decisions):**
+  - **Models 52 %** (Survival 45 %, Gather 7 %, Make 0 % so far); declared floor (survive flee/escape) 21 %; hand-written wander 25 %; hand-written gather 2.5 %.
+  - Before the switch: 1.7 %.
+- **Deaths:** 2 (00:44, 00:49), both at night, in the open, while the floor's flee reflex was running. The old hand-written shelter dug in at dusk; the Survival model has not yet learned to. Expected early cost; this is its own lesson for the nightly write.
+- **Not yet separated from Opus (next step, 11-25):** with DECISION_MODE=claude-code still on, Opus still runs:
+  - the dreamer (vault notes, which can be retrieved as memories into model prompts);
+  - the TEACHER=survival review;
+  - the narrator (speech only).
+  - The nightly own-outcome weight write is triggered from that same dream path, so turning Claude off would also stop the write.
+  - Fix: a small code change that keeps the own-outcome write and sleep consolidation but drops the Opus dream notes, teacher and review. Simulator-tested first, then a restart.
+- **Write cadence:** nightly writes v32 and v33 tonight were *not served* (gate: no gain on held-out days). Writer pauses (40-56 min, several per real day) send decisions back to hand layers, which costs M1 share; revisit cadence (once per real night) with the decoupling change.
