@@ -1092,3 +1092,10 @@ Gates, applied as declared:
 - **N1 tool:** `agent/src/tools/nightTest.js` (commit 4491ef2). It generates 3 worlds from new seeds (1125001-3), runs arms U/L/C from dusk for 12 min, restores the live vault copy every episode, logs attribution, and writes the pre-declared report.
   - The sandbox agent's `.env` was checked: no Claude (DECISION_MODE=rules), no night rule, no writes.
   - World generation is running; then a smoke test, then the 18 counted episodes.
+- **03:35 UTC 11-25, N1 started:** 18 counted episodes, worlds 1125001-3, order ULCCLU per world, 12 min from dusk. Log: `sandbox/run-n1.log`; records: `sandbox/episodes-n1.jsonl`; report: `sandbox/report-n1.md`.
+  - **Setup fixes found by the smoke tests:** the real world's centre (-192, 608) is ocean in the new seeds. Each world's centre is now its spawn point from `level.dat` (0, 0 in all three), used for the border, the restock, the mob cap and the bot's start.
+  - **Second smoke** (3 min each, world 1, not counted): all arms started at the centre, no errors, about 70 night ticks of about 100.
+    - U mostly "stay".
+    - L (S-a1) mostly "look for food": 1 death.
+    - C (3B) mostly "dig below".
+  - The writer lock is held for the run, so the live nightly write waits for it to end.
