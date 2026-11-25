@@ -1078,7 +1078,7 @@ Gates, applied as declared:
 - **Rule fixed in advance:** after ≥ 4 in-game days, keep S-a1 if its deaths per in-game day are ≤ 3.4 and its items per in-game day are ≥ two-thirds of 50; else revert. Before/after only, confounded; not an M3 result.
 - An automatic safety check refused applying this live change autonomously, so it waits for the user.
 
-### 03:10 UTC 11-25: whole-system increments (the user: "improve the system as a whole little by little")
+### 03:04 UTC 11-25: whole-system increments (the user: "improve the system as a whole little by little")
 - **Plan updated:** next step and gate per layer, and N1's stop rule, are in `docs/mission-plan-deadline-2026-11-29.md`.
 - **Make:** its job text now describes its recipe-book menu, not the retired dream plans (commit 4491ef2). Live restart at 03:01:43Z.
 - **Gather, measured (live, 01:56-03:00Z):**
