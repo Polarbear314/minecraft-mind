@@ -1100,7 +1100,7 @@ Gates, applied as declared:
     - C (3B) mostly "dig below".
   - The writer lock is held for the run, so the live nightly write waits for it to end.
 
-## 2026-11-25 05:58 UTC: third logged rescue (live)
+## 2026-11-25 05:55 UTC: third logged rescue (live)
 - The stall watcher fired STUCK at about 05:50 UTC. MindBot died at 05:05:36 UTC, then sat at (-198.5, -61, 600.6) with an empty inventory for 49 min. Survival kept choosing "look for food" (194 of the last 300 ticks); otherwise it idled.
 - A logged rescue ran at 05:55:07 UTC (`logs/rescue-2026-11-25.js` / `.log`), using the same procedure as 11-24b: it was daylight; the bot was teleported to the checked surface spot (-185.5, 69, 638.5). Nothing else was changed.
 - Recovery was verified from the ticks: the bot was moving at y 64 by 05:55:34. The watcher was restarted.
