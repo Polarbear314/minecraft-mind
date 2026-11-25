@@ -437,6 +437,29 @@ def score(cases):
     return [st.score_case(c) for c in cases]
 
 
+# Gather's water gate (mission plan, 11-25). On 11-23 own-outcome training made Gather dig at the water's edge,
+# which drowned it; nothing in the gate saw that. The 189 Gather questions asked at the water's edge just before
+# it drowned (logs/questions-2026-11-23.jsonl, 21:58-22:03 UTC, "nothing" on the menu) are the check: a write is
+# refused if it makes Gather choose "nothing" there less often than the layer as it acts now, by more than
+# WATER_DROP (X1's rule, docs/whole-agent-mission-progress.md). These questions are never taught.
+WATER_Q = os.path.join(ROOT, "logs", "questions-2026-11-23.jsonl")
+WATER_DROP = 0.05
+
+
+def water_cases():
+    out = []
+    for q in st.read_jsonl(WATER_Q) if os.path.exists(WATER_Q) else []:
+        if q.get("layer") == "gather" and "2026-11-23T21:58" <= q.get("ts", "") <= "2026-11-23T22:03" and "nothing" in q.get("keys", []):
+            out.append({"id": "water-" + q["ts"], "job": q["job"], "situation": q["situation"], "memories": q.get("memories") or [],
+                        "keys": q["keys"], "acts": q["acts"], "label": "nothing", "right": "nothing", "rightAny": None, "set": "water"})
+    return out
+
+
+def water_score(cases):
+    """Share of the water-edge questions answered "nothing" (the safe answer there)."""
+    return round(sum(1 for r in score(cases) if r["pick"] == "nothing") / len(cases), 4) if cases else None
+
+
 def targets(layer, examples):
     """Per example and menu order: the change at the answer position that makes the model answer like the teacher."""
     for p in st.model.parameters():
@@ -533,6 +556,8 @@ def load_rows():
     seen = {}
     for r in rows:
         seen[r["id"]] = r
+    if LAYER == "gather":  # the water gate's questions (and the minutes around them) are never taught
+        seen = {k: r for k, r in seen.items() if not ("2026-11-23T21:50" <= r.get("ts", "") <= "2026-11-23T22:10")}
     return sorted(seen.values(), key=lambda r: r["ts"])
 
 
@@ -797,6 +822,8 @@ def main():
     t = time.time()
     before = balanced(score(held))
     timing["heldUnedited"] = round(time.time() - t)
+    WATER = water_cases() if LAYER == "gather" else []
+    water_ref = water_score(WATER) if WATER else None  # the unedited model; replaced by the live layer's below
     # The live patch goes in first: targets, validation and the gate all see the layer as it acts now.
     live_meta, live_saved, live_parts = None, [], []
     try:
@@ -828,6 +855,8 @@ def main():
             report["livePlainKL"] = round(dw.plain_kl(base_plain), 4)
             t = time.time()
             live = live_pre or balanced(score(held))
+            if WATER:
+                water_ref = water_score(WATER)
             timing["heldLive"] = round(time.time() - t)
             report["heldLive"] = live
         base_rs = score(valid)
@@ -918,6 +947,7 @@ def main():
             t = time.time()
             with dw.Write(layer, cols, W):
                 after = balanced(score(held))
+                water_after = water_score(WATER) if WATER else None
                 kl = dw.plain_kl(base_plain)
                 if tests:
                     report["tests"]["after"] = test_scores(tests)
@@ -952,6 +982,12 @@ def main():
             ref = live if live else before
             report["only"] = {"answers": ONLY, "before": on_only(ref), "after": on_only(after)}
             report["passed"] = on_only(after) >= on_only(ref) + MARGIN and after["balanced"] >= bar - MAX_DROP and kl <= 0.03
+        if WATER and water_after is not None:
+            report["water"] = {"live": water_ref, "after": water_after, "maxDrop": WATER_DROP, "n": len(WATER)}
+            if water_after < water_ref - WATER_DROP:
+                report["passed"] = False
+                report["waterRefused"] = True
+            print(f"[write] water gate: 'nothing' at the water's edge {water_ref} -> {water_after} ({'refused' if report.get('waterRefused') else 'kept'})", flush=True)
         report["reason"] = (f"held-out {held_day}: balanced accuracy {before['balanced']} unedited"
                             + (f", {live['balanced']} with live v{report.get('liveVersion')}" if live else "")
                             + f" -> {after['balanced']} with " + (f"v{report.get('liveVersion')} + the new part" if live else "the new part")
