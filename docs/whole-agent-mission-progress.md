@@ -1105,3 +1105,12 @@ Gates, applied as declared:
 - A logged rescue ran at 05:55:07 UTC (`logs/rescue-2026-11-25.js` / `.log`), using the same procedure as 11-24b: it was daylight; the bot was teleported to the checked surface spot (-185.5, 69, 638.5). Nothing else was changed.
 - Recovery was verified from the ticks: the bot was moving at y 64 by 05:55:34. The watcher was restarted.
 - This is the second confirmed trap within 24 h (23:03 on 11-24 and 05:50 on 11-25). That meets plan v1's change trigger T2. The plan-v1 session should log it, if plan v1 is approved, as a stability incident (the motor defect: empty-inventory respawn, then no way out). This interval must be excluded from or disclosed in any evaluation.
+
+## 2026-11-25 07:19 UTC: N1 night test finished (18 of 18 episodes), NOT PASSED
+- Three new-seed worlds; 12-minute nights from dusk; arms ULCCLU per world; copies in `analysis/whole-agent/report-n1.md` and `episodes-n1.jsonl`.
+- Mean deaths per night: U (unedited 1.7B) 5.17, L (S-a1) 5.83, C (3B v29) 6.17. No arm was alive at dawn in any episode.
+- L − U = +0.67 deaths per night (95 % CI +0.17 to +1.33; 6 pairs): **S-a1 is worse than the unedited model, and the CI excludes 0.**
+- L − C = −0.33 (−1.50 to +0.83): no difference shown.
+- In fresh worlds at night, the emergency floor acted 45-53 % of the time. The Survival model acted 21-41 %, and almost never said "nothing" (1-4 %). Sheltered share at night was 1-5 %.
+- Effect on plan v1 (pre-declared in Stage 1): **Survival starts from the unedited base**, with S-a1 kept as a reference only. No live change made.
+- Writer lock released (no lock file). The stall watcher is still running.
