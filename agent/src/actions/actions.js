@@ -300,7 +300,10 @@ async function craftNamed(bot, wanted) {
   } catch (err) {
     return fail(`making the ${pretty(item.name)} failed (${String(err && err.message || err).slice(0, 60)})`);
   }
-  return done(`made a ${pretty(item.name)}`);
+  // Plan v1.8 (OBS_SCHEMA=v2): which placed crafting table this craft needed, so Make's placing it can be judged.
+  const usedTable = (process.env.OBS_SCHEMA || '').trim() === 'v2' && table && recipes[0] && recipes[0].requiresTable && table.position
+    ? { usedTable: { x: table.position.x, y: table.position.y, z: table.position.z } } : {};
+  return { ...done(`made a ${pretty(item.name)}`), ...usedTable };
 }
 
 function setGoal(bot, goal) {
