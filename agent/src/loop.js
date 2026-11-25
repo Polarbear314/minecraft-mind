@@ -137,6 +137,44 @@ function scanCrops(bot) {
   return out;
 }
 
+/**
+ * What the body could craft right now (mission plan M1/Make, 11-25): every item the game's own recipe book
+ * (bot.registry.recipes via bot.recipesFor) says can be made from what it carries, with the crafting table in
+ * reach if there is one. The body's affordance, not a choice: Make's model decides whether and what.
+ * Cached per inventory + table, so it is computed only when those change.
+ */
+const craftCache = new WeakMap();
+function scanCraftable(bot) {
+  const reg = bot.registry;
+  if (!reg || !reg.recipes || typeof bot.recipesFor !== 'function') return [];
+  let table = null;
+  try { table = typeof bot.findBlock === 'function' ? bot.findBlock({ matching: (b) => !!b && b.name === 'crafting_table', maxDistance: 4 }) : null; } catch (_) { /* none */ }
+  let inv = '';
+  try { inv = (bot.inventory.items() || []).map((i) => `${i.name}:${i.count}`).sort().join(','); } catch (_) { return []; }
+  const key = `${inv}|${table ? 1 : 0}`;
+  const hit = craftCache.get(bot);
+  if (hit && hit.key === key) return hit;
+  const items = [];
+  const t0 = Date.now();
+  if (inv) {
+    for (const id of Object.keys(reg.recipes)) {
+      try {
+        if ((bot.recipesFor(Number(id), null, 1, table) || []).length && reg.items[id]) items.push(reg.items[id].name);
+      } catch (_) { /* skip this recipe */ }
+    }
+  }
+  // Things it carries that it could have made and that can be set down (a table, furnace, torch, door, bed...).
+  const placeable = [];
+  try {
+    for (const i of bot.inventory.items() || []) {
+      if (reg.blocksByName && reg.blocksByName[i.name] && reg.recipes[i.type] && !placeable.includes(i.name)) placeable.push(i.name);
+    }
+  } catch (_) { /* none */ }
+  const out = { key, items, placeable, ms: Date.now() - t0 };
+  craftCache.set(bot, out);
+  return out;
+}
+
 /** Current biome name via the block under the agent, or null. */
 function currentBiome(bot) {
   try {
@@ -181,6 +219,7 @@ async function tick(bot, drives, vaultPath, opts = {}) {
   const cropScan = scanCrops(bot);
   observation.nearbyCrops = cropScan.crops;
   observation.tableNear = cropScan.tableNear;
+  try { const c = scanCraftable(bot); observation.craftable = c.items || []; observation.placeableMade = c.placeable || []; observation.craftMs = c.ms; } catch (_) { observation.craftable = []; observation.placeableMade = []; }
 
   // Words heard since the last tick (the world's chat): guidance is perception
   // too. The recent lines ride on the observation so the decision layer —
@@ -554,4 +593,4 @@ async function tick(bot, drives, vaultPath, opts = {}) {
   };
 }
 
-module.exports = { tick, getFoundingGoal, scanCrops };
+module.exports = { tick, getFoundingGoal, scanCrops, scanCraftable };

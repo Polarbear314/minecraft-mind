@@ -41,6 +41,7 @@ const SCORING = { survival: (process.env.SURVIVAL_SCORING || '').trim() || null 
 const FRESH_MS = 15000; // an answer older than this no longer stands
 const SURE = 0.35; // in 'on' mode, below this the layer stays quiet
 const MEMORIES = 3;
+const MAKE_CHOICES = 6; // craftable things offered to Make at once (besides planks / table / bread)
 const PASSES = 2; // each question asked this many times, options shuffled, probabilities averaged
 
 const JOB = {
@@ -124,6 +125,17 @@ function menuFor(layer, o, { planStep = null } = {}) {
     if (count(o, (n) => n === 'crafting_table')) add('place table', 'set my crafting table down', { type: 'place', at: 'ahead', item: 'crafting_table' });
     if (log) add('craft planks', `turn a ${log.name.replace(/_/g, ' ')} into planks`, { type: 'craft', item: planksName });
     if (count(o, (n) => /_planks$/.test(n)) >= 4 && !count(o, (n) => n === 'crafting_table')) add('craft table', 'make a crafting table from planks', { type: 'craft', item: 'crafting_table' });
+    // The body's whole recipe book (loop.js scanCraftable, 11-25): whatever the game says it can make from what it
+    // carries. Up to MAKE_CHOICES at a time: things it doesn't carry yet first, the rest rotated each minute (stable
+    // between a question and its act ~1 s later), so over time every craftable thing is offered. No preference here.
+    const have = new Set();
+    for (const i of o.inventory || []) have.add(i.name);
+    const minute = Math.floor((o.ts ? Date.parse(o.ts) : Date.now()) / 60000);
+    const rot = (n) => { let h = minute; for (const ch of n) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+    const pool = (o.craftable || []).filter((n) => n !== 'bread' && n !== 'crafting_table' && !/_planks$/.test(n))
+      .sort((x, y) => (have.has(x) - have.has(y)) || (rot(x) - rot(y)));
+    for (const n of pool.slice(0, MAKE_CHOICES)) add(`craft ${n}`, `make ${/^[aeiou]/.test(n) ? 'an' : 'a'} ${n.replace(/_/g, ' ')}`, { type: 'craft', item: n });
+    for (const n of (o.placeableMade || []).filter((x) => x !== 'crafting_table').slice(0, 3)) add(`place ${n}`, `set my ${n.replace(/_/g, ' ')} down`, { type: 'place', at: 'ahead', item: n });
   }
   out.push({ key: 'nothing', text: NOTHING, act: null });
   return out;
