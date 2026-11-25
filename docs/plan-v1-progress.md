@@ -16,3 +16,10 @@ Engineering repairs, weight learning and gameplay results are reported separatel
   - Plan-only run on real logs: Survival 9,521 rows over 179 days, held day 394 (276 rows); Gather 30,739 rows, held day 394 (270); Make 0 rows (not training). Parent for Survival = S-a1 (its report must sit beside it in `patches/` for the retention range: to do at Stage 1).
 - **v1.3 C0** `docs/cleanup-manifest.md` (a list; nothing moved).
 - N1 at episode 12 of 18 (05:52Z). GPU steps 0.3, 0.6, 0.7 wait for its report.
+
+## 2026-11-25 06:01 UTC: v1.4 (T2) respawn trap fixed at the world level — engineering repair
+- The previous session's third logged rescue (05:55Z) made this the second confirmed trap within 24 h (trigger T2).
+- Measured cause: the 05:05:37Z respawn landed at (-198.5, -61, 600.5), a sealed cave pocket (air at y -60; solid at y 0, 40, 60 in that column; no bed spawn). Vanilla spawnRadius 10 around (-192, 100, 608) can place a respawn underground.
+- Applied: `setworldspawn -192 72 608` (top block y 71 checked solid, not leaves/water/lava, open sky above) and `gamerule spawnRadius 0`. Rollback in plan section 10. No terrain, items, time, health or position changed.
+- Stage 1 baseline (scoreboard, models on since 00:54Z): 00:54-05:00Z 39 deaths in 12.3 in-game days (3.17 per day), models 55 % of decisions (Survival 51 %, Gather 3.4 %, Make 0.25 %), floor 25 %; 05:00-06:00Z 1 death in 3 days, models 85 %. File `analysis/plan-v1/baseline-pre-stage1.jsonl`. The Stage 1 gate stays as declared (<= 5.1 deaths per in-game day).
+- Simulator on this branch: identical to `mindbot-phase2` (the same 2 FAIL lines, both the known "skill feeds back").

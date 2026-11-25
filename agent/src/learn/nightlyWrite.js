@@ -143,7 +143,8 @@ function serviceProcs() {
 
 const live = {
   stop() { const ids = serviceProcs(); for (const id of ids) { try { process.kill(id); } catch (_) { /* gone */ } } return ids.length > 0; },
-  start() { const p = spawn('cmd.exe', ['/c', path.join(ROOT, 'windows', 'start-cortex.bat')], { cwd: ROOT, detached: true, windowsHide: true, stdio: 'ignore' }); p.unref(); },
+  // CORTEX_BAT (plan v1 Stage 1): which launcher brings the service back (start-cortex-onebase.bat = Qwen3-1.7B only).
+  start() { const p = spawn('cmd.exe', ['/c', path.join(ROOT, 'windows', (process.env.CORTEX_BAT || 'start-cortex.bat').trim())], { cwd: ROOT, detached: true, windowsHide: true, stdio: 'ignore' }); p.unref(); },
   async healthy(endpoint) { try { const r = await fetch(`${endpoint}/health`, { signal: AbortSignal.timeout(5000) }); return r.ok ? await r.json() : null; } catch (_) { return null; } },
   write(layer, python) {
     const env = { ...process.env, TRANSFORMERS_VERBOSITY: 'error', HF_HUB_DISABLE_PROGRESS_BARS: '1', PYTHONUNBUFFERED: '1' };
