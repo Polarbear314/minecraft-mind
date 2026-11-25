@@ -1077,3 +1077,18 @@ Gates, applied as declared:
 - **Change if approved:** `agent/.env` SURVIVAL_SERVICE=gather + SURVIVAL_VIEW=survivala, then a restart. Rollback = delete the two lines and restart.
 - **Rule fixed in advance:** after ≥ 4 in-game days, keep S-a1 if its deaths per in-game day are ≤ 3.4 and its items per in-game day are ≥ two-thirds of 50; else revert. Before/after only, confounded; not an M3 result.
 - An automatic safety check refused applying this live change autonomously, so it waits for the user.
+
+### 03:10 UTC 11-25: whole-system increments (the user: "improve the system as a whole little by little")
+- **Plan updated:** next step and gate per layer, and N1's stop rule, are in `docs/mission-plan-deadline-2026-11-29.md`.
+- **Make:** its job text now describes its recipe-book menu, not the retired dream plans (commit 4491ef2). Live restart at 03:01:43Z.
+- **Gather, measured (live, 01:56-03:00Z):**
+  - Gather's model wanted to act in 1,026 of 2,335 answers (44 %) but acted only 65 times.
+  - It was pre-empted by Survival (611), the floor (189), and wander (152, when its pick had gone stale).
+  - Its low share is arbitration, mostly Survival not yielding, not Gather's own choice.
+- **Gather write:** a water gate was added to `nightly_write.py` (commit 94ed5e4).
+  - It uses the 189 water-edge questions of 11-23, never taught (the 21:50-22:10 window is excluded from Gather's rows).
+  - It refuses a write if "nothing" there falls more than 0.05 below the live layer.
+  - Gather's nightly write stays **off** until a dry run with the service paused, after N1.
+- **N1 tool:** `agent/src/tools/nightTest.js` (commit 4491ef2). It generates 3 worlds from new seeds (1125001-3), runs arms U/L/C from dusk for 12 min, restores the live vault copy every episode, logs attribution, and writes the pre-declared report.
+  - The sandbox agent's `.env` was checked: no Claude (DECISION_MODE=rules), no night rule, no writes.
+  - World generation is running; then a smoke test, then the 18 counted episodes.
