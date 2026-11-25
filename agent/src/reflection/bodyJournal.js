@@ -79,10 +79,14 @@ function gradeNight(n, endedAt) {
  * observe() is called once per tick by the loop (after acting); noteDeath()
  * by the bot's 'death' event. Neither ever throws into its caller.
  */
-function createBodyJournal({ vaultPath, logDir = null, hostileRange = 10, onNight = null } = {}) {
+function createBodyJournal({ vaultPath, logDir = null, hostileRange = 10, onNight = null, recordSecs = 120, messageWaitMs = 3000 } = {}) {
   let night = null;
   let lastHealth = null;
   let lastLocated = [];
+  // Plan v1.1 (docs/plan-v1.md): the last `recordSecs` of the body's own trace, so a death note says what
+  // was actually happening, not only "everything went dark". Facts only: nothing here guesses a cause.
+  const recent = [];
+  let deathMessage = null; // the server's death line ("MindBot was slain by Zombie"), if it was heard
 
   function freshNight(now) {
     return {
@@ -124,6 +128,14 @@ function createBodyJournal({ vaultPath, logDir = null, hostileRange = 10, onNigh
       });
     }
 
+    try {
+      const ms = now.getTime();
+      recent.push({ ms, health: o.health, food: o.food, isDay: o.isDay, sky: a ? !!a.skyOverhead : null, enclosed: a ? !!a.enclosed : null,
+        pos: o.position ? { x: o.position.x, z: o.position.z } : null, hostiles,
+        act: action ? action.type : null, by: action ? (action.layer || action.source || null) : null });
+      while (recent.length && recent[0].ms < ms - recordSecs * 1000) recent.shift();
+    } catch (_) { /* the record must never break the journal */ }
+
     // Night grading.
     const healthDrop = lastHealth != null && o.health < lastHealth ? lastHealth - o.health : 0;
     lastHealth = o.health;
@@ -149,27 +161,92 @@ function createBodyJournal({ vaultPath, logDir = null, hostileRange = 10, onNigh
     }
   }
 
+  /** The factual death record (plan v1.1): what the last `recordSecs` of its own trace show. Pure. */
+  function deathRecord(trace, message) {
+    if (!trace.length) return { facts: {}, lines: [] };
+    const first = trace[0]; const last = trace[trace.length - 1];
+    const secs = Math.round((last.ms - first.ms) / 1000);
+    const healths = trace.map((t) => t.health).filter((h) => h != null);
+    const foods = trace.map((t) => t.food).filter((f) => f != null);
+    const foes = new Map();
+    for (const t of trace) for (const h of t.hostiles || []) {
+      if (h.d == null) continue;
+      const f = foes.get(h.name) || { name: h.name, closest: Infinity, ticks: 0 };
+      f.closest = Math.min(f.closest, h.d); f.ticks += 1; foes.set(h.name, f);
+    }
+    const foeList = [...foes.values()].sort((x, y) => x.closest - y.closest);
+    const acts = new Map();
+    for (const t of trace) { const k = `${t.act || 'nothing'}${t.by ? ` (${t.by})` : ''}`; acts.set(k, (acts.get(k) || 0) + 1); }
+    const actList = [...acts].sort((x, y) => y[1] - x[1]).slice(0, 4);
+    const lastActs = trace.slice(-5).map((t) => `${t.act || 'nothing'}${t.by ? ` (${t.by})` : ''}`);
+    const open = trace.filter((t) => t.sky === true).length;
+    const closed = trace.filter((t) => t.enclosed === true).length;
+    const dark = trace.filter((t) => t.isDay === false).length;
+    let moved = null;
+    const ps = trace.map((t) => t.pos).filter(Boolean);
+    if (ps.length >= 2) moved = Math.round(Math.hypot(ps[ps.length - 1].x - ps[0].x, ps[ps.length - 1].z - ps[0].z));
+    const facts = {
+      death_message: message || null,
+      record_secs: secs,
+      health_from: healths.length ? r1(healths[0]) : null,
+      health_lowest: healths.length ? r1(Math.min(...healths)) : null,
+      food_from: foods.length ? foods[0] : null,
+      food_last: foods.length ? foods[foods.length - 1] : null,
+      dark_share: r1(share(dark, trace.length)),
+      open_sky_share: r1(share(open, trace.length)),
+      enclosed_share: r1(share(closed, trace.length)),
+      hostiles_seen: foeList.map((f) => `${f.name} (closest ${r1(f.closest)})`).join(', ') || null,
+      acts: actList.map(([k, n]) => `${k} x${n}`).join(', ') || null,
+      last_acts: lastActs.join(' > ') || null,
+      moved_blocks: moved,
+    };
+    const lines = [
+      message ? `The server said: "${message}".` : 'No death message was heard.',
+      `In the last ${secs} seconds: health ${facts.health_from} down to ${facts.health_lowest}; food ${facts.food_from} to ${facts.food_last}.`,
+      `It was dark ${howOften(share(dark, trace.length))}; I was under open sky ${howOften(share(open, trace.length))} and closed in on every side ${howOften(share(closed, trace.length))}.`,
+      facts.hostiles_seen ? `Hostile things near: ${facts.hostiles_seen}.` : 'No hostile thing was seen near.',
+      facts.acts ? `What I was doing: ${facts.acts}. Last: ${facts.last_acts}.` : '',
+      moved != null ? `I moved ${moved} blocks.` : '',
+    ].filter(Boolean);
+    return { facts, lines, foes: foeList.map((f) => f.name) };
+  }
+
+  function noteDeathMessage(text) { deathMessage = { text: String(text).slice(0, 200), ms: Date.now() }; }
+
   function noteDeath(now = new Date()) {
     try {
+      const atNight = !!night;
       if (night) night.deaths += 1;
       lastHealth = null; // respawn resets the body
-      if (logDir) appendJsonLine(logDir, 'ticks', { ts: now.toISOString(), event: 'death', night: !!night });
-      logExperience(vaultPath, {
-        title: night ? 'Died At Night' : 'Died By Day',
-        timestamp: now,
-        involves: [],
-        locatedIn: lastLocated,
-        causes: ['Fear'],
-        deltas: { fear_delta: 1.0 },
-        valenceBand: 'negative',
-        body: night
-          ? 'Everything went dark. I died in the night, and woke again where I began.'
-          : 'Everything went dark in daylight. I died, and woke again where I began.',
-      });
+      if (logDir) appendJsonLine(logDir, 'ticks', { ts: now.toISOString(), event: 'death', night: atNight });
+      const trace = recent.splice(0, recent.length);
+      const diedMs = Date.now(); // wall clock, as the death message is stamped
+      const located = lastLocated;
+      const write = () => {
+        try {
+          const msg = deathMessage && Math.abs(deathMessage.ms - diedMs) <= messageWaitMs + 5000 ? deathMessage.text : null;
+          deathMessage = null;
+          const rec = deathRecord(trace, msg);
+          if (logDir) appendJsonLine(logDir, 'deaths', { ts: now.toISOString(), night: atNight, ...rec.facts });
+          logExperience(vaultPath, {
+            title: atNight ? 'Died At Night' : 'Died By Day',
+            timestamp: now,
+            involves: (rec.foes || []).map((n) => n.split('_').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')),
+            locatedIn: located,
+            causes: ['Fear'],
+            deltas: { fear_delta: 1.0, ...Object.fromEntries(Object.entries(rec.facts).filter(([, v]) => v != null)) },
+            valenceBand: 'negative',
+            body: `${atNight ? 'Everything went dark. I died in the night, and woke again where I began.' : 'Everything went dark in daylight. I died, and woke again where I began.'}
+
+${rec.lines.join(' ')}`,
+          });
+        } catch (_) { /* a death must not crash the mind */ }
+      };
+      if (messageWaitMs > 0) setTimeout(write, messageWaitMs); else write();
     } catch (_) { /* a death must not crash the mind */ }
   }
 
-  return { observe, noteDeath };
+  return { observe, noteDeath, noteDeathMessage, deathRecord };
 }
 
 module.exports = { createBodyJournal, gradeNight };

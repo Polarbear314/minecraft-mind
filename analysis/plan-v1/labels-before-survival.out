@@ -1,0 +1,9 @@
+[experience] experiment "village-75-night10" since 2026-11-20T19:39:16Z: 16111 tries so far
+[experience] survival: {"episodes":16111,"better":7014,"fine":1723,"none":7374,"labels":{"nothing":1252,"hunt":2245,"eat":311,"dig below":1014,"place above":738,"stay":2038,"pickup":44,"look for food":912,"place ahead":64,"place behind":3,"place left":71,"place right":45}}
+[experience] finding: by day, a little hungry, under a roof but open at the sides, carrying no food -> hunt (1.0 over 41) vs nothing -1.4 over 120, look for food -9.9 over 16
+[experience] finding: at night, a little hungry, closed in on every side, carrying food -> stay (0.7 over 214) vs nothing -9.6 over 22
+[experience] finding: by day, hungry, out in the open, carrying food -> nothing (2.9 over 60) vs eat -0.7 over 8
+[experience] finding: at night, fed, closed in on every side, carrying no food -> dig below (0.0 over 13) vs stay -2.3 over 124, nothing -8.7 over 14
+[experience] finding: by day, fed, under a roof but open at the sides, carrying no food -> hunt (0.7 over 21) vs nothing -2.3 over 86, dig below -4.1 over 7
+[experience] finding: at dusk, a little hungry, out in the open, carrying no food -> place above (0.3 over 16) vs dig below -3.7 over 31, nothing -4.6 over 54
+[experience] scoreboard, last Minecraft days: day 390: 5 deaths, 95 health lost, hungry 30%; day 391: 3 deaths, 55 health lost, hungry 42%; day 392: 3 deaths, 46 health lost, hungry 60%; day 393: 1 deaths, 18 health lost, hungry 30%; day 394: 0 deaths, 0 health lost, hungry 0%; day 395: 0 deaths, 0 health lost, hungry 0%

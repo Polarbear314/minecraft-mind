@@ -254,6 +254,28 @@ const nightly = layersMode && (dreamProvider || ownLife) && config.learnedLayers
         }
       }).catch((err) => console.log(`[sleep] weight write failed: ${err.message}`));
     }
+    // Plan v1 (docs/plan-v1.md section 3): NIGHTLY_DREAM=on runs the adapter dream (learn/adapterDream.js) for the
+    // three layers once per real night (local 00:00-07:00) and at most once per 20 h, in its own detached process.
+    if ((process.env.NIGHTLY_DREAM || '').trim().toLowerCase() === 'on') {
+      try {
+        const dreamDir = path.resolve(__dirname, '..', '..', 'logs', 'layers', 'dream');
+        const stampFile = path.join(dreamDir, 'last-dream.json');
+        let lastDream = 0; try { lastDream = Date.parse(JSON.parse(fs.readFileSync(stampFile, 'utf8')).ts) || 0; } catch (_) { /* never */ }
+        const hour = now.getHours();
+        if (hour < 7 && now.getTime() - lastDream > 20 * 3600 * 1000) {
+          fs.mkdirSync(dreamDir, { recursive: true });
+          fs.writeFileSync(stampFile, JSON.stringify({ ts: now.toISOString() }));
+          const { spawn } = require('child_process');
+          const logFile = path.join(dreamDir, `runner-${now.toISOString().slice(0, 10)}.log`);
+          const fd = fs.openSync(logFile, 'a');
+          const args = [path.join(__dirname, 'learn', 'adapterDream.js'), '--mode', (process.env.DREAM_GPU || 'paused').trim(), '--layers', (process.env.DREAM_LAYERS || 'survival,gather,make').trim()];
+          const p = spawn(process.execPath, args, { cwd: path.resolve(__dirname, '..', '..'), env: process.env, detached: true, windowsHide: true, stdio: ['ignore', fd, fd] });
+          p.unref(); fs.closeSync(fd);
+          console.log(`[sleep] nightly dream started (pid ${p.pid}, log ${path.relative(path.resolve(__dirname, '..', '..'), logFile)})`);
+          blackboard.fire('hippocampus', 'nightly dream: the three layers learn from their own day');
+        }
+      } catch (err) { console.log(`[sleep] nightly dream failed to start: ${err.message}`); }
+    }
     fs.mkdirSync(trainer.DIR, { recursive: true });
     if (summary.reviewed || !since) fs.writeFileSync(lastFile, JSON.stringify({ ts: now.toISOString(), nights: summary.reviewed ? nights + 1 : nights }));
     return summary;
@@ -338,6 +360,13 @@ const journal = createBodyJournal({
   vaultPath: config.vaultPath,
   logDir: config.decisionLogDir,
   onNight: growth ? (report, now) => growth.onNight(report, now) : null,
+});
+// Plan v1.1: the server's own death line ("MindBot was slain by Zombie") goes into the death record as heard.
+bot.on('messagestr', (m) => {
+  try {
+    const t = String(m || '');
+    if (bot.username && t.startsWith(`${bot.username} `) && /(was|died|drowned|fell|starved|burned|blew up|hit the ground|suffocated|withered|froze|tried to swim|walked into|went up in flames|experienced kinetic)/.test(t)) journal.noteDeathMessage(t);
+  } catch (_) { /* never break the mind */ }
 });
 bot.on('death', () => {
   console.log('[mind] Died.');
