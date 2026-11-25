@@ -1115,7 +1115,7 @@ Gates, applied as declared:
 - Effect on plan v1 (pre-declared in Stage 1): **Survival starts from the unedited base**, with S-a1 kept as a reference only. No live change made.
 - Writer lock released (no lock file). The stall watcher is still running.
 
-## 2026-11-25 19:35 UTC: fourth logged rescue (live, during plan v1 Stage 1)
+## 2026-11-25 19:34 UTC: fourth logged rescue (live, during plan v1 Stage 1)
 - The stall watcher fired STUCK at 19:17 UTC. Starting about 18:45 UTC, at night, the Stage-1 Survival model (the unedited 1.7B base) kept choosing "dig below" at (-221.5, y, 602.5). It dug a one-block shaft from y 57 down to y 16, with an empty inventory, and could not climb out. This is the same spot as the old shelter-layer traps, but this time the model dug the shaft, not a hand rule.
 - The logged rescue waited for daylight. At 19:33:10 UTC it teleported the creature to the checked surface spot (-195.5, 68, 615.5); the first candidate was rejected. Script and log: `logs/rescue-2026-11-25b.js` / `.log`. No items, time, health or terrain were changed. Health was 10.2 and food 8 at the rescue.
 - Recovery was verified: the bot was moving on the surface (y 67) at 19:34:02 UTC. The watcher was restarted.
