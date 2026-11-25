@@ -39,8 +39,38 @@ try { assert.strictEqual(s.key, 'place ahead'); console.log('PASS survival keeps
 // End to end: a Make try becomes an episode with its own key (enough later ticks for the value function).
 const later = Array.from({ length: 400 }, (_, i) => tick(new Date(Date.parse('2026-11-25T10:00:02.000Z') + i * 1500).toISOString(), { type: 'idle', layer: 'wander' }));
 const stats = {};
-const eps = episodes({ ticks: [cases[1][1], ...later], questions: [Q], layer: 'make', stats });
+const eps = episodes({ ticks: [cases[1][1], ...later], questions: [Q], layer: 'make', stats, makeSignal: 'survival' });
 try { assert.strictEqual(eps.length, 1); assert.strictEqual(eps[0].chose, 'place oak_planks'); console.log(`PASS episode keyed by the executed pick (${JSON.stringify(stats)})`); } catch (_) { fail += 1; console.log(`FAIL episode: ${JSON.stringify(eps.map((e) => e.chose))} ${JSON.stringify(stats)}`); }
+
+
+// ---- v1.7 Creation outcome (creationOutcome), hand-checkable traces ----
+const { creationOutcome } = require('./experience');
+const T = (n, over = {}) => ({ ts: new Date(Date.parse('2026-11-25T08:55:00Z') + n * 1500).toISOString(), health: 20, food: 20, inv: null, ...over });
+const seq = (len, f) => Array.from({ length: len }, (_, n) => T(n, f(n)));
+const C = [
+  // real trace 2026-11-25 08:55:15: "made a stick", planks 12 -> 10, sticks 0 -> 4; then a stick is used (4 -> 3) at tick 50
+  ['crafted, used (stick consumed later)', seq(460, (n) => (n === 0 ? { inv: 'oak_log x1, oak_planks x12', result: { ok: true, did: 'made a stick' } } : { inv: n < 50 ? 'oak_planks x10, stick x4' : 'oak_planks x10, stick x3' })), 'craft stick', 'crafted, used', 1],
+  ['crafted, kept unused for 10 min -> 0', seq(460, (n) => (n === 0 ? { inv: 'dirt x2', result: { ok: true, did: 'made a yellow dye' } } : { inv: 'dirt x2, yellow_dye x2' })), 'craft yellow_dye', 'crafted, kept unused', 0],
+  ['failed act -> -1 (real: "the dirt was already there")', seq(460, (n) => (n === 0 ? { inv: 'stick x4, oak_slab x3', result: { ok: false, reason: 'the dirt was already there' } } : { inv: 'stick x4, oak_slab x3' })), 'place oak_slab', 'failed', -1],
+  ['placed -> 0 (real: "set crafting table down ahead")', seq(460, (n) => (n === 0 ? { inv: 'crafting_table x1, dirt x1', result: { ok: true, did: 'set crafting table down ahead' } } : { inv: 'dirt x1' })), 'place table', 'placed', 0],
+  ['crafted, then died before any use -> censored', seq(460, (n) => (n === 0 ? { inv: 'oak_planks x4', result: { ok: true, did: 'made a crafting table' } } : n < 100 ? { inv: 'crafting_table x1', health: n > 95 ? 3 : 20 } : { inv: null, health: 20 })), 'craft table', null, null],
+  ['inventory loss by death is not "use"', seq(460, (n) => (n === 0 ? { inv: 'stick x0', result: { ok: true, did: 'made a stick' } } : n < 300 ? { inv: 'stick x4', health: n > 295 ? 2 : 20 } : { inv: null, health: 20 })), 'craft stick', null, null],
+  ['made but count never rose -> -1', seq(460, (n) => (n === 0 ? { inv: 'oak_planks x4', result: { ok: true, did: 'made a oak button' } } : { inv: 'oak_planks x4' })), 'craft oak_button', 'crafted, nothing gained', -1],
+  ['the log ends before 10 min -> censored', seq(100, (n) => (n === 0 ? { inv: 'oak_planks x4', result: { ok: true, did: 'made a stick' } } : { inv: 'stick x4' })), 'craft stick', null, null],
+  ['nothing, quiet -> 0', seq(460, () => ({})), 'nothing', 'nothing', 0],
+  ['nothing, death within 2 min -> -1', seq(460, (n) => ({ health: n === 30 ? 2 : 20 })), 'nothing', 'nothing, died soon', -1],
+];
+for (const [name, ticks, chose, cls, v] of C) {
+  const got = creationOutcome(ticks, 0, chose, new Map());
+  const ok = cls === null ? got === null : !!got && got.cls === cls && got.v === v;
+  if (ok) console.log(`PASS ${name}`); else { fail += 1; console.log(`FAIL ${name}: got ${JSON.stringify(got)}`); }
+}
+// duplicate crafts: the third of the same item within 10 min without a use counts 0
+{
+  const recent = new Map(); const tk = seq(900, (n) => (n % 10 === 0 && n < 30 ? { inv: `stick x${n / 10 * 4}`, result: { ok: true, did: 'made a stick' } } : { inv: `stick x${Math.min(12, (Math.floor(n / 10) + 1) * 4)}` }));
+  const r = [0, 10, 20].map((i) => creationOutcome(tk, i, 'craft stick', recent));
+  if (r[2] && r[2].cls === 'repeat craft' && r[2].v === 0) console.log('PASS third repeat craft counts 0'); else { fail += 1; console.log(`FAIL repeat: ${JSON.stringify(r)}`); }
+}
 
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');
 process.exit(fail ? 1 : 0);
