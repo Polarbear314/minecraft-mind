@@ -1038,3 +1038,21 @@ Gates, applied as declared:
     - The Survival model picks "look for food" (seekFood, 795 times) but ate only 18 times.
     - The hand-written forage it replaced hunted reachable prey. SURVIVAL_REACH=border (sandbox v4: offer only reachable prey) is not set live.
     - This is Survival's own lesson for the nightly write, and a menu (body affordance) question for the Make/menu work. Not changed tonight; it goes to the user with the 11-25 Make build-out.
+
+### 02:03 UTC 11-25: AUTONOMY (user is away; decisions delegated, toward the mission). Make menu + reachable prey deployed
+- **The user's latest instruction:** all decisions are mine while they are away, made with the mission in mind. The Make build-out and the reachable-prey fix are approved.
+  - Scope kept: the Sunday deadline (2026-11-30 05:00 UTC); raw data, worlds and checkpoints; rollback; acceptance gates; one GPU owner.
+  - Not authorized: unrelated changes, purchases, destructive data loss or external publishing.
+  - **The single authoritative plan remains `docs/mission-plan-deadline-2026-11-29.md`.**
+- **Deployed 01:55:28Z (commit 1d536e4, merged; restart):**
+  - Make's menu now comes from the game's own recipe book.
+    - `loop.js scanCraftable`: every item `bot.recipesFor` says it can make from what it carries, with a table in reach; cached per inventory.
+    - It offers up to 6 craftables (things it doesn't carry first, rotated per minute so every one is offered over time), plus "set my X down" for crafted blocks it carries.
+    - No preference: Make's model chooses, or chooses "nothing".
+    - Unit check: menu built; scan over 782 recipe ids; cache hit on an unchanged inventory. Simulator 388 OK, the same single pre-existing FAIL.
+  - `SURVIVAL_REACH=border` set live: Survival is offered only prey it can reach (the sandbox v4 fix; the hand forage it replaced already did this).
+- **First observation:** since the restart the creature has carried only dirt and string, which craft nothing, so Make is (correctly) not asked. Make depends on Gather bringing wood.
+- **Next, in order of mission value:**
+  1. Check that the Survival nightly write learns from the new on-policy outcomes (starvation deaths become its rows).
+  2. Turn on Gather's nightly write and move writes to once per real night.
+  3. Make outcome labels, checked on past days before any Make write.
