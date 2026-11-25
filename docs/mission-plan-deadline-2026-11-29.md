@@ -1,3 +1,5 @@
+> **SUPERSEDED (2026-11-25 ~04:45 UTC).** The user removed the time constraint for a new angle. The Sunday deadline no longer applies, and no other cutoff replaces it. The current plan is `docs/plan-v1.md` (proposed, awaiting the user's review); evidence is in `docs/retrospective-2026-11-25.md`. Until the user approves plan v1, the live settings stay as they are, and only N1 (already running) continues. This file is kept as history.
+
 # MindBot mission plan to the deadline (decided 2026-11-24 23:47 UTC; this is THE current plan)
 
 **Deadline:** the end of Sunday, November 29, 2026, America/New_York. That is 12:00 a.m. Monday, November 30 ET = **2026-11-30 05:00 UTC**. The user set it on 2026-11-24 and gave the trajectory decision to Claude. It supersedes the earlier "no time cutoff". It also supersedes as plans: the consolidation sequence C0-C4 (22:44 UTC 11-24), the specialist/selector route, and sleep-lite. Those records stay as history.

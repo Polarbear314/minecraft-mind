@@ -1,0 +1,148 @@
+# MindBot Plan v1: one open base, three learned layers, a nightly dream
+Status: **PROPOSED, awaiting the user's review.** Once the user approves, it is frozen as v1. It is changed only as section 9 allows, and every change is logged in section 10.
+Written 2026-11-25 ~04:45 UTC. It supersedes `docs/mission-plan-deadline-2026-11-29.md` and its Sunday deadline: the user removed the time constraint for a new angle. There is **no wall-clock deadline**. Each stage has its own budget.
+Evidence base: `docs/retrospective-2026-11-25.md`.
+
+## 0. Goal and what "success" means
+**Mission (the user's words):** three open models stacked by job (Survival, Exploration/Gather, Creation/Make) make the creature's decisions by day. Every moment and its outcome is logged. Each night it turns those experiences into lessons written into its own weights. So it gets better from nothing but its own life, with no hand-written rules.
+
+**Success is four measurable claims, in order:**
+- **S1, it decides:** the three models make ≥ 70 % of live decisions. The rest is the declared body floor (emergency flee, world-border return) plus fallbacks, each reported.
+- **S2, it learns:** each night each layer's weights change from that day's own outcomes, and a promoted version beats the unedited model on held-out later days (its own labels).
+- **S3, it keeps what it learned:** a new version is not worse than its parent on earlier days (retention).
+- **S4, it plays better:** in fresh sandbox worlds, a later version beats an earlier one (and the unedited model) on deaths per in-game day, with items gathered not worse.
+
+S4 is the research claim and is **not guaranteed**. S1-S3 are engineering plus gates.
+
+## 1. Baseline to beat (measured)
+
+| Period | Who decided | Deaths per in-game day | Items gained per in-game day |
+|---|---|---|---|
+| 11-23 (hand rules + Claude plans) | models 1.6 % | 0.86 | about 26 |
+| 11-24 (hand rules + Claude plans) | models 1.7 % | 0.50 | about 18 |
+| 11-25 00:54-02:35Z (models on; 3B Survival v29) | models 56 % | 3.4 | about 50 (includes re-picking dropped items) |
+
+- N1 (in progress) adds a fresh-world night baseline per arm.
+- The live baseline for this plan is measured over the 24 h before Stage 1, with `analysis/whole-agent/scoreboard.py`.
+
+## 2. Architecture (what stays, what goes)
+- **One base model: Qwen3-1.7B (Apache-2.0, open), 4-bit, served once.** Each layer has its own LoRA adapter, switched per request:
+  - `survival` starts from **S-a1**;
+  - `gather` starts as in Stage 0.6;
+  - `make` starts empty (the unedited base).
+- **Why 1.7B:**
+  - (a) It is open. The 3B used for Survival is not (licence "qwen-research").
+  - (b) It is the only base on which weight changes have shown learning, offline and in play (G-a3, S-a1, W3 +8.2).
+  - (c) One base instead of three (4B + 3B + 1.7B) frees the GPU, so the nightly training can run beside the service. That removes the 40-56 min pauses that hand the body back to hand rules (to be verified in Stage 0.3).
+  - (d) Answers stay fast (about 0.4-0.6 s per question).
+- **Why not smaller (0.6B) yet:** there is no evidence it can read the situations. Size is not the root cause of the failures in the retrospective: arbitration, label validity, the learner's strength and motor defects are. A 0.6B base is tried only if Stage 0.3 shows the 1.7B cannot train beside the service (section 9 trigger T3).
+- **Why not bigger:** a bigger base made every write pause the creature. The 3B closed-form route gave no cumulative gain (R15b vs r8replay, v32/v33 refused). The 4B Make never learned anything.
+- **The body (kept, declared, not "decisions"):** motor primitives; the menus of what the body can do now (Survival acts, Gather acts, Make = the game's recipe book); reachable-prey filtering; the emergency floor (flee, world-border return). The floor's and fallbacks' shares are reported every day. No new behaviour rules are added in v1.
+- **Retired from the live path (kept on disk, never deleted):**
+  - closed-form patch writing (Survival v1-v33, Gather v1-v6 stay as artifacts and baselines);
+  - Qwen2.5-3B and Qwen3-4B as live bases;
+  - the stage-4 shadow classifiers; Claude anywhere (already off: OWN_LIFE, plans off).
+- **Arbitration:** the fixed order is kept: floor > Survival > Make > Gather > wander. A layer yields by answering "nothing". Learning to yield is part of each layer's lesson, and it is measured.
+- **Memory:** recall of own Experiences and Gists only (OWN_LIFE), unchanged.
+
+## 3. The nightly dream (how the weights learn)
+- **Once per real night** (and at most once per 24 h), for each layer with enough new rows:
+  1. **Label the day's own tries** (no answer key):
+     - Survival and Make: `experience.js` (how life went after each try: deaths, health, food, closing in at night; like moments compared). Make only counts tries since its recipe menu (11-25 01:55:28Z).
+     - Gather: `gatherLabels.js` (gathered, or gathered-then-hurt within 2 min; validated by day).
+  2. **Train** with `adapter_learn.py`, cumulative:
+     - parent = the layer's current adapter;
+     - data = rows since the parent's training cut, plus a 50 % replay sample of older rows;
+     - held out = the newest day(s), never trained on.
+  3. **Gate:**
+     - A1: held-out balanced accuracy ≥ parent − 0.01 and ≥ unedited + 0.05.
+     - A2: retention on the parent's days ≥ parent − 0.02.
+     - A3: the plain-text drift guard (KL ≤ 0.03).
+     - Gather: the water gate, "nothing" at the 11-23 water edge ≥ live − 0.05.
+     - Survival: "nothing" picked on ≥ 25 % of held rows labelled "nothing" (S-a1's defect).
+  4. **Promote if every gate holds:** point the view's `*-current.json` at the new adapter and reload. Otherwise keep the parent. Every version and report is kept (rollback = repoint).
+- **Two label fixes, decided now because the evidence demands them, applied in Stage 0.5:**
+  - (a) Daytime time spent stuck (x/z range < 2 over 5 min, alive, by day) counts against a try, as hunger does. Traps cost hours and were invisible to the value.
+  - (b) "nothing" episodes where another layer acted and it went fine are kept in full (not 1 in 5). A layer can only learn to yield if yielding is labelled.
+
+## 4. Stages, tests and budgets
+
+### Stage 0: build and verify (no live change; budget: up to 3 working sessions)
+- **0.1** Retrospective and this plan. *(done; pending review)*
+- **0.2** Finish N1 and record its verdict. *(running in session whole-agent-204f60; ends about 07:30Z)*
+- **0.3 One-base service mode:** load only Qwen3-1.7B with views survival / gather / make adapters. Measure GPU memory and answer latency with all three layers asking. Measure whether `adapter_learn.py` can train beside it.
+  - Pass: it trains beside the service without OOM, and latency ≤ 1 s per question.
+  - Fail: nightly training runs with the service paused once per night (accepted), or trigger T3.
+- **0.4 Nightly adapter runner:** replaces the closed-form write in `nightlyWrite.js` for all three layers (sections 3.1-3.4), with logs, per-layer reports and promotion via `*-current.json`. Simulator tests.
+- **0.5 Label fixes (3a, 3b)** in `experience.js`. Rerun the labeller dry on all days and report the label counts before and after.
+- **0.6 Gather's starting point, by test:**
+  - If the service can stack an adapter on the closed-form v5 patch, Gather = v5 + empty adapter (v5 is water-safe and live since 11-19).
+  - Otherwise Gather = G-a3 only if G-a3 passes the water gate after one water-gated retrain.
+  - Otherwise Gather = the unedited base, with v5 kept as the reference.
+- **0.7 Dry run:** one full nightly dream on current rows for all three layers. Nothing promoted, reports only.
+- **Stage 0 passes when:** the simulator passes (except the known pre-existing "skill feeds back" FAIL), 0.3 is decided, and the 0.7 dry run produces gated reports for all three layers within ≤ 45 min of GPU.
+
+### Stage 1: live switch (needs the user's explicit yes; budget: 24 h of live play)
+- **Survival starts from S-a1,** unless N1 shows L worse than U with a CI excluding 0. Then Survival starts from the unedited base, and S-a1 is kept as a reference.
+- **Gather starts per 0.6. Make starts as an empty adapter.** OWN_LIFE, plans off, reach-border and the recipe menu stay as they are.
+- **Health gate after 24 h:**
+  - no crash loop;
+  - models ≥ 60 % of decisions;
+  - deaths per in-game day ≤ 1.5 × the Stage-1 baseline from section 1 (3B acting: 3.4 → ≤ 5.1).
+- **Fail → roll back to the pre-Stage-1 settings** (recorded before the switch). Diagnose, and allow at most one logged fix (section 9).
+
+### Stage 2: learning (budget: 5 nightly dreams)
+- **Reported every morning:** authority share per layer, deaths per in-game day, items per in-game day, stuck minutes, and each layer's gate results and promotions.
+- **S2 shown for a layer** when ≥ 2 versions were promoted and each beat the unedited model on held-out days (A1).
+- **S3 shown** when each promotion kept A2.
+- **Make only counts** once it has ≥ 30 tries in a night's rows. Until then it is reported as "deciding, not yet learning".
+- **If no layer promotes in 5 nights → branch B2:** check label validity for that layer (does its label predict better outcomes on later days, as done for Gather). Invalid labels → a plan change (section 9 T1) to fix the value function, with evidence.
+
+### Stage 3: does it play better? (budget: about 6 h of sandbox per run)
+- **Design:** the N1 tool, generalised. 3 new-seed worlds; arms = the first live version (Stage-1 day 1 adapters) vs the latest promoted versions, plus the unedited base. 3 episodes per arm per world. 20 min each, starting in the morning (a full day and night). Same vault copy, same code, attribution logged.
+- **Primary:** deaths per in-game day. **Secondary:** items gathered per in-game day, model share.
+- **Pass (S4):** latest − first < 0 with a 95 % CI excluding 0, and items not worse beyond their CI.
+- **Pass →** keep going and repeat Stage 3 after every 5 more dreams.
+- **Fail →** branch B3: check label validity per layer (as B2). Two Stage-3 fails in a row with valid labels → stop and reassess with the user (no more automatic iterations).
+
+## 5. Where the existing checkpoints go
+- **S-a1:** Survival's starting adapter (or its reference, per N1).
+- **G-a3:** Gather candidate; enters only via the water gate (0.6).
+- **Gather v5:** water-safe reference and possible base for Gather's adapter.
+- **Survival closed-form v1-v33 and r8replay:** references only (rollback/comparison), not live.
+- **X1/X3 selectors and frozen specialists:** kept; specialist combination is out of scope in v1 (section 8).
+
+## 6. What is measured, where
+- **Daily:** `analysis/whole-agent/scoreboard.py`, appended to `analysis/whole-agent/scoreboard.jsonl`.
+- **Nightly:** per-layer reports under `logs/layers/write/` and `logs/layers/patches/`.
+- **Stage 3:** reports in `sandbox/report-*.md`.
+- **One progress log:** `docs/whole-agent-mission-progress.md` (or its successor named in the change log).
+
+## 7. Safety and operations (unchanged rules)
+- Never push.
+- Preserve raw logs, worlds, checkpoints and the vault.
+- One GPU owner at a time: the live service. Sandbox runs take the writer lock.
+- No live model change without its gate.
+- Logged rescues only for confirmed traps, disclosed, never counted as learning.
+- The stall watcher runs whenever work waits on live data.
+- Negative results are reported plainly.
+
+## 8. Explicitly out of scope in v1
+- Specialist selectors and distillation: revisit only as a plan change once Gather has ≥ 200 harm training rows.
+- Sleep-lite.
+- Claude anywhere in the loop.
+- New hand-written behaviour rules.
+- Changing the arbitration order.
+- A 0.6B base (only via T3).
+- More sandbox comparisons beyond Stage 3.
+
+## 9. How this plan may change (only these triggers)
+- **T1:** a pre-declared branch fires (B2, B3, Stage-1 rollback).
+- **T2:** a safety or stability incident (a crash loop, a trap the watcher confirms twice in 24 h, data at risk).
+- **T3:** evidence that a component cannot work as planned (e.g. the GPU cannot hold the base and train).
+- **T4:** the user explicitly instructs a change.
+
+Every change becomes v1.1, v1.2, …, with an entry in section 10: date, trigger, evidence, the change, and who approved it. Anything else waits.
+
+## 10. Change log
+- v1 (proposed 2026-11-25): initial version.
