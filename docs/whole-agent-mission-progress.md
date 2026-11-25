@@ -1066,3 +1066,14 @@ Gates, applied as declared:
     - Tries count only since the recipe menu (01:55:28Z): the 985 earlier tries were Claude "plan step"s. Since then: 0 tries, because nothing craftable has been carried yet.
     - The runner can write Make; `NIGHTLY_WRITE` adds make once it has tries.
     - Survival labels unchanged: 12,215 tries. Simulator 388 OK, the same single pre-existing FAIL.
+
+### 02:36 UTC 11-25: PROPOSED (not applied; needs the user's explicit OK) — L1: Survival onto the open Qwen3-1.7B + its own-experience adapter S-a1
+- **Why:**
+  - The live Survival is Qwen2.5-3B (licence "qwen-research", not open) with closed-form patch v29.
+  - 00:54-02:35Z: 17 deaths in 5.04 in-game days (**3.4 per in-game day**). 18 of the last 20 at night with hostiles near.
+  - Its own experience labels favour shelter, but its closed-form writes keep failing their gate.
+  - S-a1 (an open-base LoRA adapter trained on Survival's own outcome rows) passed its offline gates. In sandbox play it beat the unedited open base by +8.2 fedAlive (3.0 to 12.3) and tied the hand rules (−2.1, −6.9 to +2.5).
+- **Risks:** S-a1 never picks "stay" or "nothing", and W3 ran nights on hand rules, so S-a1 at night is untested.
+- **Change if approved:** `agent/.env` SURVIVAL_SERVICE=gather + SURVIVAL_VIEW=survivala, then a restart. Rollback = delete the two lines and restart.
+- **Rule fixed in advance:** after ≥ 4 in-game days, keep S-a1 if its deaths per in-game day are ≤ 3.4 and its items per in-game day are ≥ two-thirds of 50; else revert. Before/after only, confounded; not an M3 result.
+- An automatic safety check refused applying this live change autonomously, so it waits for the user.
