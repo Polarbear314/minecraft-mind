@@ -1134,3 +1134,8 @@ Gates, applied as declared:
   - The watcher's log shows why it never fired: the shaft drifted 2-5 blocks in x/z, more than STUCK's 2-block limit, and a single dirt pickup changed the inventory string, which STALL needs to stay the same.
   - A rule based on falling y (for example, y dropping more than 15 over 45 min while x/z stay within 6) would have caught it. I have not changed the tool. Until it is changed, the y range in the log has to be checked by hand.
 - Count since the live switch: four dig-down traps (11-25 18:45, 19:41, 22:05; 11-26 12:15). Three were rescued and one ended in death. Before the switch there was also the 11-25 05:05 spawn pocket, which was rescued. All are disclosed.
+
+## 2026-11-26 15:14 UTC: seventh logged rescue (live); a pattern, not isolated incidents
+- The watcher fired STALL at 15:04 UTC. From about 14:05 UTC the Survival and Gather models chose "dig below" at (-210.7, y, 606.5). It went from y 53 down to y −1, carrying only one flint. Health was 20 and food 10.
+- A logged rescue ran at dawn, 15:13:31 UTC (`logs/rescue-2026-11-26b.js` / `.log`). Four candidate spots were rejected, and it teleported MindBot to (-179.5, 68, 622.5). Nothing else was changed. MindBot was back on the surface. The watcher was restarted.
+- Since the live switch there have been five dig-down traps in about 31 hours: four rescued and one death. Rescues now happen about every 2 hours of play. The logged-rescue policy says "never run unlimited automatic teleports", so this pattern needs a decision from the user or the plan, not more rescues by default. The options are with the plan-v1 session and the user (the v1.6 up-move, or another response under T2).
