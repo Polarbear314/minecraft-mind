@@ -239,30 +239,90 @@ function stepUpPossible(bot) {
   if (border && (Math.abs(c.step.x + 0.5 - border.x) > border.half - 1 || Math.abs(c.step.z + 0.5 - border.z) > border.half - 1)) return false;
   return true;
 }
+// v1.13 (A) second repair. Two causes, both shown in the v1.9 runs: (1) a dig started while the body is airborne
+// (right after a teleport/respawn, falling) finishes on the client, which then marks the block as air locally
+// (mineflayer digging.js), while the server, which digs airborne bodies far slower, still has it; (2) the next
+// call trusted that local air and jumped into a block. So: never start a dig unless the body stands on the ground,
+// and never treat a cell this act dug as open until the SERVER's own block packet for that position says so.
+const GROUND_WAIT_MS = 2000; // bounded wait for the body to land before digging or jumping
+const CONFIRM_WAIT_MS = 3000; // bounded wait for the server's block update after the client finished a dig
+const PENDING_TTL_MS = 60000; // an unconfirmed dig older than this is forgotten
+const keyOf = (p) => `${p.x},${p.y},${p.z}`;
+/** Record the server's own block packets (block_change, multi_block_change) for the positions stepUp dug. */
+function serverBlockWatch(bot) {
+  if (bot._stepUpWatch) return bot._stepUpWatch;
+  const c = bot._client;
+  if (!c || typeof c.on !== 'function') return null;
+  const w = { wanted: new Map(), seen: new Map() }; // key -> dig start ms; key -> { stateId, at }
+  const put = (x, y, z, stateId) => { const k = `${x},${y},${z}`; if (w.wanted.has(k)) w.seen.set(k, { stateId, at: Date.now() }); };
+  c.on('block_change', (pk) => { try { put(pk.location.x, pk.location.y, pk.location.z, pk.type); } catch (_) { /* malformed */ } });
+  c.on('multi_block_change', (pk) => {
+    try { // decoded exactly as mineflayer's blocks plugin does
+      const single = bot.supportFeature('usesMultiblockSingleLong');
+      const base = bot.supportFeature('usesMultiblock3DChunkCoords') ? pk.chunkCoordinates : { x: pk.chunkX, y: 0, z: pk.chunkZ };
+      for (const r of pk.records) {
+        const bz = single ? (r >> 4) & 0x0f : r.horizontalPos & 0x0f;
+        const bx = single ? (r >> 8) & 0x0f : (r.horizontalPos >> 4) & 0x0f;
+        const by = single ? r & 0x0f : r.y;
+        put(base.x * 16 + bx, base.y * 16 + by, base.z * 16 + bz, single ? r >> 12 : r.blockId);
+      }
+    } catch (_) { /* malformed */ }
+  });
+  bot._stepUpWatch = w;
+  return w;
+}
+const stateOpen = (bot, stateId) => { const b = bot.registry && bot.registry.blocksByStateId ? bot.registry.blocksByStateId[stateId] : null; return !!b && isOpen(b); };
+/** The server's answer for a dug position since the dig began: 'open', 'closed', or null (none yet). */
+function serverSays(bot, w, k) {
+  const since = w.wanted.get(k); const s = w.seen.get(k);
+  if (since === undefined || !s || s.at < since) return null;
+  return stateOpen(bot, s.stateId) ? 'open' : 'closed';
+}
+async function waitGround(bot, ms = GROUND_WAIT_MS) {
+  for (let t = 0; t < ms && bot.entity && bot.entity.onGround === false; t += 50) await new Promise((r) => setTimeout(r, 50));
+  return !!(bot.entity && bot.entity.onGround !== false);
+}
 async function stepUp(bot, waitMs = 900) {
   const pos = bot.entity && bot.entity.position;
   if (!pos) return fail('my legs would not answer');
+  const w = serverBlockWatch(bot);
   const c = stepCells(bot);
   const B = (p) => blockAtXYZ(bot, p);
   if (!c.step || !isSolid(B(c.step))) return fail('there was no solid block ahead to step onto');
   const border = borderOf(bot);
   if (border && (Math.abs(c.step.x + 0.5 - border.x) > border.half - 1 || Math.abs(c.step.z + 0.5 - border.z) > border.half - 1)) return fail('the step ahead was at the world border');
+  if (w) for (const [k, since] of [...w.wanted]) if (Date.now() - since > PENDING_TTL_MS) { w.wanted.delete(k); w.seen.delete(k); }
   for (const [name, p] of [['over my head', c.roof], ['ahead at head height', c.head], ['above the step', c.over]]) {
     const b = B(p);
     if (b && LIQUID.has(b.name)) return fail(`there was ${pretty(b.name)} ${name}`);
+    const k = keyOf(p);
+    if (isOpen(b) && w && w.wanted.has(k)) {
+      // This act dug here: the local "air" is only the client's guess until the server's block update arrives.
+      if (bot.targetDigBlock) return done(`still breaking a block ${name}`);
+      let said = serverSays(bot, w, k);
+      for (let t = 0; t < CONFIRM_WAIT_MS && said === null; t += 50) { await new Promise((r) => setTimeout(r, 50)); said = serverSays(bot, w, k); }
+      if (said === null) return fail(`the world did not confirm the block ${name} was gone`);
+      w.wanted.delete(k); w.seen.delete(k);
+      if (said === 'closed') return fail(`the block ${name} did not break`); // the server's packet also restored it in the bot's view
+      continue;
+    }
     if (!isOpen(b)) {
       if (!isDiggable(b)) return fail(`the ${pretty(b && b.name)} ${name} would not break`);
       if (typeof bot.dig !== 'function') return fail('my hands would not answer');
       if (isDiggingAt(bot, b)) return done(`still breaking the ${pretty(b.name)} ${name}`);
+      // Grounded readiness: an airborne dig ends on the client long before the server lets the block go.
+      if (!(await waitGround(bot))) return fail('I was not standing on anything to dig from');
       if (bot.pathfinder && typeof bot.pathfinder.setGoal === 'function') bot.pathfinder.setGoal(null);
+      if (w) { w.wanted.set(k, Date.now()); w.seen.delete(k); }
       fireAndForget(bot.dig(b));
       return done(`breaking the ${pretty(b.name)} ${name} to step up`);
     }
   }
   if (typeof bot.setControlState !== 'function') return fail('my legs would not answer');
-  // A dig still finishing, or the body in the air, swallows the jump (sandbox test 19:51Z): wait for both.
-  for (let k = 0; k < 20 && (bot.targetDigBlock || (bot.entity && bot.entity.onGround === false)); k++) await new Promise((r) => setTimeout(r, 100));
+  // A dig still finishing swallows the jump (sandbox test 19:51Z): wait for it; then the body must stand on ground.
+  for (let k = 0; k < 20 && bot.targetDigBlock; k++) await new Promise((r) => setTimeout(r, 100));
   if (bot.targetDigBlock) return done('still breaking a block before stepping up');
+  if (!(await waitGround(bot))) return fail('I was not standing on anything to jump from');
   if (bot.pathfinder && typeof bot.pathfinder.setGoal === 'function') bot.pathfinder.setGoal(null);
   const startY = pos.y;
   try {
