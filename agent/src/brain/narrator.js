@@ -16,13 +16,20 @@ const { appendJsonLine } = require('../decision/decisionLog');
 const EVERY_MS = 20000;
 const RECENT = 8; // acts shown to the narrator
 
+// Plan v1.16 candidate (OBS_SKY=on; default off = the old words, byte for byte): "Open sky above" only when the body's
+// own sky scan found sky (affordances.skyOverhead, 24 blocks up). The old words said so whenever the block two above the
+// head was empty, so a cave or tunnel was described as open sky (83 % of covered ticks, 11-25 08:17Z to 11-26 19:45Z).
+// A fact the body already senses; no advice, menu or arbitration change.
+const SKY_ON = () => (process.env.OBS_SKY || '').trim().toLowerCase() === 'on';
+const skyPhrase = (a) => (a.skyOverhead ? 'Open sky above' : a.roof ? 'Something is over my head' : 'No open sky above me (covered higher up)');
+
 function situationWords(o, drives) {
   const parts = [];
   parts.push(o.isDay ? 'It is day.' : 'It is night.');
   parts.push(`Health ${Math.round(o.health ?? 20)}/20, food ${o.food ?? '?'}/20.`);
   if (drives) parts.push(`Hunger ${Math.round(drives.hunger)}, fear ${Math.round(drives.fear)}, curiosity ${Math.round(drives.curiosity)} (of 100).`);
   const a = o.affordances;
-  if (a) parts.push(a.enclosed ? 'I am closed in on every side, with a roof.' : `${a.roof ? 'Something is over my head' : 'Open sky above'}, ${a.walls || 0} of 4 sides closed.`);
+  if (a) parts.push(a.enclosed ? 'I am closed in on every side, with a roof.' : `${SKY_ON() ? skyPhrase(a) : a.roof ? 'Something is over my head' : 'Open sky above'}, ${a.walls || 0} of 4 sides closed.`);
   const hostile = (o.nearbyEntities || []).filter((e) => e.hostile).slice(0, 3).map((e) => `${e.name} ${Math.round(e.distance)} blocks away`);
   if (hostile.length) parts.push(`Hostile: ${hostile.join(', ')}.`);
   const others = (o.nearbyEntities || []).filter((e) => !e.hostile).slice(0, 4).map((e) => `${e.isPlayer ? 'a person' : e.name} ${Math.round(e.distance)} blocks away`);
@@ -112,4 +119,4 @@ function createNarrator({ provider, everyMs = EVERY_MS, blackboard = null, logDi
   return { observe, narrated, _state: () => ({ busy, pending, recent: recent.length }) };
 }
 
-module.exports = { createNarrator, situationWords, narrationPrompt, parseThought };
+module.exports = { createNarrator, situationWords, skyPhrase, narrationPrompt, parseThought };
