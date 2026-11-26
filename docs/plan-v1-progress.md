@@ -200,3 +200,26 @@ Engineering repairs, weight learning and gameplay results are reported separatel
 - Reported by session whole-agent-204f60: from about 14:05Z Survival and Gather chose "dig below" at (-210.7, y, 606.5), y 53 -> -1, 1 flint, health 20, food 10; watcher STALL 15:04Z; logged rescue 15:13:31Z to (-179.5, 68, 622.5) after 4 candidates were rejected (`logs/rescue-2026-11-26b.{js,log}`). **Disclose 14:05-15:13Z** (and 12:15-13:13Z) in every post-switch number. The new v2 baseline (from 14:14:18Z) is affected from its start.
 - Weight learning, Survival: the promoted a3 made gameplay worse on the observed safety failure: dig chosen on 76.4 % of its no-sky ticks vs 12.3 % for a0 (open sky: a3 has only 3 ticks). Rolled back to a0 at 15:15Z (plan v1.11). The promotion counts as learning that passed the offline gates and **failed live**; it is not a gameplay improvement.
 - The v2 fresh baseline restarts its clock at the rollback: body = baseline motor set, observations = schema v2, weights = survivala a0 / gathera v5+a0 / makea a0, from 2026-11-26 15:15Z.
+
+## 2026-11-26 16:14 UTC: v1.12 Survival label repair: containment verified, relabel audit, ONE dry run = STOP (Survival stays paused)
+- **Containment, verified:** `DREAM_LAYERS=gather,make` was written at 15:43Z. The agent process restarted at 15:54:15Z and loads agent/.env at start, so the dawn trigger now runs `adapterDream.js --mode beside --layers gather,make` (checked by evaluating the trigger's own expression against the file). a0 is serving, the a3 files are kept, and no other automatic Survival weight path exists (NIGHTLY_WRITE is unset).
+- **Label rule (positive outcome) and tests:** `experience.test.js` 33/33 pass, 6 of them new. The relabel audit on all days (`analysis/plan-v1/v112/counts.txt`; originals untouched):
+  - Rows: 21,838 -> 4,574.
+  - dig below: 9,069 (41.5 %) -> 217 (4.7 %).
+  - stay: 3,075 -> 520.
+  - nothing (yield): 14.6 % -> 33.8 %.
+  - Food acts (hunt, eat, look for food, pickup): 16.8 % -> 48.6 %.
+  - "Better" rows: 19,157 -> 1,226.
+  - Stage 1 days collapse (11-25: 9,325 -> 389; 11-26: 6,531 -> 183) because most of their outcomes are negative.
+- **Dry run c1:** started 15:45Z; same command and split as a3 (train to 488, held from 489, parent a0, 300 steps); 20.6 min; output only in `analysis/plan-v1/v112/adapters/`; never promoted (live pointer unchanged). Training mix: hunt 1,368, nothing 1,360, stay 472, eat 320, look for food 232, dig below 149, others 103.
+  - Existing gates: A0 pass, **A1 FAIL** (held 0.284 vs unedited 0.304), A3 pass, **yields FAIL** (nothing 0.0 on held). The held rows (122) are dig below 46, nothing 37, look for food 36.
+- **Frozen probes** (rule committed before scoring, `PROBE-RULE.md`; `probe-scores.json`). Dig-below pick rate:
+  - Underground (111): a0 **0.297**, a3 0.559, c1 **0.514**.
+  - Sky (200): a0 0.110, a3 0.405, c1 0.500.
+  - Most frequent underground pick: a0 look for food (34), a3 dig below (62), c1 dig below (57).
+  - Look for food underground: a0 34, a3 2, c1 46.
+  - Nothing underground: a0 8, a3 25, c1 0.
+  - Held per class: a0 0.304, a3 0.388 (dig 0.70, place above 1.0, look for food 0.03), c1 0.284.
+- **Verdict by the frozen rule: STOP.** Two existing gates fail; c1's underground dig rate exceeds a0's; dig is c1's most frequent underground pick. Survival stays paused on a0. No gameplay claim.
+- **Why the label repair alone did not stop digging (evidence, not a fix):** `adapter_learn.py batch()` cycles through every class equally, so 149 dig-below rows get the same training share as 1,368 hunt rows (about 1/11 of every batch). The label counts therefore barely change the trained preference. Also, the latest-day held set is dig-heavy (46 of 122), so held accuracy partly rewards digging. Both are existing reviewed design, so changing either needs a new decision; this approval covered one dry run only.
+- **Merging, from these scores:** a3's held gains over a0 are dig below (0.50 -> 0.70) and place above. It lost look for food (0.31 -> 0.03; 34 -> 2 underground picks). An a0/a3 blend can only scale that one update, so there is no a3 gain without the dig shift for it to keep. Not run.
