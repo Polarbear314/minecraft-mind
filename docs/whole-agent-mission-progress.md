@@ -1139,3 +1139,9 @@ Gates, applied as declared:
 - The watcher fired STALL at 15:04 UTC. From about 14:05 UTC the Survival and Gather models chose "dig below" at (-210.7, y, 606.5). It went from y 53 down to y −1, carrying only one flint. Health was 20 and food 10.
 - A logged rescue ran at dawn, 15:13:31 UTC (`logs/rescue-2026-11-26b.js` / `.log`). Four candidate spots were rejected, and it teleported MindBot to (-179.5, 68, 622.5). Nothing else was changed. MindBot was back on the surface. The watcher was restarted.
 - Since the live switch there have been five dig-down traps in about 31 hours: four rescued and one death. Rescues now happen about every 2 hours of play. The logged-rescue policy says "never run unlimited automatic teleports", so this pattern needs a decision from the user or the plan, not more rescues by default. The options are with the plan-v1 session and the user (the v1.6 up-move, or another response under T2).
+
+## 2026-11-26 17:00 UTC: eighth logged rescue (live); MindBot went back into its open shaft
+- MindBot died at 15:17:35 UTC, after rescue 7. At 15:38:02 UTC it was back in the same open shaft at (-211, y, 607); it then dug from y 34 down to y −16. Health was 4 and food 10. The watcher fired STUCK at 16:24 UTC.
+- The rescue (`logs/rescue-2026-11-26c.js` / `.log`) found no safe candidate from 16:33 to 16:57 UTC. Creepers and spiders were within 16 blocks of every usual spot (the check is spherical, so it probably counts cave mobs under the surface too). Six tries were made and none teleported.
+- At 17:00 UTC I added eight surface spots that MindBot stood on in daylight today, with the same checks. At 16:59:49 UTC it was teleported to (-202.5, 67, 629.5). Nothing else was changed. It was moving on the surface by 17:00:02. The watcher was restarted.
+- The open shafts stay in the world, since there are no terrain edits. The creature can walk or fall back into them, so this one counts as a re-entry.
