@@ -1,0 +1,699 @@
+{
+ "freeze": "2026-11-26T19:45:00.000Z",
+ "preTries": 57508,
+ "lastPre": "2026-11-26T19:28:56.136Z",
+ "rowClasses": {
+  "fine:nothing": 3754,
+  "better:hunt": 580,
+  "fine:hunt": 436,
+  "fine:eat": 79,
+  "fine:dig below": 1593,
+  "fine:place above": 113,
+  "fine:stay": 2076,
+  "better:place left": 742,
+  "better:dig below": 1049,
+  "better:place ahead": 6,
+  "better:place above": 967,
+  "better:place behind": 185,
+  "better:nothing": 99,
+  "fine:place ahead": 94,
+  "fine:place behind": 75,
+  "fine:look for food": 2631,
+  "better:stay": 455,
+  "fine:place left": 37,
+  "fine:pickup": 10,
+  "fine:place right": 25,
+  "better:look for food": 29,
+  "better:place right": 3,
+  "better:step up": 996,
+  "fine:step up": 179
+ },
+ "recs": [
+  {
+   "lvl": "fine",
+   "g": "day|fed|open|nofood|hurt|calm",
+   "A": "nothing",
+   "B": "hunt"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|peckish|roofed|nofood|hurt|calm",
+   "A": "nothing",
+   "B": "hunt"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|fed|open|nofood|well|calm",
+   "A": "dig below",
+   "B": "place left"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|fed|open|nofood|well|calm",
+   "A": "nothing",
+   "B": "place left"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|fed|open|nofood|well|calm",
+   "A": "nothing",
+   "B": "hunt"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|peckish|open|nofood|well|calm",
+   "A": "nothing",
+   "B": "hunt"
+  },
+  {
+   "lvl": "fine",
+   "g": "dusk|peckish|open|food|well|calm",
+   "A": "place above",
+   "B": "dig below"
+  },
+  {
+   "lvl": "coarse",
+   "g": "day|peckish|roofed|nofood",
+   "A": "nothing",
+   "B": "place ahead"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|peckish|roofed|nofood|low|calm",
+   "A": "nothing",
+   "B": "hunt"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|fed|roofed|nofood|hurt|calm",
+   "A": "nothing",
+   "B": "hunt"
+  },
+  {
+   "lvl": "fine",
+   "g": "dusk|hungry|open|nofood|hurt|calm",
+   "A": "dig below",
+   "B": "place above"
+  },
+  {
+   "lvl": "fine",
+   "g": "dusk|hungry|open|nofood|hurt|calm",
+   "A": "look for food",
+   "B": "place above"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|peckish|open|nofood|well|calm",
+   "A": "nothing",
+   "B": "place above"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|fed|open|nofood|well|calm",
+   "A": "stay",
+   "B": "place left"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|fed|open|nofood|well|calm",
+   "A": "nothing",
+   "B": "place behind"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|peckish|sealed|nofood|well|calm",
+   "A": "stay",
+   "B": "nothing"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|peckish|open|nofood|well|calm",
+   "A": "dig below",
+   "B": "hunt"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|hungry|open|nofood|low|calm",
+   "A": "nothing",
+   "B": "hunt"
+  },
+  {
+   "lvl": "fine",
+   "g": "dusk|fed|open|nofood|well|calm",
+   "A": "nothing",
+   "B": "dig below"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|fed|open|nofood|well|calm",
+   "A": "dig below",
+   "B": "place above"
+  },
+  {
+   "lvl": "fine",
+   "g": "dusk|peckish|open|food|well|calm",
+   "A": "place above",
+   "B": "nothing"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|hungry|roofed|nofood|well|calm",
+   "A": "look for food",
+   "B": "nothing"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|fed|open|nofood|well|calm",
+   "A": "nothing",
+   "B": "place above"
+  },
+  {
+   "lvl": "fine",
+   "g": "dusk|fed|open|food|well|calm",
+   "A": "nothing",
+   "B": "dig below"
+  },
+  {
+   "lvl": "fine",
+   "g": "dusk|hungry|open|nofood|well|calm",
+   "A": "nothing",
+   "B": "dig below"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|hungry|roofed|nofood|low|calm",
+   "A": "nothing",
+   "B": "stay"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|fed|open|nofood|well|calm",
+   "A": "stay",
+   "B": "place above"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|fed|roofed|nofood|well|calm",
+   "A": "nothing",
+   "B": "stay"
+  },
+  {
+   "lvl": "coarse",
+   "g": "day|fed|roofed|nofood",
+   "A": "nothing",
+   "B": "hunt"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|peckish|open|nofood|well|calm",
+   "A": "nothing",
+   "B": "place above"
+  },
+  {
+   "lvl": "coarse",
+   "g": "dusk|fed|open|food",
+   "A": "nothing",
+   "B": "dig below"
+  },
+  {
+   "lvl": "coarse",
+   "g": "dusk|fed|open|nofood",
+   "A": "nothing",
+   "B": "dig below"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|hungry|open|nofood|well|calm",
+   "A": "look for food",
+   "B": "stay"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|hungry|roofed|nofood|low|calm",
+   "A": "look for food",
+   "B": "stay"
+  },
+  {
+   "lvl": "coarse",
+   "g": "dusk|peckish|roofed|nofood",
+   "A": "dig below",
+   "B": "stay"
+  },
+  {
+   "lvl": "coarse",
+   "g": "dusk|hungry|roofed|nofood",
+   "A": "dig below",
+   "B": "stay"
+  },
+  {
+   "lvl": "coarse",
+   "g": "night|fed|open|nofood",
+   "A": "dig below",
+   "B": "place above"
+  },
+  {
+   "lvl": "fine",
+   "g": "dusk|fed|open|nofood|hurt|calm",
+   "A": "stay",
+   "B": "place above"
+  },
+  {
+   "lvl": "coarse",
+   "g": "night|fed|open|nofood",
+   "A": "place ahead",
+   "B": "place left"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|fed|open|nofood|well|calm",
+   "A": "look for food",
+   "B": "dig below"
+  },
+  {
+   "lvl": "fine",
+   "g": "dusk|hungry|open|nofood|hurt|calm",
+   "A": "stay",
+   "B": "place above"
+  },
+  {
+   "lvl": "fine",
+   "g": "dusk|hungry|open|nofood|hurt|calm",
+   "A": "stay",
+   "B": "place left"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|fed|roofed|nofood|well|calm",
+   "A": "look for food",
+   "B": "stay"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|fed|open|nofood|well|calm",
+   "A": "place ahead",
+   "B": "place left"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|fed|open|nofood|well|calm",
+   "A": "look for food",
+   "B": "place left"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|hungry|open|nofood|hurt|calm",
+   "A": "dig below",
+   "B": "place above"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|fed|open|nofood|well|calm",
+   "A": "look for food",
+   "B": "place above"
+  },
+  {
+   "lvl": "coarse",
+   "g": "dusk|hungry|open|nofood",
+   "A": "look for food",
+   "B": "place above"
+  },
+  {
+   "lvl": "coarse",
+   "g": "day|peckish|open|nofood",
+   "A": "dig below",
+   "B": "hunt"
+  },
+  {
+   "lvl": "coarse",
+   "g": "night|fed|open|nofood",
+   "A": "look for food",
+   "B": "place above"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|peckish|open|nofood|well|calm",
+   "A": "dig below",
+   "B": "place above"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|peckish|open|nofood|hurt|calm",
+   "A": "place left",
+   "B": "place above"
+  },
+  {
+   "lvl": "coarse",
+   "g": "night|fed|roofed|nofood",
+   "A": "look for food",
+   "B": "stay"
+  },
+  {
+   "lvl": "coarse",
+   "g": "night|fed|open|nofood",
+   "A": "stay",
+   "B": "place left"
+  },
+  {
+   "lvl": "coarse",
+   "g": "night|fed|open|nofood",
+   "A": "look for food",
+   "B": "place left"
+  },
+  {
+   "lvl": "coarse",
+   "g": "day|peckish|open|nofood",
+   "A": "look for food",
+   "B": "place above"
+  },
+  {
+   "lvl": "coarse",
+   "g": "dusk|fed|open|nofood",
+   "A": "stay",
+   "B": "dig below"
+  },
+  {
+   "lvl": "coarse",
+   "g": "dusk|hungry|roofed|nofood",
+   "A": "dig below",
+   "B": "look for food"
+  },
+  {
+   "lvl": "coarse",
+   "g": "night|hungry|sealed|nofood",
+   "A": "nothing",
+   "B": "stay"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|hungry|roofed|nofood|well|calm",
+   "A": "stay",
+   "B": "look for food"
+  },
+  {
+   "lvl": "coarse",
+   "g": "night|hungry|open|nofood",
+   "A": "place left",
+   "B": "place right"
+  },
+  {
+   "lvl": "coarse",
+   "g": "dusk|peckish|roofed|nofood",
+   "A": "nothing",
+   "B": "stay"
+  },
+  {
+   "lvl": "coarse",
+   "g": "night|fed|open|nofood",
+   "A": "stay",
+   "B": "place above"
+  },
+  {
+   "lvl": "coarse",
+   "g": "day|peckish|open|nofood",
+   "A": "look for food",
+   "B": "place right"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|fed|roofed|nofood|hurt|calm",
+   "A": "look for food",
+   "B": "nothing"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|fed|roofed|nofood|hurt|calm",
+   "A": "dig below",
+   "B": "nothing"
+  },
+  {
+   "lvl": "coarse",
+   "g": "day|fed|roofed|nofood",
+   "A": "nothing",
+   "B": "stay"
+  },
+  {
+   "lvl": "coarse",
+   "g": "day|peckish|open|nofood",
+   "A": "dig below",
+   "B": "place above"
+  },
+  {
+   "lvl": "fine",
+   "g": "dusk|peckish|roofed|nofood|low|calm",
+   "A": "nothing",
+   "B": "dig below"
+  },
+  {
+   "lvl": "fine",
+   "g": "dusk|peckish|roofed|nofood|low|calm",
+   "A": "stay",
+   "B": "dig below"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|fed|open|nofood|well|calm",
+   "A": "stay",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|fed|open|nofood|well|calm",
+   "A": "look for food",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|fed|open|nofood|well|calm",
+   "A": "nothing",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|fed|open|nofood|well|calm",
+   "A": "dig below",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|fed|open|nofood|well|calm",
+   "A": "nothing",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|fed|open|nofood|well|calm",
+   "A": "dig below",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|fed|open|nofood|well|calm",
+   "A": "look for food",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|fed|roofed|nofood|well|calm",
+   "A": "nothing",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|fed|roofed|nofood|well|calm",
+   "A": "look for food",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|fed|roofed|nofood|well|calm",
+   "A": "dig below",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|peckish|open|nofood|well|calm",
+   "A": "nothing",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|peckish|open|nofood|well|calm",
+   "A": "dig below",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|peckish|open|nofood|well|calm",
+   "A": "look for food",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|peckish|roofed|nofood|well|calm",
+   "A": "look for food",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|peckish|open|nofood|well|calm",
+   "A": "place above",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|peckish|open|nofood|well|calm",
+   "A": "place right",
+   "B": "step up"
+  },
+  {
+   "lvl": "coarse",
+   "g": "night|hungry|open|nofood",
+   "A": "place left",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|hungry|open|nofood|hurt|calm",
+   "A": "nothing",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|hungry|open|nofood|hurt|calm",
+   "A": "look for food",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|hungry|open|nofood|hurt|calm",
+   "A": "dig below",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|hungry|roofed|nofood|hurt|calm",
+   "A": "look for food",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|hungry|roofed|nofood|hurt|calm",
+   "A": "nothing",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|hungry|roofed|nofood|hurt|calm",
+   "A": "dig below",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|hungry|open|nofood|hurt|calm",
+   "A": "place above",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|hungry|roofed|nofood|hurt|calm",
+   "A": "place behind",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|hungry|open|nofood|hurt|calm",
+   "A": "place behind",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "dusk|hungry|open|nofood|hurt|calm",
+   "A": "look for food",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "dusk|hungry|open|nofood|hurt|calm",
+   "A": "stay",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|hungry|open|nofood|hurt|calm",
+   "A": "stay",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|hungry|open|nofood|hurt|calm",
+   "A": "dig below",
+   "B": "step up"
+  },
+  {
+   "lvl": "coarse",
+   "g": "night|hungry|open|nofood",
+   "A": "place right",
+   "B": "step up"
+  },
+  {
+   "lvl": "coarse",
+   "g": "night|hungry|open|nofood",
+   "A": "place behind",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|fed|open|nofood|well|calm",
+   "A": "stay",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|hungry|open|nofood|well|calm",
+   "A": "place above",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|hungry|open|nofood|well|calm",
+   "A": "place left",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|hungry|open|nofood|well|calm",
+   "A": "place behind",
+   "B": "step up"
+  },
+  {
+   "lvl": "coarse",
+   "g": "day|hungry|roofed|nofood",
+   "A": "place behind",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "dusk|hungry|open|nofood|hurt|calm",
+   "A": "dig below",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "night|hungry|open|nofood|hurt|calm",
+   "A": "place behind",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|hungry|open|nofood|hurt|calm",
+   "A": "stay",
+   "B": "step up"
+  },
+  {
+   "lvl": "fine",
+   "g": "day|peckish|open|nofood|well|calm",
+   "A": "place left",
+   "B": "step up"
+  }
+ ]
+}

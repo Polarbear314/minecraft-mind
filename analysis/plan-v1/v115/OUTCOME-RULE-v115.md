@@ -54,3 +54,11 @@ gates (A0/A1/A3/yields), no promotion, one GPU owner (write.lock). Development d
 (underground dig rate vs a0, sky probes, held per class incl. stay) and food. Stop on any gate or diagnostic failure.
 A pass is offline readiness only: the next step is the smallest matched fresh-world/sandbox confirmation design.
 FAIL or INCONCLUSIVE: no training; report which assumption failed. No automatic retry with another objective.
+
+## Freeze record (disclosed deviation)
+- `frozen-recs.json` was written at 2026-11-26T19:30:33Z, not after 19:45Z: the wait loop compared against the wrong
+  hour. Its table used every try up to 19:28:56Z (the agent restart), with windows cut at the log's end then (19:30).
+  No try at or after FREEZE (19:45:00Z) existed or was read. Tries from 19:29 to 19:45 are in neither set (unused).
+  FREEZE, fresh data, eligibility, support gate, endpoints and verdict rules are unchanged.
+- Frozen: 111 recommendation pairs from 57,508 pre-freeze tries. Row classes: see the file. Many recommendations are
+  "-> step up" (live only since 16:54Z, so little exposure) and "-> place ..."; the prospective test decides.
