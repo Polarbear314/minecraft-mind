@@ -1,0 +1,480 @@
+{
+ "window": {
+  "from": "2026-11-25T08:17:00.000Z",
+  "until": "2026-11-26T19:45:00.000Z"
+ },
+ "ticks": 78527,
+ "questions": 146719,
+ "context": {
+  "sky": {
+   "n": 31349,
+   "pct": 39.9
+  },
+  "day": {
+   "n": 40114,
+   "pct": 51.1
+  },
+  "dayUnderground": {
+   "n": 23492,
+   "pct": 29.9
+  },
+  "woodCarried": {
+   "n": 1338,
+   "pct": 1.7
+  },
+  "wheat3": {
+   "n": 0,
+   "pct": 0
+  },
+  "foodCarried": {
+   "n": 1042,
+   "pct": 1.3
+  },
+  "starving": {
+   "n": 25638,
+   "pct": 32.6
+  }
+ },
+ "servingPatchesSeen": {
+  "survival:a0": 72880,
+  "gather:v5+a0": 69828,
+  "make:a0": 2936,
+  "survival:a3": 2273
+ },
+ "woodSeen": {
+  "gatherQuestionsWithDigLog": 3016,
+  "ofGatherQuestions": 71500,
+  "minutesWithLogInView": 721,
+  "digLogTopPick": 602
+ },
+ "funnel": {
+  "survival": {
+   "noAnswerYet": 3374,
+   "noMenu": 0,
+   "gated": 0,
+   "standingAnswer": 75153,
+   "uniqueQuestions": 74607,
+   "top": {
+    "look for food": 26893,
+    "place right": 354,
+    "place ahead": 1001,
+    "dig below": 7180,
+    "nothing": 7438,
+    "place left": 437,
+    "place above": 380,
+    "place behind": 715,
+    "stay": 29990,
+    "eat": 232,
+    "step up": 533
+   },
+   "explored": 14988,
+   "nothing": 11096,
+   "unsure": 610,
+   "gone": 2978,
+   "actable": 60469,
+   "effective": {
+    "look for food": 24909,
+    "place ahead": 645,
+    "dig below": 7912,
+    "place right": 171,
+    "place behind": 546,
+    "stay": 24913,
+    "place left": 316,
+    "place above": 386,
+    "eat": 205,
+    "step up": 466
+   },
+   "won": 51058,
+   "wonExplored": 7140,
+   "lostTo": {
+    "survive:returnInside": 129,
+    "survive:flee": 8936,
+    "wander": 264,
+    "gather": 76,
+    "survive:eat": 5,
+    "make": 1
+   },
+   "wonKeys": {
+    "look for food": 22462,
+    "place ahead": 534,
+    "dig below": 7160,
+    "place right": 136,
+    "place behind": 434,
+    "stay": 19251,
+    "place left": 233,
+    "place above": 326,
+    "eat": 57,
+    "step up": 465
+   },
+   "result": {
+    "none": 41780,
+    "ok": 9207,
+    "refused": 71
+   },
+   "questionsLogged": 74608
+  },
+  "make": {
+   "noAnswerYet": 315,
+   "noMenu": 75276,
+   "gated": 0,
+   "standingAnswer": 2936,
+   "uniqueQuestions": 611,
+   "top": {
+    "place table": 142,
+    "craft planks": 103,
+    "place oak_planks": 330,
+    "craft stick": 5,
+    "craft table": 5,
+    "nothing": 988,
+    "craft oak_slab": 5,
+    "place oak_slab": 44,
+    "craft yellow_dye": 137,
+    "craft red_dye": 14,
+    "craft oak_button": 29,
+    "craft cobblestone_slab": 64,
+    "place diorite": 78,
+    "craft andesite": 5,
+    "craft polished_andesite": 5,
+    "place andesite": 29,
+    "craft coarse_dirt": 78,
+    "place coarse_dirt": 603,
+    "place oak_button": 13,
+    "place cobblestone_slab": 54,
+    "place granite": 145,
+    "place torch": 10,
+    "craft white_dye": 9,
+    "place dripstone_block": 4,
+    "place polished_granite": 33,
+    "craft dripstone_block": 4
+   },
+   "explored": 619,
+   "nothing": 1263,
+   "unsure": 0,
+   "gone": 167,
+   "actable": 1506,
+   "effective": {
+    "place table": 69,
+    "craft planks": 78,
+    "place oak_planks": 269,
+    "craft stick": 5,
+    "craft table": 9,
+    "craft oak_button": 28,
+    "craft oak_slab": 1,
+    "place oak_slab": 36,
+    "craft yellow_dye": 133,
+    "craft red_dye": 6,
+    "craft oak_pressure_plate": 5,
+    "craft cobblestone_slab": 33,
+    "place diorite": 58,
+    "craft andesite": 4,
+    "craft polished_andesite": 5,
+    "place andesite": 18,
+    "craft coarse_dirt": 63,
+    "place coarse_dirt": 451,
+    "place oak_button": 8,
+    "place cobblestone_slab": 41,
+    "place granite": 133,
+    "place torch": 10,
+    "craft bone_meal": 2,
+    "craft white_dye": 7,
+    "craft dripstone_block": 3,
+    "craft polished_granite": 1,
+    "place polished_granite": 30
+   },
+   "won": 153,
+   "wonExplored": 19,
+   "lostTo": {
+    "survival": 1035,
+    "gather": 32,
+    "survive:flee": 155,
+    "wander": 124,
+    "survive:returnInside": 7
+   },
+   "wonKeys": {
+    "craft planks": 5,
+    "craft stick": 1,
+    "place oak_planks": 32,
+    "craft table": 2,
+    "craft oak_button": 3,
+    "place table": 9,
+    "craft oak_slab": 1,
+    "place oak_slab": 10,
+    "craft yellow_dye": 2,
+    "place diorite": 11,
+    "craft andesite": 2,
+    "place andesite": 4,
+    "craft coarse_dirt": 6,
+    "place coarse_dirt": 25,
+    "craft cobblestone_slab": 1,
+    "place cobblestone_slab": 8,
+    "place torch": 1,
+    "craft bone_meal": 1,
+    "craft white_dye": 3,
+    "place granite": 17,
+    "craft dripstone_block": 2,
+    "craft polished_granite": 1,
+    "place polished_granite": 6
+   },
+   "result": {
+    "ok": 78,
+    "refused": 75
+   },
+   "questionsLogged": 611
+  },
+  "gather": {
+   "noAnswerYet": 3368,
+   "noMenu": 5331,
+   "gated": 0,
+   "standingAnswer": 69828,
+   "uniqueQuestions": 69316,
+   "top": {
+    "nothing": 51421,
+    "pickup": 7211,
+    "dig right": 768,
+    "dig left-down": 282,
+    "dig ahead": 4020,
+    "dig ahead-down": 1173,
+    "dig behind": 1381,
+    "dig right-down": 124,
+    "dig behind-down": 541,
+    "dig left": 1942,
+    "dig left-up": 143,
+    "dig log": 563,
+    "dig ahead-up": 112,
+    "dig right-up": 94,
+    "dig behind-up": 53
+   },
+   "explored": 13923,
+   "nothing": 43940,
+   "unsure": 13,
+   "gone": 9579,
+   "actable": 16296,
+   "effective": {
+    "dig ahead-down": 867,
+    "dig ahead": 7252,
+    "dig log": 328,
+    "dig behind": 1118,
+    "dig right": 439,
+    "dig right-down": 63,
+    "dig behind-down": 207,
+    "pickup": 4733,
+    "dig left-down": 120,
+    "dig left": 930,
+    "dig left-up": 69,
+    "dig ahead-up": 117,
+    "dig behind-up": 23,
+    "dig right-up": 30
+   },
+   "won": 2382,
+   "wonExplored": 1054,
+   "lostTo": {
+    "survival": 11978,
+    "survive:flee": 1884,
+    "wander": 3,
+    "make": 28,
+    "survive:returnInside": 19,
+    "survive:eat": 2
+   },
+   "wonKeys": {
+    "dig ahead": 1042,
+    "dig log": 59,
+    "dig ahead-down": 126,
+    "dig behind": 152,
+    "pickup": 742,
+    "dig left-up": 8,
+    "dig left-down": 19,
+    "dig left": 116,
+    "dig right": 51,
+    "dig right-up": 10,
+    "dig right-down": 9,
+    "dig behind-down": 22,
+    "dig ahead-up": 25,
+    "dig behind-up": 1
+   },
+   "result": {
+    "ok": 1640,
+    "none": 742
+   },
+   "questionsLogged": 71500
+  }
+ },
+ "actedBy": {
+  "survival:seekFood": {
+   "n": 22502,
+   "pct": 28.7
+  },
+  "survival:idle": {
+   "n": 19284,
+   "pct": 24.6
+  },
+  "survive:flee": {
+   "n": 10719,
+   "pct": 13.7
+  },
+  "wander:explore": {
+   "n": 9713,
+   "pct": 12.4
+  },
+  "survival:dig": {
+   "n": 7066,
+   "pct": 9
+  },
+  "gather:dig": {
+   "n": 2915,
+   "pct": 3.7
+  },
+  "survival:place": {
+   "n": 1692,
+   "pct": 2.2
+  },
+  "gather:pickup": {
+   "n": 1071,
+   "pct": 1.4
+  },
+  "forage:seekFood": {
+   "n": 899,
+   "pct": 1.1
+  },
+  "wander:jump": {
+   "n": 729,
+   "pct": 0.9
+  },
+  "wander:dig": {
+   "n": 656,
+   "pct": 0.8
+  },
+  "survival:stepUp": {
+   "n": 464,
+   "pct": 0.6
+  },
+  "wander:place": {
+   "n": 194,
+   "pct": 0.2
+  },
+  "survive:returnInside": {
+   "n": 173,
+   "pct": 0.2
+  },
+  "make:place": {
+   "n": 123,
+   "pct": 0.2
+  },
+  "wander:swingAt": {
+   "n": 111,
+   "pct": 0.1
+  },
+  "wander:use": {
+   "n": 63,
+   "pct": 0.1
+  },
+  "survival:eat": {
+   "n": 57,
+   "pct": 0.1
+  },
+  "make:craft": {
+   "n": 31,
+   "pct": 0
+  },
+  "shelter:climb": {
+   "n": 29,
+   "pct": 0
+  },
+  "shelter:dig": {
+   "n": 23,
+   "pct": 0
+  },
+  "survive:eat": {
+   "n": 11,
+   "pct": 0
+  },
+  "forage:eat": {
+   "n": 2,
+   "pct": 0
+  }
+ },
+ "authority": {
+  "modelTop": {
+   "n": 45380,
+   "pct": 57.8
+  },
+  "modelExplored": {
+   "n": 8220,
+   "pct": 10.5
+  },
+  "handWritten": {
+   "n": 24927,
+   "pct": 31.7
+  }
+ },
+ "idleActs": {
+  "survival:model:sky:day": 798,
+  "survival:model:underground:day": 1073,
+  "survival:model:explored:sky:day": 68,
+  "survival:model:sky:night": 5710,
+  "survival:model:explored:sky:night": 273,
+  "survival:model:explored:underground:night": 553,
+  "survival:model:underground:night": 10694,
+  "survival:model:explored:underground:day": 115
+ },
+ "survivalQuietThenActedBy": {
+  "wander:explore": 8951,
+  "wander:dig": 592,
+  "gather:dig": 1592,
+  "wander:swingAt": 100,
+  "wander:jump": 677,
+  "survive:flee": 1617,
+  "wander:place": 184,
+  "survive:returnInside": 39,
+  "gather:pickup": 714,
+  "wander:use": 59,
+  "make:craft": 30,
+  "make:place": 122,
+  "survival:seekFood": 4,
+  "survival:dig": 1,
+  "survival:idle": 2
+ },
+ "survivalStay": {
+  "open:sky:day": 866,
+  "open:underground:day": 1117,
+  "open:sky:night": 5983,
+  "open:underground:night": 11153,
+  "enclosed:underground:night": 94,
+  "enclosed:underground:day": 71
+ },
+ "make": {
+  "questions": 611,
+  "minutesAsked": 141,
+  "menuKeys": {
+   "place coarse_dirt": 173,
+   "place oak_planks": 104,
+   "craft oak_button": 103,
+   "craft yellow_dye": 80,
+   "craft planks": 52,
+   "craft oak_pressure_plate": 51,
+   "craft stick": 50,
+   "place granite": 50,
+   "place table": 49,
+   "craft table": 34,
+   "craft coarse_dirt": 30,
+   "craft loom": 27,
+   "place diorite": 22,
+   "craft cobblestone_slab": 19,
+   "place cobblestone_slab": 13,
+   "place oak_slab": 12,
+   "place andesite": 11,
+   "place polished_granite": 11,
+   "place oak_button": 8,
+   "craft red_dye": 8,
+   "craft polished_andesite": 6,
+   "craft polished_granite": 5,
+   "place torch": 4,
+   "craft oak_slab": 3,
+   "craft white_dye": 3
+  },
+  "answerShape": {
+   "twoOption": 483,
+   "twoOptionHalf": 216,
+   "twoOptionCertain": 257
+  }
+ }
+}
