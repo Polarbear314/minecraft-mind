@@ -217,7 +217,7 @@ const nightly = layersMode && (dreamProvider || ownLife) && config.learnedLayers
     const now = new Date();
     const summary = await nightlyLearning({
       ticks: readTicks().filter((t) => t.action && t.action.layer), since, provider: ownLife ? null : dreamProvider, dir: trainer.DIR,
-      vaultPath: config.vaultPath, fitLayer: trainer.fitLayer, save: trainer.save, gate, route, embed,
+      vaultPath: config.vaultPath, fitLayer: (process.env.FIT_OFF_LOOP || 'on') === 'off' ? trainer.fitLayer : require('./tools/fitWorker').fitLayerOffLoop, save: trainer.save, gate, route, embed,
       learned: layerStack ? learnedLoader(trainer.DIR) : () => ({}), now,
     });
     // The model layers' nightly weight write (learn/nightlyWrite.js), in the

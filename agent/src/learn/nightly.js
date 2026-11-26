@@ -215,7 +215,7 @@ async function nightlyLearning({ ticks, since, provider, dir, vaultPath = null, 
     // ~6 s on 2026-11-21's 137k ticks); back to back they held the event loop past the server's
     // 30 s keep-alive, and the bot was kicked at most sleeps (disconnect.timeout / ECONNABORTED).
     await yieldToLoop();
-    const r = fitLayer(layer, ticks, { now, extra });
+    const r = await fitLayer(layer, ticks, { now, extra }); // v1.14: may run off the tick loop (tools/fitWorker.js)
     r.version = save(r);
     summary.results.push({ layer, route: 'train', version: r.version || null, passed: r.passed, score: r.score ?? null, baseline: r.baseline ?? null, reason: r.reason || null, corrections: extra.length });
   }
