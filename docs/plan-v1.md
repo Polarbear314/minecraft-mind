@@ -176,3 +176,11 @@ Every change becomes v1.1, v1.2, …, with an entry in section 10: date, trigger
   - **(2) Outcome validity before more Survival training.** One CPU audit of a supplementary ~60-min outcome window next to the existing short window; values, censoring, interruptions and rescues defined and the validation split and pass rule frozen in `analysis/plan-v1/v114/` before any scoring. Only if it passes: ONE Survival dry run, no promotion, existing gates and matched probes. Survival stays on a0 with its dreams paused.
   - **(3) Make physical feasibility.** Placement options are offered only when the target cell is empty (replaceable) and has a solid support face; no recipe, timing, arbitration or material change. Tests first; then a logged transition with rollback and one day of observation.
   - No gate, threshold, arbitration or architecture change; no new escape/shelter/feeding policy.
+- **v1.15 (2026-11-26 19:32 UTC), trigger T4 (the user delegated the decision: "I'm lettting you take the lead on this one ... with the goal of the mission in mind"; `C:/Users/hrisch/Documents/mindbot-outcome-validation-lead-authorization.md`) + T1 (label validity): outcome measurement audit and ONE prospective validation.**
+  - The v1.14 FAILED verdict and files are unchanged; its validation is now development evidence.
+  - Measurement finding: v1.14's 60-min value stitched up to 180 s gaps. Those gaps were real disconnects at every dawn, so without stitching the legacy windows are survivorship-biased (20,576 of 55,710 are cut by a gap).
+  - ONE candidate: exposure-normalised rates per alive hour (death or rescue, sustained trap, stuck share). A recommendation must be no worse on any of these and 20 % better on death/rescue. There is no exchange rate between death and trapping, and no act list.
+  - Frozen prospective test: `analysis/plan-v1/v115/OUTCOME-RULE-v115.md`. FREEZE 19:45Z; support 6 pairs and 30 lives; one score; checkpoint 11-28 20:00Z.
+  - Only a PASS allows one no-promotion dry run under the original gates.
+  - Survival a0 keeps serving; automatic Survival learning stays paused.
+  - Also: step-up offer eligibility (`aff.canStepUp`) is now in the tick log (logging only). The agent was restarted deliberately at 19:29:13Z (a 23 s gap) so all fresh data has one version.

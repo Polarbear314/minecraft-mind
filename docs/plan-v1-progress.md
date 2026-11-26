@@ -358,3 +358,53 @@ Order chosen: (1) dawn stall first (every outcome window and the old sleep depen
 - **Retention:** not measurable yet; no learned update has survived live.
 - **Gameplay:** not better. Seven logged rescues (plus one that did not teleport) since 11-23, and 3 deaths per hour. No fresh-world improvement shown.
 - Mission status: the plumbing for learning works end to end and has produced one real learned update. No learned skill has yet improved live play.
+
+## 2026-11-26 19:32 UTC: v1.15 checkpoint (Hermes-delegated outcome-validity lead)
+**Label validity (CPU, development only; `analysis/plan-v1/v115/measure_audit.js`, `dev_check.js`):**
+- Old vs new measurement, on the same data to 18:17Z:
+  - v1.14 stitched gaps of up to 180 s and found 11 eligible pairs (d +9.2).
+  - Unstitched (gaps are real disconnects before the dawn fix), 20,576 of 55,710 windows are cut by a gap. The "complete" ones are mostly deaths within about 20 min, so a per-try 60-min value is biased on legacy data.
+  - Only 2 pairs remain: "nothing -> dig below" at dusk, 17 lives.
+  - Dig below: deaths 0.77 vs 0.85, but rescues 0.23 vs 0.15, sustained traps 0.23 vs 0.15, stuck share 0.057 vs 0.031, longest stationary spell 5.7 vs 3.3 min. All life-cluster 95 % intervals include 0. Ambiguous.
+- Definitions (disclosed in the script header):
+  - Windows are observed only: no stitching. Death and rescue are events, not resets.
+  - Night shelter is separated from inability to leave: a sustained trap is >= 15 min in a 3-block box with >= 5 min of daylight in it, or a rescue.
+  - Lives are the units of uncertainty.
+  - Overlapping windows are disclosed; exposure sums are not independent.
+- ONE candidate (`rate_spec.js`): rates per alive observed hour. Death/rescue must be 20 % lower, with trap rate and stuck share no worse; any physically offered act can be recommended.
+  - Development check on inspected data: mixed. About half the 11 later pairs had lower death/rescue, and several failed a guard (mainly dig-below recommendations built before 11-24).
+  - It is kept because the measurement is defensible; it is not expected to pass easily.
+- **Prospective rule frozen** (`OUTCOME-RULE-v115.md`, commits e0c9c50 and 1b65f36):
+  - FREEZE 19:45:00Z; 111 frozen recommendation pairs; fresh = tries at or after FREEZE.
+  - Support: >= 6 eligible pairs (>= 5 tries and >= 3 lives per act) and >= 30 lives.
+  - One score; CHECKPOINT 11-28 20:00Z.
+  - PASS: death/rescue ratio 95 % upper bound < 1, trap rate and stuck share not worse. FAIL on a guard or a ratio >= 1. INCONCLUSIVE otherwise.
+  - **Deviation:** `frozen-recs.json` was written at 19:30:33Z, not after 19:45Z (my wait loop used the wrong hour). It used data to 19:28:56Z only; no fresh data was read; tries from 19:29 to 19:45 are unused.
+- Nothing trained. Survival a0 serving; automatic Survival learning paused; no Survival weight change is proposed until the score.
+
+**Engineering:**
+- Dawn continuity holds: dawns 18:33, 18:53 and 19:13Z had no tick gap > 5 s.
+- Deliberate restart 19:29:13Z (23 s gap, under the 30 s break) for step-up coverage logging: `aff.canStepUp` is in the tick log. `brain/stepUpMenu.test.js` 16/16 (eligible step, diggable head, no step, water, bedrock; menu offers or omits; log field). Simulator = baseline.
+
+**Step-up (live 16:54:15-19:31Z; rescues not disabled):**
+- 435 model choices; 10 landed rises; 29 jumps that did not land.
+- **0 confirmed unaided exits.** One "sky regained" at 19:19:58Z was at y 45, an open shaft, not an exit.
+- Coverage (since 19:29Z only): 13 of 71 underground ticks offerable. The data are still short.
+
+**Gather:** 94 of 150 unique liquid-fact questions, 7 of 6 encounters. Collection sped up after the dawn fix (32 in about 1.2 h). The bounded attempt runs when unique >= 150, using the frozen split script with a later cutoff; the confirmation half stays unscored until then.
+
+**Make (feasibility live since 18:14:12Z):**
+- 12 questions vs 2,824 Survival (the interval setting alone would give about 560).
+- Diagnosis: Make is asked only when its menu has more than "nothing", which needs materials. Since 14:14Z the body was underground on 97-100 % of ticks and carried no wood at all (flint, dirt and gravel).
+- The bottleneck is the body's situation (Survival digging down; no logs underground). It is not the scheduler or the feasibility filter.
+- 4 Make acts since the switch. The full one-day report is due 11-27 18:14Z.
+- No amendment proposed yet. Any fix that gives Make wood would be a behaviour change outside this approval.
+
+**Ledger now:**
+- Engineering passes: dawn fix (3 clean dawns), Make feasibility tests, step-up coverage logging.
+- Label validity: v1.14 FAILED stands; v1.15 is pending prospective evidence.
+- Candidate weight changes: none.
+- Serving: survivala a0, gathera v5+a0, makea a0.
+- Authority: models choose most Survival/Gather acts; Make has about none.
+- Retention: not measurable.
+- Gameplay: not better (underground, step-up not escaping).
