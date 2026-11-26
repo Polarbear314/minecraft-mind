@@ -408,3 +408,24 @@ Order chosen: (1) dawn stall first (every outcome window and the old sleep depen
 - Authority: models choose most Survival/Gather acts; Make has about none.
 - Retention: not measurable.
 - Gameplay: not better (underground, step-up not escaping).
+
+## 2026-11-26 21:25 UTC: v1.16 whole-system audit (Hermes-delegated lead)
+Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:45Z only; no live change.
+- Funnels, Stage 1 to FREEZE (78,527 ticks):
+  - Survival won 51,058 ticks.
+  - Gather won 2,382 (lost 11,978 actable ticks to Survival).
+  - Make won 153, with no valid menu on 95.9 % of ticks and 13 training rows in 3 days.
+  - Who acted: model top choice 57.8 %, programmed 2nd choice 10.5 %, hand-written 31.7 % (flee 13.7 %, Wander 14.5 %).
+- Live config (18:14-19:45Z):
+  - Covered 99.8 %, wood carried 0 %, food carried 0 %.
+  - Make had 12 questions, won 4.
+  - Survival "stay" 29 %, "look for food" (a random walk) 25 %.
+- Arbitration works as documented: replay 99.4 %, tests 8/8. "nothing" releases the body; "stay" holds it; ties go to menu order.
+- Observation defect: "Open sky above" is said whenever there is no block right over the head (83 % of covered ticks). Fixed on branch `claude/v116-sky-words` (not deployed). The PROBE-RULE sky/underground probe sets inherit the defect.
+- Counts at 21:15Z: v1.15 support 0/6 pairs and 3 fresh lives (lives are the bottleneck); Gather 135/150.
+- Ledger:
+  - Engineering: arbitration verified; sky repair built and tested.
+  - Learning: none serving.
+  - Retention: untested.
+  - Gameplay: not better.
+  - Make: absent, cannot become trainable at the current rate.

@@ -184,3 +184,10 @@ Every change becomes v1.1, v1.2, …, with an entry in section 10: date, trigger
   - Only a PASS allows one no-promotion dry run under the original gates.
   - Survival a0 keeps serving; automatic Survival learning stays paused.
   - Also: step-up offer eligibility (`aff.canStepUp`) is now in the tick log (logging only). The agent was restarted deliberately at 19:29:13Z (a 23 s gap) so all fresh data has one version.
+- **v1.16 (2026-11-26 21:25 UTC), trigger T4 (the user delegated a whole-system lead: `C:/Users/hrisch/Documents/mindbot-mission-first-whole-system-lead-20261126.md`): CPU-first opportunity/control audit, development data before the v1.15 FREEZE only.**
+  - Report: `analysis/plan-v1/v116/AUDIT-v116.md` (role funnels, Make diagnosis, non-model mechanisms, ledger, collecting vs automatic).
+  - Make starvation is opportunity first: no valid menu on 96-98.5 % of ticks (no wood carried; 0 % in the live config). Then fixed arbitration: Survival takes 69 % of Make's actable ticks, by design (replay agrees with the logged winner on 99.4 % of 64,427 ticks). Then readout: 33 % of Make's questions are exact ties that go to menu order.
+  - Demonstrated observation defect: every model is told "Open sky above" when only the block two above the head is empty; 83 % of covered ticks were misdescribed. Repair on the isolated branch `claude/v116-sky-words` (748047c, `OBS_SKY=on`; default off = byte-identical words; tests fail-then-pass). NOT merged, NOT deployed.
+  - Proposed next intervention (the lead decides): deploy OBS_SKY at a declared transition after v1.15 is scored, behind one frozen matched sandbox no-harm check (AUDIT section 7). Words only: no menu, arbitration, reward, gate or weight change.
+  - Five-dream rule: 1 of 5 used. Make cannot reach 30 + 30 rows at its current rate and is reported as "never obtained trainable data", not extended.
+  - Unchanged: v1.14 FAILED, v1.15 frozen test, a0 serving, Survival learning paused, Gather's bounded attempt at 150 (now 135).
