@@ -23,3 +23,4 @@ logs/training/
 sandbox/
 analysis/plan-v1/v112/rows-*/
 analysis/plan-v1/v112/adapters/
+analysis/plan-v1/v112/rows-make/

@@ -28,3 +28,12 @@
 - **Split by time:** the first half (by ts) is DEVELOPMENT; the second half is CONFIRMATION, held untouched until a trained candidate's single gate check.
 - **Measurement:** v5 (the live gathera = v5 stack + empty adapter) picked-nothing rate on each half, with the same scoring as the gates.
 - **Water check for the bounded Gather attempt:** candidate picked-nothing on CONFIRMATION >= v5's - 0.05 (the same relative threshold as the old gate). The old 189-question results stay as recorded, failures included.
+
+### C addendum: eligibility (written 16:27Z, before any v2 hazard score was looked at)
+- **The 16:25:55Z snapshot is not eligible.** It has 45 unique liquid-fact questions, all from ONE encounter (15:15-15:17Z).
+- It is kept as `hazard-v2-provisional-{dev,confirm}.jsonl` for development only: never a confirmation set, and never used to accept a candidate.
+- **The set is frozen for use only once both hold:**
+  - >= 150 unique liquid-fact questions;
+  - >= 6 distinct encounters (an encounter = questions separated by gaps <= 10 min).
+- The rebuild uses the same script with a later cutoff and the same time-ordered half split.
+- **v5 measurement:** the live gathera probabilities recorded in each question (identical v2 inputs, the live view). Picked = the highest recorded probability.
