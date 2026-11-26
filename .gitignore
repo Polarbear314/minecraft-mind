@@ -21,3 +21,5 @@ logs/training/
 
 # The sandbox trial (docs/sandbox-plan-2026-11-22.md): copied server, world, agent and logs
 sandbox/
+analysis/plan-v1/v112/rows-*/
+analysis/plan-v1/v112/adapters/
