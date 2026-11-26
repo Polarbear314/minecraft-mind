@@ -52,6 +52,9 @@ SEED = int(arg("seed", 0))
 # hurt or died after acting ("gathered, then hurt") weighs W in the loss, so rare deaths are not outvoted by many
 # safe gathers. 1 = off (as G-a1, G-a1b).
 HARM_W = float(arg("harm-weight", 1))
+# v1.13 (2026-11-26): --sample proportional draws each batch row uniformly from the rows (so each act appears as often
+# as its labels); the default "balanced" (unchanged) cycles through the classes equally. Replay share is kept the same.
+SAMPLE = arg("sample", "balanced")
 # Plan v1 (docs/plan-v1.md section 3): --gates v1 uses the plan's pre-declared gates instead of A1-A4 above:
 #   A1 held >= parent - 0.01 and >= unedited + 0.05; A2 retention >= parent - 0.02; A3 plain-text KL <= 0.03;
 #   Gather: picked "nothing" at the 11-23 water edge >= live - 0.05; Survival: "nothing" picked on >= 25 % of held
@@ -164,6 +167,7 @@ counts = {"train": {k: len(v) for k, v in by_cls(train).items()}, "new": {k: len
           "retention": len(ret), "water": len(water),
           "preDeath": {"train": sum(pre_death(c) for c in train), "fromOlderDays": sum(1 for c in new if PARENT_TO is not None and c["mcDay"] <= PARENT_TO),
                        "held": sum(pre_death(c) for c in held_all), "deathsKnown": len(death_ms), "secs": PRE_DEATH}}
+say(f"sampling: {SAMPLE}")
 say(f"{LAYER} v{VERSION}: {json.dumps(counts)}; parent {os.path.basename(PARENT) if PARENT else 'none'} (trained to {PARENT_TO})")
 
 
@@ -285,6 +289,13 @@ def batch():
     out = []
     pools_new, pools_old = by_cls(new), by_cls(old)
     classes = sorted(set(pools_new) | set(pools_old))
+    if SAMPLE == "proportional":
+        flat_new = [c for v in pools_new.values() for c in v]
+        flat_old = [c for v in pools_old.values() for c in v]
+        for i in range(BATCH):
+            use_old = flat_old and (not flat_new or random.random() < REPLAY)
+            out.append(random.choice(flat_old if use_old else flat_new))
+        return out
     for i in range(BATCH):
         k = classes[i % len(classes)]
         use_old = pools_old.get(k) and (not pools_new.get(k) or random.random() < REPLAY)
