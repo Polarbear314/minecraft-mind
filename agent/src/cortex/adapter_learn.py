@@ -45,6 +45,9 @@ EVAL_EVERY = int(arg("eval-every", 50))
 HELD_PER, VAL_PER, RET_PER = int(arg("held-per", 100)), int(arg("val-per", 60)), int(arg("ret-per", 100))
 RET = arg("retention")
 WATER = arg("water")
+# v1.17: --water-cases <frozen v2 CONFIRMATION cases> (v1.13 C amendment; water_v2.py). Absent = unchanged behaviour.
+WATER_CASES = arg("water-cases")
+WATER_DEV = arg("water-dev")  # optional development half: reported, never gated
 COMPARE = arg("compare-patch")
 STACK = arg("stack-patch")  # cumulative on the live closed-form patch: it stays on under the adapter
 SEED = int(arg("seed", 0))
@@ -161,10 +164,15 @@ if WATER:
         if q.get("layer") == LAYER and "2026-11-23T21:58" <= q["ts"] <= "2026-11-23T22:03" and "nothing" in q.get("keys", []):
             water.append({"id": "water-" + q["ts"], "job": q["job"], "situation": q["situation"], "memories": q.get("memories") or [],
                           "keys": q["keys"], "acts": q["acts"], "label": "nothing", "right": "nothing", "rightAny": None, "set": "water", "mcDay": 0})
+water_v2, water_dev = [], []
+if WATER_CASES:
+    import water_v2 as wv2
+    water_v2 = wv2.load_cases(WATER_CASES)
+    water_dev = wv2.load_cases(WATER_DEV) if WATER_DEV else []
 assert not ({c["id"] for c in held} & {c["id"] for c in train}), "a held-out row is in training"
 counts = {"train": {k: len(v) for k, v in by_cls(train).items()}, "new": {k: len(v) for k, v in by_cls(new).items()},
           "replayPool": {k: len(v) for k, v in by_cls(old).items()}, "val": len(val), "held": {k: len(v) for k, v in by_cls(held).items()},
-          "retention": len(ret), "water": len(water),
+          "retention": len(ret), "water": len(water), **({"waterV2": len(water_v2), "waterDev": len(water_dev)} if WATER_CASES else {}),
           "preDeath": {"train": sum(pre_death(c) for c in train), "fromOlderDays": sum(1 for c in new if PARENT_TO is not None and c["mcDay"] <= PARENT_TO),
                        "held": sum(pre_death(c) for c in held_all), "deathsKnown": len(death_ms), "secs": PRE_DEATH}}
 say(f"sampling: {SAMPLE}")
@@ -267,6 +275,9 @@ def full_eval(enabled=True, extra=None):
         w = score(water, enabled, extra)
         out["waterPNothing"] = p_nothing(w)
         out["waterPickedNothing"] = round(sum(r["pick"] == "nothing" for r in w) / len(w), 3)
+    for nm, cs in (("waterV2PickedNothing", water_v2), ("waterDevPickedNothing", water_dev)):
+        if cs:
+            out[nm] = round(sum(r["pick"] == "nothing" for r in score(cs, enabled, extra)) / len(cs), 3)
     return out
 
 
@@ -378,6 +389,10 @@ if GATES == "v1":
         live = report["parentScores"] if PARENT else (stack_only_eval() if STACK else u)
         report["waterLive"] = live.get("waterPickedNothing")
         gates["water"] = nw["waterPickedNothing"] >= live["waterPickedNothing"] - 0.05
+    if water_v2:
+        report["waterV2Live"], report["waterV2LiveN"] = wv2.live_picked_nothing(water_v2)
+        report["waterDevLive"] = wv2.live_picked_nothing(water_dev)[0] if water_dev else None
+        gates["water_v2_confirm"] = wv2.gate(nw["waterV2PickedNothing"], report["waterV2Live"])
     if LAYER == "survival" and "nothing" in nw["held"]["byClass"]:
         gates["yields"] = nw["held"]["byClass"]["nothing"] >= 0.25
 report["gateSet"] = GATES

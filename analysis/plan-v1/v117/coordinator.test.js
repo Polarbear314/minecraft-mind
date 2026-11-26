@@ -1,0 +1,145 @@
+// CPU tests of coordinator.js with fake executors and temporary roots: restart, duplicate invocation, support not met,
+// checkpoint, deadline, failures, Gather eligibility/serialisation, Make, sky ordering. Never touches the real score,
+// logs or GPU. node analysis/plan-v1/v117/coordinator.test.js
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const C = require('./coordinator');
+
+let fail = 0;
+const ok = (name, cond, got) => { if (cond) console.log(`PASS ${name}`); else { fail += 1; console.log(`FAIL ${name}: ${JSON.stringify(got)}`); } };
+const T = (s) => Date.parse(s);
+
+function world({ reached = false, measureCode = 0, hazard = { n: 100, enc: 3 }, skyVerdict = 'PASS' } = {}) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'coord-'));
+  const code = path.join(root, 'code'); const m = path.join(root, 'm'); const home = path.join(root, 'home');
+  fs.mkdirSync(path.join(code, 'analysis', 'plan-v1', 'v115'), { recursive: true });
+  fs.mkdirSync(path.join(m, 'analysis', 'plan-v1', 'v115'), { recursive: true });
+  fs.mkdirSync(path.join(m, 'logs', 'layers', 'write'), { recursive: true });
+  const calls = []; let skyDone = 0; const w = { root, code, m, home, calls, reached, measureCode, hazard, gatherCalls: 0 };
+  w.exec = async (cmd, args, opts = {}) => {
+    const s = args.find((a) => /\.(js|py)$/.test(a)) || ''; const b = path.basename(s); calls.push(`${b} ${args[args.indexOf(s) + 1] || ''}`.trim());
+    if (b === 'measure_audit.js') return { code: w.measureCode, out: 'stats that must not be logged' };
+    if (b === 'prospective.js' && args.includes('support')) return { code: 0, out: JSON.stringify({ fresh: 10, freshLives: 4, eligiblePairs: w.reached ? 7 : 2, livesInEligible: w.reached ? 31 : 4, reached: w.reached }) };
+    if (b === 'prospective.js' && args.includes('score')) {
+      const f = path.join(code, 'analysis', 'plan-v1', 'v115', 'prospective-score.json');
+      if (fs.existsSync(f)) return { code: 1, out: 'already scored once' };
+      fs.writeFileSync(f, JSON.stringify({ verdict: w.reached ? 'FAIL' : 'INCONCLUSIVE (support not reached by the checkpoint)', at: 'x' })); return { code: 0, out: '{}' };
+    }
+    if (b === 'freeze_hazard_v2.py') {
+      const base = T('2026-11-26T15:00:00Z'); const per = Math.ceil(w.hazard.n / w.hazard.enc); const rows = [];
+      for (let i = 0; i < w.hazard.n; i++) rows.push({ ts: new Date(base + Math.floor(i / per) * 3600e3 + (i % per) * 1000).toISOString() });
+      const h = Math.floor(rows.length / 2);
+      fs.writeFileSync(path.join(opts.cwd, 'hazard-v2-dev.jsonl'), rows.slice(0, h).map((r) => JSON.stringify(r)).join('\n') + '\n');
+      fs.writeFileSync(path.join(opts.cwd, 'hazard-v2-confirm.jsonl'), rows.slice(h).map((r) => JSON.stringify(r)).join('\n') + '\n');
+      return { code: 0, out: '' };
+    }
+    if (b === 'makeDay.py') { fs.writeFileSync(args[args.length - 1], '{}'); return { code: 0, out: '' }; }
+    if (b === 'skyCheck.js' && args.includes('run-next')) { skyDone += 1; return { code: 0, out: `SKY {"done":${skyDone}}` }; }
+    if (b === 'skyCheck.js' && args.includes('verdict')) return { code: 0, out: `VERDICT {"verdict":"${skyVerdict}"}` };
+    return { code: 9, out: `unexpected ${b}` };
+  };
+  w.gatherAttempt = async (c, st) => { w.gatherCalls += 1; st.status = 'done'; st.record = { result: { passed: false }, promoted: false }; return 'fake attempt'; };
+  w.tick = (now) => C.tick({ now: T(now), home: w.home, m: w.m, code: w.code, exec: w.exec, python: 'python', gatherAttempt: w.gatherAttempt, log: () => {} });
+  w.state = () => JSON.parse(fs.readFileSync(path.join(home, 'state.json'), 'utf8'));
+  w.count = (p) => calls.filter((x) => x.startsWith(p)).length;
+  return w;
+}
+
+(async () => {
+  // 1. Support not met: counts only, no score; the next tick inside 2 h runs nothing for v1.15.
+  let w = world();
+  await w.tick('2026-11-27T01:00:00Z');
+  ok('support not met -> support counted, no score', w.count('prospective.js support') === 1 && w.count('prospective.js score') === 0 && w.state().stages.v115.status === 'pending', w.calls);
+  await w.tick('2026-11-27T01:30:00Z');
+  ok('support check is coarse (not re-run within 2 h)', w.count('measure_audit.js') === 1, w.calls);
+  const sup = fs.readFileSync(path.join(w.home, 'v115', 'support.jsonl'), 'utf8');
+  ok('support record holds counts only (no outcome text logged)', !/must not be logged/.test(sup) && /eligiblePairs/.test(sup), sup);
+
+  // 2. Support reached -> exactly one score; later ticks never score again.
+  w = world({ reached: true });
+  await w.tick('2026-11-27T13:00:00Z'); await w.tick('2026-11-27T16:00:00Z'); await w.tick('2026-11-27T19:00:00Z');
+  ok('support reached -> ONE score, stage done', w.count('prospective.js score') === 1 && w.state().stages.v115.status === 'done' && w.state().stages.v115.record.verdict === 'FAIL', w.state().stages.v115);
+
+  // 3. Checkpoint due without support -> the one score (INCONCLUSIVE), not a pass.
+  w = world({ reached: false });
+  await w.tick('2026-11-28T20:00:00Z');
+  ok('checkpoint due -> one score, INCONCLUSIVE', w.count('prospective.js score') === 1 && /INCONCLUSIVE/.test(w.state().stages.v115.record.verdict), w.state().stages.v115);
+
+  // 4. A score already made elsewhere (either checkout) -> closed without scoring again.
+  w = world(); fs.writeFileSync(path.join(w.m, 'analysis', 'plan-v1', 'v115', 'prospective-score.json'), JSON.stringify({ verdict: 'FAIL', at: 'y' }));
+  await w.tick('2026-11-27T01:00:00Z');
+  ok('existing score file -> no new score, stage closed', w.count('prospective.js') === 0 && w.state().stages.v115.status === 'done', w.calls);
+
+  // 5. Duplicate invocation: a live tick holds the lock -> this one exits without running anything.
+  w = world(); fs.mkdirSync(w.home, { recursive: true });
+  fs.writeFileSync(path.join(w.home, 'coord.lock'), JSON.stringify({ pid: process.pid, ts: new Date().toISOString() }));
+  let r = await w.tick('2026-11-27T01:00:00Z');
+  ok('duplicate invocation -> busy, nothing run', r.busy === true && w.calls.length === 0, w.calls);
+  // 6. A dead tick's lock is taken over.
+  fs.writeFileSync(path.join(w.home, 'coord.lock'), JSON.stringify({ pid: 999999, ts: new Date().toISOString() }));
+  r = await w.tick('2026-11-27T01:00:00Z');
+  ok('dead tick lock -> taken over, stages run, lock released', !r.busy && w.calls.length > 0 && !fs.existsSync(path.join(w.home, 'coord.lock')), w.calls);
+
+  // 7. Failures: bounded retry with backoff, then "failed"; never a score.
+  w = world({ measureCode: 1 });
+  await w.tick('2026-11-27T01:00:00Z'); await w.tick('2026-11-27T01:30:00Z');
+  ok('failure -> backoff (no retry inside 1 h)', w.count('measure_audit.js') === 1 && w.state().stages.v115.tries === 1, w.state().stages.v115);
+  await w.tick('2026-11-27T02:01:00Z'); await w.tick('2026-11-27T04:02:00Z');
+  ok('three failures -> stage failed, no score', w.state().stages.v115.status === 'failed' && w.count('prospective.js score') === 0, w.state().stages.v115);
+
+  // 8. Deadline: at/after expiry nothing runs; unfinished stages are checkpointed "expired".
+  w = world();
+  await w.tick('2026-11-28T22:00:00Z');
+  const s8 = w.state().stages;
+  ok('expiry -> no work, all unfinished stages expired', w.calls.length === 0 && Object.values(s8).every((s) => s.status === 'expired') && !!w.state().finished, s8);
+
+  // 9. Gather: not eligible -> counts only; eligible -> frozen once, ONE attempt; never re-frozen.
+  w = world({ hazard: { n: 149, enc: 7 } });
+  await w.tick('2026-11-27T01:00:00Z');
+  ok('149 unique -> not eligible, no attempt', w.gatherCalls === 0 && w.state().stages.gather.lastCount.unique === 149, w.state().stages.gather);
+  w.hazard = { n: 160, enc: 5 };
+  await w.tick('2026-11-27T03:01:00Z');
+  ok('160 unique but 5 encounters -> not eligible', w.gatherCalls === 0 && !w.state().stages.gather.frozen, w.state().stages.gather.lastCount);
+  w.hazard = { n: 160, enc: 6 };
+  await w.tick('2026-11-27T13:00:00Z');
+  const g = w.state().stages.gather;
+  ok('eligible outside the dream window -> frozen (sha recorded) + ONE attempt', w.gatherCalls === 1 && g.frozen && g.frozen.sha.confirm.length === 64 && g.status === 'done', g);
+  await w.tick('2026-11-27T16:00:00Z');
+  ok('attempt never repeated; freeze never rebuilt', w.gatherCalls === 1 && w.count('freeze_hazard_v2.py') === 3, w.calls);
+
+  // 10. Gather serialisation: eligible inside the dream window or with write.lock held -> waits; restart resumes.
+  w = world({ hazard: { n: 160, enc: 6 } });
+  await w.tick('2026-11-27T06:00:00Z');
+  ok('eligible inside the dawn-dream window -> frozen, waits', w.gatherCalls === 0 && w.state().stages.gather.frozen, w.state().stages.gather);
+  fs.writeFileSync(path.join(w.m, 'logs', 'layers', 'write', 'write.lock'), JSON.stringify({ pid: 1, ts: '2026-11-27T12:50:00Z', by: 'adapterDream' }));
+  await w.tick('2026-11-27T13:00:00Z');
+  ok('write.lock held (dream) -> waits', w.gatherCalls === 0, w.state().stages.gather);
+  fs.unlinkSync(path.join(w.m, 'logs', 'layers', 'write', 'write.lock'));
+  const st = w.state(); st.stages.gather.status = 'running'; fs.writeFileSync(path.join(w.home, 'state.json'), JSON.stringify(st)); // a killed tick
+  await w.tick('2026-11-27T13:30:00Z');
+  ok('restart: a "running" stage from a dead tick resumes from its records (frozen set kept)', w.gatherCalls === 1 && w.count('freeze_hazard_v2.py') === 1, w.calls);
+
+  // 11. Make: not before 11-27 18:14Z; once after.
+  w = world();
+  await w.tick('2026-11-27T18:00:00Z');
+  ok('make report not before 18:14Z', w.count('makeDay.py') === 0, w.calls);
+  await w.tick('2026-11-27T18:30:00Z'); await w.tick('2026-11-27T21:00:00Z');
+  ok('make report once after 18:14Z', w.count('makeDay.py') === 1 && w.state().stages.make.status === 'done', w.calls);
+
+  // 12. Sky: waits for v1.15; never starts if all 8 runs cannot fit before expiry; else one run per tick, then verdict.
+  w = world();
+  await w.tick('2026-11-27T13:00:00Z');
+  ok('sky waits while v1.15 is open', w.count('skyCheck.js') === 0, w.calls);
+  w = world({ reached: false });
+  await w.tick('2026-11-28T20:00:00Z');
+  ok('v1.15 closed at the checkpoint -> sky not started (8 runs cannot fit before 22:00Z)', w.count('skyCheck.js') === 0 && w.state().stages.sky.status === 'expired' && /not started/.test(w.state().stages.sky.record.why), w.state().stages.sky);
+  w = world({ reached: true });
+  let t = T('2026-11-27T13:00:00Z');
+  for (let i = 0; i < 9; i++) { await w.tick(new Date(t).toISOString()); t += 3600e3; }
+  ok('sky: one run per tick, verdict after 8 runs, never in the dream window', w.count('skyCheck.js run-next') === 8 && w.count('skyCheck.js verdict') === 1 && w.state().stages.sky.record.verdict === 'PASS', w.calls.filter((x) => x.startsWith('sky')));
+  ok('freeMinutes excludes the dream window', C.freeMinutes(T('2026-11-28T00:00:00Z')) === (22 - 8) * 60, C.freeMinutes(T('2026-11-28T00:00:00Z')));
+
+  console.log(fail ? `${fail} FAILED` : 'all passed');
+  process.exit(fail ? 1 : 0);
+})();

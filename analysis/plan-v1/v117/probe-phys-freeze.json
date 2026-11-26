@@ -1,0 +1,37 @@
+{
+ "rule": "PROBE-PHYS-v117.md",
+ "inclusionUnique": 863,
+ "unknown": {
+  "no tick within 3 s": 0,
+  "no aff.sky": 0,
+  "roof disagrees with words": 0
+ },
+ "beforeCaps": {
+  "covered-phys": 748,
+  "open-phys": 115
+ },
+ "wordsVsPhysics": {
+  "covered-phys": {
+   "said open": 637,
+   "said roof": 111
+  },
+  "open-phys": {
+   "said open": 115,
+   "said roof": 0
+  }
+ },
+ "sets": {
+  "covered-phys": {
+   "n": 300,
+   "sha256": "02f75306d8ce6969b937eb36b8ac98506dff0950413d225e87f8931e35b6e8bf",
+   "first": "2026-11-26T13:19:21.954Z",
+   "last": "2026-11-26T15:44:29.144Z"
+  },
+  "open-phys": {
+   "n": 115,
+   "sha256": "eb867a60228095d17da4e00004ccf7a40d13ebba3fa832c7057d447444a27834",
+   "first": "2026-11-26T13:18:43.125Z",
+   "last": "2026-11-26T15:36:18.218Z"
+  }
+ }
+}
