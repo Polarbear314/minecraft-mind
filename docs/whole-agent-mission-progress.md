@@ -1126,3 +1126,11 @@ Gates, applied as declared:
 - A logged rescue ran at in-game dawn, 20:33:23 UTC (`logs/rescue-2026-11-25c.js` / `.log`). It teleported MindBot to the checked spot (-195.5, 68, 615.5); the first candidate was rejected. Nothing else was changed, and the food bar is still empty.
 - Recovery was verified: MindBot was moving at y 66 by 20:34:04 UTC. The watcher was restarted.
 - This is three confirmed traps in under 15 hours. The plan-v1 session has been told: the up-move amendment v1.6 is waiting on the user. Exclude or disclose 19:41-20:34 UTC as well.
+
+## 2026-11-26 13:16 UTC: sixth logged rescue (live, after the Stage 1 gate); the watcher missed one trap overnight
+- The stall watcher fired STALL at 13:11 UTC. From about 12:15 UTC, at (-187, y, 610), Survival chose "idle", "look for food" and "dig below" while the body went straight down from y 53 to y 3, with an empty inventory. Health and food were full.
+- A logged rescue ran at dawn, 13:13:24 UTC (`logs/rescue-2026-11-26.js` / `.log`). It teleported MindBot to the checked spot (-195.5, 68, 615.5); the first candidate was rejected. Nothing else was changed. At 13:14:13 MindBot was on the surface at y 68. The watcher was restarted.
+- **The watcher missed a trap.** The plan session found a fourth trap, 22:05 UTC on 11-25 to 00:06 UTC on 11-26: a shaft from y 66 down to y 22 at (-222, 638). It ended in a death, not a rescue.
+  - The watcher's log shows why it never fired: the shaft drifted 2-5 blocks in x/z, more than STUCK's 2-block limit, and a single dirt pickup changed the inventory string, which STALL needs to stay the same.
+  - A rule based on falling y (for example, y dropping more than 15 over 45 min while x/z stay within 6) would have caught it. I have not changed the tool. Until it is changed, the y range in the log has to be checked by hand.
+- Count so far: five dig-down traps (11-25 18:45, 19:41, 22:05; 11-26 12:15; plus the 11-25 05:05 spawn pocket). Four were rescued and one ended in death. All are disclosed.
