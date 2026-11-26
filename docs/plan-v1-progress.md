@@ -223,3 +223,62 @@ Engineering repairs, weight learning and gameplay results are reported separatel
 - **Verdict by the frozen rule: STOP.** Two existing gates fail; c1's underground dig rate exceeds a0's; dig is c1's most frequent underground pick. Survival stays paused on a0. No gameplay claim.
 - **Why the label repair alone did not stop digging (evidence, not a fix):** `adapter_learn.py batch()` cycles through every class equally, so 149 dig-below rows get the same training share as 1,368 hunt rows (about 1/11 of every batch). The label counts therefore barely change the trained preference. Also, the latest-day held set is dig-heavy (46 of 122), so held accuracy partly rewards digging. Both are existing reviewed design, so changing either needs a new decision; this approval covered one dry run only.
 - **Merging, from these scores:** a3's held gains over a0 are dig below (0.50 -> 0.70) and place above. It lost look for food (0.31 -> 0.03; 34 -> 2 underground picks). An a0/a3 blend can only scale that one update, so there is no a3 gain without the dig shift for it to keep. Not run.
+
+## 2026-11-26 17:00 UTC: v1.13 checkpoint, by role (rules frozen before scoring: `analysis/plan-v1/v112/PROBE-RULE-v113.md`)
+
+**A. stepUp (body repair): PASS in the sandbox; integrated live as a model-chosen act.**
+- **The repair** (f63b95b, by a background agent; results checked here): never dig while airborne (bounded wait for onGround, otherwise fail); a dug cell counts as open only after the server's own `block_change` / `multi_block_change` packet says air (bounded wait, otherwise fail); landed-height check unchanged.
+- **Runs:**
+  - Run 0 aborted on a harness bug; not counted.
+  - Run 1: 8 cases passed; the lava case was not judgeable because a refusal rule had been tightened by mistake (then reverted).
+  - **Run 2: 9/9 pass.** The first act after teleport (dirt, no inventory or tools) rose +4 with 0 failed jumps; stone without a pickaxe +2; ordinary dirt +4; head room +1; bedrock, water, lava, no step and border all refused. The harness's `allPass` was recomputed (it expected 10 entries; the 10th is a note). Worlds kept in sandbox/episodes/stepup-v113-*.
+- **Not tested by execution:** `stepUpPossible`, the menu check (the harness records null). By code reading it hides the act when head, over or roof holds a liquid. With lava over the step, the act itself digs the head block before refusing; that is reachable only if the world changes between menu and act.
+- **Transition:** mindbot-phase2 b651797. `ACT_STEP_UP=on` (env backup `logs/plan-v1-stage1-rollback/env.before-v113-stepup`). Agent restart **16:54:15Z** = **new baseline** (body + stepUp, observations v2, survivala a0, gathera v5+a0, makea a0). Tests pass; simulator = baseline with the flag on and off.
+- **Live:** "step up" was offered on 31 of the first 40 Survival questions. **Survival a0 chose it itself** 8 times from 16:55:59Z, at y -16, breaking deepslate by hand ("still breaking ...", a slow manual dig). The watcher's rescue at 16:59:49Z ended it, so whether the act gets the body out live is **untested**.
+
+**Safety (reported by session whole-agent-204f60):**
+- Eighth logged rescue, 16:59:49Z. The body died at 15:17:35Z; from 15:38Z it re-entered the same open shaft at (-211, y, 607) and dug from y 34 to -16 (health 4, food 10).
+- No usual rescue candidate passed while creepers and spiders were within 16 blocks, so 8 surface spots it stood on today were added under the same checks. Teleported to (-202.5, 67, 629.5). Log `logs/rescue-2026-11-26c.{js,log}`.
+- **Disclose 15:38-17:00Z.** The open shafts stay in the world, so re-entries will recur.
+
+**B. Survival sampler ablation c2: STOP; Survival stays paused on a0.**
+- `--sample proportional` (the only change from c1); 20.7 min training.
+- Gates: A0 pass, **A1 FAIL** (0.234 vs unedited 0.304), A3 pass, yields pass (held nothing 0.919).
+- c2 collapsed toward "nothing": held dig 0.0, place above 0.0, look for food 0.25.
+
+**E. Probe scoring (13 min, one GPU job).** Underground (111) / sky (200) / held (122):
+
+| Arm | UG dig | UG top pick | UG food / stay / nothing | Sky dig | Held balanced |
+|---|---|---|---|---|---|
+| a0 | 0.297 | look for food | 34 / 25 / 8 | 0.110 | 0.304 |
+| a3 | 0.559 | dig | 2 / 0 / 25 | 0.405 | 0.388 |
+| c1 | 0.514 | dig | 46 / 0 / 0 | 0.500 | 0.284 |
+| c2 | **0.018** | nothing (83) | 25 / 1 / 83 | 0.005 | 0.234 |
+| a3x0.25 | **0.604** | dig | 10 / 0 / 13 | 0.500 | 0.442 |
+| a3x0.5 | **0.721** | dig | 4 / 0 / 7 | 0.585 | 0.396 |
+
+- **The blends are NOT monotone:** 25 % and 50 % of a3's update dig MORE than a3 itself, and lose food, stay and yielding.
+- No arm meets the frozen "promising" rule. The blends were tested (two fixed points only) and are not promising on these development probes.
+- No arm keeps a0's food/stay mix while beating its held score.
+
+**B follow-up: read-only check of the outcome window.**
+- 6,485 Survival dig ticks since 11-25 08:17Z.
+- **44 % of their outcome windows are cut short** by a > 30 s gap. value() ends a window at any gap over 30 s, and the agent goes offline about 55 s at every in-game dawn (the stall in v1.10). Mean window 310 of 400 ticks.
+- Inside a window, being stuck costs only 0.025 per tick. A closed space at night earns +0.025 per tick. A trap's real costs (starvation over an hour, a rescue) lie beyond 10 minutes.
+- So the outcome signal cannot see trap cost. That is the remaining Survival blocker, and waiting will not fix it.
+- **Evidence-based next decision (outside this approval):** remove the dawn stall that truncates windows and restarts the agent; and/or a T1 amendment that gives the value a trap-aware longer horizon. Either needs its own approval.
+
+**C. Gather:**
+- The v2 hazard snapshot is NOT eligible: 45 unique liquid-fact questions from ONE encounter (15:15-15:17Z).
+- Eligibility rule frozen before scoring: >= 150 unique from >= 6 encounters.
+- Provisional, development only: v5 picked nothing on 0.727 (dev) / 0.783 (confirm) of it, from live logged probabilities.
+- The old 189-question results stay as recorded.
+- The bounded Gather training attempt waits for eligibility. The next automatic dream trains Gather under its existing gates (the old water set; likely fails, not promoted).
+
+**D. Make audit** (11-25 08:17Z - 11-26 16:26Z; `make_audit.py`):
+- 552 questions; 407 propose an act (278 place, 129 craft); 1,761 act-pick ticks; **118 executed (6.7 %)**.
+- Overridden by Survival 1,226, the survive floor 202, wander 177, Gather 38.
+- 134 Make ticks: 72 ok, 62 failed. **51 failures were invalid placements offered on the menu** (24 with nothing to place against, 27 onto a block already there).
+- Placements score 0, so they give no row. Labels: 178 episodes -> 13 rows (about 7 per day; 30 + 30 needs about 8 more days).
+- No placement or table-use evidence yet: no Make act since the 14:14Z switch.
+- **Waiting cannot fix:** arbitration (Survival over Make) and the menu offering impossible placements. Both need their own evidence and amendment (not done).
