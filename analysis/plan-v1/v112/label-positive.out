@@ -1,0 +1,10 @@
+[experience] experiment "village-75-night10" since 2026-11-20T19:39:16Z: 52553 tries so far
+[experience] survival: {"episodes":52553,"better":1226,"fine":3348,"none":47979,"labels":{"nothing":1547,"hunt":1541,"eat":346,"dig below":217,"place above":56,"stay":520,"pickup":41,"look for food":293,"place ahead":7,"place behind":4,"place left":2}}
+[experience] survival attribution (question-ticks, all days): {"acted (keyOf)":127483,"another layer had the body":64973,"key not on the question menu":1737}
+[experience] finding: by day, fed, under a roof but open at the sides, carrying food -> nothing (0.1 over 47) vs look for food -5.4 over 8
+[experience] finding: by day, a little hungry, out in the open, carrying food -> pickup (3.8 over 7) vs eat 1.7 over 153, nothing 0.9 over 609
+[experience] finding: by day, a little hungry, under a roof but open at the sides, carrying no food -> hunt (1.0 over 41) vs dig below -1.8 over 165, nothing -2.8 over 320
+[experience] finding: at night, a little hungry, closed in on every side, carrying food -> stay (0.4 over 214) vs nothing -9.6 over 22
+[experience] finding: by day, hungry, out in the open, carrying food -> nothing (2.0 over 66) vs eat -1.9 over 9
+[experience] finding: by day, fed, under a roof but open at the sides, carrying no food -> hunt (0.7 over 21) vs dig below -2.5 over 212, nothing -2.9 over 311
+[experience] scoreboard, last Minecraft days: day 492: 1 deaths, 7 health lost, hungry 35%; day 493: 0 deaths, 0 health lost, hungry 0%; day 494: 0 deaths, 0 health lost, hungry 0%; day 495: 0 deaths, 0 health lost, hungry 0%; day 496: 1 deaths, 18 health lost, hungry 9%; day 497: 0 deaths, 16 health lost, hungry 0%

@@ -108,5 +108,36 @@ for (const [name, ticks, chose, cls, v] of C) {
   console.log(fail ? `${fail} FAILED (chain)` : 'CHAIN PASS');
 }
 
+
+// ---- v1.12 positive-outcome rule for "better" targets (label) ----
+{
+  const { table, label } = require('./experience');
+  const keys = ['dig below', 'nothing', 'hunt', 'stay'];
+  const mk = (chose, v, g = 'night|full|open|nofood', extra = {}) => ({ chose, v, fine: g, coarse: g.split('|')[0], q: { keys }, ...extra });
+  const many = (chose, vs, g) => vs.map((v) => mk(chose, v, g));
+  // a bad situation: everything was bad, dig below least bad (-9.9 vs -11.2)
+  const bad = [...many('dig below', Array(12).fill(-9.9)), ...many('nothing', Array(12).fill(-11.2))];
+  // a situation where hunting really went well (+2) and nothing went badly (-3)
+  const G2 = 'day|hungry|open|nofood';
+  const good = [...many('hunt', Array(12).fill(2), G2), ...many('nothing', Array(12).fill(-3), G2)];
+  const tab = table([...bad, ...good]);
+  const T = [
+    ['less-bad alternative is not a target (positive rule)', label(mk('nothing', -11.2), tab, { n: 0 }, 'positive'), null],
+    ['old margin rule would teach it (rollback check)', label(mk('nothing', -11.2), tab, { n: 0 }, 'margin'), 'dig below'],
+    ['positive alternative stays a target', label(mk('nothing', -3, G2), tab, { n: 0 }, 'positive'), 'hunt'],
+    ['own act that went fine is unchanged', label(mk('dig below', 0.5), tab, { n: 0 }, 'positive'), 'dig below'],
+    ['own act that went badly gives no row', label(mk('dig below', -9.9), tab, { n: 0 }, 'positive'), null],
+  ];
+  for (const [name, got, want] of T) {
+    const g = got ? got.label : null;
+    if (g === want) console.log(`PASS ${name}`); else { fail += 1; console.log(`FAIL ${name}: got ${JSON.stringify(got)}, want ${want}`); }
+  }
+  // Make's Creation episodes keep the v1.7 behaviour (the rule does not touch them)
+  const cr = (chose, v) => ({ ...mk(chose, v, 'M'), q: { keys: ['craft stick', 'nothing'] }, o: { creation: true } });
+  const ctab = table([...Array(12).fill(0).map(() => cr('craft stick', -0.2)), ...Array(12).fill(0).map(() => cr('nothing', -1.5))]);
+  const c1 = label(cr('nothing', -1.5), ctab, { n: 0 }, 'positive');
+  if (c1 && c1.label === 'craft stick') console.log('PASS creation rows unaffected'); else { fail += 1; console.log(`FAIL creation rows changed: ${JSON.stringify(c1)}`); }
+}
+
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');
 process.exit(fail ? 1 : 0);

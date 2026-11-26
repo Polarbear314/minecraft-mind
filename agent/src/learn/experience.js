@@ -61,6 +61,10 @@ const ACTING_BY = { survival: ACTING, make: ['make'] };
 // its choices were Claude-written "plan step"s, which no longer exist and teach the new menu nothing.
 const FROM_BY = { make: '2026-11-25T01:55:28Z' };
 // Plan v1.7: Make is judged by its Creation outcome (creationOutcome); --make-signal survival = the v1.5 behaviour.
+// v1.12 (2026-11-26): an alternative act is a "better" target only if what followed it in like moments was positive
+// (observed mean > 0), not merely less bad than what the body did (e.g. "dig below" -9.9 vs "nothing" -11.2).
+// --better-rule margin = the old rule (rollback/comparison). Make's Creation rows (v1.7) are not affected.
+const BETTER_RULE = (process.argv.includes('--better-rule') ? process.argv[process.argv.indexOf('--better-rule') + 1] : 'positive');
 const MAKE_SIGNAL = (process.argv.includes('--make-signal') ? process.argv[process.argv.indexOf('--make-signal') + 1] : 'creation');
 
 const phase = (t) => (t.tod == null ? (t.isDay === false ? 'night' : 'day') : t.tod < 11500 || t.tod >= 23000 ? 'day' : t.tod < 13000 ? 'dusk' : 'night');
@@ -315,7 +319,8 @@ function expect(tab, e, act) {
 }
 
 /** label(e, tab) -> { label, why } or null. */
-function label(e, tab, quiet = { n: 0 }) {
+function label(e, tab, quiet = { n: 0 }, betterRule = BETTER_RULE) {
+  const creation = !!(e.o && e.o.creation);
   const own = expect(tab, e, e.chose);
   const base = own ? own.est : e.v;
   let best = null;
@@ -324,12 +329,11 @@ function label(e, tab, quiet = { n: 0 }) {
     const x = expect(tab, e, k);
     if (x && (!best || x.est > best.x.est)) best = { k, x };
   }
-  if (best && best.x.est >= base + MARGIN) {
+  if (best && best.x.est >= base + MARGIN && (creation || betterRule !== 'positive' || best.x.mean > 0)) {
     return { label: best.k, kind: 'better', why: `in ${best.x.n} ${best.x.where}, "${best.k}" was followed by ${best.x.mean.toFixed(1)} on average; "${e.chose}" (what the body did) by ${own ? own.mean.toFixed(1) : e.v.toFixed(1)}` };
   }
   // v1.7: under Make's Creation outcome only a positive outcome (a crafted thing that was used) is "fine";
   // a 0 (crafted but unused, placed, or a quiet "nothing") is not proof of useful creation.
-  const creation = !!(e.o && e.o.creation);
   if ((creation ? e.v > 0 : e.v >= 0) && (e.chose !== 'nothing' || quiet.n++ % NOTHING_SAMPLE === 0)) {
     return { label: e.chose, kind: 'fine', why: `the body did "${e.chose}" and it went fine (${e.v.toFixed(1)})` };
   }
