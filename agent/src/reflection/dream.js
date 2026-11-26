@@ -409,7 +409,7 @@ function proposedCount(parsed) {
 const RESUME_MS = 15 * 60 * 1000;
 const LIGHT_EVERY_MS = 20000;
 
-function createDreamer({ vaultPath, model, intervalMs = 0, ask, provider, minNewExperiences = 0, logDir = null, onDream = null, onSleep = null, nightly = null, lightFile = null, now = () => Date.now() }) {
+function createDreamer({ vaultPath, model, intervalMs = 0, ask, provider, minNewExperiences = 0, logDir = null, onDream = null, onSleep = null, nightly = null, lightFile = null, onDayBreak = null, now = () => Date.now() }) {
   const think = provider
     ? (prompt) => provider.ask(prompt, { schema: DREAM_SCHEMA })
     : async (prompt) => ({
@@ -494,6 +494,8 @@ function createDreamer({ vaultPath, model, intervalMs = 0, ask, provider, minNew
         try { fs.writeFileSync(lightFile, JSON.stringify({ isDay, ts: new Date(now()).toISOString() })); lightSaved = now(); } catch (_) { /* next tick */ }
       }
       lastIsDay = isDay;
+      // v1.10: a cheap dawn hook (the adapter dream spawn) runs before anything that can block the tick path.
+      if (dayBreak && onDayBreak) { try { onDayBreak(); } catch (_) { /* never break the tick */ } }
       if (busy) return;
       const due = intervalMs > 0 && Date.now() - lastDream >= intervalMs;
       if (!dayBreak && !due) return;

@@ -254,6 +254,17 @@ const nightly = layersMode && (dreamProvider || ownLife) && config.learnedLayers
         }
       }).catch((err) => console.log(`[sleep] weight write failed: ${err.message}`));
     }
+    fs.mkdirSync(trainer.DIR, { recursive: true });
+    if (summary.reviewed || !since) fs.writeFileSync(lastFile, JSON.stringify({ ts: now.toISOString(), nights: summary.reviewed ? nights + 1 : nights }));
+    return summary;
+  };
+})() : null;
+// v1.10 (2026-11-26): the adapter dream starts at the dawn edge itself (createDreamer onDayBreak), before the old
+// sleep. That sleep blocks the event loop for about a minute at dawn, the server drops the bot and the process restarts
+// before the end of nightly(), so a spawn placed there never ran (no dream since the Stage 1 switch).
+function startAdapterDream() {
+    const fs = require('fs');
+    const now = new Date();
     // Plan v1 (docs/plan-v1.md section 3): NIGHTLY_DREAM=on runs the adapter dream (learn/adapterDream.js) for the
     // three layers once per real night (local 00:00-07:00) and at most once per 20 h, in its own detached process.
     if ((process.env.NIGHTLY_DREAM || '').trim().toLowerCase() === 'on') {
@@ -276,11 +287,7 @@ const nightly = layersMode && (dreamProvider || ownLife) && config.learnedLayers
         }
       } catch (err) { console.log(`[sleep] nightly dream failed to start: ${err.message}`); }
     }
-    fs.mkdirSync(trainer.DIR, { recursive: true });
-    if (summary.reviewed || !since) fs.writeFileSync(lastFile, JSON.stringify({ ts: now.toISOString(), nights: summary.reviewed ? nights + 1 : nights }));
-    return summary;
-  };
-})() : null;
+}
 const dreamer = dreamProvider || ownLife
   ? createDreamer({
     vaultPath: config.vaultPath,
@@ -292,6 +299,7 @@ const dreamer = dreamProvider || ownLife
     // Day or night as last seen, kept across restarts: a reconnect at dawn still wakes it.
     lightFile: config.decisionLogDir ? path.join(config.decisionLogDir, 'last-light.json') : null,
     nightly,
+    onDayBreak: layersMode ? startAdapterDream : null,
     onSleep: (s) => {
       if (s.replayed != null) {
         blackboard.fire('hippocampus', `slept: replayed ${s.replayed} links, ${s.links} kept, ${s.pruned} faded`);
