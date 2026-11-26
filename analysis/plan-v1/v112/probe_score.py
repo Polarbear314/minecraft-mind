@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 arg = lambda n, d=None: sys.argv[sys.argv.index(f"--{n}") + 1] if f"--{n}" in sys.argv else d
 arms = arg("arms", "a0,a3,c1").split(",")
 files = {"a0": os.path.join(M, "logs/layers/patches/survival-a0-empty.pt"), "a3": os.path.join(M, "logs/layers/patches/survival-a3.pt"),
-         "c1": arg("c1")}
+         "c1": arg("c1"), "c2": arg("c2")}
 
 
 def read(p):

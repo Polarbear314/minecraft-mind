@@ -1,0 +1,16 @@
+[adapter] 11:25:27 sampling: proportional
+[adapter] 11:25:27 survival v1: {"train": {"nothing": 1360, "hunt": 1368, "eat": 320, "dig below": 149, "place above": 51, "stay": 472, "pickup": 37, "look for food": 232, "place ahead": 5, "place behind": 4, "place left": 2}, "new": {"nothing": 1360, "hunt": 1368, "eat": 320, "dig below": 149, "place above": 51, "stay": 472, "pickup": 37, "look for food": 232, "place ahead": 5, "place behind": 4, "place left": 2}, "replayPool": {}, "val": 249, "held": {"dig below": 46, "look for food": 36, "nothing": 37, "place above": 2, "place ahead": 1}, "retention": 0, "water": 0, "preDeath": {"train": 111, "fromOlderDays": 0, "held": 0, "deathsKnown": 483, "secs": 120.0}}; parent survival-a0-empty.pt (trained to None)
+W1126 11:25:31.289000 49944 Lib\site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+[trial] Qwen/Qwen3-1.7B (sandbox copy, 4-bit) loaded in 24s, 1.42 GB
+[adapter] 11:25:51 unedited base ...
+[adapter] 11:26:25 unedited {"held": {"balanced": 0.304, "byClass": {"dig below": 0.5, "look for food": 0.306, "nothing": 0.216, "place above": 0.5, "place ahead": 0.0}, "n": 122}}
+[adapter] 11:27:02 parent {"held": {"balanced": 0.304, "byClass": {"dig below": 0.5, "look for food": 0.306, "nothing": 0.216, "place above": 0.5, "place ahead": 0.0}, "n": 122}}
+[adapter] 11:31:26 step 50: loss 1.688, val 0.183 {'dig below': 0.182, 'eat': 0.192, 'hunt': 0.117, 'look for food': 0.28, 'nothing': 0.333, 'pickup': 0.0, 'place above': 0.0, 'place ahead': 0.0, 'stay': 0.542}, |BA| 1.36
+[adapter] 11:34:10 step 100: loss 1.612, val 0.209 {'dig below': 0.091, 'eat': 0.115, 'hunt': 0.333, 'look for food': 0.2, 'nothing': 0.6, 'pickup': 0.0, 'place above': 0.0, 'place ahead': 0.0, 'stay': 0.542}, |BA| 1.69
+[adapter] 11:37:01 step 150: loss 1.574, val 0.258 {'dig below': 0.0, 'eat': 0.115, 'hunt': 0.883, 'look for food': 0.0, 'nothing': 0.55, 'pickup': 0.0, 'place above': 0.0, 'place ahead': 0.0, 'stay': 0.771}, |BA| 1.95
+[adapter] 11:40:00 step 200: loss 1.136, val 0.291 {'dig below': 0.0, 'eat': 0.308, 'hunt': 0.867, 'look for food': 0.0, 'nothing': 0.4, 'pickup': 0.25, 'place above': 0.0, 'place ahead': 0.0, 'stay': 0.792}, |BA| 2.13
+[adapter] 11:42:55 step 250: loss 1.003, val 0.287 {'dig below': 0.0, 'eat': 0.308, 'hunt': 0.883, 'look for food': 0.0, 'nothing': 0.583, 'pickup': 0.0, 'place above': 0.0, 'place ahead': 0.0, 'stay': 0.812}, |BA| 2.28
+[adapter] 11:45:53 step 300: loss 0.959, val 0.322 {'dig below': 0.0, 'eat': 0.385, 'hunt': 0.867, 'look for food': 0.08, 'nothing': 0.5, 'pickup': 0.25, 'place above': 0.0, 'place ahead': 0.0, 'stay': 0.812}, |BA| 2.55
+[adapter] 11:46:30 new {"held": {"balanced": 0.234, "byClass": {"dig below": 0.0, "look for food": 0.25, "nothing": 0.919, "place above": 0.0, "place ahead": 0.0}, "n": 122}}
+[adapter] 11:46:33 RESULT {"layer": "survival", "version": 1, "passed": false, "gates": {"A0_weightsMoved": true, "A1_heldOut": false, "A3_drift": true, "yields": true}, "held": 0.234, "unedited": 0.304, "minutes": 20.7}
+exit 0 minutes 21
