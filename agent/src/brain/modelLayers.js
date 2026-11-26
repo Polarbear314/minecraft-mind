@@ -150,7 +150,11 @@ function menuFor(layer, o, { planStep = null } = {}) {
     const planksName = log ? log.name.replace(/^stripped_/, '').replace(/_(log|stem)$/, '_planks') : null;
     if (planStep) add('plan step', `go on with my plan "${planStep.plan}" (${planStep.type}${planStep.at ? ` ${planStep.at}` : ''})`, planStep);
     if (count(o, (n) => n === 'wheat') >= 3 && o.tableNear) add('craft bread', 'bake bread from my wheat at the crafting table', { type: 'craft', item: 'bread' });
-    if (count(o, (n) => n === 'crafting_table')) add('place table', 'set my crafting table down', { type: 'place', at: 'ahead', item: 'crafting_table' });
+    // Plan v1.14 (3), MAKE_FEASIBLE=on: a placement is offered only where the body could set a block ahead (the cell is
+    // empty and something solid is beside it: affordances.canPlace, the same check the hand makes in actions.placeAt).
+    // Body feasibility only: what to make, when, and the arbitration are unchanged.
+    const canSetAhead = (process.env.MAKE_FEASIBLE || '').trim().toLowerCase() !== 'on' || (a.canPlace || []).includes('ahead');
+    if (canSetAhead && count(o, (n) => n === 'crafting_table')) add('place table', 'set my crafting table down', { type: 'place', at: 'ahead', item: 'crafting_table' });
     if (log) add('craft planks', `turn a ${log.name.replace(/_/g, ' ')} into planks`, { type: 'craft', item: planksName });
     if (count(o, (n) => /_planks$/.test(n)) >= 4 && !count(o, (n) => n === 'crafting_table')) add('craft table', 'make a crafting table from planks', { type: 'craft', item: 'crafting_table' });
     // The body's whole recipe book (loop.js scanCraftable, 11-25): whatever the game says it can make from what it
@@ -163,7 +167,7 @@ function menuFor(layer, o, { planStep = null } = {}) {
     const pool = (o.craftable || []).filter((n) => n !== 'bread' && n !== 'crafting_table' && !/_planks$/.test(n))
       .sort((x, y) => (have.has(x) - have.has(y)) || (rot(x) - rot(y)));
     for (const n of pool.slice(0, MAKE_CHOICES)) add(`craft ${n}`, `make ${/^[aeiou]/.test(n) ? 'an' : 'a'} ${n.replace(/_/g, ' ')}`, { type: 'craft', item: n });
-    for (const n of (o.placeableMade || []).filter((x) => x !== 'crafting_table').slice(0, 3)) add(`place ${n}`, `set my ${n.replace(/_/g, ' ')} down`, { type: 'place', at: 'ahead', item: n });
+    for (const n of (canSetAhead ? o.placeableMade || [] : []).filter((x) => x !== 'crafting_table').slice(0, 3)) add(`place ${n}`, `set my ${n.replace(/_/g, ' ')} down`, { type: 'place', at: 'ahead', item: n });
   }
   out.push({ key: 'nothing', text: NOTHING, act: null });
   return out;
