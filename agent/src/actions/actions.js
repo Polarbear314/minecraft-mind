@@ -183,7 +183,9 @@ async function placeAt(bot, at, wanted) {
   }
   if (bot.pathfinder && typeof bot.pathfinder.setGoal === 'function') bot.pathfinder.setGoal(null);
   fireAndForget(bot.placeBlock(ref, face));
-  return done(`set ${pretty(item.name)} down ${at}`);
+  // Plan v1.8 (OBS_SCHEMA=v2): what was set down and where, so a later use or removal can be seen (Make's outcome).
+  const placed = (process.env.OBS_SCHEMA || '').trim() === 'v2' ? { placed: { item: item.name, x: p.x, y: p.y, z: p.z } } : {};
+  return { ...done(`set ${pretty(item.name)} down ${at}`), ...placed };
 }
 
 /**
@@ -298,7 +300,10 @@ async function craftNamed(bot, wanted) {
   } catch (err) {
     return fail(`making the ${pretty(item.name)} failed (${String(err && err.message || err).slice(0, 60)})`);
   }
-  return done(`made a ${pretty(item.name)}`);
+  // Plan v1.8 (OBS_SCHEMA=v2): which placed crafting table this craft needed, so Make's placing it can be judged.
+  const usedTable = (process.env.OBS_SCHEMA || '').trim() === 'v2' && table && recipes[0] && recipes[0].requiresTable && table.position
+    ? { usedTable: { x: table.position.x, y: table.position.y, z: table.position.z } } : {};
+  return { ...done(`made a ${pretty(item.name)}`), ...usedTable };
 }
 
 function setGoal(bot, goal) {

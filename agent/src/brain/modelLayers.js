@@ -69,6 +69,29 @@ function gatherSafe(o) {
   return !(o.nearbyEntities || []).some((e) => e.hostile && (e.distance == null || e.distance < GATHER_SAFE));
 }
 
+/**
+ * Plan v1.8 observation schema v2 (OBS_SCHEMA=v2): what the body perceives of water and lava, as facts. Nearest
+ * of each from the 8-block scan (loop.js scanBlocks) with distance and height against the feet; whether the body
+ * is in water; whether the block the dig act would break touches water or lava. No advice: the model chooses.
+ */
+const OBS_V2 = () => (process.env.OBS_SCHEMA || '').trim() === 'v2';
+function liquidWords(o, digSide = null) {
+  const out = [];
+  const feetY = o.position ? Math.floor(o.position.y) : null;
+  for (const name of ['water', 'lava']) {
+    const b = (o.nearbyBlocks || []).filter((x) => x.name === name && x.distance != null).sort((x, y) => x.distance - y.distance)[0];
+    if (!b) continue;
+    const dy = feetY != null && b.position ? Math.floor(b.position.y) - feetY : null;
+    const h = dy == null ? '' : dy === 0 ? ', level with my feet' : dy < 0 ? `, ${-dy} below my feet` : `, ${dy} above my feet`;
+    out.push(`${name === 'water' ? 'Water' : 'Lava'} ${Math.round(b.distance)} blocks away${h}.`);
+  }
+  const L = (o.affordances || {}).liquid || {};
+  if (L.inWater) out.push('I am in water.');
+  if (digSide && L.digTouches && L.digTouches[digSide]) out.push(`The block ${digSide} touches ${L.digTouches[digSide]}.`);
+  if (!out.length) out.push('No water or lava within 8 blocks.');
+  return ' ' + out.join(' ');
+}
+
 /** What lies on the ground in reach, in words (only the menu said so before: 12 -> 21 of 40 right in the trial). */
 function itemsWords(o) {
   const near = (o.nearbyItems || []).filter((i) => i.distance == null || i.distance <= ITEM_RANGE).slice(0, 3)
@@ -162,7 +185,9 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
       const menu = menuFor(layer, o, extra);
       if (menu.length < 2) { st.answer = { key: 'nothing', p: 1, act: null, at: now(), menuSize: 1 }; return; }
       if (layer === 'gather' && gatherRule && !gatherSafe(o)) { st.answer = { key: 'nothing', p: 1, act: null, at: now(), menuSize: menu.length, gated: true }; return; }
-      const situation = situationWords(o, drives) + (isEvening(o) ? ' Evening is here or coming.' : '') + (layer === 'gather' || layer === 'survival' ? itemsWords(o) : '');
+      const v2 = OBS_V2() && layer === 'gather';
+      const digSide = v2 ? (((o.affordances || {}).canDig || []).find((d) => d !== 'below' && d !== 'above') || null) : null;
+      const situation = situationWords(o, drives) + (isEvening(o) ? ' Evening is here or coming.' : '') + (layer === 'gather' || layer === 'survival' ? itemsWords(o) : '') + (v2 ? liquidWords(o, digSide) : '');
       let memories = [];
       if (memory) {
         try { memories = (await memory.retrieve(situation, { layer, k: MEMORIES, ...(memoryKinds ? { kinds: memoryKinds } : {}) })).map((h) => `${h.title}: ${h.text.replace(/\s+/g, ' ').slice(0, 160)}`); } catch (_) { /* none */ }
@@ -194,7 +219,7 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
       // model saw, so a lesson is fitted to real prompts, not reconstructions.
       if (logQuestion) {
         try {
-          logQuestion({ ts: st.answer.q, layer, job: JOB[layer], situation, memories, keys: menu.map((m) => m.key), acts: menu.map((m) => m.text), probs: Object.fromEntries(menu.map((m) => [m.key, Math.round(total[m.key] * 1000) / 1000])), patch });
+          logQuestion({ ...(v2 ? { obs: 'v2' } : {}), ts: st.answer.q, layer, job: JOB[layer], situation, memories, keys: menu.map((m) => m.key), acts: menu.map((m) => m.text), probs: Object.fromEntries(menu.map((m) => [m.key, Math.round(total[m.key] * 1000) / 1000])), patch });
         } catch (_) { /* logging must never stop a layer */ }
       }
     } catch (_) {
@@ -256,4 +281,4 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
   };
 }
 
-module.exports = { createModelLayers, menuFor, gatherSafe, itemsWords, JOB, EVERY, NOTHING, SERVICE };
+module.exports = { createModelLayers, menuFor, gatherSafe, itemsWords, liquidWords, JOB, EVERY, NOTHING, SERVICE };

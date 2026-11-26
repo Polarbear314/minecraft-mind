@@ -162,7 +162,21 @@ function creationOutcome(ticks, i, chose, recent = null) {
   const did = String(r.did || '');
   const made = did.match(/^made an? (.+)$/); const set = did.match(/^set (.+?) down/);
   const norm = (x) => x.trim().replace(/ /g, '_');
-  if (set) return { v: harm, cls: 'placed', item: norm(set[1]) };
+  if (set) {
+    // v1.8 prospective logging: a placed crafting table counts as used when a later craft needed a table at exactly
+    // the spot it was set down (result.usedTable). Other placed blocks: utility not observable -> 0.
+    const pl = r.placed;
+    if (pl && pl.item === 'crafting_table') {
+      for (let k = i + 1; k < Math.min(ticks.length, i + 1 + CREATE_HORIZON); k++) {
+        if (deathAt != null && k >= deathAt) return null; // death before any use: censored
+        const u = ticks[k].result && ticks[k].result.usedTable;
+        if (u && u.x === pl.x && u.y === pl.y && u.z === pl.z) return { v: 1 + harm, cls: 'placed table, used', item: pl.item, usedAfter: k - i };
+      }
+      if (i + CREATE_HORIZON >= ticks.length) return null;
+      return { v: harm, cls: 'placed table, unused', item: pl.item };
+    }
+    return { v: harm, cls: 'placed', item: norm(set[1]) };
+  }
   if (!made) return { v: null, cls: 'unknown result', did };
   const item = norm(made[1]);
   const before = invCount(t, item);

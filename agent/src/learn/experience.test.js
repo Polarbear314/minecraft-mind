@@ -72,5 +72,41 @@ for (const [name, ticks, chose, cls, v] of C) {
   if (r[2] && r[2].cls === 'repeat craft' && r[2].v === 0) console.log('PASS third repeat craft counts 0'); else { fail += 1; console.log(`FAIL repeat: ${JSON.stringify(r)}`); }
 }
 
+
+// ---- v1.8 whole Make chain (prospective logging): question -> model pick -> motor result -> attributed episode ->
+// Creation outcome -> label -> row with a Minecraft day; placed table used later at the same spot; failed act; censoring.
+{
+  const { episodes: eps2, experienceRows } = require('./experience');
+  const { keyOf: k2 } = require('../brain/layers');
+  const base = Date.parse('2026-11-26T09:00:00Z');
+  const ts = (n) => new Date(base + n * 1500).toISOString();
+  const mkQ = (n, keys, pick) => ({ ts: ts(n), layer: 'make', keys, probs: Object.fromEntries(keys.map((x) => [x, x === pick ? 0.6 : 0.4 / (keys.length - 1)])), acts: keys });
+  const qs = []; const ticks = [];
+  for (let n = 0; n < 1400; n++) ticks.push({ ts: ts(n), health: 20, food: 20, inv: 'oak_planks x8', action: { type: 'idle', layer: 'wander', shadow: {} } });
+  // try 1 (tick 10): place table -> set down at (5, 64, 5); a craft at tick 200 used that table -> +1
+  qs.push(mkQ(10, ['place table', 'craft stick', 'nothing'], 'place table'));
+  ticks[10] = { ...ticks[10], inv: 'crafting_table x1, oak_planks x8', action: { type: 'place', at: 'ahead', layer: 'make', learned: 'make', shadow: { make: { pick: 'place table', q: ts(10) } } }, result: { ok: true, did: 'set crafting table down ahead', placed: { item: 'crafting_table', x: 5, y: 64, z: 5 } } };
+  ticks[200] = { ...ticks[200], result: { ok: true, did: 'made a wooden pickaxe', usedTable: { x: 5, y: 64, z: 5 } } };
+  // try 2 (tick 500): place table elsewhere, never used -> 0 (no label)
+  qs.push(mkQ(500, ['place table', 'nothing'], 'place table'));
+  ticks[500] = { ...ticks[500], inv: 'crafting_table x1', action: { type: 'place', at: 'ahead', layer: 'make', learned: 'make', shadow: { make: { pick: 'place table', q: ts(500) } } }, result: { ok: true, did: 'set crafting table down ahead', placed: { item: 'crafting_table', x: 9, y: 64, z: 9 } } };
+  // try 3 (tick 920): failed craft -> -1
+  qs.push(mkQ(920, ['craft stick', 'nothing'], 'craft stick'));
+  ticks[920] = { ...ticks[920], action: { type: 'craft', layer: 'make', learned: 'make', shadow: { make: { pick: 'craft stick', q: ts(920) } } }, result: { ok: false, reason: 'making the stick failed (took too long)' } };
+  // try 4 (tick 1300): placed, then the log ends -> censored
+  qs.push(mkQ(1300, ['place table', 'nothing'], 'place table'));
+  ticks[1300] = { ...ticks[1300], inv: 'crafting_table x1', action: { type: 'place', at: 'ahead', layer: 'make', learned: 'make', shadow: { make: { pick: 'place table', q: ts(1300) } } }, result: { ok: true, did: 'set crafting table down ahead', placed: { item: 'crafting_table', x: 2, y: 64, z: 2 } } };
+  const st = {};
+  const E = eps2({ ticks, questions: qs, layer: 'make', stats: st, makeSignal: 'creation' });
+  const byTs = Object.fromEntries(E.map((e) => [e.ts, e]));
+  const okChain = byTs[ts(10)] && byTs[ts(10)].chose === 'place table' && byTs[ts(10)].v === 1
+    && byTs[ts(500)] && byTs[ts(500)].v === 0 && byTs[ts(920)] && byTs[ts(920)].v === -1 && !byTs[ts(1300)];
+  if (okChain) console.log(`PASS whole chain: used table +1, unused 0, failed -1, log end censored (${JSON.stringify(st)})`); else { fail += 1; console.log(`FAIL chain: ${JSON.stringify(E.map((e) => [e.ts.slice(11, 19), e.chose, e.v]))} ${JSON.stringify(st)}`); }
+  const { rows } = experienceRows({ eps: E, mcDayOf: (t) => (t < ts(600) ? 401 : 402) });
+  const used = rows.find((r) => r.ts === ts(10));
+  if (used && used.label === 'place table' && used.kind === 'fine' && used.mcDay === 401 && !rows.find((r) => r.ts === ts(500) && r.kind === 'fine')) console.log('PASS chain -> label "place table" (fine) on day 401; the unused table gets no "fine" label'); else { fail += 1; console.log(`FAIL rows: ${JSON.stringify(rows.map((r) => [r.ts.slice(11, 19), r.label, r.kind, r.mcDay]))}`); }
+  console.log(fail ? `${fail} FAILED (chain)` : 'CHAIN PASS');
+}
+
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');
 process.exit(fail ? 1 : 0);

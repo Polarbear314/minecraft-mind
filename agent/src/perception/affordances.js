@@ -105,7 +105,17 @@ function senseAffordances(bot) {
     .filter((i) => (bot.registry && bot.registry.blocksByName ? !!bot.registry.blocksByName[i.name] : true))
     .map((i) => i.name);
 
+  // Plan v1.8 observation schema v2 (OBS_SCHEMA=v2; default v1 = none of this): facts about liquid around the body.
+  let liquid = null;
+  if ((process.env.OBS_SCHEMA || '').trim() === 'v2') {
+    const touches = (p) => { if (!p) return null; for (const [dx, dy, dz] of [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, 1, 0], [0, -1, 0]]) { const b = at(bot, p.x + dx, p.y + dy, p.z + dz); if (b && (b.name === 'water' || b.name === 'lava')) return b.name; } return null; };
+    const digTouches = {};
+    for (const dir of canDig) { const t = touches(resolve(bot, dir)); if (t) digTouches[dir] = t; }
+    const feetB = at(bot, feet.x, feet.y, feet.z); const headB = at(bot, feet.x, feet.y + 1, feet.z);
+    liquid = { inWater: !!((bot.entity && bot.entity.isInWater) || (feetB && feetB.name === 'water') || (headB && headB.name === 'water')), digTouches };
+  }
   return {
+    ...(liquid ? { liquid } : {}),
     skyOverhead,
     roof,
     walls,
