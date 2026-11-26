@@ -282,3 +282,79 @@ Engineering repairs, weight learning and gameplay results are reported separatel
 - Placements score 0, so they give no row. Labels: 178 episodes -> 13 rows (about 7 per day; 30 + 30 needs about 8 more days).
 - No placement or table-use evidence yet: no Make act since the 14:14Z switch.
 - **Waiting cannot fix:** arbitration (Survival over Make) and the menu offering impossible placements. Both need their own evidence and amendment (not done).
+
+## 2026-11-26 18:40 UTC: v1.14 (user: "MAKE SURE EVEYTHING IS DONE WITH THE GOAL OF THE MISSION IN MIND"): continuity, outcome validity, Make feasibility
+Order chosen: (1) dawn stall first (every outcome window and the old sleep depend on it); (3) Make feasibility in parallel on CPU; (2) the outcome audit with its rule frozen before scoring; (4) step-up and Gather observed throughout.
+
+**(1) Dawn stall: ENGINEERING PASS (live verified). Not learning.**
+- Diagnosis (a copy of the vault and read-only tick logs): forage `fitLayer` 42.7 s and wander 26.1 s, synchronous on the main thread over 334k ticks. Other parts were small: readTicks 2.5 s, vault consolidate 0.05 s, forget 0.7 s. The fits went past the server's 30 s keep-alive, so the server sent `disconnect.timeout` and the launcher started a new process. Every dawn from 16:13 to 17:53Z shows a 57-68 s tick gap.
+- Repair: `tools/fitWorker.js` runs the same `fitLayer` in a worker thread, re-reading exactly the caller's ticks; `nightly.js` awaits it. Rollback: `FIT_OFF_LOOP=off`.
+- Tests:
+  - `fitWorker.test.js`: off-loop results deep-equal the main-thread fit (wander, forage); longest event-loop gap 73 ms; a failing fit resolves. PASS.
+  - `experience.test.js` 33/33.
+  - Simulator = baseline (the same 2 known FAIL lines).
+- Live:
+  - phase2 001180f merged 18:10:05Z; the new process started at 18:14:12Z (the last kick, old code).
+  - **Dawn 18:33:15Z: no tick gap > 5 s within 3 min, no kick, no new process.** The old sleep completed for the first time since 11-25 06:52Z (`[sleep] ... learning: forage not served, wander not served`; the gates are unchanged).
+  - `analysis/plan-v1/v114/dawn_check.js` reproduces this.
+- **New continuity baseline from 18:14:12Z:** outcome windows are no longer cut at each dawn, and the "20-min reconnect" is gone. The adapter-dream dawn hook and the GPU ownership are unchanged.
+
+**(3) Make physical feasibility: ENGINEERING, deployed 18:14:12Z, observation running.**
+- Make offers "place table" and "place X" only where `affordances.canPlace` includes ahead: the target is empty or replaceable, with a solid face beside it (the same check the hand makes). Nothing else changed: recipes, timing, arbitration, materials, the Creation outcome, thresholds.
+- Tests: `brain/makeFeasible.test.js` 26/26.
+  - Feasible and replaceable targets are offered and execute.
+  - Occupied and unsupported targets are withheld; the hand refuses them too.
+  - Every non-placement choice is identical.
+  - Flag off reproduces the old menu.
+  - The executed key equals the menu key.
+- Simulator with the flag on = baseline.
+- Deployed `MAKE_FEASIBLE=on` (env backup `logs/plan-v1-stage1-rollback/env.before-v114-make-feasible`) at the same 18:14:12Z process start. Its effect on Make's menu is separable from the dawn fix.
+- Before: 47 Make questions in 14:14-18:14Z (36 with a placement). After: none yet. The one-day report follows: proposals, valid choices, wins and overrides, executions, outcomes, train/held counts.
+
+**(2) Survival outcome validity: STOP by the frozen rule. Survival stays paused on a0, and there is no dry run.**
+- Rule frozen and committed before scoring (`analysis/plan-v1/v114/OUTCOME-RULE.md`, b8e1c37). Script committed before the single validation run (1a303c1; a dev-only plumbing run never touched validation). Output: `outcome-audit.json`.
+- Data: 55,701 Survival tries since 11-20 19:39Z.
+  - 60-min windows: died 38,191; rescued 6,460; complete 4,733; censored: jump 3,550, gap 1,370, short-observed 398, log end 999.
+  - Raw death rate 3.0 per hour, so nearly every hour holds a death; V60 is mostly time-to-next-death.
+  - Short windows cut by a gap: 13,381. Short windows crossing a day-file boundary: 505.
+  - Development (before 11-24): 5,113 tries. Validation (11-24 on, untouched until the run): 44,271.
+- Dual labeller (short and 60-min labels must agree): development 782 agree, 123 disagree, 700 one-sided.
+
+| Check | Value | Result |
+|---|---|---|
+| Support | 11 pairs, 5,893 tries | pass |
+| d (V60, better minus chosen) | +9.25, 95 % lower bound 8.23 | pass |
+| Death or rescue within 60 min | 0.84 vs 0.91 | better |
+| Immobile minutes | 3.29 vs 2.18 | **worse: check 3 fails** |
+| Consistency | 82 % of pairs | pass |
+| Contradiction | 0.06 | pass |
+| Passive labels vs own share | 0.35 vs 0.66 | pass |
+
+- The short-window reference fails the same check (S 2.61 vs 1.76).
+- **Why it failed (from the pairs):**
+  - 3 of the 11 validated recommendations are "nothing/stay -> dig below" at dusk in the open: fewer deaths (0.85 -> 0.71), more immobility (3.7 -> 4.7 min).
+  - The labels still recommend the digging that traps the body.
+  - The strongest validated lessons are sensible: "hunt" over "nothing" or "look for food" when hungry, peckish or hurt (d +7 to +20).
+  - Part of the S increase is exposure: a body that lives longer has more minutes in which to be stuck. That is not adjusted, because the rule is frozen.
+- Next decision (needs approval; no retry in this one): how much a stuck minute should cost against a death. That is a value judgment. Options: (a) an exposure-normalised immobility check; (b) training only validated non-dig pairs. Option (b) is selective, so it would need its own frozen check.
+
+**(4) Existing work, observed:**
+- **Step-up live** since 16:54:15Z:
+  - 196 choices, all by the Survival model.
+  - 5 landed steps; 14 jumps that did not land; 6 not standing; the rest partial digs.
+  - Survival still chose "dig below" 26-43 times per 10 min. The body stayed between y 31 and 47 from 17:00 to 18:17Z.
+  - **No completed unaided escape.** Menu coverage is unmeasured: `canStepUp` is not in the tick log.
+- **Gather:** 62 unique liquid-fact questions from 3 encounters; eligibility needs 150 from 6. Not eligible. The two-day reassessment is due 2026-11-28 ~18Z.
+- **Make:** as in (3).
+
+**Ledger (evidence only):**
+- **Engineering passes:** dream trigger (v1.10); dawn stall (v1.14, live 18:33Z); step-up primitive in the sandbox (9/9) and deployed; Make feasibility (tests; live observation pending); obs schema v2; positive-label and attribution fixes.
+- **Genuine offline weight learning:**
+  - Survival a3 learned from its own outcomes (held 0.536 vs 0.308) and passed every gate.
+  - Gather a5 learned (held 0.99) but failed the water gate.
+  - c1 and c2 failed their gates.
+  - The v1.14 labels predict longer survival on later days, but failed the frozen immobility check.
+- **Accepted / deployed weight updates:** one (Survival a3, 13:51Z), rolled back at 15:15Z after live digging (76 % of no-sky ticks). None live now: survivala a0, gathera v5+a0, makea a0.
+- **Retention:** not measurable yet; no learned update has survived live.
+- **Gameplay:** not better. Seven logged rescues (plus one that did not teleport) since 11-23, and 3 deaths per hour. No fresh-world improvement shown.
+- Mission status: the plumbing for learning works end to end and has produced one real learned update. No learned skill has yet improved live play.
