@@ -39,6 +39,7 @@ const REACH_BORDER = (process.env.SURVIVAL_REACH || '').trim().toLowerCase() ===
 const canReach = (o, thing) => !REACH_BORDER || reachable(o, thing);
 const SCORING = { survival: (process.env.SURVIVAL_SCORING || '').trim() || null };
 const FRESH_MS = 15000; // an answer older than this no longer stands
+const STEP_UP = (process.env.ACT_STEP_UP || '').trim().toLowerCase() === 'on';
 const SURE = 0.35; // in 'on' mode, below this the layer stays quiet
 const MEMORIES = 3;
 const MAKE_CHOICES = 6; // craftable things offered to Make at once (besides planks / table / bread)
@@ -109,6 +110,9 @@ function menuFor(layer, o, { planStep = null } = {}) {
   const add = (key, text, act) => out.push({ key, text, act });
   const shelterActs = () => {
     if (a.canDigBelow) add('dig below', 'dig down where I stand', { type: 'dig', at: 'below' });
+    // Plan v1.6 candidate (ACT_STEP_UP=on; default off, so the live menu is unchanged): one staircase step up,
+    // offered whenever the body could physically take it; the model decides when.
+    if (STEP_UP && a.canStepUp) add('step up', 'dig a step and climb one block up', { type: 'stepUp' });
     if (!a.roof && (a.placeable || []).length && (a.canPlace || []).includes('above')) add('place above', 'set a block over my head', { type: 'place', at: 'above' });
     for (const side of (a.canPlace || []).filter((d) => ['ahead', 'behind', 'left', 'right'].includes(d)).slice(0, 2)) {
       if ((a.placeable || []).length) add(`place ${side}`, `wall in the open side ${side}`, { type: 'place', at: side });

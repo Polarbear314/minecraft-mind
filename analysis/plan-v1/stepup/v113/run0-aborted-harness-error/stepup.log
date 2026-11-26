@@ -1,0 +1,1094 @@
+[stepup] 2026-11-26T16:29:37.936Z bot spawned
+  > gamerule doDaylightCycle false
+    Gamerule doDaylightCycle is now set to: false
+  > time set noon
+    Set the time to 6000
+  > gamerule doMobSpawning false
+    Gamerule doMobSpawning is now set to: false
+  > difficulty peaceful
+    The difficulty has been set to Peaceful
+  > clear StepTest
+    No items were found on player StepTest
+  > effect give StepTest minecraft:resistance 600 4 true
+    Applied effect Resistance to StepTest
+  > worldborder get
+    The world border is currently 75 block(s) wide
+[stepup] 2026-11-26T16:29:38.026Z arena base x -188 z 593; The world border is currently 75 block(s) wide
+  > fill -190 149 591 -174 180 607 air
+    No blocks were filled
+  > fill -188 150 593 -176 175 605 dirt
+    Successfully filled 4394 block(s)
+  > fill -182 151 599 -182 180 599 air
+    Successfully filled 25 block(s)
+  > tp StepTest -181.5 151 599.5
+    Teleported StepTest to -181.500000, 151.000000, 599.500000
+[stepup] 2026-11-26T16:29:39.797Z facing yaw 3.14: step {"x":-182,"y":151,"z":600}, head {"x":-182,"y":152,"z":600}
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test failed
+  > execute if block -182 153 600 air
+    Test failed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:29:40.627Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","dirt","dirt","dirt","air"] server ["air","solid","solid","solid","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:29:40.629Z   call 1: breaking the dirt ahead at head height to step up; y 151.00 onGround true
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test passed
+  > execute if block -182 153 600 air
+    Test failed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:29:41.849Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","dirt","dirt","air"] server ["air","solid","air","solid","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:29:41.850Z   call 2: breaking the dirt above the step to step up; y 151.00 onGround true
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test passed
+  > execute if block -182 153 600 air
+    Test passed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:29:43.070Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","air","dirt","air"] server ["air","solid","air","air","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:29:43.983Z   call 3: stepped up one block (y 151.0 -> 152.0); y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:29:44.400Z   cells (roof, step, head, over, over+1, roof+1) bot ["dirt","dirt","dirt","dirt","dirt","dirt"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:29:44.401Z   call 4: breaking the dirt over my head to step up; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:29:45.623Z   cells (roof, step, head, over, over+1, roof+1) bot ["dirt","dirt","dirt","dirt","dirt","dirt"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:29:45.624Z   call 5: still breaking the dirt over my head; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:29:46.851Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","dirt","dirt","dirt","dirt"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:29:46.852Z   call 6: breaking the dirt ahead at head height to step up; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test passed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:29:48.073Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","dirt","dirt","dirt"] server ["air","solid","air","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:29:48.074Z   call 7: breaking the dirt above the step to step up; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test passed
+  > execute if block -182 154 601 air
+    Test passed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:29:49.286Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","air","dirt","dirt"] server ["air","solid","air","air","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:29:50.198Z   call 8: stepped up one block (y 152.0 -> 153.0); y 153.00 onGround true
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 153 602 air
+    Test failed
+  > execute if block -182 154 602 air
+    Test failed
+  > execute if block -182 155 602 air
+    Test failed
+  > execute if block -182 156 602 air
+    Test failed
+  > execute if block -182 156 601 air
+    Test failed
+[stepup] 2026-11-26T16:29:50.612Z   cells (roof, step, head, over, over+1, roof+1) bot ["dirt","dirt","dirt","dirt","dirt","dirt"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":153,"z":601}
+[stepup] 2026-11-26T16:29:50.613Z   call 9: breaking the dirt over my head to step up; y 153.00 onGround true
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 153 602 air
+    Test failed
+  > execute if block -182 154 602 air
+    Test failed
+  > execute if block -182 155 602 air
+    Test failed
+  > execute if block -182 156 602 air
+    Test failed
+  > execute if block -182 156 601 air
+    Test failed
+[stepup] 2026-11-26T16:29:51.828Z   cells (roof, step, head, over, over+1, roof+1) bot ["dirt","dirt","dirt","dirt","dirt","dirt"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":153,"z":601}
+[stepup] 2026-11-26T16:29:51.828Z   call 10: still breaking the dirt over my head; y 153.00 onGround true
+  > execute if block -182 155 601 air
+    Test passed
+  > execute if block -182 153 602 air
+    Test failed
+  > execute if block -182 154 602 air
+    Test failed
+  > execute if block -182 155 602 air
+    Test failed
+  > execute if block -182 156 602 air
+    Test failed
+  > execute if block -182 156 601 air
+    Test failed
+[stepup] 2026-11-26T16:29:53.050Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","dirt","dirt","dirt","dirt"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-182,"y":153,"z":601}
+[stepup] 2026-11-26T16:29:53.050Z   call 11: breaking the dirt ahead at head height to step up; y 153.00 onGround true
+  > execute if block -182 155 601 air
+    Test passed
+  > execute if block -182 153 602 air
+    Test failed
+  > execute if block -182 154 602 air
+    Test passed
+  > execute if block -182 155 602 air
+    Test failed
+  > execute if block -182 156 602 air
+    Test failed
+  > execute if block -182 156 601 air
+    Test failed
+[stepup] 2026-11-26T16:29:54.276Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","dirt","dirt","dirt"] server ["air","solid","air","solid","solid","solid"] feet {"x":-182,"y":153,"z":601}
+[stepup] 2026-11-26T16:29:54.276Z   call 12: breaking the dirt above the step to step up; y 153.00 onGround true
+  > execute if block -182 155 601 air
+    Test passed
+  > execute if block -182 153 602 air
+    Test failed
+  > execute if block -182 154 602 air
+    Test passed
+  > execute if block -182 155 602 air
+    Test passed
+  > execute if block -182 156 602 air
+    Test failed
+  > execute if block -182 156 601 air
+    Test failed
+[stepup] 2026-11-26T16:29:55.492Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","air","dirt","dirt"] server ["air","solid","air","air","solid","solid"] feet {"x":-182,"y":153,"z":601}
+[stepup] 2026-11-26T16:29:56.401Z   call 13: stepped up one block (y 153.0 -> 154.0); y 154.00 onGround true
+  > execute if block -182 156 602 air
+    Test failed
+  > execute if block -182 154 603 air
+    Test failed
+  > execute if block -182 155 603 air
+    Test failed
+  > execute if block -182 156 603 air
+    Test failed
+  > execute if block -182 157 603 air
+    Test failed
+  > execute if block -182 157 602 air
+    Test failed
+[stepup] 2026-11-26T16:29:56.820Z   cells (roof, step, head, over, over+1, roof+1) bot ["dirt","dirt","dirt","dirt","dirt","dirt"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":154,"z":602}
+[stepup] 2026-11-26T16:29:56.820Z   call 14: breaking the dirt over my head to step up; y 154.00 onGround true
+  > execute if block -182 156 602 air
+    Test failed
+  > execute if block -182 154 603 air
+    Test failed
+  > execute if block -182 155 603 air
+    Test failed
+  > execute if block -182 156 603 air
+    Test failed
+  > execute if block -182 157 603 air
+    Test failed
+  > execute if block -182 157 602 air
+    Test failed
+[stepup] 2026-11-26T16:29:58.034Z   cells (roof, step, head, over, over+1, roof+1) bot ["dirt","dirt","dirt","dirt","dirt","dirt"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":154,"z":602}
+[stepup] 2026-11-26T16:29:58.035Z   call 15: still breaking the dirt over my head; y 154.00 onGround true
+  > execute if block -182 156 602 air
+    Test passed
+  > execute if block -182 154 603 air
+    Test failed
+  > execute if block -182 155 603 air
+    Test failed
+  > execute if block -182 156 603 air
+    Test failed
+  > execute if block -182 157 603 air
+    Test failed
+  > execute if block -182 157 602 air
+    Test failed
+[stepup] 2026-11-26T16:29:59.255Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","dirt","dirt","dirt","dirt"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-182,"y":154,"z":602}
+[stepup] 2026-11-26T16:29:59.255Z   call 16: breaking the dirt ahead at head height to step up; y 154.00 onGround true
+  > execute if block -182 156 602 air
+    Test passed
+  > execute if block -182 154 603 air
+    Test failed
+  > execute if block -182 155 603 air
+    Test passed
+  > execute if block -182 156 603 air
+    Test failed
+  > execute if block -182 157 603 air
+    Test failed
+  > execute if block -182 157 602 air
+    Test failed
+[stepup] 2026-11-26T16:30:00.470Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","dirt","dirt","dirt"] server ["air","solid","air","solid","solid","solid"] feet {"x":-182,"y":154,"z":602}
+[stepup] 2026-11-26T16:30:00.471Z   call 17: breaking the dirt above the step to step up; y 154.00 onGround true
+  > execute if block -182 156 602 air
+    Test passed
+  > execute if block -182 154 603 air
+    Test failed
+  > execute if block -182 155 603 air
+    Test passed
+  > execute if block -182 156 603 air
+    Test passed
+  > execute if block -182 157 603 air
+    Test failed
+  > execute if block -182 157 602 air
+    Test failed
+[stepup] 2026-11-26T16:30:01.697Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","air","dirt","dirt"] server ["air","solid","air","air","solid","solid"] feet {"x":-182,"y":154,"z":602}
+[stepup] 2026-11-26T16:30:02.604Z   call 18: stepped up one block (y 154.0 -> 155.0); y 155.00 onGround true
+[stepup] 2026-11-26T16:30:03.009Z PASS first act after spawn+teleport: dirt shaft, empty inventory, no tools (want +4): {"name":"first act after spawn+teleport: dirt shaft, empty inventory, no tools (want +4)","wantRise":4,"y0":151,"y1":155,"rise":4,"calls":18,"last":"stepped up one block (y 154.0 -> 155.0)","steps":4,"failedJumps":0,"inv":["dirtx11"],"pass":true}
+  > fill -190 149 591 -174 180 607 air
+    Successfully filled 4358 block(s)
+  > fill -188 150 593 -176 175 605 stone
+    Successfully filled 4394 block(s)
+  > fill -182 151 599 -182 180 599 air
+    Successfully filled 25 block(s)
+  > tp StepTest -181.5 151 599.5
+    Teleported StepTest to -181.500000, 151.000000, 599.500000
+[stepup] 2026-11-26T16:30:04.793Z facing yaw 3.14: step {"x":-182,"y":151,"z":600}, head {"x":-182,"y":152,"z":600}
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test failed
+  > execute if block -182 153 600 air
+    Test failed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:30:05.612Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","air"] server ["air","solid","solid","solid","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:30:05.613Z   call 1: breaking the stone ahead at head height to step up; y 151.00 onGround true
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test failed
+  > execute if block -182 153 600 air
+    Test failed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:30:06.826Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","air"] server ["air","solid","solid","solid","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:30:06.827Z   call 2: still breaking the stone ahead at head height; y 151.00 onGround true
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test failed
+  > execute if block -182 153 600 air
+    Test failed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:30:08.048Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","air"] server ["air","solid","solid","solid","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:30:08.049Z   call 3: still breaking the stone ahead at head height; y 151.00 onGround true
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test failed
+  > execute if block -182 153 600 air
+    Test failed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:30:09.262Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","air"] server ["air","solid","solid","solid","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:30:09.263Z   call 4: still breaking the stone ahead at head height; y 151.00 onGround true
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test failed
+  > execute if block -182 153 600 air
+    Test failed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:30:10.479Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","air"] server ["air","solid","solid","solid","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:30:10.479Z   call 5: still breaking the stone ahead at head height; y 151.00 onGround true
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test failed
+  > execute if block -182 153 600 air
+    Test failed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:30:11.693Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","air"] server ["air","solid","solid","solid","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:30:11.693Z   call 6: still breaking the stone ahead at head height; y 151.00 onGround true
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test failed
+  > execute if block -182 153 600 air
+    Test failed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:30:12.911Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","air"] server ["air","solid","solid","solid","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:30:12.911Z   call 7: still breaking the stone ahead at head height; y 151.00 onGround true
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test passed
+  > execute if block -182 153 600 air
+    Test failed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:30:14.125Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","air"] server ["air","solid","air","solid","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:30:14.125Z   call 8: breaking the stone above the step to step up; y 151.00 onGround true
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test passed
+  > execute if block -182 153 600 air
+    Test failed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:30:15.340Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","air"] server ["air","solid","air","solid","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:30:15.340Z   call 9: still breaking the stone above the step; y 151.00 onGround true
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test passed
+  > execute if block -182 153 600 air
+    Test failed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:30:16.558Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","air"] server ["air","solid","air","solid","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:30:16.559Z   call 10: still breaking the stone above the step; y 151.00 onGround true
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test passed
+  > execute if block -182 153 600 air
+    Test failed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:30:17.776Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","air"] server ["air","solid","air","solid","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:30:17.777Z   call 11: still breaking the stone above the step; y 151.00 onGround true
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test passed
+  > execute if block -182 153 600 air
+    Test failed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:30:18.994Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","air"] server ["air","solid","air","solid","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:30:18.995Z   call 12: still breaking the stone above the step; y 151.00 onGround true
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test passed
+  > execute if block -182 153 600 air
+    Test failed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:30:20.215Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","air"] server ["air","solid","air","solid","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:30:20.216Z   call 13: still breaking the stone above the step; y 151.00 onGround true
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test passed
+  > execute if block -182 153 600 air
+    Test failed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:30:21.426Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","air"] server ["air","solid","air","solid","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:30:21.427Z   call 14: still breaking the stone above the step; y 151.00 onGround true
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test passed
+  > execute if block -182 153 600 air
+    Test passed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:30:22.650Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","air","stone","air"] server ["air","solid","air","air","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:30:23.563Z   call 15: stepped up one block (y 151.0 -> 152.0); y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:23.976Z   cells (roof, step, head, over, over+1, roof+1) bot ["stone","stone","stone","stone","stone","stone"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:23.976Z   call 16: breaking the stone over my head to step up; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:25.194Z   cells (roof, step, head, over, over+1, roof+1) bot ["stone","stone","stone","stone","stone","stone"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:25.194Z   call 17: still breaking the stone over my head; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:26.411Z   cells (roof, step, head, over, over+1, roof+1) bot ["stone","stone","stone","stone","stone","stone"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:26.412Z   call 18: still breaking the stone over my head; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:27.626Z   cells (roof, step, head, over, over+1, roof+1) bot ["stone","stone","stone","stone","stone","stone"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:27.626Z   call 19: still breaking the stone over my head; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:28.846Z   cells (roof, step, head, over, over+1, roof+1) bot ["stone","stone","stone","stone","stone","stone"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:28.847Z   call 20: still breaking the stone over my head; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:30.063Z   cells (roof, step, head, over, over+1, roof+1) bot ["stone","stone","stone","stone","stone","stone"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:30.064Z   call 21: still breaking the stone over my head; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:31.277Z   cells (roof, step, head, over, over+1, roof+1) bot ["stone","stone","stone","stone","stone","stone"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:31.277Z   call 22: still breaking the stone over my head; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:32.495Z   cells (roof, step, head, over, over+1, roof+1) bot ["stone","stone","stone","stone","stone","stone"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:32.495Z   call 23: still breaking the stone over my head; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:33.710Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","stone"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:33.711Z   call 24: breaking the stone ahead at head height to step up; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:34.925Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","stone"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:34.925Z   call 25: still breaking the stone ahead at head height; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:36.149Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","stone"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:36.149Z   call 26: still breaking the stone ahead at head height; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:37.372Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","stone"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:37.372Z   call 27: still breaking the stone ahead at head height; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:38.588Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","stone"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:38.589Z   call 28: still breaking the stone ahead at head height; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:39.810Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","stone"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:39.811Z   call 29: still breaking the stone ahead at head height; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:41.026Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","stone"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:41.026Z   call 30: still breaking the stone ahead at head height; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test passed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:42.245Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","stone"] server ["air","solid","air","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:42.245Z   call 31: breaking the stone above the step to step up; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test passed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:43.462Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","stone"] server ["air","solid","air","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:43.462Z   call 32: still breaking the stone above the step; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test passed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:44.680Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","stone"] server ["air","solid","air","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:44.680Z   call 33: still breaking the stone above the step; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test passed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:45.896Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","stone"] server ["air","solid","air","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:45.896Z   call 34: still breaking the stone above the step; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test passed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:47.106Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","stone"] server ["air","solid","air","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:47.106Z   call 35: still breaking the stone above the step; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test passed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:48.322Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","stone"] server ["air","solid","air","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:48.322Z   call 36: still breaking the stone above the step; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test passed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:49.540Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","stone"] server ["air","solid","air","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:49.541Z   call 37: still breaking the stone above the step; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test passed
+  > execute if block -182 154 601 air
+    Test passed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:50.756Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","air","stone","stone"] server ["air","solid","air","air","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:51.664Z   call 38: stepped up one block (y 152.0 -> 153.0); y 153.00 onGround true
+[stepup] 2026-11-26T16:30:52.065Z PASS stone shaft, no pickaxe (want +2): {"name":"stone shaft, no pickaxe (want +2)","wantRise":2,"y0":151,"y1":153,"rise":2,"calls":38,"last":"stepped up one block (y 152.0 -> 153.0)","steps":2,"failedJumps":0,"inv":["dirtx11"],"pass":true}
+  > fill -190 149 591 -174 180 607 air
+    Successfully filled 4364 block(s)
+  > fill -188 150 593 -176 175 605 dirt
+    Successfully filled 4394 block(s)
+  > fill -182 151 599 -182 180 599 air
+    Successfully filled 25 block(s)
+  > tp StepTest -181.5 151 599.5
+    Teleported StepTest to -181.500000, 151.000000, 599.500000
+[stepup] 2026-11-26T16:30:53.667Z facing yaw 3.14: step {"x":-182,"y":151,"z":600}, head {"x":-182,"y":152,"z":600}
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test failed
+  > execute if block -182 153 600 air
+    Test failed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:30:54.491Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","dirt","dirt","dirt","air"] server ["air","solid","solid","solid","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:30:54.491Z   call 1: breaking the dirt ahead at head height to step up; y 151.00 onGround true
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test passed
+  > execute if block -182 153 600 air
+    Test failed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:30:55.708Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","dirt","dirt","air"] server ["air","solid","air","solid","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:30:55.709Z   call 2: breaking the dirt above the step to step up; y 151.00 onGround true
+  > execute if block -182 153 599 air
+    Test passed
+  > execute if block -182 151 600 air
+    Test failed
+  > execute if block -182 152 600 air
+    Test passed
+  > execute if block -182 153 600 air
+    Test passed
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 154 599 air
+    Test passed
+[stepup] 2026-11-26T16:30:56.922Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","air","dirt","air"] server ["air","solid","air","air","solid","air"] feet {"x":-182,"y":151,"z":599}
+[stepup] 2026-11-26T16:30:57.823Z   call 3: stepped up one block (y 151.0 -> 152.0); y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:58.243Z   cells (roof, step, head, over, over+1, roof+1) bot ["dirt","dirt","dirt","dirt","dirt","dirt"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:58.243Z   call 4: breaking the dirt over my head to step up; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test failed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:30:59.459Z   cells (roof, step, head, over, over+1, roof+1) bot ["dirt","dirt","dirt","dirt","dirt","dirt"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:30:59.460Z   call 5: still breaking the dirt over my head; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test failed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:31:00.676Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","dirt","dirt","dirt","dirt"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:31:00.677Z   call 6: breaking the dirt ahead at head height to step up; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test passed
+  > execute if block -182 154 601 air
+    Test failed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:31:01.895Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","dirt","dirt","dirt"] server ["air","solid","air","solid","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:31:01.895Z   call 7: breaking the dirt above the step to step up; y 152.00 onGround true
+  > execute if block -182 154 600 air
+    Test passed
+  > execute if block -182 152 601 air
+    Test failed
+  > execute if block -182 153 601 air
+    Test passed
+  > execute if block -182 154 601 air
+    Test passed
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 155 600 air
+    Test failed
+[stepup] 2026-11-26T16:31:03.118Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","air","dirt","dirt"] server ["air","solid","air","air","solid","solid"] feet {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:31:04.024Z   call 8: stepped up one block (y 152.0 -> 153.0); y 153.00 onGround true
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 153 602 air
+    Test failed
+  > execute if block -182 154 602 air
+    Test failed
+  > execute if block -182 155 602 air
+    Test failed
+  > execute if block -182 156 602 air
+    Test failed
+  > execute if block -182 156 601 air
+    Test failed
+[stepup] 2026-11-26T16:31:04.435Z   cells (roof, step, head, over, over+1, roof+1) bot ["dirt","dirt","dirt","dirt","dirt","dirt"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":153,"z":601}
+[stepup] 2026-11-26T16:31:04.435Z   call 9: breaking the dirt over my head to step up; y 153.00 onGround true
+  > execute if block -182 155 601 air
+    Test failed
+  > execute if block -182 153 602 air
+    Test failed
+  > execute if block -182 154 602 air
+    Test failed
+  > execute if block -182 155 602 air
+    Test failed
+  > execute if block -182 156 602 air
+    Test failed
+  > execute if block -182 156 601 air
+    Test failed
+[stepup] 2026-11-26T16:31:05.661Z   cells (roof, step, head, over, over+1, roof+1) bot ["dirt","dirt","dirt","dirt","dirt","dirt"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":153,"z":601}
+[stepup] 2026-11-26T16:31:05.661Z   call 10: still breaking the dirt over my head; y 153.00 onGround true
+  > execute if block -182 155 601 air
+    Test passed
+  > execute if block -182 153 602 air
+    Test failed
+  > execute if block -182 154 602 air
+    Test failed
+  > execute if block -182 155 602 air
+    Test failed
+  > execute if block -182 156 602 air
+    Test failed
+  > execute if block -182 156 601 air
+    Test failed
+[stepup] 2026-11-26T16:31:06.881Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","dirt","dirt","dirt","dirt"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-182,"y":153,"z":601}
+[stepup] 2026-11-26T16:31:06.881Z   call 11: breaking the dirt ahead at head height to step up; y 153.00 onGround true
+  > execute if block -182 155 601 air
+    Test passed
+  > execute if block -182 153 602 air
+    Test failed
+  > execute if block -182 154 602 air
+    Test passed
+  > execute if block -182 155 602 air
+    Test failed
+  > execute if block -182 156 602 air
+    Test failed
+  > execute if block -182 156 601 air
+    Test failed
+[stepup] 2026-11-26T16:31:08.095Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","dirt","dirt","dirt"] server ["air","solid","air","solid","solid","solid"] feet {"x":-182,"y":153,"z":601}
+[stepup] 2026-11-26T16:31:08.096Z   call 12: breaking the dirt above the step to step up; y 153.00 onGround true
+  > execute if block -182 155 601 air
+    Test passed
+  > execute if block -182 153 602 air
+    Test failed
+  > execute if block -182 154 602 air
+    Test passed
+  > execute if block -182 155 602 air
+    Test passed
+  > execute if block -182 156 602 air
+    Test failed
+  > execute if block -182 156 601 air
+    Test failed
+[stepup] 2026-11-26T16:31:09.316Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","air","dirt","dirt"] server ["air","solid","air","air","solid","solid"] feet {"x":-182,"y":153,"z":601}
+[stepup] 2026-11-26T16:31:10.219Z   call 13: stepped up one block (y 153.0 -> 154.0); y 154.00 onGround true
+  > execute if block -182 156 602 air
+    Test failed
+  > execute if block -182 154 603 air
+    Test failed
+  > execute if block -182 155 603 air
+    Test failed
+  > execute if block -182 156 603 air
+    Test failed
+  > execute if block -182 157 603 air
+    Test failed
+  > execute if block -182 157 602 air
+    Test failed
+[stepup] 2026-11-26T16:31:10.635Z   cells (roof, step, head, over, over+1, roof+1) bot ["dirt","dirt","dirt","dirt","dirt","dirt"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":154,"z":602}
+[stepup] 2026-11-26T16:31:10.635Z   call 14: breaking the dirt over my head to step up; y 154.00 onGround true
+  > execute if block -182 156 602 air
+    Test failed
+  > execute if block -182 154 603 air
+    Test failed
+  > execute if block -182 155 603 air
+    Test failed
+  > execute if block -182 156 603 air
+    Test failed
+  > execute if block -182 157 603 air
+    Test failed
+  > execute if block -182 157 602 air
+    Test failed
+[stepup] 2026-11-26T16:31:11.855Z   cells (roof, step, head, over, over+1, roof+1) bot ["dirt","dirt","dirt","dirt","dirt","dirt"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-182,"y":154,"z":602}
+[stepup] 2026-11-26T16:31:11.855Z   call 15: still breaking the dirt over my head; y 154.00 onGround true
+  > execute if block -182 156 602 air
+    Test passed
+  > execute if block -182 154 603 air
+    Test failed
+  > execute if block -182 155 603 air
+    Test failed
+  > execute if block -182 156 603 air
+    Test failed
+  > execute if block -182 157 603 air
+    Test failed
+  > execute if block -182 157 602 air
+    Test failed
+[stepup] 2026-11-26T16:31:13.073Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","dirt","dirt","dirt","dirt"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-182,"y":154,"z":602}
+[stepup] 2026-11-26T16:31:13.073Z   call 16: breaking the dirt ahead at head height to step up; y 154.00 onGround true
+  > execute if block -182 156 602 air
+    Test passed
+  > execute if block -182 154 603 air
+    Test failed
+  > execute if block -182 155 603 air
+    Test passed
+  > execute if block -182 156 603 air
+    Test failed
+  > execute if block -182 157 603 air
+    Test failed
+  > execute if block -182 157 602 air
+    Test failed
+[stepup] 2026-11-26T16:31:14.293Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","dirt","dirt","dirt"] server ["air","solid","air","solid","solid","solid"] feet {"x":-182,"y":154,"z":602}
+[stepup] 2026-11-26T16:31:14.293Z   call 17: breaking the dirt above the step to step up; y 154.00 onGround true
+  > execute if block -182 156 602 air
+    Test passed
+  > execute if block -182 154 603 air
+    Test failed
+  > execute if block -182 155 603 air
+    Test passed
+  > execute if block -182 156 603 air
+    Test passed
+  > execute if block -182 157 603 air
+    Test failed
+  > execute if block -182 157 602 air
+    Test failed
+[stepup] 2026-11-26T16:31:15.510Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","air","dirt","dirt"] server ["air","solid","air","air","solid","solid"] feet {"x":-182,"y":154,"z":602}
+[stepup] 2026-11-26T16:31:16.415Z   call 18: stepped up one block (y 154.0 -> 155.0); y 155.00 onGround true
+[stepup] 2026-11-26T16:31:16.815Z PASS dirt shaft again, ordinary operation (want +4): {"name":"dirt shaft again, ordinary operation (want +4)","wantRise":4,"y0":151,"y1":155,"rise":4,"calls":18,"last":"stepped up one block (y 154.0 -> 155.0)","steps":4,"failedJumps":0,"inv":["dirtx22"],"pass":true}
+  > fill -190 149 591 -174 180 607 air
+    Successfully filled 4358 block(s)
+  > fill -188 150 593 -176 175 605 dirt
+    Successfully filled 4394 block(s)
+  > fill -182 151 599 -182 180 599 air
+    Successfully filled 25 block(s)
+  > tp StepTest -181.5 151 599.5
+    Teleported StepTest to -181.500000, 151.000000, 599.500000
+[stepup] 2026-11-26T16:31:18.364Z facing yaw 3.14: step {"x":-182,"y":151,"z":600}, head {"x":-182,"y":152,"z":600}
+[stepup] 2026-11-26T16:31:18.365Z error: Cannot read properties of undefined (reading 'x')
+[stepup] 2026-11-26T16:31:22.382Z RUN run1: 3/3 cases pass -> FAIL
+[stepup] 2026-11-26T16:31:22.384Z done

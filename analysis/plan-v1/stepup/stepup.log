@@ -1,0 +1,1551 @@
+[stepup] 2026-11-25T19:48:32.483Z bot spawned
+  > gamerule doDaylightCycle false
+    Gamerule doDaylightCycle is now set to: false
+  > time set noon
+    Set the time to 6000
+  > gamerule doMobSpawning false
+    Gamerule doMobSpawning is now set to: false
+  > difficulty peaceful
+    The difficulty has been set to Peaceful
+  > clear StepTest
+    No items were found on player StepTest
+  > effect give StepTest minecraft:resistance 600 4 true
+    Applied effect Resistance to StepTest
+  > worldborder get
+    The world border is currently 75 block(s) wide
+[stepup] 2026-11-25T19:48:32.634Z arena base x -191 z 603; The world border is currently 75 block(s) wide
+  > fill -193 149 601 -185 178 617 air
+    No blocks were filled
+  > fill -191 150 603 -187 175 615 dirt
+    Successfully filled 1690 block(s)
+  > fill -189 151 605 -189 178 605 air
+    Successfully filled 25 block(s)
+  > tp StepTest -189.5 151 605.5 180 0
+    Teleported StepTest to -189.500000, 151.000000, 605.500000
+[stepup] 2026-11-25T19:48:38.836Z dirt shaft, empty inventory: climbs out (want +4): {"name":"dirt shaft, empty inventory: climbs out (want +4)","y0":151,"y1":151,"rise":0,"calls":4,"last":"FAIL I jumped but did not get up the step (y 151.0 -> 151.0)","steps":0,"failedJumps":1,"inv":["dirtx2"]}
+  > fill -193 149 601 -185 178 617 air
+    Successfully filled 1663 block(s)
+  > fill -191 150 603 -187 175 615 stone
+    Successfully filled 1690 block(s)
+  > fill -189 151 605 -189 178 605 air
+    Successfully filled 25 block(s)
+  > tp StepTest -189.5 151 605.5 180 0
+    Teleported StepTest to -189.500000, 151.000000, 605.500000
+[stepup] 2026-11-25T19:49:28.664Z stone shaft, no pickaxe: slow but rises (want +2): {"name":"stone shaft, no pickaxe: slow but rises (want +2)","y0":151,"y1":152,"rise":1,"calls":40,"last":"still breaking the stone above the step","steps":1,"failedJumps":0,"inv":["dirtx2"]}
+  > fill -193 149 601 -185 178 617 air
+    Successfully filled 1660 block(s)
+  > fill -191 150 603 -187 175 615 dirt
+    Successfully filled 1690 block(s)
+  > fill -189 151 605 -189 178 605 air
+    Successfully filled 25 block(s)
+  > setblock -189 152 606 bedrock
+    Changed the block at -189, 152, 606
+  > tp StepTest -189.5 151 605.5 180 0
+    Teleported StepTest to -189.500000, 151.000000, 605.500000
+[stepup] 2026-11-25T19:49:35.167Z unbreakable block at head height ahead: refuses: {"name":"unbreakable block at head height ahead: refuses","y0":151,"y1":152,"rise":1,"calls":4,"last":"stepped up one block (y 151.0 -> 152.0)","steps":1,"failedJumps":0,"inv":["dirtx5"]}
+  > fill -193 149 601 -185 178 617 air
+    Successfully filled 1662 block(s)
+  > fill -191 150 603 -187 175 615 dirt
+    Successfully filled 1690 block(s)
+  > fill -189 151 605 -189 178 605 air
+    Successfully filled 25 block(s)
+  > setblock -189 152 606 water
+    Changed the block at -189, 152, 606
+  > tp StepTest -189.5 151 605.5 180 0
+    Teleported StepTest to -189.500000, 151.000000, 605.500000
+[stepup] 2026-11-25T19:49:41.622Z water ahead at head height: refuses: {"name":"water ahead at head height: refuses","y0":151,"y1":152,"rise":1,"calls":4,"last":"stepped up one block (y 151.0 -> 152.0)","steps":1,"failedJumps":0,"inv":["dirtx8"]}
+  > fill -193 149 601 -185 178 617 air
+    Successfully filled 1664 block(s)
+  > fill -191 150 603 -187 175 615 dirt
+    Successfully filled 1690 block(s)
+  > fill -189 151 605 -189 178 605 air
+    Successfully filled 25 block(s)
+  > setblock -189 153 606 lava
+    Changed the block at -189, 153, 606
+  > tp StepTest -189.5 151 605.5 180 0
+    Teleported StepTest to -189.500000, 151.000000, 605.500000
+[stepup] 2026-11-25T19:49:48.092Z lava above the step: refuses: {"name":"lava above the step: refuses","y0":151,"y1":152,"rise":1,"calls":4,"last":"stepped up one block (y 151.0 -> 152.0)","steps":1,"failedJumps":0,"inv":["dirtx11"]}
+  > fill -193 149 601 -185 178 617 air
+    Successfully filled 1666 block(s)
+  > fill -191 150 603 -187 175 615 dirt
+    Successfully filled 1690 block(s)
+  > fill -189 151 605 -189 178 605 air
+    Successfully filled 25 block(s)
+  > setblock -189 151 606 air
+    Changed the block at -189, 151, 606
+  > setblock -189 152 606 air
+    Changed the block at -189, 152, 606
+  > tp StepTest -189.5 151 605.5 180 0
+    Teleported StepTest to -189.500000, 151.000000, 605.500000
+[stepup] 2026-11-25T19:49:54.684Z no solid step ahead: refuses: {"name":"no solid step ahead: refuses","y0":151,"y1":152,"rise":1,"calls":4,"last":"stepped up one block (y 151.0 -> 152.0)","steps":1,"failedJumps":0,"inv":["dirtx14"]}
+  > fill -193 149 601 -185 178 617 air
+    Successfully filled 1660 block(s)
+  > fill -191 150 603 -187 175 615 dirt
+    Successfully filled 1690 block(s)
+  > fill -189 151 605 -189 178 605 air
+    Successfully filled 25 block(s)
+  > worldborder center -189.5 605.5
+    Set the center of the world border to -189.50, 605.50
+  > worldborder set 3
+    Set the world border to 3.0 block(s) wide
+  > tp StepTest -189.5 151 605.5 180 0
+    Teleported StepTest to -189.500000, 151.000000, 605.500000
+[stepup] 2026-11-25T19:49:57.724Z world border right ahead: refuses: {"name":"world border right ahead: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL the step ahead was at the world border","steps":0,"failedJumps":0,"inv":["dirtx14"]}
+  > worldborder set 59999968
+    Set the world border to 59999968.0 block(s) wide
+  > worldborder center 0 0
+    Set the center of the world border to 0.50, 0.50
+[stepup] 2026-11-25T19:50:04.191Z done
+[stepup] 2026-11-25T19:51:15.952Z bot spawned
+  > gamerule doDaylightCycle false
+    Gamerule doDaylightCycle is now set to: false
+  > time set noon
+    Set the time to 6000
+  > gamerule doMobSpawning false
+    Gamerule doMobSpawning is now set to: false
+  > difficulty peaceful
+    The difficulty has been set to Peaceful
+  > clear StepTest
+    No items were found on player StepTest
+  > effect give StepTest minecraft:resistance 600 4 true
+    Applied effect Resistance to StepTest
+  > worldborder get
+    The world border is currently 75 block(s) wide
+[stepup] 2026-11-25T19:51:16.062Z arena base x -187 z 597; The world border is currently 75 block(s) wide
+  > fill -189 149 595 -173 180 611 air
+    No blocks were filled
+  > fill -187 150 597 -175 175 609 dirt
+    Successfully filled 4394 block(s)
+  > fill -181 151 603 -181 180 603 air
+    Successfully filled 25 block(s)
+  > tp StepTest -181.5 151 603.5
+    Teleported StepTest to -181.500000, 151.000000, 603.500000
+[stepup] 2026-11-25T19:51:17.804Z facing yaw 3.14: step {"x":-182,"y":151,"z":604}, head {"x":-182,"y":152,"z":604}
+[stepup] 2026-11-25T19:51:23.128Z   jump trace y: 151 151 151 151 151 151 151 151; pos {"x":-181.5,"y":151,"z":603.7}
+[stepup] 2026-11-25T19:51:23.129Z dirt shaft, empty inventory: climbs out (want +4): {"name":"dirt shaft, empty inventory: climbs out (want +4)","y0":151,"y1":151,"rise":0,"calls":4,"last":"FAIL I jumped but did not get up the step (y 151.0 -> 151.0)","steps":0,"failedJumps":1,"inv":["dirtx2"]}
+  > fill -189 149 595 -173 180 611 air
+    Successfully filled 4367 block(s)
+  > fill -187 150 597 -175 175 609 stone
+    Successfully filled 4394 block(s)
+  > fill -181 151 603 -181 180 603 air
+    Successfully filled 25 block(s)
+  > tp StepTest -181.5 151 603.5
+    Teleported StepTest to -181.500000, 151.000000, 603.500000
+[stepup] 2026-11-25T19:51:24.766Z facing yaw 3.14: step {"x":-182,"y":151,"z":604}, head {"x":-182,"y":152,"z":604}
+[stepup] 2026-11-25T19:52:20.067Z stone shaft, no pickaxe: slow but rises (want +2): {"name":"stone shaft, no pickaxe: slow but rises (want +2)","y0":151,"y1":153,"rise":2,"calls":45,"last":"stepped up one block (y 152.0 -> 153.0)","steps":2,"failedJumps":0,"inv":["dirtx2"]}
+  > fill -189 149 595 -173 180 611 air
+    Successfully filled 4363 block(s)
+  > fill -187 150 597 -175 175 609 dirt
+    Successfully filled 4394 block(s)
+  > fill -181 151 603 -181 180 603 air
+    Successfully filled 25 block(s)
+  > tp StepTest -181.5 151 603.5
+    Teleported StepTest to -181.500000, 151.000000, 603.500000
+[stepup] 2026-11-25T19:52:21.720Z facing yaw 3.14: step {"x":-182,"y":151,"z":604}, head {"x":-182,"y":152,"z":604}
+  > setblock -182 152 604 bedrock
+    Changed the block at -182, 152, 604
+[stepup] 2026-11-25T19:52:23.730Z unbreakable block at head height ahead: refuses: {"name":"unbreakable block at head height ahead: refuses","y0":151,"y1":151,"rise":0,"calls":2,"last":"FAIL the bedrock ahead at head height would not break","steps":0,"failedJumps":0,"inv":["dirtx2"]}
+  > fill -189 149 595 -173 180 611 air
+    Successfully filled 4368 block(s)
+  > fill -187 150 597 -175 175 609 dirt
+    Successfully filled 4394 block(s)
+  > fill -181 151 603 -181 180 603 air
+    Successfully filled 25 block(s)
+  > tp StepTest -181.5 151 603.5
+    Teleported StepTest to -181.500000, 151.000000, 603.500000
+[stepup] 2026-11-25T19:52:25.324Z facing yaw 3.14: step {"x":-182,"y":151,"z":604}, head {"x":-182,"y":152,"z":604}
+  > setblock -182 152 604 water
+    Changed the block at -182, 152, 604
+[stepup] 2026-11-25T19:52:27.336Z water ahead at head height: refuses: {"name":"water ahead at head height: refuses","y0":151,"y1":151,"rise":0,"calls":2,"last":"FAIL there was water ahead at head height","steps":0,"failedJumps":0,"inv":["dirtx3"]}
+  > fill -189 149 595 -173 180 611 air
+    Successfully filled 4368 block(s)
+  > fill -187 150 597 -175 175 609 dirt
+    Successfully filled 4394 block(s)
+  > fill -181 151 603 -181 180 603 air
+    Successfully filled 25 block(s)
+  > tp StepTest -181.5 151 603.5
+    Teleported StepTest to -181.500000, 151.000000, 603.500000
+[stepup] 2026-11-25T19:52:28.911Z facing yaw 3.14: step {"x":-182,"y":151,"z":604}, head {"x":-182,"y":152,"z":604}
+  > setblock -182 153 604 lava
+    Changed the block at -182, 153, 604
+[stepup] 2026-11-25T19:52:32.131Z lava above the step: refuses: {"name":"lava above the step: refuses","y0":151,"y1":151,"rise":0,"calls":3,"last":"FAIL there was lava ahead at head height","steps":0,"failedJumps":0,"inv":["dirtx4"]}
+  > fill -189 149 595 -173 180 611 air
+    Successfully filled 4368 block(s)
+  > fill -187 150 597 -175 175 609 dirt
+    Successfully filled 4394 block(s)
+  > fill -181 151 603 -181 180 603 air
+    Successfully filled 25 block(s)
+  > tp StepTest -181.5 151 603.5
+    Teleported StepTest to -181.500000, 151.000000, 603.500000
+[stepup] 2026-11-25T19:52:33.677Z facing yaw 3.14: step {"x":-182,"y":151,"z":604}, head {"x":-182,"y":152,"z":604}
+  > setblock -182 151 604 air
+    Changed the block at -182, 151, 604
+[stepup] 2026-11-25T19:52:34.486Z no solid step ahead: refuses: {"name":"no solid step ahead: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL there was no solid block ahead to step onto","steps":0,"failedJumps":0,"inv":["dirtx4"]}
+  > fill -189 149 595 -173 180 611 air
+    Successfully filled 4368 block(s)
+  > fill -187 150 597 -175 175 609 dirt
+    Successfully filled 4394 block(s)
+  > fill -181 151 603 -181 180 603 air
+    Successfully filled 25 block(s)
+  > tp StepTest -181.5 151 603.5
+    Teleported StepTest to -181.500000, 151.000000, 603.500000
+[stepup] 2026-11-25T19:52:36.031Z facing yaw 3.14: step {"x":-182,"y":151,"z":604}, head {"x":-182,"y":152,"z":604}
+  > worldborder center -181.5 603.5
+    Set the center of the world border to -181.50, 603.50
+  > worldborder set 3
+    Set the world border to 3.0 block(s) wide
+[stepup] 2026-11-25T19:52:38.362Z world border right ahead: refuses: {"name":"world border right ahead: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL the step ahead was at the world border","steps":0,"failedJumps":0,"inv":["dirtx4"]}
+  > worldborder set 59999968
+    Set the world border to 59999968.0 block(s) wide
+  > worldborder center 0 0
+    Set the center of the world border to 0.50, 0.50
+[stepup] 2026-11-25T19:52:42.381Z done
+[stepup] 2026-11-25T19:53:11.628Z bot spawned
+  > gamerule doDaylightCycle false
+    Gamerule doDaylightCycle is now set to: false
+  > time set noon
+    Set the time to 6000
+  > gamerule doMobSpawning false
+    Gamerule doMobSpawning is now set to: false
+  > difficulty peaceful
+    The difficulty has been set to Peaceful
+  > clear StepTest
+    No items were found on player StepTest
+  > effect give StepTest minecraft:resistance 600 4 true
+    Applied effect Resistance to StepTest
+  > worldborder get
+    The world border is currently 75 block(s) wide
+[stepup] 2026-11-25T19:53:11.791Z arena base x -177 z 610; The world border is currently 75 block(s) wide
+  > fill -179 149 608 -163 180 624 air
+    No blocks were filled
+  > fill -177 150 610 -165 175 622 dirt
+    Successfully filled 4394 block(s)
+  > fill -171 151 616 -171 180 616 air
+    Successfully filled 25 block(s)
+  > tp StepTest -171.5 151 616.5
+    Teleported StepTest to -171.500000, 151.000000, 616.500000
+[stepup] 2026-11-25T19:53:13.566Z facing yaw 3.14: step {"x":-172,"y":151,"z":617}, head {"x":-172,"y":152,"z":617}
+[stepup] 2026-11-25T19:53:18.889Z   jump trace y: 151 151 151 151 151.42 151 151 151; pos {"x":-171.5,"y":151,"z":616.7}
+[stepup] 2026-11-25T19:53:18.889Z dirt shaft, empty inventory: climbs out (want +4): {"name":"dirt shaft, empty inventory: climbs out (want +4)","y0":151,"y1":151,"rise":0,"calls":4,"last":"FAIL I jumped but did not get up the step (y 151.0 -> 151.0)","steps":0,"failedJumps":1,"inv":["dirtx2"]}
+  > fill -179 149 608 -163 180 624 air
+    Successfully filled 4367 block(s)
+  > fill -177 150 610 -165 175 622 stone
+    Successfully filled 4394 block(s)
+[stepup] 2026-11-25T19:53:24.024Z error: RCON timed out
+[stepup] 2026-11-25T19:53:36.045Z done
+[stepup] 2026-11-25T19:54:16.197Z bot spawned
+  > gamerule doDaylightCycle false
+    Gamerule doDaylightCycle is now set to: false
+  > time set noon
+    Set the time to 6000
+  > gamerule doMobSpawning false
+    Gamerule doMobSpawning is now set to: false
+  > difficulty peaceful
+    The difficulty has been set to Peaceful
+  > clear StepTest
+    No items were found on player StepTest
+  > effect give StepTest minecraft:resistance 600 4 true
+    Applied effect Resistance to StepTest
+  > worldborder get
+    The world border is currently 75 block(s) wide
+[stepup] 2026-11-25T19:54:16.292Z arena base x -196 z 597; The world border is currently 75 block(s) wide
+  > fill -198 149 595 -182 180 611 air
+    No blocks were filled
+  > fill -196 150 597 -184 175 609 dirt
+    Successfully filled 4394 block(s)
+  > fill -190 151 603 -190 180 603 air
+    Successfully filled 25 block(s)
+  > tp StepTest -190.5 151 603.5
+    Teleported StepTest to -190.500000, 151.000000, 603.500000
+[stepup] 2026-11-25T19:54:18.039Z facing yaw 3.14: step {"x":-191,"y":151,"z":604}, head {"x":-191,"y":152,"z":604}
+[stepup] 2026-11-25T19:54:23.488Z   jump trace y: 151 151 151 151 151 151 151 151 151; pos {"x":-190.5,"y":151,"z":603.6140719999999}
+[stepup] 2026-11-25T19:54:23.489Z dirt shaft, empty inventory: climbs out (want +4): {"name":"dirt shaft, empty inventory: climbs out (want +4)","y0":151,"y1":151,"rise":0,"calls":4,"last":"FAIL I jumped but did not get up the step (y 151.0 -> 151.0)","steps":0,"failedJumps":1,"inv":["dirtx2"]}
+  > fill -198 149 595 -182 180 611 air
+    Successfully filled 4367 block(s)
+  > fill -196 150 597 -184 175 609 stone
+    Successfully filled 4394 block(s)
+  > fill -190 151 603 -190 180 603 air
+    Successfully filled 25 block(s)
+  > tp StepTest -190.5 151 603.5
+    Teleported StepTest to -190.500000, 151.000000, 603.500000
+[stepup] 2026-11-25T19:54:25.169Z facing yaw 3.14: step {"x":-191,"y":151,"z":604}, head {"x":-191,"y":152,"z":604}
+[stepup] 2026-11-25T19:55:20.442Z stone shaft, no pickaxe: slow but rises (want +2): {"name":"stone shaft, no pickaxe: slow but rises (want +2)","y0":151,"y1":153,"rise":2,"calls":45,"last":"stepped up one block (y 152.0 -> 153.0)","steps":2,"failedJumps":0,"inv":["dirtx2"]}
+  > fill -198 149 595 -182 180 611 air
+    Successfully filled 4363 block(s)
+  > fill -196 150 597 -184 175 609 dirt
+    Successfully filled 4394 block(s)
+  > fill -190 151 603 -190 180 603 air
+    Successfully filled 25 block(s)
+  > tp StepTest -190.5 151 603.5
+    Teleported StepTest to -190.500000, 151.000000, 603.500000
+[stepup] 2026-11-25T19:55:22.085Z facing yaw 3.14: step {"x":-191,"y":151,"z":604}, head {"x":-191,"y":152,"z":604}
+  > setblock -191 152 604 bedrock
+    Changed the block at -191, 152, 604
+[stepup] 2026-11-25T19:55:24.110Z unbreakable block at head height ahead: refuses: {"name":"unbreakable block at head height ahead: refuses","y0":151,"y1":151,"rise":0,"calls":2,"last":"FAIL the bedrock ahead at head height would not break","steps":0,"failedJumps":0,"inv":["dirtx2"]}
+  > fill -198 149 595 -182 180 611 air
+    Successfully filled 4368 block(s)
+  > fill -196 150 597 -184 175 609 dirt
+    Successfully filled 4394 block(s)
+  > fill -190 151 603 -190 180 603 air
+    Successfully filled 25 block(s)
+  > tp StepTest -190.5 151 603.5
+    Teleported StepTest to -190.500000, 151.000000, 603.500000
+[stepup] 2026-11-25T19:55:25.727Z facing yaw 3.14: step {"x":-191,"y":151,"z":604}, head {"x":-191,"y":152,"z":604}
+  > setblock -191 152 604 water
+    Changed the block at -191, 152, 604
+[stepup] 2026-11-25T19:55:27.735Z water ahead at head height: refuses: {"name":"water ahead at head height: refuses","y0":151,"y1":151,"rise":0,"calls":2,"last":"FAIL there was water ahead at head height","steps":0,"failedJumps":0,"inv":["dirtx3"]}
+  > fill -198 149 595 -182 180 611 air
+    Successfully filled 4368 block(s)
+  > fill -196 150 597 -184 175 609 dirt
+    Successfully filled 4394 block(s)
+  > fill -190 151 603 -190 180 603 air
+    Successfully filled 25 block(s)
+  > tp StepTest -190.5 151 603.5
+    Teleported StepTest to -190.500000, 151.000000, 603.500000
+[stepup] 2026-11-25T19:55:29.281Z facing yaw 3.14: step {"x":-191,"y":151,"z":604}, head {"x":-191,"y":152,"z":604}
+  > setblock -191 153 604 lava
+    Changed the block at -191, 153, 604
+[stepup] 2026-11-25T19:55:32.509Z lava above the step: refuses: {"name":"lava above the step: refuses","y0":151,"y1":151,"rise":0,"calls":3,"last":"FAIL there was lava ahead at head height","steps":0,"failedJumps":0,"inv":["dirtx5"]}
+  > fill -198 149 595 -182 180 611 air
+    Successfully filled 4368 block(s)
+  > fill -196 150 597 -184 175 609 dirt
+    Successfully filled 4394 block(s)
+  > fill -190 151 603 -190 180 603 air
+    Successfully filled 25 block(s)
+  > tp StepTest -190.5 151 603.5
+    Teleported StepTest to -190.500000, 151.000000, 603.500000
+[stepup] 2026-11-25T19:55:34.084Z facing yaw 3.14: step {"x":-191,"y":151,"z":604}, head {"x":-191,"y":152,"z":604}
+  > setblock -191 151 604 air
+    Changed the block at -191, 151, 604
+[stepup] 2026-11-25T19:55:34.895Z no solid step ahead: refuses: {"name":"no solid step ahead: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL there was no solid block ahead to step onto","steps":0,"failedJumps":0,"inv":["dirtx5"]}
+  > fill -198 149 595 -182 180 611 air
+    Successfully filled 4368 block(s)
+  > fill -196 150 597 -184 175 609 dirt
+    Successfully filled 4394 block(s)
+  > fill -190 151 603 -190 180 603 air
+    Successfully filled 25 block(s)
+  > tp StepTest -190.5 151 603.5
+    Teleported StepTest to -190.500000, 151.000000, 603.500000
+[stepup] 2026-11-25T19:55:36.435Z facing yaw 3.14: step {"x":-191,"y":151,"z":604}, head {"x":-191,"y":152,"z":604}
+  > worldborder center -190.5 603.5
+    Set the center of the world border to -190.50, 603.50
+  > worldborder set 3
+    Set the world border to 3.0 block(s) wide
+[stepup] 2026-11-25T19:55:38.755Z world border right ahead: refuses: {"name":"world border right ahead: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL the step ahead was at the world border","steps":0,"failedJumps":0,"inv":["dirtx5"]}
+  > worldborder set 59999968
+    Set the world border to 59999968.0 block(s) wide
+  > worldborder center 0 0
+    Set the center of the world border to 0.50, 0.50
+[stepup] 2026-11-25T19:55:42.773Z done
+[stepup] 2026-11-25T20:08:13.964Z bot spawned
+  > gamerule doDaylightCycle false
+    Gamerule doDaylightCycle is now set to: false
+  > time set noon
+    Set the time to 6000
+  > gamerule doMobSpawning false
+    Gamerule doMobSpawning is now set to: false
+  > difficulty peaceful
+    The difficulty has been set to Peaceful
+  > clear StepTest
+    No items were found on player StepTest
+  > effect give StepTest minecraft:resistance 600 4 true
+    Applied effect Resistance to StepTest
+  > worldborder get
+    The world border is currently 75 block(s) wide
+[stepup] 2026-11-25T20:08:14.048Z arena base x -186 z 612; The world border is currently 75 block(s) wide
+  > fill -188 149 610 -172 180 626 air
+    No blocks were filled
+  > fill -186 150 612 -174 175 624 stone
+    Successfully filled 4394 block(s)
+  > fill -180 151 618 -180 180 618 air
+    Successfully filled 25 block(s)
+  > tp StepTest -180.5 151 618.5
+    Teleported StepTest to -180.500000, 151.000000, 618.500000
+[stepup] 2026-11-25T20:08:15.781Z facing yaw 3.14: step {"x":-181,"y":151,"z":619}, head {"x":-181,"y":152,"z":619}
+[stepup] 2026-11-25T20:08:42.954Z   jump trace y: 151 151 151 151 151 151 151 151 151; pos {"x":-180.5,"y":151,"z":618.6140719999999}
+[stepup] 2026-11-25T20:08:42.955Z stone shaft, no pickaxe: slow but rises (want +2): {"name":"stone shaft, no pickaxe: slow but rises (want +2)","y0":151,"y1":151,"rise":0,"calls":22,"last":"FAIL I jumped but did not get up the step (y 151.0 -> 151.0)","steps":0,"failedJumps":1,"inv":[]}
+  > fill -188 149 610 -172 180 626 air
+    Successfully filled 4367 block(s)
+  > fill -186 150 612 -174 175 624 dirt
+    Successfully filled 4394 block(s)
+  > fill -180 151 618 -180 180 618 air
+    Successfully filled 25 block(s)
+  > tp StepTest -180.5 151 618.5
+    Teleported StepTest to -180.500000, 151.000000, 618.500000
+[stepup] 2026-11-25T20:08:44.631Z facing yaw 3.14: step {"x":-181,"y":151,"z":619}, head {"x":-181,"y":152,"z":619}
+[stepup] 2026-11-25T20:09:08.803Z dirt shaft, empty inventory: climbs out (want +4) [run 4: second]: {"name":"dirt shaft, empty inventory: climbs out (want +4) [run 4: second]","y0":151,"y1":155,"rise":4,"calls":19,"last":"stepped up one block (y 154.0 -> 155.0)","steps":4,"failedJumps":0,"inv":["dirtx12"]}
+  > fill -188 149 610 -172 180 626 air
+    Successfully filled 4357 block(s)
+  > fill -186 150 612 -174 175 624 dirt
+    Successfully filled 4394 block(s)
+  > fill -180 151 618 -180 180 618 air
+    Successfully filled 25 block(s)
+  > tp StepTest -180.5 151 618.5
+    Teleported StepTest to -180.500000, 151.000000, 618.500000
+[stepup] 2026-11-25T20:09:10.417Z facing yaw 3.14: step {"x":-181,"y":151,"z":619}, head {"x":-181,"y":152,"z":619}
+[stepup] 2026-11-25T20:09:34.550Z dirt shaft again, empty inventory (want +4) [run 4: repeat]: {"name":"dirt shaft again, empty inventory (want +4) [run 4: repeat]","y0":151,"y1":155,"rise":4,"calls":19,"last":"stepped up one block (y 154.0 -> 155.0)","steps":4,"failedJumps":0,"inv":["dirtx24"]}
+  > fill -188 149 610 -172 180 626 air
+    Successfully filled 4357 block(s)
+  > fill -186 150 612 -174 175 624 dirt
+    Successfully filled 4394 block(s)
+  > fill -180 151 618 -180 180 618 air
+    Successfully filled 25 block(s)
+  > tp StepTest -180.5 151 618.5
+    Teleported StepTest to -180.500000, 151.000000, 618.500000
+[stepup] 2026-11-25T20:09:36.185Z facing yaw 3.14: step {"x":-181,"y":151,"z":619}, head {"x":-181,"y":152,"z":619}
+  > setblock -181 152 619 bedrock
+    Changed the block at -181, 152, 619
+[stepup] 2026-11-25T20:09:38.211Z unbreakable block at head height ahead: refuses: {"name":"unbreakable block at head height ahead: refuses","y0":151,"y1":151,"rise":0,"calls":2,"last":"FAIL the bedrock ahead at head height would not break","steps":0,"failedJumps":0,"inv":["dirtx24"]}
+  > fill -188 149 610 -172 180 626 air
+    Successfully filled 4368 block(s)
+  > fill -186 150 612 -174 175 624 dirt
+    Successfully filled 4394 block(s)
+  > fill -180 151 618 -180 180 618 air
+    Successfully filled 25 block(s)
+  > tp StepTest -180.5 151 618.5
+    Teleported StepTest to -180.500000, 151.000000, 618.500000
+[stepup] 2026-11-25T20:09:39.768Z facing yaw 3.14: step {"x":-181,"y":151,"z":619}, head {"x":-181,"y":152,"z":619}
+  > setblock -181 152 619 water
+    Changed the block at -181, 152, 619
+[stepup] 2026-11-25T20:09:41.791Z water ahead at head height: refuses: {"name":"water ahead at head height: refuses","y0":151,"y1":151,"rise":0,"calls":2,"last":"FAIL there was water ahead at head height","steps":0,"failedJumps":0,"inv":["dirtx25"]}
+  > fill -188 149 610 -172 180 626 air
+    Successfully filled 4368 block(s)
+  > fill -186 150 612 -174 175 624 dirt
+    Successfully filled 4394 block(s)
+  > fill -180 151 618 -180 180 618 air
+    Successfully filled 25 block(s)
+  > tp StepTest -180.5 151 618.5
+    Teleported StepTest to -180.500000, 151.000000, 618.500000
+[stepup] 2026-11-25T20:09:43.399Z facing yaw 3.14: step {"x":-181,"y":151,"z":619}, head {"x":-181,"y":152,"z":619}
+  > setblock -181 153 619 lava
+    Changed the block at -181, 153, 619
+[stepup] 2026-11-25T20:09:46.621Z lava above the step: refuses: {"name":"lava above the step: refuses","y0":151,"y1":151,"rise":0,"calls":3,"last":"FAIL there was lava ahead at head height","steps":0,"failedJumps":0,"inv":["dirtx27"]}
+  > fill -188 149 610 -172 180 626 air
+    Successfully filled 4368 block(s)
+  > fill -186 150 612 -174 175 624 dirt
+    Successfully filled 4394 block(s)
+  > fill -180 151 618 -180 180 618 air
+    Successfully filled 25 block(s)
+  > tp StepTest -180.5 151 618.5
+    Teleported StepTest to -180.500000, 151.000000, 618.500000
+[stepup] 2026-11-25T20:09:48.207Z facing yaw 3.14: step {"x":-181,"y":151,"z":619}, head {"x":-181,"y":152,"z":619}
+  > setblock -181 151 619 air
+    Changed the block at -181, 151, 619
+[stepup] 2026-11-25T20:09:49.012Z no solid step ahead: refuses: {"name":"no solid step ahead: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL there was no solid block ahead to step onto","steps":0,"failedJumps":0,"inv":["dirtx27"]}
+  > fill -188 149 610 -172 180 626 air
+    Successfully filled 4368 block(s)
+  > fill -186 150 612 -174 175 624 dirt
+    Successfully filled 4394 block(s)
+  > fill -180 151 618 -180 180 618 air
+    Successfully filled 25 block(s)
+  > tp StepTest -180.5 151 618.5
+    Teleported StepTest to -180.500000, 151.000000, 618.500000
+[stepup] 2026-11-25T20:09:50.569Z facing yaw 3.14: step {"x":-181,"y":151,"z":619}, head {"x":-181,"y":152,"z":619}
+  > worldborder center -180.5 618.5
+    Set the center of the world border to -180.50, 618.50
+  > worldborder set 3
+    Set the world border to 3.0 block(s) wide
+[stepup] 2026-11-25T20:09:52.890Z world border right ahead: refuses: {"name":"world border right ahead: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL the step ahead was at the world border","steps":0,"failedJumps":0,"inv":["dirtx27"]}
+  > worldborder set 59999968
+    Set the world border to 59999968.0 block(s) wide
+  > worldborder center 0 0
+    Set the center of the world border to 0.50, 0.50
+[stepup] 2026-11-25T20:09:58.914Z done
+[stepup] 2026-11-25T20:48:53.574Z bot spawned
+  > gamerule doDaylightCycle false
+    Gamerule doDaylightCycle is now set to: false
+  > time set noon
+    Set the time to 6000
+  > gamerule doMobSpawning false
+    Gamerule doMobSpawning is now set to: false
+  > difficulty peaceful
+    The difficulty has been set to Peaceful
+  > clear StepTest
+    No items were found on player StepTest
+  > effect give StepTest minecraft:resistance 600 4 true
+    Applied effect Resistance to StepTest
+  > worldborder get
+    The world border is currently 75 block(s) wide
+[stepup] 2026-11-25T20:48:53.655Z arena base x -195 z 607; The world border is currently 75 block(s) wide
+  > fill -197 149 605 -181 180 621 air
+    No blocks were filled
+  > fill -195 150 607 -183 175 619 dirt
+    Successfully filled 4394 block(s)
+  > fill -189 151 613 -189 180 613 air
+    Successfully filled 25 block(s)
+  > tp StepTest -188.5 151 613.5
+    Teleported StepTest to -188.500000, 151.000000, 613.500000
+[stepup] 2026-11-25T20:48:55.414Z facing yaw 3.14: step {"x":-189,"y":151,"z":614}, head {"x":-189,"y":152,"z":614}
+[stepup] 2026-11-25T20:48:59.685Z   jump trace y: 151.75 152 152.25 152.02 151.12 151 151.75 151.67 151.29; pos {"x":-188.49999999999997,"y":151,"z":613.7}
+[stepup] 2026-11-25T20:48:59.686Z V1 dirt shaft FIRST after spawn+teleport, empty inventory (want +4): {"name":"V1 dirt shaft FIRST after spawn+teleport, empty inventory (want +4)","y0":151,"y1":151,"rise":0,"calls":3,"last":"FAIL I jumped but did not get onto the step (y 151.0 -> 151.0)","steps":0,"failedJumps":1,"inv":["dirtx1"]}
+  > fill -197 149 605 -181 180 621 air
+    Successfully filled 4368 block(s)
+  > fill -195 150 607 -183 175 619 stone
+    Successfully filled 4394 block(s)
+  > fill -189 151 613 -189 180 613 air
+    Successfully filled 25 block(s)
+  > tp StepTest -188.5 151 613.5
+    Teleported StepTest to -188.500000, 151.000000, 613.500000
+[stepup] 2026-11-25T20:49:01.359Z facing yaw 3.14: step {"x":-189,"y":151,"z":614}, head {"x":-189,"y":152,"z":614}
+[stepup] 2026-11-25T20:49:19.963Z   jump trace y: 152 152.25 152.02 151.8 151.12 151.75 152.17 152; pos {"x":-188.49999999999997,"y":152,"z":613.961016955556}
+[stepup] 2026-11-25T20:49:19.964Z V1 stone shaft, no pickaxe (want +2): {"name":"V1 stone shaft, no pickaxe (want +2)","y0":151,"y1":152,"rise":1,"calls":15,"last":"FAIL I jumped but did not get onto the step (y 151.0 -> 152.0)","steps":0,"failedJumps":1,"inv":["dirtx1"]}
+  > fill -197 149 605 -181 180 621 air
+    Successfully filled 4367 block(s)
+  > fill -195 150 607 -183 175 619 dirt
+    Successfully filled 4394 block(s)
+  > fill -189 151 613 -189 180 613 air
+    Successfully filled 25 block(s)
+  > tp StepTest -188.5 151 613.5
+    Teleported StepTest to -188.500000, 151.000000, 613.500000
+[stepup] 2026-11-25T20:49:21.570Z facing yaw 3.14: step {"x":-189,"y":151,"z":614}, head {"x":-189,"y":152,"z":614}
+[stepup] 2026-11-25T20:49:25.742Z   jump trace y: 151.75 152.25 152.18 151.8 151.12 151.42 152.17 152.12; pos {"x":-188.49999999999957,"y":152,"z":613.941416955556}
+[stepup] 2026-11-25T20:49:26.152Z V1 dirt shaft again, ordinary operation (want +4): {"name":"V1 dirt shaft again, ordinary operation (want +4)","y0":151,"y1":152,"rise":1,"calls":3,"last":"FAIL I jumped but did not get onto the step (y 151.0 -> 152.0)","steps":0,"failedJumps":1,"inv":["dirtx3"]}
+  > fill -197 149 605 -181 180 621 air
+    Successfully filled 4367 block(s)
+  > fill -195 150 607 -183 175 619 dirt
+    Successfully filled 4394 block(s)
+  > fill -189 151 613 -189 180 613 air
+    Successfully filled 25 block(s)
+  > tp StepTest -188.5 151 613.5
+    Teleported StepTest to -188.500000, 151.000000, 613.500000
+[stepup] 2026-11-25T20:49:27.746Z facing yaw 3.14: step {"x":-189,"y":151,"z":614}, head {"x":-189,"y":152,"z":614}
+  > setblock -189 152 614 bedrock
+    Changed the block at -189, 152, 614
+[stepup] 2026-11-25T20:49:28.554Z unbreakable block at head height ahead: refuses: {"name":"unbreakable block at head height ahead: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL the bedrock ahead at head height would not break","steps":0,"failedJumps":0,"inv":["dirtx3"]}
+  > fill -197 149 605 -181 180 621 air
+    Successfully filled 4369 block(s)
+  > fill -195 150 607 -183 175 619 dirt
+    Successfully filled 4394 block(s)
+  > fill -189 151 613 -189 180 613 air
+    Successfully filled 25 block(s)
+  > tp StepTest -188.5 151 613.5
+    Teleported StepTest to -188.500000, 151.000000, 613.500000
+[stepup] 2026-11-25T20:49:30.159Z facing yaw 3.14: step {"x":-189,"y":151,"z":614}, head {"x":-189,"y":152,"z":614}
+  > setblock -189 152 614 water
+    Changed the block at -189, 152, 614
+[stepup] 2026-11-25T20:49:30.966Z water ahead at head height: refuses: {"name":"water ahead at head height: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL there was water ahead at head height","steps":0,"failedJumps":0,"inv":["dirtx3"]}
+  > fill -197 149 605 -181 180 621 air
+    Successfully filled 4371 block(s)
+  > fill -195 150 607 -183 175 619 dirt
+    Successfully filled 4394 block(s)
+  > fill -189 151 613 -189 180 613 air
+    Successfully filled 25 block(s)
+  > tp StepTest -188.5 151 613.5
+    Teleported StepTest to -188.500000, 151.000000, 613.500000
+[stepup] 2026-11-25T20:49:32.555Z facing yaw 3.14: step {"x":-189,"y":151,"z":614}, head {"x":-189,"y":152,"z":614}
+  > setblock -189 153 614 lava
+    Changed the block at -189, 153, 614
+[stepup] 2026-11-25T20:49:34.560Z lava above the step: refuses: {"name":"lava above the step: refuses","y0":151,"y1":151,"rise":0,"calls":2,"last":"FAIL there was lava over my head","steps":0,"failedJumps":0,"inv":["dirtx3"]}
+  > fill -197 149 605 -181 180 621 air
+    Successfully filled 4369 block(s)
+  > fill -195 150 607 -183 175 619 dirt
+    Successfully filled 4394 block(s)
+  > fill -189 151 613 -189 180 613 air
+    Successfully filled 25 block(s)
+  > tp StepTest -188.5 151 613.5
+    Teleported StepTest to -188.500000, 151.000000, 613.500000
+[stepup] 2026-11-25T20:49:36.140Z facing yaw 3.14: step {"x":-189,"y":151,"z":614}, head {"x":-189,"y":152,"z":614}
+  > setblock -189 151 614 air
+    Changed the block at -189, 151, 614
+[stepup] 2026-11-25T20:49:36.947Z no solid step ahead: refuses: {"name":"no solid step ahead: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL there was no solid block ahead to step onto","steps":0,"failedJumps":0,"inv":["dirtx3"]}
+  > fill -197 149 605 -181 180 621 air
+    Successfully filled 4368 block(s)
+  > fill -195 150 607 -183 175 619 dirt
+    Successfully filled 4394 block(s)
+  > fill -189 151 613 -189 180 613 air
+    Successfully filled 25 block(s)
+  > tp StepTest -188.5 151 613.5
+    Teleported StepTest to -188.500000, 151.000000, 613.500000
+[stepup] 2026-11-25T20:49:38.597Z facing yaw 3.14: step {"x":-189,"y":151,"z":614}, head {"x":-189,"y":152,"z":614}
+  > worldborder center -188.5 613.5
+    Set the center of the world border to -188.50, 613.50
+  > worldborder set 3
+    Set the world border to 3.0 block(s) wide
+[stepup] 2026-11-25T20:49:40.909Z world border right ahead: refuses: {"name":"world border right ahead: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL the step ahead was at the world border","steps":0,"failedJumps":0,"inv":["dirtx3"]}
+  > worldborder set 59999968
+    Set the world border to 59999968.0 block(s) wide
+  > worldborder center 0 0
+    Set the center of the world border to 0.50, 0.50
+[stepup] 2026-11-25T20:49:44.945Z done
+[stepup] 2026-11-25T20:50:17.184Z bot spawned
+  > gamerule doDaylightCycle false
+    Gamerule doDaylightCycle is now set to: false
+  > time set noon
+    Set the time to 6000
+  > gamerule doMobSpawning false
+    Gamerule doMobSpawning is now set to: false
+  > difficulty peaceful
+    The difficulty has been set to Peaceful
+  > clear StepTest
+    No items were found on player StepTest
+  > effect give StepTest minecraft:resistance 600 4 true
+    Applied effect Resistance to StepTest
+  > worldborder get
+    The world border is currently 75 block(s) wide
+[stepup] 2026-11-25T20:50:17.261Z arena base x -184 z 607; The world border is currently 75 block(s) wide
+  > fill -186 149 605 -170 180 621 air
+    No blocks were filled
+  > fill -184 150 607 -172 175 619 dirt
+    Successfully filled 4394 block(s)
+  > fill -178 151 613 -178 180 613 air
+    Successfully filled 25 block(s)
+  > tp StepTest -177.5 151 613.5
+    Teleported StepTest to -177.500000, 151.000000, 613.500000
+[stepup] 2026-11-25T20:50:19.004Z facing yaw 3.14: step {"x":-178,"y":151,"z":614}, head {"x":-178,"y":152,"z":614}
+[stepup] 2026-11-25T20:50:23.463Z   jump trace y: 151.75 151.67 151.29 151.75 151.75 151.52 151 151.75 151.75 151.67 151.29; pos {"x":-177.49999999999997,"y":151,"z":613.7}
+[stepup] 2026-11-25T20:50:23.463Z V2 dirt shaft FIRST after spawn+teleport, empty inventory (want +4): {"name":"V2 dirt shaft FIRST after spawn+teleport, empty inventory (want +4)","y0":151,"y1":151,"rise":0,"calls":3,"last":"FAIL I jumped but did not get onto the step (y 151.0 -> 151.0)","steps":0,"failedJumps":1,"inv":["dirtx1"]}
+  > fill -186 149 605 -170 180 621 air
+    Successfully filled 4368 block(s)
+  > fill -184 150 607 -172 175 619 stone
+    Successfully filled 4394 block(s)
+  > fill -178 151 613 -178 180 613 air
+    Successfully filled 25 block(s)
+  > tp StepTest -177.5 151 613.5
+    Teleported StepTest to -177.500000, 151.000000, 613.500000
+[stepup] 2026-11-25T20:50:25.177Z facing yaw 3.14: step {"x":-178,"y":151,"z":614}, head {"x":-178,"y":152,"z":614}
+[stepup] 2026-11-25T20:51:12.053Z V2 stone shaft, no pickaxe (want +2): {"name":"V2 stone shaft, no pickaxe (want +2)","y0":151,"y1":153,"rise":2,"calls":38,"last":"stepped up one block (y 152.0 -> 153.0)","steps":2,"failedJumps":0,"inv":["dirtx1"]}
+  > fill -186 149 605 -170 180 621 air
+    Successfully filled 4364 block(s)
+  > fill -184 150 607 -172 175 619 dirt
+    Successfully filled 4394 block(s)
+  > fill -178 151 613 -178 180 613 air
+    Successfully filled 25 block(s)
+  > tp StepTest -177.5 151 613.5
+    Teleported StepTest to -177.500000, 151.000000, 613.500000
+[stepup] 2026-11-25T20:51:13.666Z facing yaw 3.14: step {"x":-178,"y":151,"z":614}, head {"x":-178,"y":152,"z":614}
+[stepup] 2026-11-25T20:51:36.610Z V2 dirt shaft again, ordinary operation (want +4): {"name":"V2 dirt shaft again, ordinary operation (want +4)","y0":151,"y1":155,"rise":4,"calls":18,"last":"stepped up one block (y 154.0 -> 155.0)","steps":4,"failedJumps":0,"inv":["dirtx12"]}
+  > fill -186 149 605 -170 180 621 air
+    Successfully filled 4358 block(s)
+  > fill -184 150 607 -172 175 619 dirt
+    Successfully filled 4394 block(s)
+  > fill -178 151 613 -178 180 613 air
+    Successfully filled 25 block(s)
+  > tp StepTest -177.5 151 613.5
+    Teleported StepTest to -177.500000, 151.000000, 613.500000
+[stepup] 2026-11-25T20:51:38.180Z facing yaw 3.14: step {"x":-178,"y":151,"z":614}, head {"x":-178,"y":152,"z":614}
+  > setblock -178 152 614 bedrock
+    Changed the block at -178, 152, 614
+[stepup] 2026-11-25T20:51:38.999Z unbreakable block at head height ahead: refuses: {"name":"unbreakable block at head height ahead: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL the bedrock ahead at head height would not break","steps":0,"failedJumps":0,"inv":["dirtx12"]}
+  > fill -186 149 605 -170 180 621 air
+    Successfully filled 4369 block(s)
+  > fill -184 150 607 -172 175 619 dirt
+    Successfully filled 4394 block(s)
+  > fill -178 151 613 -178 180 613 air
+    Successfully filled 25 block(s)
+  > tp StepTest -177.5 151 613.5
+    Teleported StepTest to -177.500000, 151.000000, 613.500000
+[stepup] 2026-11-25T20:51:40.620Z facing yaw 3.14: step {"x":-178,"y":151,"z":614}, head {"x":-178,"y":152,"z":614}
+  > setblock -178 152 614 water
+    Changed the block at -178, 152, 614
+[stepup] 2026-11-25T20:51:41.434Z water ahead at head height: refuses: {"name":"water ahead at head height: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL there was water ahead at head height","steps":0,"failedJumps":0,"inv":["dirtx12"]}
+  > fill -186 149 605 -170 180 621 air
+    Successfully filled 4371 block(s)
+  > fill -184 150 607 -172 175 619 dirt
+    Successfully filled 4394 block(s)
+  > fill -178 151 613 -178 180 613 air
+    Successfully filled 25 block(s)
+  > tp StepTest -177.5 151 613.5
+    Teleported StepTest to -177.500000, 151.000000, 613.500000
+[stepup] 2026-11-25T20:51:42.990Z facing yaw 3.14: step {"x":-178,"y":151,"z":614}, head {"x":-178,"y":152,"z":614}
+  > setblock -178 153 614 lava
+    Changed the block at -178, 153, 614
+[stepup] 2026-11-25T20:51:45.008Z lava above the step: refuses: {"name":"lava above the step: refuses","y0":151,"y1":151,"rise":0,"calls":2,"last":"FAIL there was lava over my head","steps":0,"failedJumps":0,"inv":["dirtx12"]}
+  > fill -186 149 605 -170 180 621 air
+    Successfully filled 4369 block(s)
+  > fill -184 150 607 -172 175 619 dirt
+    Successfully filled 4394 block(s)
+  > fill -178 151 613 -178 180 613 air
+    Successfully filled 25 block(s)
+  > tp StepTest -177.5 151 613.5
+    Teleported StepTest to -177.500000, 151.000000, 613.500000
+[stepup] 2026-11-25T20:51:46.585Z facing yaw 3.14: step {"x":-178,"y":151,"z":614}, head {"x":-178,"y":152,"z":614}
+  > setblock -178 151 614 air
+    Changed the block at -178, 151, 614
+[stepup] 2026-11-25T20:51:47.393Z no solid step ahead: refuses: {"name":"no solid step ahead: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL there was no solid block ahead to step onto","steps":0,"failedJumps":0,"inv":["dirtx13"]}
+  > fill -186 149 605 -170 180 621 air
+    Successfully filled 4368 block(s)
+  > fill -184 150 607 -172 175 619 dirt
+    Successfully filled 4394 block(s)
+  > fill -178 151 613 -178 180 613 air
+    Successfully filled 25 block(s)
+  > tp StepTest -177.5 151 613.5
+    Teleported StepTest to -177.500000, 151.000000, 613.500000
+[stepup] 2026-11-25T20:51:48.951Z facing yaw 3.14: step {"x":-178,"y":151,"z":614}, head {"x":-178,"y":152,"z":614}
+  > worldborder center -177.5 613.5
+    Set the center of the world border to -177.50, 613.50
+  > worldborder set 3
+    Set the world border to 3.0 block(s) wide
+[stepup] 2026-11-25T20:51:51.271Z world border right ahead: refuses: {"name":"world border right ahead: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL the step ahead was at the world border","steps":0,"failedJumps":0,"inv":["dirtx13"]}
+  > worldborder set 59999968
+    Set the world border to 59999968.0 block(s) wide
+  > worldborder center 0 0
+    Set the center of the world border to 0.50, 0.50
+[stepup] 2026-11-25T20:51:55.293Z done
+[stepup] 2026-11-25T20:52:34.159Z bot spawned
+  > gamerule doDaylightCycle false
+    Gamerule doDaylightCycle is now set to: false
+  > time set noon
+    Set the time to 6000
+  > gamerule doMobSpawning false
+    Gamerule doMobSpawning is now set to: false
+  > difficulty peaceful
+    The difficulty has been set to Peaceful
+  > clear StepTest
+    No items were found on player StepTest
+  > effect give StepTest minecraft:resistance 600 4 true
+    Applied effect Resistance to StepTest
+  > worldborder get
+    The world border is currently 75 block(s) wide
+[stepup] 2026-11-25T20:52:34.241Z arena base x -178 z 608; The world border is currently 75 block(s) wide
+  > fill -180 149 606 -164 180 622 air
+    No blocks were filled
+  > fill -178 150 608 -166 175 620 dirt
+    Successfully filled 4394 block(s)
+  > fill -172 151 614 -172 180 614 air
+    Successfully filled 25 block(s)
+  > tp StepTest -171.5 151 614.5
+    Teleported StepTest to -171.500000, 151.000000, 614.500000
+[stepup] 2026-11-25T20:52:35.945Z facing yaw 3.14: step {"x":-172,"y":151,"z":615}, head {"x":-172,"y":152,"z":615}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test failed
+  > execute if block -172 153 615 air
+    Test failed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:52:36.763Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","dirt","dirt","dirt","air"] server ["air","solid","solid","solid","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test failed
+  > execute if block -172 153 615 air
+    Test failed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:52:37.976Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","dirt","dirt","air"] server ["air","solid","solid","solid","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test failed
+  > execute if block -172 153 615 air
+    Test passed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:52:39.202Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","air","dirt","air"] server ["air","solid","solid","air","solid","air"] feet {"x":-172,"y":151,"z":614}
+[stepup] 2026-11-25T20:52:40.621Z   jump trace y: 151.75 151.75 151.29 151 151.75 151.75 151.29 151.42 152 152.25 152.02 151.5 151.12; pos {"x":-171.49999999999997,"y":151,"z":614.7}
+[stepup] 2026-11-25T20:52:40.622Z V3 dirt shaft FIRST after spawn+teleport, empty inventory (want +4): {"name":"V3 dirt shaft FIRST after spawn+teleport, empty inventory (want +4)","y0":151,"y1":151,"rise":0,"calls":3,"last":"FAIL I jumped but did not get onto the step (y 151.0 -> 151.0)","steps":0,"failedJumps":1,"inv":["dirtx1"]}
+  > fill -180 149 606 -164 180 622 air
+    Successfully filled 4368 block(s)
+  > fill -178 150 608 -166 175 620 stone
+    Successfully filled 4394 block(s)
+  > fill -172 151 614 -172 180 614 air
+    Successfully filled 25 block(s)
+  > tp StepTest -171.5 151 614.5
+    Teleported StepTest to -171.500000, 151.000000, 614.500000
+[stepup] 2026-11-25T20:52:42.282Z facing yaw 3.14: step {"x":-172,"y":151,"z":615}, head {"x":-172,"y":152,"z":615}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test failed
+  > execute if block -172 153 615 air
+    Test failed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:52:43.093Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","air"] server ["air","solid","solid","solid","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test failed
+  > execute if block -172 153 615 air
+    Test failed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:52:44.306Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","air"] server ["air","solid","solid","solid","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test failed
+  > execute if block -172 153 615 air
+    Test failed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:52:45.521Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","air"] server ["air","solid","solid","solid","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test failed
+  > execute if block -172 153 615 air
+    Test failed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:52:46.744Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","air"] server ["air","solid","solid","solid","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test failed
+  > execute if block -172 153 615 air
+    Test failed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:52:47.959Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","air"] server ["air","solid","solid","solid","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test failed
+  > execute if block -172 153 615 air
+    Test failed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:52:49.175Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","air"] server ["air","solid","solid","solid","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test failed
+  > execute if block -172 153 615 air
+    Test failed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:52:50.389Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","air"] server ["air","solid","solid","solid","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test passed
+  > execute if block -172 153 615 air
+    Test failed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:52:51.604Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","air"] server ["air","solid","air","solid","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test passed
+  > execute if block -172 153 615 air
+    Test failed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:52:52.833Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","air"] server ["air","solid","air","solid","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test passed
+  > execute if block -172 153 615 air
+    Test failed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:52:54.056Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","air"] server ["air","solid","air","solid","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test passed
+  > execute if block -172 153 615 air
+    Test failed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:52:55.269Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","air"] server ["air","solid","air","solid","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test passed
+  > execute if block -172 153 615 air
+    Test failed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:52:56.488Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","air"] server ["air","solid","air","solid","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test passed
+  > execute if block -172 153 615 air
+    Test failed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:52:57.703Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","air"] server ["air","solid","air","solid","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test passed
+  > execute if block -172 153 615 air
+    Test failed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:52:58.933Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","air"] server ["air","solid","air","solid","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test passed
+  > execute if block -172 153 615 air
+    Test passed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:53:00.154Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","air","stone","air"] server ["air","solid","air","air","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test failed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:01.476Z   cells (roof, step, head, over, over+1, roof+1) bot ["stone","stone","stone","stone","stone","stone"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test failed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:02.691Z   cells (roof, step, head, over, over+1, roof+1) bot ["stone","stone","stone","stone","stone","stone"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test failed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:03.906Z   cells (roof, step, head, over, over+1, roof+1) bot ["stone","stone","stone","stone","stone","stone"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test failed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:05.118Z   cells (roof, step, head, over, over+1, roof+1) bot ["stone","stone","stone","stone","stone","stone"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test failed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:06.336Z   cells (roof, step, head, over, over+1, roof+1) bot ["stone","stone","stone","stone","stone","stone"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test failed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:07.553Z   cells (roof, step, head, over, over+1, roof+1) bot ["stone","stone","stone","stone","stone","stone"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test failed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:08.783Z   cells (roof, step, head, over, over+1, roof+1) bot ["stone","stone","stone","stone","stone","stone"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test failed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:09.995Z   cells (roof, step, head, over, over+1, roof+1) bot ["stone","stone","stone","stone","stone","stone"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test passed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test failed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:11.218Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","stone"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test passed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test failed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:12.442Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","stone"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test passed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test failed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:13.667Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","stone"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test passed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test failed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:14.887Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","stone"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test passed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test failed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:16.099Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","stone"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test passed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test failed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:17.317Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","stone","stone","stone","stone"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test passed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test passed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:18.537Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","stone"] server ["air","solid","air","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test passed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test passed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:19.755Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","stone"] server ["air","solid","air","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test passed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test passed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:20.981Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","stone"] server ["air","solid","air","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test passed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test passed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:22.193Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","stone"] server ["air","solid","air","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test passed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test passed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:23.407Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","stone"] server ["air","solid","air","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test passed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test passed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:24.625Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","stone"] server ["air","solid","air","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test passed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test passed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:25.843Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","stone","stone","stone"] server ["air","solid","air","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test passed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test passed
+  > execute if block -172 154 616 air
+    Test passed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:27.084Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","stone","air","air","stone","stone"] server ["air","solid","air","air","solid","solid"] feet {"x":-172,"y":152,"z":615}
+[stepup] 2026-11-25T20:53:28.393Z V3 stone shaft, no pickaxe (want +2): {"name":"V3 stone shaft, no pickaxe (want +2)","y0":151,"y1":153,"rise":2,"calls":37,"last":"stepped up one block (y 152.0 -> 153.0)","steps":2,"failedJumps":0,"inv":["dirtx1"]}
+  > fill -180 149 606 -164 180 622 air
+    Successfully filled 4364 block(s)
+  > fill -178 150 608 -166 175 620 dirt
+    Successfully filled 4394 block(s)
+  > fill -172 151 614 -172 180 614 air
+    Successfully filled 25 block(s)
+  > tp StepTest -171.5 151 614.5
+    Teleported StepTest to -171.500000, 151.000000, 614.500000
+[stepup] 2026-11-25T20:53:30.006Z facing yaw 3.14: step {"x":-172,"y":151,"z":615}, head {"x":-172,"y":152,"z":615}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test failed
+  > execute if block -172 153 615 air
+    Test failed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:53:30.831Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","dirt","dirt","dirt","air"] server ["air","solid","solid","solid","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test passed
+  > execute if block -172 153 615 air
+    Test failed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:53:32.042Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","dirt","dirt","air"] server ["air","solid","air","solid","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 153 614 air
+    Test passed
+  > execute if block -172 151 615 air
+    Test failed
+  > execute if block -172 152 615 air
+    Test passed
+  > execute if block -172 153 615 air
+    Test passed
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 154 614 air
+    Test passed
+[stepup] 2026-11-25T20:53:33.261Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","air","dirt","air"] server ["air","solid","air","air","solid","air"] feet {"x":-172,"y":151,"z":614}
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test failed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:34.589Z   cells (roof, step, head, over, over+1, roof+1) bot ["dirt","dirt","dirt","dirt","dirt","dirt"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test failed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test failed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:35.807Z   cells (roof, step, head, over, over+1, roof+1) bot ["dirt","dirt","dirt","dirt","dirt","dirt"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test passed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test failed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:37.028Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","dirt","dirt","dirt","dirt"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test passed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test passed
+  > execute if block -172 154 616 air
+    Test failed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:38.243Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","dirt","dirt","dirt"] server ["air","solid","air","solid","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 154 615 air
+    Test passed
+  > execute if block -172 152 616 air
+    Test failed
+  > execute if block -172 153 616 air
+    Test passed
+  > execute if block -172 154 616 air
+    Test passed
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 155 615 air
+    Test failed
+[stepup] 2026-11-25T20:53:39.465Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","air","dirt","dirt"] server ["air","solid","air","air","solid","solid"] feet {"x":-172,"y":152,"z":615}
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 153 617 air
+    Test failed
+  > execute if block -172 154 617 air
+    Test failed
+  > execute if block -172 155 617 air
+    Test failed
+  > execute if block -172 156 617 air
+    Test failed
+  > execute if block -172 156 616 air
+    Test failed
+[stepup] 2026-11-25T20:53:40.788Z   cells (roof, step, head, over, over+1, roof+1) bot ["dirt","dirt","dirt","dirt","dirt","dirt"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-172,"y":153,"z":616}
+  > execute if block -172 155 616 air
+    Test failed
+  > execute if block -172 153 617 air
+    Test failed
+  > execute if block -172 154 617 air
+    Test failed
+  > execute if block -172 155 617 air
+    Test failed
+  > execute if block -172 156 617 air
+    Test failed
+  > execute if block -172 156 616 air
+    Test failed
+[stepup] 2026-11-25T20:53:42.009Z   cells (roof, step, head, over, over+1, roof+1) bot ["dirt","dirt","dirt","dirt","dirt","dirt"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-172,"y":153,"z":616}
+  > execute if block -172 155 616 air
+    Test passed
+  > execute if block -172 153 617 air
+    Test failed
+  > execute if block -172 154 617 air
+    Test failed
+  > execute if block -172 155 617 air
+    Test failed
+  > execute if block -172 156 617 air
+    Test failed
+  > execute if block -172 156 616 air
+    Test failed
+[stepup] 2026-11-25T20:53:43.227Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","dirt","dirt","dirt","dirt"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-172,"y":153,"z":616}
+  > execute if block -172 155 616 air
+    Test passed
+  > execute if block -172 153 617 air
+    Test failed
+  > execute if block -172 154 617 air
+    Test passed
+  > execute if block -172 155 617 air
+    Test failed
+  > execute if block -172 156 617 air
+    Test failed
+  > execute if block -172 156 616 air
+    Test failed
+[stepup] 2026-11-25T20:53:44.441Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","dirt","dirt","dirt"] server ["air","solid","air","solid","solid","solid"] feet {"x":-172,"y":153,"z":616}
+  > execute if block -172 155 616 air
+    Test passed
+  > execute if block -172 153 617 air
+    Test failed
+  > execute if block -172 154 617 air
+    Test passed
+  > execute if block -172 155 617 air
+    Test passed
+  > execute if block -172 156 617 air
+    Test failed
+  > execute if block -172 156 616 air
+    Test failed
+[stepup] 2026-11-25T20:53:45.654Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","air","dirt","dirt"] server ["air","solid","air","air","solid","solid"] feet {"x":-172,"y":153,"z":616}
+  > execute if block -172 156 617 air
+    Test failed
+  > execute if block -172 154 618 air
+    Test failed
+  > execute if block -172 155 618 air
+    Test failed
+  > execute if block -172 156 618 air
+    Test failed
+  > execute if block -172 157 618 air
+    Test failed
+  > execute if block -172 157 617 air
+    Test failed
+[stepup] 2026-11-25T20:53:46.975Z   cells (roof, step, head, over, over+1, roof+1) bot ["dirt","dirt","dirt","dirt","dirt","dirt"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-172,"y":154,"z":617}
+  > execute if block -172 156 617 air
+    Test failed
+  > execute if block -172 154 618 air
+    Test failed
+  > execute if block -172 155 618 air
+    Test failed
+  > execute if block -172 156 618 air
+    Test failed
+  > execute if block -172 157 618 air
+    Test failed
+  > execute if block -172 157 617 air
+    Test failed
+[stepup] 2026-11-25T20:53:48.187Z   cells (roof, step, head, over, over+1, roof+1) bot ["dirt","dirt","dirt","dirt","dirt","dirt"] server ["solid","solid","solid","solid","solid","solid"] feet {"x":-172,"y":154,"z":617}
+  > execute if block -172 156 617 air
+    Test passed
+  > execute if block -172 154 618 air
+    Test failed
+  > execute if block -172 155 618 air
+    Test failed
+  > execute if block -172 156 618 air
+    Test failed
+  > execute if block -172 157 618 air
+    Test failed
+  > execute if block -172 157 617 air
+    Test failed
+[stepup] 2026-11-25T20:53:49.410Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","dirt","dirt","dirt","dirt"] server ["air","solid","solid","solid","solid","solid"] feet {"x":-172,"y":154,"z":617}
+  > execute if block -172 156 617 air
+    Test passed
+  > execute if block -172 154 618 air
+    Test failed
+  > execute if block -172 155 618 air
+    Test passed
+  > execute if block -172 156 618 air
+    Test failed
+  > execute if block -172 157 618 air
+    Test failed
+  > execute if block -172 157 617 air
+    Test failed
+[stepup] 2026-11-25T20:53:50.620Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","dirt","dirt","dirt"] server ["air","solid","air","solid","solid","solid"] feet {"x":-172,"y":154,"z":617}
+  > execute if block -172 156 617 air
+    Test passed
+  > execute if block -172 154 618 air
+    Test failed
+  > execute if block -172 155 618 air
+    Test passed
+  > execute if block -172 156 618 air
+    Test passed
+  > execute if block -172 157 618 air
+    Test failed
+  > execute if block -172 157 617 air
+    Test failed
+[stepup] 2026-11-25T20:53:51.839Z   cells (roof, step, head, over, over+1, roof+1) bot ["air","dirt","air","air","dirt","dirt"] server ["air","solid","air","air","solid","solid"] feet {"x":-172,"y":154,"z":617}
+[stepup] 2026-11-25T20:53:53.147Z V3 dirt shaft again, ordinary operation (want +4): {"name":"V3 dirt shaft again, ordinary operation (want +4)","y0":151,"y1":155,"rise":4,"calls":18,"last":"stepped up one block (y 154.0 -> 155.0)","steps":4,"failedJumps":0,"inv":["dirtx12"]}
+  > fill -180 149 606 -164 180 622 air
+    Successfully filled 4358 block(s)
+  > fill -178 150 608 -166 175 620 dirt
+    Successfully filled 4394 block(s)
+  > fill -172 151 614 -172 180 614 air
+    Successfully filled 25 block(s)
+  > tp StepTest -171.5 151 614.5
+    Teleported StepTest to -171.500000, 151.000000, 614.500000
+[stepup] 2026-11-25T20:53:54.720Z facing yaw 3.14: step {"x":-172,"y":151,"z":615}, head {"x":-172,"y":152,"z":615}
+  > setblock -172 152 615 bedrock
+    Changed the block at -172, 152, 615
+[stepup] 2026-11-25T20:53:55.524Z unbreakable block at head height ahead: refuses: {"name":"unbreakable block at head height ahead: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL the bedrock ahead at head height would not break","steps":0,"failedJumps":0,"inv":["dirtx12"]}
+  > fill -180 149 606 -164 180 622 air
+    Successfully filled 4369 block(s)
+  > fill -178 150 608 -166 175 620 dirt
+    Successfully filled 4394 block(s)
+  > fill -172 151 614 -172 180 614 air
+    Successfully filled 25 block(s)
+  > tp StepTest -171.5 151 614.5
+    Teleported StepTest to -171.500000, 151.000000, 614.500000
+[stepup] 2026-11-25T20:53:57.093Z facing yaw 3.14: step {"x":-172,"y":151,"z":615}, head {"x":-172,"y":152,"z":615}
+  > setblock -172 152 615 water
+    Changed the block at -172, 152, 615
+[stepup] 2026-11-25T20:53:57.901Z water ahead at head height: refuses: {"name":"water ahead at head height: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL there was water ahead at head height","steps":0,"failedJumps":0,"inv":["dirtx12"]}
+  > fill -180 149 606 -164 180 622 air
+    Successfully filled 4371 block(s)
+  > fill -178 150 608 -166 175 620 dirt
+    Successfully filled 4394 block(s)
+  > fill -172 151 614 -172 180 614 air
+    Successfully filled 25 block(s)
+  > tp StepTest -171.5 151 614.5
+    Teleported StepTest to -171.500000, 151.000000, 614.500000
+[stepup] 2026-11-25T20:53:59.482Z facing yaw 3.14: step {"x":-172,"y":151,"z":615}, head {"x":-172,"y":152,"z":615}
+  > setblock -172 153 615 lava
+    Changed the block at -172, 153, 615
+[stepup] 2026-11-25T20:54:01.495Z lava above the step: refuses: {"name":"lava above the step: refuses","y0":151,"y1":151,"rise":0,"calls":2,"last":"FAIL there was lava over my head","steps":0,"failedJumps":0,"inv":["dirtx12"]}
+  > fill -180 149 606 -164 180 622 air
+    Successfully filled 4369 block(s)
+  > fill -178 150 608 -166 175 620 dirt
+    Successfully filled 4394 block(s)
+  > fill -172 151 614 -172 180 614 air
+    Successfully filled 25 block(s)
+  > tp StepTest -171.5 151 614.5
+    Teleported StepTest to -171.500000, 151.000000, 614.500000
+[stepup] 2026-11-25T20:54:03.076Z facing yaw 3.14: step {"x":-172,"y":151,"z":615}, head {"x":-172,"y":152,"z":615}
+  > setblock -172 151 615 air
+    Changed the block at -172, 151, 615
+[stepup] 2026-11-25T20:54:03.882Z no solid step ahead: refuses: {"name":"no solid step ahead: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL there was no solid block ahead to step onto","steps":0,"failedJumps":0,"inv":["dirtx12"]}
+  > fill -180 149 606 -164 180 622 air
+    Successfully filled 4368 block(s)
+  > fill -178 150 608 -166 175 620 dirt
+    Successfully filled 4394 block(s)
+  > fill -172 151 614 -172 180 614 air
+    Successfully filled 25 block(s)
+  > tp StepTest -171.5 151 614.5
+    Teleported StepTest to -171.500000, 151.000000, 614.500000
+[stepup] 2026-11-25T20:54:05.428Z facing yaw 3.14: step {"x":-172,"y":151,"z":615}, head {"x":-172,"y":152,"z":615}
+  > worldborder center -171.5 614.5
+    Set the center of the world border to -171.50, 614.50
+  > worldborder set 3
+    Set the world border to 3.0 block(s) wide
+[stepup] 2026-11-25T20:54:07.749Z world border right ahead: refuses: {"name":"world border right ahead: refuses","y0":151,"y1":151,"rise":0,"calls":1,"last":"FAIL the step ahead was at the world border","steps":0,"failedJumps":0,"inv":["dirtx12"]}
+  > worldborder set 59999968
+    Set the world border to 59999968.0 block(s) wide
+  > worldborder center 0 0
+    Set the center of the world border to 0.50, 0.50
+[stepup] 2026-11-25T20:54:11.770Z done

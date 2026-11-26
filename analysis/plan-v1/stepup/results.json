@@ -1,0 +1,114 @@
+{
+ "ts": "2026-11-25T2052",
+ "kept": "C:/Users/hrisch/Documents/minecraft-mind/sandbox/episodes/stepup-test-2026-11-25T2052",
+ "results": [
+  {
+   "name": "V3 dirt shaft FIRST after spawn+teleport, empty inventory (want +4)",
+   "y0": 151,
+   "y1": 151,
+   "rise": 0,
+   "calls": 3,
+   "last": "FAIL I jumped but did not get onto the step (y 151.0 -> 151.0)",
+   "steps": 0,
+   "failedJumps": 1,
+   "inv": [
+    "dirtx1"
+   ]
+  },
+  {
+   "name": "V3 stone shaft, no pickaxe (want +2)",
+   "y0": 151,
+   "y1": 153,
+   "rise": 2,
+   "calls": 37,
+   "last": "stepped up one block (y 152.0 -> 153.0)",
+   "steps": 2,
+   "failedJumps": 0,
+   "inv": [
+    "dirtx1"
+   ]
+  },
+  {
+   "name": "V3 dirt shaft again, ordinary operation (want +4)",
+   "y0": 151,
+   "y1": 155,
+   "rise": 4,
+   "calls": 18,
+   "last": "stepped up one block (y 154.0 -> 155.0)",
+   "steps": 4,
+   "failedJumps": 0,
+   "inv": [
+    "dirtx12"
+   ]
+  },
+  {
+   "name": "unbreakable block at head height ahead: refuses",
+   "y0": 151,
+   "y1": 151,
+   "rise": 0,
+   "calls": 1,
+   "last": "FAIL the bedrock ahead at head height would not break",
+   "steps": 0,
+   "failedJumps": 0,
+   "inv": [
+    "dirtx12"
+   ]
+  },
+  {
+   "name": "water ahead at head height: refuses",
+   "y0": 151,
+   "y1": 151,
+   "rise": 0,
+   "calls": 1,
+   "last": "FAIL there was water ahead at head height",
+   "steps": 0,
+   "failedJumps": 0,
+   "inv": [
+    "dirtx12"
+   ]
+  },
+  {
+   "name": "lava above the step: refuses",
+   "y0": 151,
+   "y1": 151,
+   "rise": 0,
+   "calls": 2,
+   "last": "FAIL there was lava over my head",
+   "steps": 0,
+   "failedJumps": 0,
+   "inv": [
+    "dirtx12"
+   ]
+  },
+  {
+   "name": "no solid step ahead: refuses",
+   "y0": 151,
+   "y1": 151,
+   "rise": 0,
+   "calls": 1,
+   "last": "FAIL there was no solid block ahead to step onto",
+   "steps": 0,
+   "failedJumps": 0,
+   "inv": [
+    "dirtx12"
+   ]
+  },
+  {
+   "name": "world border right ahead: refuses",
+   "y0": 151,
+   "y1": 151,
+   "rise": 0,
+   "calls": 1,
+   "last": "FAIL the step ahead was at the world border",
+   "steps": 0,
+   "failedJumps": 0,
+   "inv": [
+    "dirtx12"
+   ]
+  },
+  {
+   "note": "stepUpPossible is the same physical check without acting; it gates the menu",
+   "possible": null
+  }
+ ]
+}

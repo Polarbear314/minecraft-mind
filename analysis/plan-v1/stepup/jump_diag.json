@@ -1,0 +1,1376 @@
+{
+ "trials": [
+  {
+   "label": "V wait 0 ms after fill+tp",
+   "kind": "view vs server",
+   "cells": [
+    [
+     -187,
+     153,
+     604
+    ],
+    [
+     -187,
+     152,
+     604
+    ]
+   ],
+   "botView": [
+    "air",
+    "air"
+   ],
+   "server": [
+    "air",
+    "air"
+   ],
+   "feet": [
+    -187,
+    604
+   ],
+   "shaft": [
+    -187,
+    604
+   ]
+  },
+  {
+   "label": "V wait 500 ms after fill+tp",
+   "kind": "view vs server",
+   "cells": [
+    [
+     -187,
+     153,
+     604
+    ],
+    [
+     -187,
+     152,
+     604
+    ]
+   ],
+   "botView": [
+    "air",
+    "air"
+   ],
+   "server": [
+    "air",
+    "air"
+   ],
+   "feet": [
+    -187,
+    604
+   ],
+   "shaft": [
+    -187,
+    604
+   ]
+  },
+  {
+   "label": "V wait 1500 ms after fill+tp",
+   "kind": "view vs server",
+   "cells": [
+    [
+     -187,
+     153,
+     604
+    ],
+    [
+     -187,
+     152,
+     604
+    ]
+   ],
+   "botView": [
+    "air",
+    "air"
+   ],
+   "server": [
+    "air",
+    "air"
+   ],
+   "feet": [
+    -187,
+    604
+   ],
+   "shaft": [
+    -187,
+    604
+   ]
+  },
+  {
+   "label": "V wait 4000 ms after fill+tp",
+   "kind": "view vs server",
+   "cells": [
+    [
+     -187,
+     153,
+     604
+    ],
+    [
+     -187,
+     152,
+     604
+    ]
+   ],
+   "botView": [
+    "air",
+    "air"
+   ],
+   "server": [
+    "air",
+    "air"
+   ],
+   "feet": [
+    -187,
+    604
+   ],
+   "shaft": [
+    -187,
+    604
+   ]
+  },
+  {
+   "label": "A1 plain jump right after spawn (no wait)",
+   "kind": "manual jump",
+   "before": {
+    "ticks": 130,
+    "forced": 5,
+    "onGround": true,
+    "physicsEnabled": true,
+    "y": 151,
+    "vy": -0.078
+   },
+   "after": {
+    "ticks": 147,
+    "forced": 5,
+    "onGround": true,
+    "physicsEnabled": true,
+    "y": 151,
+    "vy": -0.078
+   },
+   "rose": 1.252,
+   "physicsTicksDuring": 17,
+   "trace": [
+    {
+     "t": 131,
+     "y": 151.42,
+     "vy": 0.333,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 132,
+     "y": 151.753,
+     "vy": 0.248,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 133,
+     "y": 152.001,
+     "vy": 0.165,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 134,
+     "y": 152.166,
+     "vy": 0.083,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 135,
+     "y": 152.249,
+     "vy": 0.003,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 136,
+     "y": 152.252,
+     "vy": -0.075,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 137,
+     "y": 152.177,
+     "vy": -0.152,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 138,
+     "y": 152.024,
+     "vy": -0.228,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 139,
+     "y": 151.797,
+     "vy": -0.302,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 140,
+     "y": 151.495,
+     "vy": -0.374,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 141,
+     "y": 151.121,
+     "vy": -0.445,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 142,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 143,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 144,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 145,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 146,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 147,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    }
+   ]
+  },
+  {
+   "label": "A2 plain jump again",
+   "kind": "manual jump",
+   "before": {
+    "ticks": 147,
+    "forced": 5,
+    "onGround": true,
+    "physicsEnabled": true,
+    "y": 151,
+    "vy": -0.078
+   },
+   "after": {
+    "ticks": 166,
+    "forced": 5,
+    "onGround": true,
+    "physicsEnabled": true,
+    "y": 151,
+    "vy": -0.078
+   },
+   "rose": 1.252,
+   "physicsTicksDuring": 19,
+   "trace": [
+    {
+     "t": 148,
+     "y": 151.42,
+     "vy": 0.333,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 149,
+     "y": 151.753,
+     "vy": 0.248,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 150,
+     "y": 152.001,
+     "vy": 0.165,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 151,
+     "y": 152.166,
+     "vy": 0.083,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 152,
+     "y": 152.249,
+     "vy": 0.003,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 153,
+     "y": 152.252,
+     "vy": -0.075,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 154,
+     "y": 152.177,
+     "vy": -0.152,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 155,
+     "y": 152.024,
+     "vy": -0.228,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 156,
+     "y": 151.797,
+     "vy": -0.302,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 157,
+     "y": 151.495,
+     "vy": -0.374,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 158,
+     "y": 151.121,
+     "vy": -0.445,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 159,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 160,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 161,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 162,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 163,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 164,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 165,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 166,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    }
+   ]
+  },
+  {
+   "label": "B1 plain jump right after teleport (no wait)",
+   "kind": "manual jump",
+   "before": {
+    "ticks": 166,
+    "forced": 6,
+    "onGround": false,
+    "physicsEnabled": true,
+    "y": 151,
+    "vy": 0
+   },
+   "after": {
+    "ticks": 185,
+    "forced": 6,
+    "onGround": true,
+    "physicsEnabled": true,
+    "y": 151,
+    "vy": -0.078
+   },
+   "rose": 1.252,
+   "physicsTicksDuring": 19,
+   "trace": [
+    {
+     "t": 167,
+     "y": 151,
+     "vy": -0.078,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 168,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 169,
+     "y": 151.42,
+     "vy": 0.333,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 170,
+     "y": 151.753,
+     "vy": 0.248,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 171,
+     "y": 152.001,
+     "vy": 0.165,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 172,
+     "y": 152.166,
+     "vy": 0.083,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 173,
+     "y": 152.249,
+     "vy": 0.003,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 174,
+     "y": 152.252,
+     "vy": -0.075,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 175,
+     "y": 152.177,
+     "vy": -0.152,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 176,
+     "y": 152.024,
+     "vy": -0.228,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 177,
+     "y": 151.797,
+     "vy": -0.302,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 178,
+     "y": 151.495,
+     "vy": -0.374,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 179,
+     "y": 151.121,
+     "vy": -0.445,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 180,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 181,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 182,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 183,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 184,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 185,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    }
+   ]
+  },
+  {
+   "label": "B2 plain jump again, same place",
+   "kind": "manual jump",
+   "before": {
+    "ticks": 185,
+    "forced": 6,
+    "onGround": true,
+    "physicsEnabled": true,
+    "y": 151,
+    "vy": -0.078
+   },
+   "after": {
+    "ticks": 203,
+    "forced": 6,
+    "onGround": true,
+    "physicsEnabled": true,
+    "y": 151,
+    "vy": -0.078
+   },
+   "rose": 1.252,
+   "physicsTicksDuring": 18,
+   "trace": [
+    {
+     "t": 186,
+     "y": 151.42,
+     "vy": 0.333,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 187,
+     "y": 151.753,
+     "vy": 0.248,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 188,
+     "y": 152.001,
+     "vy": 0.165,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 189,
+     "y": 152.166,
+     "vy": 0.083,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 190,
+     "y": 152.249,
+     "vy": 0.003,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 191,
+     "y": 152.252,
+     "vy": -0.075,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 192,
+     "y": 152.177,
+     "vy": -0.152,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 193,
+     "y": 152.024,
+     "vy": -0.228,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 194,
+     "y": 151.797,
+     "vy": -0.302,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 195,
+     "y": 151.495,
+     "vy": -0.374,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 196,
+     "y": 151.121,
+     "vy": -0.445,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 197,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 198,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 199,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 200,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 201,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 202,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 203,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    }
+   ]
+  },
+  {
+   "label": "C1 stepUp right after teleport (no wait)",
+   "kind": "stepUp",
+   "before": {
+    "ticks": 204,
+    "forced": 7,
+    "onGround": false,
+    "physicsEnabled": true,
+    "y": 151,
+    "vy": 0
+   },
+   "after": {
+    "ticks": 342,
+    "forced": 7,
+    "onGround": false,
+    "physicsEnabled": true,
+    "y": 152.122,
+    "vy": -0.155
+   },
+   "rose": 1.122,
+   "calls": [
+    "breaking the dirt ahead at head height to step up",
+    "still breaking the dirt ahead at head height",
+    "still breaking the dirt ahead at head height",
+    "still breaking the dirt ahead at head height",
+    "breaking the dirt above the step to step up",
+    "stepped up one block (y 151.0 -> 152.1)"
+   ],
+   "jumpTrace": [
+    {
+     "t": 313,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 314,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 315,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 316,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 317,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 318,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 319,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 320,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 321,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 322,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 323,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 324,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 325,
+     "y": 151.42,
+     "vy": 0.333,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 326,
+     "y": 151.753,
+     "vy": 0.248,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 327,
+     "y": 152.001,
+     "vy": 0.165,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 328,
+     "y": 152.166,
+     "vy": 0.083,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 329,
+     "y": 152.249,
+     "vy": 0.003,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 330,
+     "y": 152.252,
+     "vy": -0.075,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 331,
+     "y": 152.177,
+     "vy": -0.152,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 332,
+     "y": 152.024,
+     "vy": -0.228,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 333,
+     "y": 151.797,
+     "vy": -0.302,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 334,
+     "y": 151.495,
+     "vy": -0.374,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 335,
+     "y": 151.121,
+     "vy": -0.445,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 336,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 337,
+     "y": 151.42,
+     "vy": 0.333,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 338,
+     "y": 151.753,
+     "vy": 0.248,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 339,
+     "y": 152.001,
+     "vy": 0.165,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 340,
+     "y": 152.166,
+     "vy": 0.083,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 341,
+     "y": 152.2,
+     "vy": -0.078,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 342,
+     "y": 152.122,
+     "vy": -0.155,
+     "g": false,
+     "j": true,
+     "f": true
+    }
+   ]
+  },
+  {
+   "label": "C2 stepUp again (ordinary operation)",
+   "kind": "stepUp",
+   "before": {
+    "ticks": 342,
+    "forced": 7,
+    "onGround": false,
+    "physicsEnabled": true,
+    "y": 152.122,
+    "vy": -0.155
+   },
+   "after": {
+    "ticks": 342,
+    "forced": 7,
+    "onGround": false,
+    "physicsEnabled": true,
+    "y": 152.122,
+    "vy": -0.155
+   },
+   "rose": 0,
+   "calls": [
+    "FAIL there was no solid block ahead to step onto"
+   ],
+   "jumpTrace": []
+  },
+  {
+   "label": "D1 stepUp after teleport + 3 s standing",
+   "kind": "stepUp",
+   "before": {
+    "ticks": 403,
+    "forced": 8,
+    "onGround": true,
+    "physicsEnabled": true,
+    "y": 151,
+    "vy": -0.078
+   },
+   "after": {
+    "ticks": 469,
+    "forced": 8,
+    "onGround": false,
+    "physicsEnabled": true,
+    "y": 152.2,
+    "vy": -0.078
+   },
+   "rose": 1.2,
+   "calls": [
+    "breaking the dirt ahead at head height to step up",
+    "breaking the dirt above the step to step up",
+    "stepped up one block (y 151.0 -> 152.2)"
+   ],
+   "jumpTrace": [
+    {
+     "t": 440,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 441,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 442,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 443,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 444,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 445,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 446,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 447,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 448,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 449,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 450,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 451,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 452,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": false,
+     "f": false
+    },
+    {
+     "t": 453,
+     "y": 151.42,
+     "vy": 0.333,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 454,
+     "y": 151.753,
+     "vy": 0.248,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 455,
+     "y": 152.001,
+     "vy": 0.165,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 456,
+     "y": 152.166,
+     "vy": 0.083,
+     "g": false,
+     "j": true,
+     "f": false
+    },
+    {
+     "t": 457,
+     "y": 152.249,
+     "vy": 0.003,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 458,
+     "y": 152.252,
+     "vy": -0.075,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 459,
+     "y": 152.177,
+     "vy": -0.152,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 460,
+     "y": 152.024,
+     "vy": -0.228,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 461,
+     "y": 151.797,
+     "vy": -0.302,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 462,
+     "y": 151.495,
+     "vy": -0.374,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 463,
+     "y": 151.121,
+     "vy": -0.445,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 464,
+     "y": 151,
+     "vy": -0.078,
+     "g": true,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 465,
+     "y": 151.42,
+     "vy": 0.333,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 466,
+     "y": 151.753,
+     "vy": 0.248,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 467,
+     "y": 152.001,
+     "vy": 0.165,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 468,
+     "y": 152.166,
+     "vy": 0.083,
+     "g": false,
+     "j": true,
+     "f": true
+    },
+    {
+     "t": 469,
+     "y": 152.2,
+     "vy": -0.078,
+     "g": false,
+     "j": true,
+     "f": true
+    }
+   ]
+  }
+ ]
+}
