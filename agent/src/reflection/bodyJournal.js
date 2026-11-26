@@ -119,6 +119,8 @@ function createBodyJournal({ vaultPath, logDir = null, hostileRange = 10, onNigh
         aff: a ? {
           sky: a.skyOverhead, roof: a.roof, walls: a.walls, enclosed: a.enclosed,
           door: a.door ? a.door.distance : null, bed: a.bed ? a.bed.distance : null, blocks: a.placeable.length,
+          // v1.15: was the step-up act offerable this tick (logging only; the menu reads the same a.canStepUp)
+          ...(a.canStepUp !== undefined ? { canStepUp: !!a.canStepUp } : {}),
           ...((process.env.OBS_SCHEMA || '').trim() === 'v2' ? { obs: 'v2', canDig: a.canDig || [], ...(a.liquid ? { liquid: a.liquid } : {}),
             water: ((o.nearbyBlocks || []).find((b) => b.name === 'water') || {}).distance ?? null, lava: ((o.nearbyBlocks || []).find((b) => b.name === 'lava') || {}).distance ?? null } : {}),
         } : null,
