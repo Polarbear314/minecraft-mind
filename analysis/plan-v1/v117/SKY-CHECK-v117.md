@@ -85,7 +85,7 @@ Only after v1.15 is closed (scored). The coordinator runs one run per tick:
   results are kept.
 - **Not changed by any outcome:** the grouping labeller's roof/sky conflation (see `PROBE-PHYS-v117.md`).
 
-## Amendment v1.18 (2026-11-27 ~01:20Z): operating window only (the science is unchanged)
+## Amendment v1.18 (2026-11-27 ~00:55Z): operating window only (the science is unchanged)
 Authorization: s2 of `mindbot-evidence-first-continuation-and-go-no-go-20261126.md`.
 - **What did not change:** runs, seeds, order, length, versions, weights, guards, comparisons and verdict rules.
 - **Launch:** at the first tick where `write.lock` is free and no Gather job runs, AFTER v1.15 closes, and within 2 h

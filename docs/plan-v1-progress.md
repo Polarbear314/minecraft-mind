@@ -490,3 +490,28 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
   - Development half (reported, not gated): candidate 0.685 vs live recorded 0.787.
 - **Verdict:** NOT passed; not promoted (the coordinator never promotes). The one authorized bounded attempt is used. The failure is kept; no retry with other settings.
 - **Reading:** the held split only tests "nothing", so A1 measures yielding, not gathering skill. The update moved the model away from yielding on held rows while looking safer on fresh water-edge questions. This is no evidence of a learned Gather improvement.
+
+## 2026-11-27 01:00 UTC: v1.18 containment, Gather preflight, sky window, go/no-go rule (Hermes-delegated)
+**Implemented and verified:**
+- **Containment of the duplicate Gather writer:**
+  - `logs/layers/dream/hold.json` = {gather}, placed 00:51Z. Code on phase2 (206875d).
+  - `dreamHold.test.js` 9/9 on the real dream() trigger and promotion code. Covered: control promotes; hold blocks training; serving pointer unchanged; Make not held; a hold placed during training blocks promotion; corrupt file fails closed; the preflight blocks inside dream().
+  - Live check: `adapterDream.js --plan-only --layers gather` on the real logs at 00:51Z returned "HELD ... data plan was trainable". It wrote only a plan-only report folder `logs/layers/dream/2026-11-27T0051/`.
+  - Other writers checked: NIGHTLY_WRITE is unset in the live env (no closed-form write); the coordinator's Gather stage is done and never promotes. No restart, no gameplay change; Survival a0 and its exclusion are unchanged.
+- **Gather preflight:**
+  - `gatherPreflight.test.js` 11/11.
+  - a101 inventory: the 180 held rows are 19 unique "nothing" moments from ONE 20-min encounter; 0 gathering rows; retention not tested.
+  - The consumed hazard cut is recorded in `logs/layers/dream/gather-hazard-consumed.json`.
+  - No Gather GPU job can now run without a fresh hazard set and two-class held support.
+- **Sky window:**
+  - coordinator tests 29/29.
+  - Task re-registered at 00:59Z: every 30 min, end 2026-11-29 08:30Z; last result 0.
+- **Prognosis and rule:** `analysis/plan-v1/v118/GO-NO-GO-v118.md`.
+
+**Running:** the coordinator. Next v1.15 count at 01:57Z; Make report 11-27 18:14Z; v1.15 score at support or 11-28 20:00Z; then the sky check within 2 h.
+
+**Blocked:** Gather training (hold + preflight; needs a lead decision and new data). Make: no data.
+
+**Learned:**
+- No weight change is serving.
+- a101 is no evidence of Gather skill: its held test was single-class.

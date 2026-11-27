@@ -1,6 +1,6 @@
 # GATHER-PREFLIGHT-v118: what a101 actually tested, and the evidence a future Gather evaluation must have
 
-Written 2026-11-27 ~01:05Z (CPU, development data and metadata only). Authorization: s3 of
+Written 2026-11-27 ~00:55Z (CPU, development data and metadata only). Authorization: s3 of
 `C:/Users/hrisch/Documents/mindbot-evidence-first-continuation-and-go-no-go-20261126.md`. **This authorizes no Gather
 training.** a101 stays FAILED. Its confirmation half (cut 2026-11-26T23:57:02.823Z) is consumed and is recorded in
 `logs/layers/dream/gather-hazard-consumed.json`.

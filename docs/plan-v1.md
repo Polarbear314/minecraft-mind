@@ -201,3 +201,14 @@ Every change becomes v1.1, v1.2, …, with an entry in section 10: date, trigger
   - **Deployment on PASS** is authorized but NOT automated: it needs a live merge, an .env change and a restart, and a rollback monitor would outlive the coordinator.
   - **Diagnostic repair:** `PROBE-PHYS-v117.md` bins the v1.12 probe questions by the logged 24-block sky scan. 637 of the 748 physically covered questions had been shown "Open sky above". The v1.12 results are kept but are no longer called physical bins. If v1.15 passes, its dry run uses the new bins.
   - **Not changed:** v1.14 FAILED, v1.15 frozen test, a0 serving, Survival learning paused, the experience labeller's roof/sky grouping (documented, not repaired), tie readout, the "look for food" random walk, Survival's priority.
+- **v1.18 (2026-11-27 01:00 UTC), trigger T4 (`C:/Users/hrisch/Documents/mindbot-evidence-first-continuation-and-go-no-go-20261126.md`): containment, evidence preflight, sky operating window, go/no-go rule.**
+  - **Containment:** a runtime-read dream hold `logs/layers/dream/hold.json` = {gather}.
+    - `adapterDream.js` checks it before training and again before promotion. The agent spawns that file afresh at each dawn, so no restart was needed.
+    - Labelling (collection) and v5 inference continue. A corrupt file holds every layer.
+  - **Gather preflight (`agent/src/learn/gatherPreflight.js`, `analysis/plan-v1/v118/GATHER-PREFLIGHT-v118.md`):** no Gather GPU time unless the held data has, with duplicates counted once:
+    - >= 30 restraint AND >= 30 gathering rows, each from >= 3 encounters;
+    - retention testable with a learned parent (with an empty parent it is "not tested");
+    - a fresh, unconsumed hazard set.
+    - The v1 gates still apply. The trainer's RESULT now states its coverage.
+  - **Sky stage window:** launch <= 2 h after v1.15 closes, else BLOCKED; <= 10 h for the 8 runs; it continues past the 22:00Z expiry (sky only). Task end 11-29 08:30Z. The frozen science is unchanged.
+  - **Mission checkpoint rule:** `analysis/plan-v1/v118/GO-NO-GO-v118.md`.
