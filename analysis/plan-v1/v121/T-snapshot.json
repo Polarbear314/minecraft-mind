@@ -1,0 +1,249 @@
+{
+ "T": "2026-11-27T16:30:00Z",
+ "takenAt": "2026-11-27T16:30:23.374Z",
+ "backup": "C:/Users/hrisch/Documents/minecraft-mind/sandbox/backups/terrarium-v121-T-2026-11-27T1630Z",
+ "levelDatMtime": "2026-11-27T16:27:03.078Z",
+ "levelDatSha": "df769f10c01bfca7b5bd40d4b00de7da333cc30ccff0058a040f0cb7301fd692",
+ "spawnBefore": {
+  "x": -192,
+  "y": 72,
+  "z": 608,
+  "spawnRadius": 0
+ },
+ "pointers": {
+  "gather-current.json": {
+   "file": "gather-v5.pt",
+   "version": 5,
+   "ts": "2026-11-19T10:28:57",
+   "heldDays": [
+    74,
+    75,
+    76
+   ],
+   "held": {
+    "balanced": 0.655,
+    "gather": 0.7,
+    "nothing": 0.61,
+    "n": 200
+   },
+   "heldLive": {
+    "balanced": 0.62,
+    "gather": 0.69,
+    "nothing": 0.55,
+    "n": 200
+   },
+   "heldUnedited": {
+    "balanced": 0.545,
+    "gather": 0.45,
+    "nothing": 0.64,
+    "n": 200
+   },
+   "stack": [
+    2,
+    5
+   ],
+   "parts": 2
+  },
+  "gathera-current.json": {
+   "file": "gather-v5.pt",
+   "adapter": "gather-a0-empty.pt",
+   "version": "v5+a0",
+   "note": "plan v1 0.6: Gather v5 under an empty adapter (B = 0)"
+  },
+  "gatherl-current.json": {
+   "file": "gather-v5.pt",
+   "version": "v5",
+   "note": "W2 sandbox arm L only (docs/whole-agent-mission-progress.md); the real creature never asks view gatherl"
+  },
+  "makea-current.json": {
+   "adapter": "make-a0-empty.pt",
+   "version": "a0",
+   "note": "plan v1 Stage 1: Make starts as an empty adapter (B = 0) on Qwen3-1.7B"
+  },
+  "sandbox-current.json": {
+   "file": "sandbox-r8replay.pt",
+   "version": "r8replay",
+   "note": "sandbox trial only (docs/sandbox-plan-2026-11-22.md); never the real creature"
+  },
+  "survival-current.json": {
+   "file": "survival-v29.pt",
+   "version": 29,
+   "ts": "2026-11-24T07:35:59",
+   "heldDays": [
+    341,
+    342
+   ],
+   "held": {
+    "balanced": 0.391,
+    "n": 64,
+    "byAnswer": {
+     "dig below": 0.125,
+     "eat": 0.5,
+     "hunt": 0.75,
+     "look for food": 0.75,
+     "nothing": 0.125,
+     "pickup": 0.125,
+     "place above": 0.125,
+     "stay": 0.625
+    }
+   },
+   "heldLive": {
+    "balanced": 0.391,
+    "n": 64,
+    "byAnswer": {
+     "dig below": 0.125,
+     "eat": 0.5,
+     "hunt": 0.625,
+     "look for food": 0.75,
+     "nothing": 0.125,
+     "pickup": 0.125,
+     "place above": 0.125,
+     "stay": 0.75
+    }
+   },
+   "heldUnedited": {
+    "balanced": 0.25,
+    "n": 64,
+    "byAnswer": {
+     "dig below": 0,
+     "eat": 0.125,
+     "hunt": 0.625,
+     "look for food": 0.125,
+     "nothing": 0.25,
+     "pickup": 0,
+     "place above": 0.125,
+     "stay": 0.75
+    }
+   },
+   "stack": [
+    6,
+    8,
+    14,
+    17,
+    21,
+    25,
+    28,
+    29
+   ],
+   "parts": 8
+  },
+  "survivala-current.json": {
+   "adapter": "survival-a0-empty.pt",
+   "version": "a0",
+   "ts": "2026-11-26T15:15:09Z",
+   "by": "plan v1.11 T2 rollback",
+   "note": "a3 promoted 13:51Z; under a3 Survival dug on 76.4% of no-sky ticks vs 12.3% under a0; 5 dig-down traps; a3 kept in patches/ and pointer in dream/2026-11-26T1318/survivala-current.a3-before-rollback.json"
+  }
+ },
+ "envViews": [
+  "DECISION_MODE=claude-code",
+  "SURVIVAL_VIEW=survivala",
+  "MAKE_VIEW=makea",
+  "GATHER_VIEW=gathera",
+  "NIGHTLY_DREAM=on",
+  "OBS_SCHEMA=v2"
+ ],
+ "holds": [
+  {
+   "f": "C:/Users/hrisch/Documents/minecraft-mind/logs/layers/dream/hold.json",
+   "sha": "b11d97a19d7ffaa07fe9f6ce6329e57935e3d640b29672a7b731c47c0a284c35"
+  }
+ ],
+ "coordinatorState": {
+  "created": "2026-11-26T23:57:02.823Z",
+  "expiry": "2026-11-28T22:00:00.000Z",
+  "stages": {
+   "v115": {
+    "status": "pending",
+    "lastSupport": {
+     "at": "2026-11-27T15:59:16.820Z",
+     "fresh": 30663,
+     "freshLives": 17,
+     "lastFresh": "2026-11-27T15:58:14.693Z",
+     "eligiblePairs": 76,
+     "livesInEligible": 17,
+     "reached": false
+    },
+    "tries": 0,
+    "nextCheck": "2026-11-27T17:59:16.820Z"
+   },
+   "gather": {
+    "status": "done",
+    "lastCount": {
+     "at": "2026-11-26T23:57:02.823Z",
+     "unique": 179,
+     "encounters": 17
+    },
+    "tries": 0,
+    "frozen": {
+     "cut": "2026-11-26T23:57:02.823Z",
+     "dir": "C:\\Users\\hrisch\\Documents\\minecraft-mind\\logs\\layers\\coord-v117\\gather\\build-2026-11-26T235702823Z",
+     "unique": 179,
+     "encounters": 17,
+     "sha": {
+      "dev": "e8d2c3e48d624347c206bda049ea4a4174d57ee834ff95310891c8fe515f242f",
+      "confirm": "4d9b9c3321fac3474566d98a01d46080312e653e6c87459deb7ffc4bdec5819d"
+     }
+    },
+    "nextCheck": null,
+    "plan": {
+     "ok": true,
+     "trainTo": 520,
+     "heldFrom": 521,
+     "retention": null,
+     "counts": {
+      "rows": 46064,
+      "held": 180,
+      "newRows": 45884,
+      "days": 449
+     }
+    },
+    "started": "2026-11-26T23:59:26.231Z",
+    "record": {
+     "result": {
+      "layer": "gather",
+      "version": 101,
+      "passed": false,
+      "gates": {
+       "A0_weightsMoved": true,
+       "A1_heldOut": false,
+       "A3_drift": true,
+       "water_v2_confirm": true
+      },
+      "held": 0.87,
+      "unedited": 0.78,
+      "minutes": 14.1
+     },
+     "waterV2Live": 0.567,
+     "waterV2": 0.667,
+     "waterDevLive": 0.787,
+     "waterDev": 0.685,
+     "promoted": false,
+     "note": "never promoted by the coordinator"
+    }
+   },
+   "make": {
+    "status": "pending"
+   },
+   "sky": {
+    "status": "pending"
+   },
+   "v115b": {
+    "status": "pending"
+   }
+  },
+  "lastTick": "2026-11-27T16:29:16.774Z"
+ },
+ "body": {
+  "ts": "2026-11-27T16:30:22.664Z",
+  "pos": {
+   "x": -207.7,
+   "y": -44,
+   "z": 636.5
+  },
+  "health": 6,
+  "food": 0,
+  "items": [],
+  "sky": false
+ }
+}

@@ -1,0 +1,26 @@
+2026-11-27T16:30:23.377Z T snapshot written; backup C:/Users/hrisch/Documents/minecraft-mind/sandbox/backups/terrarium-v121-T-2026-11-27T1630Z; body at {"x":-207.7,"y":-44,"z":636.5} health 6 food 0
+2026-11-27T16:30:23.450Z read-only [rcon 25575] > list
+    There are 1 of a max of 4 players online: MindBot
+2026-11-27T16:30:23.453Z read-only [rcon 25575] > gamerule spawnRadius
+    Gamerule spawnRadius is currently set to: 0
+2026-11-27T16:30:23.456Z read-only [rcon 25575] > execute if block -172 66 618 minecraft:grass_block
+    Test passed
+2026-11-27T16:30:23.458Z read-only [rcon 25575] > execute if block -172 67 618 minecraft:air
+    Test passed
+2026-11-27T16:30:23.460Z read-only [rcon 25575] > execute if block -172 68 618 minecraft:air
+    Test passed
+2026-11-27T16:30:23.463Z LIVE STATE CHANGE [rcon 25575] > setworldspawn -172 67 618
+    Set the world spawn point to -172, 67, 618 [0.0]
+2026-11-27T16:30:23.464Z read-only [rcon 25575] > gamerule spawnRadius
+    Gamerule spawnRadius is currently set to: 0
+2026-11-27T16:30:23.467Z read-only [rcon 25575] > data get entity MindBot Pos
+    MindBot has the following entity data: [-208.5d, -43.0d, 636.500141400428d]
+2026-11-27T16:30:23.471Z LIVE STATE CHANGE [rcon 25575] > tp MindBot -171.5 67 618.5
+    Teleported MindBot to -171.500000, 67.000000, 618.500000
+2026-11-27T16:30:23.473Z read-only [rcon 25575] > data get entity MindBot Pos
+    MindBot has the following entity data: [-171.5d, 67.0d, 618.5d]
+2026-11-27T16:30:23.475Z read-only [rcon 25575] > data get entity MindBot Health
+    MindBot has the following entity data: 6.0f
+2026-11-27T16:30:23.477Z read-only [rcon 25575] > data get entity MindBot foodLevel
+    MindBot has the following entity data: 0
+2026-11-27T16:30:23.478Z relocate done

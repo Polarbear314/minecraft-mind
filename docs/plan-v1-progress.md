@@ -639,3 +639,23 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
   - The sky stage waits for **v1.15b**, the active epoch. Closing the archive alone launches nothing.
   - Make, the Gather hold and the preservation scorer are unchanged. Survival a0 keeps serving, automatic Survival learning stays paused, and there is no training.
 - **Alert-only respawn check:** `analysis/plan-v1/v121/respawn_watch.py` (log only; no relocation, teleport or loop). Tested on today's five pit respawns: all flagged.
+
+## 2026-11-27 16:33 UTC: v1.21 live spawn relocation done and read back (operator intervention at T; engineering repair, not learning)
+- **T snapshot** at 16:30:23Z:
+  - `analysis/plan-v1/v121/T-snapshot.json`; world backup `sandbox/backups/terrarium-v121-T-2026-11-27T1630Z` (last autosave, no flush).
+  - Serving pointers, views, holds and coordinator state captured.
+  - Body: (-207.7, -44, 636.5), health 6, food 0.
+- **Guards** (read-only, all passed): MindBot online on 25575; spawnRadius 0; live (-172, 66, 618) grass, with air at y67 and y68 (as in the copy).
+- **Live changes** (`analysis/plan-v1/v121/live.log`):
+  - 16:30:23.463Z `setworldspawn -172 67 618`: "Set the world spawn point to -172, 67, 618".
+  - Then, the body being at y -43, the ONE teleport 16:30:23.471Z `tp MindBot -171.5 67 618.5` (logged in `logs/rescue-2026-11-27d.log`).
+  - Nothing else changed: health 6.0, food 0 and the items were preserved.
+- **Read-back:**
+  - Game position (-171.5, 67, 618.5).
+  - First tick 16:30:24Z: sensor sky true, models acting.
+  - level.dat after the 16:32:03Z autosave: spawn (-172, 67, 618), spawnRadius 0.
+  - 79 ticks to 16:32:21Z at y 65-70, sky 43 %. Health fell to 3; the cause is not yet read.
+- **Not yet verified:** a natural respawn at the new spawn. Only a real death can show it, and `respawn_watch.py` (alert-only) will record it.
+- **Disclosure:**
+  - The first post-T life begins with the operator teleport. It is counted under the frozen life definition, flagged, and is not an unaided exit.
+  - Within seconds the body dug (Gather) and placed (Survival) at the new spawn. A recurrence of the pit ratchet is possible; the watcher alerts, and nothing relocates automatically.
