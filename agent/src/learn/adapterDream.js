@@ -107,6 +107,18 @@ function planLayer({ layer, rows, parent = null }) {
   return { ok: true, trainTo, heldFrom, retention, counts: { rows: rows.length, held, newRows, days: days.length } };
 }
 
+/**
+ * Plan v1.18 containment: a runtime-read hold (logs/layers/dream/hold.json, { "<layer>": { since, reason, by } }).
+ * Read at every dream (the agent spawns this file afresh at each dawn, so no restart is needed). A held layer is still
+ * labelled (collection goes on) but is never trained or promoted; inference is untouched. A corrupt/unreadable file
+ * holds every layer (fail closed); a missing file holds none.
+ */
+function heldLayers(logs) {
+  const f = path.join(logs, 'layers', 'dream', 'hold.json');
+  if (!fs.existsSync(f)) return {};
+  try { const h = JSON.parse(fs.readFileSync(f, 'utf8')); return h && typeof h === 'object' ? h : { survival: {}, gather: {}, make: {} }; } catch (_) { return { survival: { reason: 'hold.json unreadable' }, gather: { reason: 'hold.json unreadable' }, make: { reason: 'hold.json unreadable' } }; }
+}
+
 function nextVersion(layer, dirs) {
   let v = 0;
   for (const d of dirs) {
@@ -117,8 +129,8 @@ function nextVersion(layer, dirs) {
 }
 
 async function dream({ layers = ['survival', 'gather', 'make'], dry = false, mode = 'paused', logs = path.join(ROOT, 'logs'), steps = 300,
-  planOnly = false, log = console.log, ops = null, endpoint = 'http://127.0.0.1:3010', now = new Date() } = {}) {
-  const { run, live, localDate } = require('./nightlyWrite');
+  planOnly = false, log = console.log, ops = null, endpoint = 'http://127.0.0.1:3010', now = new Date(), runImpl = null } = {}) {
+  const nw = require('./nightlyWrite'); const { live } = nw; const run = runImpl || nw.run; // runImpl: tests only
   ops = ops || live;
   const python = path.join(ROOT, 'agent', '.venv-laya', 'Scripts', 'python.exe');
   const patches = path.join(logs, 'layers', 'patches');
@@ -154,7 +166,9 @@ async function dream({ layers = ['survival', 'gather', 'make'], dry = false, mod
   for (const layer of layers) {
     const rows = layerRows(rowsDir, layer);
     const parent = currentAdapter(layer, patches);
-    const p = planLayer({ layer, rows, parent });
+    let p = planLayer({ layer, rows, parent });
+    const hold = heldLayers(logs)[layer];
+    if (hold) p = { ...p, ok: false, held: hold, why: `HELD (logs/layers/dream/hold.json: ${hold.reason || 'no reason given'}); data plan was ${p.ok ? 'trainable' : p.why}` };
     Object.assign(report.layers[layer], { parent: parent ? parent.name : null, stack: parent ? parent.stack : null, plan: p });
     log(`[dream] ${layer}: ${p.ok ? `train to day ${p.trainTo}, held from ${p.heldFrom}, retention ${p.retention || 'none'}, ${JSON.stringify(p.counts)}` : `not training: ${p.why}`}; parent ${parent && parent.name ? parent.name : 'none'}${parent && parent.stack ? ` (stack ${parent.stack})` : ''}`);
     if (p.ok) todo.push({ layer, parent, p, version: nextVersion(layer, [adapters, patches, path.join(ROOT, 'sandbox', 'whole-agent', 'adapters')]) });
@@ -195,7 +209,9 @@ async function dream({ layers = ['survival', 'gather', 'make'], dry = false, mod
         parentScores: full && full.parentScores && full.parentScores.held, plainKL: full && full.plainKL, preDeath: full && full.counts && full.counts.preDeath });
       log(`[dream] ${layer}-a${version}: exit ${r.code}, ${result ? `passed ${result.passed}, held ${result.held} vs unedited ${result.unedited}, gates ${JSON.stringify(result.gates)}` : `no result: ${String(r.out || '').slice(-400)}`}`);
       // 5. Promote (never in a dry run).
-      if (result && result.passed && !dry) {
+      const holdNow = heldLayers(logs)[layer]; // re-read: a hold placed during training also blocks promotion
+      if (holdNow) { report.layers[layer].promoted = null; report.layers[layer].heldAtPromotion = holdNow; log(`[dream] ${layer}: passed=${result && result.passed} but HELD: not promoted`); }
+      if (result && result.passed && !dry && !holdNow) {
         const name = `${layer}-a${version}.pt`;
         fs.copyFileSync(path.join(adapters, name), path.join(patches, name));
         fs.copyFileSync(path.join(adapters, `${layer}-a${version}.json`), path.join(patches, `${layer}-a${version}.json`));
@@ -245,4 +261,4 @@ if (require.main === module) {
     .catch((err) => { console.log(`[dream] failed: ${err.stack || err.message}`); process.exitCode = 1; });
 }
 
-module.exports = { dream, planLayer, deathTimes, layerRows, currentAdapter, nextVersion, VIEW, ROWS_PREFIX };
+module.exports = { dream, heldLayers, planLayer, deathTimes, layerRows, currentAdapter, nextVersion, VIEW, ROWS_PREFIX };
