@@ -1152,3 +1152,9 @@ Gates, applied as declared:
 - **Step-up check, done before the rescue:** in the last 30 min Survival chose "step up" 142 times, but the body gained no height (y −12 to −13). Its log lines read "breaking the deepslate ahead", so it was digging stone by hand. By the rule set on 11-26, that is not climbing, so the rescue went ahead. It is marked in its log as made during step-up attempts.
 - The rescue (`logs/rescue-2026-11-27.js` / `.log`) teleported MindBot at dawn, 04:13:38 UTC, to (-202.5, 67, 629.5). Nothing else was changed. It was on the surface at y 67 by 04:13:40, at health 10 and food 0. The watcher was restarted.
 - **What this says about step-up so far:** live, deep in deepslate, one step takes many tries by hand and did not raise the body in 30 min. Whether step-up works from shallower shafts is still unobserved.
+
+## 2026-11-27 06:54 UTC: tenth logged rescue (live), DURING STEP-UP ATTEMPTS; the same deep shaft a second time
+- The watcher fired STALL at 06:44 UTC. MindBot was back in the deep shaft of rescue 9, at (-211.5, −13, 635.6), with health 8 and food 0.
+- **Step-up check:** in the last 30 min Survival chose stepUp 117 times and "look for food" 458 times. The body gained no height: it went from y −12 to −13, and fell to −16 before the rescue.
+- Rescue 9 had placed it only about 10 blocks from this shaft. This rescue (`logs/rescue-2026-11-27b.js` / `.log`) orders its candidate spots by distance from the six known open shafts, and uses only spots at least 15 blocks from all of them. It teleported MindBot to (-198.5, 65, 588.5) at 06:53:43 UTC. Nothing else was changed. It was on the surface at y 61 by 06:54:01, at health 8 and food 0. The watcher was restarted.
+- So far, step-up has not freed the body once in live play. Re-entering open shafts now accounts for three of the last five rescues (8, 10, and partly 9).
