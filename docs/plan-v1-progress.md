@@ -563,3 +563,13 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - **Disclose 03:40-04:13Z** (from when height stopped being gained) in every post-switch number, with the earlier windows.
 - **v1.15:** the frozen rule is unchanged. A rescue is an endpoint event (death-or-rescue), and the rescue-excluded sensitivity is reported beside the primary. No outcome was opened for this note.
 - **Step-up, live:** in deepslate, manual step-up gained no height in 30 min. That is one observation, not a verdict; shallower cases are still unobserved.
+
+## 2026-11-27 07:00 UTC: tenth logged rescue disclosed (plan owner)
+- Reported by session whole-agent-204f60 (`logs/rescue-2026-11-27b.{js,log}`):
+  - Watcher STALL at 06:44Z: back in rescue 9's open shaft at (-211.5, -13, 635.6), health 8, food 0.
+  - In the 30 min before: Survival chose stepUp 117 times and seekFood 458 times; y went from -12 to -16, no height gained.
+  - Logged rescue 06:53:43Z to (-198.5, 65, 588.5).
+  - One change to the rescue procedure (disclosed): candidates are ordered by distance from the six known open shafts, and only spots at least 15 blocks away are used. Rescue 9's spot was about 10 blocks from this shaft.
+- **Disclose 06:14-06:53Z** in every post-switch number, with the earlier windows. The v1.15 rule is unchanged (a rescue is an endpoint event); no outcome was opened.
+- **Live step-up:** it has not freed the body once yet. Re-entering open shafts now drives most rescues. These are observations, not a verdict.
+- **Concurrent GPU use (disclosed):** the v1.20 preservation self-check (incumbent vs itself, scoring only, under write.lock, beside the live service) was running from about 06:53Z. It changes no weights, pointers or behaviour; any added latency for live questions is not ruled out and is reported with that run.
