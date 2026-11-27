@@ -1165,3 +1165,10 @@ Gates, applied as declared:
 - **How it got there:** rescue 10 left it on the surface at 06:53 UTC. It then died twice, at 07:02 and 07:33 UTC. Each time it respawned at **(-191.5, 50, 608.5)**, which is 22 blocks below the world spawn surface (y 72), inside a dug shaft. From there it walked down through shafts and caves to y -28.
 - **New finding:** the world spawn column is now a shaft, so every death respawns MindBot underground. Rescues cannot fix this, because the next death undoes the rescue. Fixing it would mean a world or spawn change, which is for the plan session or the user to decide. I have made no such change.
 - **Rescue:** teleport only, to (-204.5, 63, 577.5). Nothing else was changed. Log: `logs/rescue-2026-11-27c.log`. Three newly seen shafts and cave entries were added to the distance filter.
+
+## 2026-11-27 11:07 UTC: STALL again at 11:05 UTC; rescue HELD
+- **Alert:** STALL at 11:05 UTC at (-207.7, -37, 634.5), in the same deep shaft as rescues 9, 10 and 11. Health 6, food 0, empty inventory.
+- **Climbing check:** stepUp was chosen 127 times in 30 minutes, but y stayed between -37 and -33, so it gained no height.
+- **Why:** it died at 09:46 UTC, six minutes after rescue 11. It respawned at (-191.5, 50, 608.5), inside the dug spawn column, and walked back down.
+- **Decision: no rescue for now.** While the spawn column stays a shaft, each death undoes the rescue within minutes. Rescuing again would amount to an hourly teleport loop, which the rescue policy forbids.
+- **What happens next:** the spawn or world fix (T2) is waiting on the plan session or the user. The watcher is paused until then, because it would only keep raising the same alert.
