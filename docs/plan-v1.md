@@ -212,3 +212,12 @@ Every change becomes v1.1, v1.2, …, with an entry in section 10: date, trigger
     - The v1 gates still apply. The trainer's RESULT now states its coverage.
   - **Sky stage window:** launch <= 2 h after v1.15 closes, else BLOCKED; <= 10 h for the 8 runs; it continues past the 22:00Z expiry (sky only). Task end 11-29 08:30Z. The frozen science is unchanged.
   - **Mission checkpoint rule:** `analysis/plan-v1/v118/GO-NO-GO-v118.md`.
+- **v1.19 (2026-11-27 02:20 UTC), trigger T4 (`C:/Users/hrisch/Documents/mindbot-adalora-feasibility-and-conditional-ablation-20261126.md`): ONE bounded AdaLoRA hypothesis (not an architecture restart, not an open queue).**
+  - **Implemented (CPU, off the live path):** `agent/src/cortex/adalora.py` (SVD adapter, orthogonality term, importance EMA/uncertainty, cubic budget schedule, rank masking, params-matched budget, frozen-mask inference, restart state, export to the unchanged LoRA file format). `test_adalora.py` 23/23 on fixtures only.
+  - **Not done:** trainer integration (`adapter_learn.py` unchanged); no GPU smoke run on the 4-bit stack.
+  - **Matched offline comparison: BLOCKED** (`analysis/plan-v1/v119/adalora-eligibility.json`). First unmet prerequisites:
+    - Survival: label validity (v1.15 unscored);
+    - Gather: held restraint support (1 of 3 encounters), and retention structurally untestable with the empty parent;
+    - Make: 13 of 60 rows.
+  - No training, no GPU, no promotion; hold, v1.15, the Make report and the sky stage untouched.
+  - Report: `analysis/plan-v1/v119/ADALORA-FEASIBILITY-v119.md`.

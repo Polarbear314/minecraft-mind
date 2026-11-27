@@ -515,3 +515,40 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 **Learned:**
 - No weight change is serving.
 - a101 is no evidence of Gather skill: its held test was single-class.
+
+## 2026-11-27 02:20 UTC: v1.19 AdaLoRA feasibility (Hermes-delegated, user's AdaLoRA proposal)
+**Implemented (ready, CPU):**
+- `agent/src/cortex/adalora.py`: the paper's method (arXiv:2303.10512v2, read: §2–3, §4 details and §4.4, Appendices A–H), ported from the authors' reference `RankAllocator` onto our forward hooks.
+- `test_adalora.py`: 23/23 PASS on CPU fixtures. Covered:
+  - gradients vs finite differences;
+  - base equivalence;
+  - schedule = eq. 12;
+  - importance formula;
+  - exact budgets and params-matched budget;
+  - non-uniform allocation under known gradients;
+  - all three phases in a short run;
+  - fixed final pattern;
+  - frozen-mask inference;
+  - save/load and restart;
+  - export to the unchanged LoRA loader, with per-role gating.
+
+**Not implemented:** the trainer flag and a 4-bit GPU smoke run (listed in the report).
+
+**Training started:** none. **Evaluated gain:** none.
+
+**Blocked:** the one matched offline pair. No role is eligible:
+- **Survival:** label validity is the open v1.15 question (7 of 30 lives).
+- **Gather:** post-cut held restraint is 452 unique rows from 1 encounter (gathering 41 rows from 4 is met). Retention cannot be tested with the empty parent, and no fresh hazard set exists.
+- **Make:** 13 rows.
+
+**Learned:**
+- **Equal rank is not equal parameters:** the MLP projections hold 63 % of the 4,980,736.
+- **AdaLoRA's importance is sensitivity of the training loss we give it:** with our current labels it would focus capacity on the same questionable signal. It is not a retention mechanism.
+- **Nothing here bears on retained gameplay.**
+
+**Progress against the mission (not versions):**
+- Real own-experience weight updates exist.
+- One live Survival update was rolled back (a3).
+- Authority is high but unbalanced.
+- Make is untrained.
+- No retained gameplay win yet.

@@ -1,0 +1,38 @@
+{
+ "at": "2026-11-27T02:15:00Z",
+ "question": "May the ONE matched offline fixed-LoRA vs AdaLoRA pair run (authorization s3)?",
+ "verdict": "BLOCKED",
+ "gpuUsed": false,
+ "roles": {
+  "survival": {
+   "eligible": false,
+   "firstUnmet": "valid own-outcome training labels: the Survival outcome-credit signal is what v1.15 is measuring, and v1.15 is not scored (support 7 of 30 fresh lives at 01:59Z). Its rows also overlap the v1.15 reserved outcomes, which may not be used for design.",
+   "also": ["Survival is paused/excluded from the dream (a0 serving)."]
+  },
+  "gather": {
+   "eligible": false,
+   "firstUnmet": "independent chronological held data with class support: post-cut held restraint = 452 unique rows from 1 encounter (need >= 30 from >= 3)",
+   "counts": {
+    "source": "gather labels rebuilt into scratch from logs (local days 2026-11-26/27), rows after the consumed cut 2026-11-26T23:57:02.823Z, exact duplicates counted once",
+    "postCutRows": 963,
+    "uniqueRows": 493,
+    "restraint": {"rows": 452, "encounters": 1, "need": "30 rows from 3 encounters"},
+    "gathering": {"rows": 41, "encounters": 4, "need": "30 rows from 3 encounters", "met": true},
+    "lastLabelledTs": "2026-11-27T02:10:29.215Z"
+   },
+   "retention": "NOT TESTABLE: the parent is gather-a0-empty on the v5 stack, so there are no learned held days to retain (GATHER-PREFLIGHT-v118). This stays unmet however much new data arrives, until a learned Gather parent with recorded held days exists, and no Gather update may be promoted while hold.json holds Gather.",
+   "hazardSet": "none frozen after the consumed cut (logs/layers/dream/gather-hazard.json absent); need >= 150 unique questions from >= 6 encounters",
+   "hold": "logs/layers/dream/hold.json holds Gather; this authorization does not lift it"
+  },
+  "make": {
+   "eligible": false,
+   "firstUnmet": "own-outcome rows: 13 labelled rows in total (2026-11-25 02:54Z to 11-26 11:32Z, 8 different labels); need >= 30 training + 30 held",
+   "counts": {"rows": 13, "labels": {"craft planks": 4, "nothing": 2, "craft oak_button": 2, "craft table": 1, "craft oak_slab": 1, "craft cobblestone_slab": 1, "craft coarse_dirt": 1, "craft polished_granite": 1}}
+  }
+ },
+ "implementation": {
+  "cpuPrototype": "ready: agent/src/cortex/adalora.py, test_adalora.py 23/23 on CPU (fixtures only)",
+  "trainerIntegration": "NOT done: adapter_learn.py is unchanged. The needed opt-in changes are listed in ADALORA-FEASIBILITY-v119.md and would need a GPU smoke run on the 4-bit stack, which this pass may not spend while the comparison is BLOCKED."
+ },
+ "nextTrigger": "Re-check only when a role could meet every prerequisite. Gather cannot until a learned parent with held days exists (retention), so the earliest realistic trigger is Make reaching 30+30 rows, or a recorded lead decision about Survival after the v1.15 verdict. No automatic recheck is scheduled."
+}
