@@ -24,5 +24,5 @@ const pre = PF.preflight({ rows, plan, parent, hazard: { cut: 'recount-' + t0, .
 const res = { startedAt: t0, finishedAt: new Date().toISOString(), days: [days[0], days[days.length - 1], days.length], rowsLabelled: rows.length,
   parent: parent && parent.name, plan: { ok: plan.ok, why: plan.why, trainTo: plan.trainTo, heldFrom: plan.heldFrom, heldTo: plan.heldTo },
   gate: PF.REQ, preflightOk: pre.ok, problems: pre.problems, inventory: pre.inventory, hazard: hz };
-fs.writeFileSync(path.join(__dirname, 'gather-recount.json'), JSON.stringify(res, null, 1));
+fs.writeFileSync(path.join(__dirname, process.argv[2] || 'gather-recount.json'), JSON.stringify(res, null, 1));
 console.log(JSON.stringify({ rowsLabelled: res.rowsLabelled, plan: res.plan, ok: pre.ok, problems: pre.problems, heldByClass: pre.inventory && pre.inventory.held.byClass, trainByClass: pre.inventory && pre.inventory.train.byClass, hazard: hz }, null, 1));

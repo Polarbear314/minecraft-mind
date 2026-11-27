@@ -659,3 +659,15 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - **Disclosure:**
   - The first post-T life begins with the operator teleport. It is counted under the frozen life definition, flagged, and is not an unaided exit.
   - Within seconds the body dug (Gather) and placed (Survival) at the new spawn. A recurrence of the pit ratchet is possible; the watcher alerts, and nothing relocates automatically.
+
+## 2026-11-27 21:20Z: post-repair Gather recount; v1.15b FAIL recorded; actual next plan
+- Gather recount (written gate, unchanged): held restraint 113/1 enc, gathering 11/1 enc -> NOT ELIGIBLE; hold stays.
+  Post-T alone (16:30-21:15Z): restraint 1,400 unique / 30 enc (v1.20 rule), gathering 156 / 19 -> supportable only
+  under the v1.20 encounter rule + a post-T holdout (Decision G, lead/user). Files: analysis/plan-v1/v122/gather-recount-postrepair-20261127T2112Z.json,
+  gather-postT-sensitivity-20261127T2115Z.json.
+- v1.15b (condition B) scored FAIL by the coordinator at support (21:00Z): hard ratio 0.92 (hi95 1.23), trap and stuck guards worse.
+  Under the pre-written v1.18 rule: NO-GO for the current Survival recipe. Condition A archive scores separately at 11-28 20:00Z.
+- Post-T control inventory (16:30-21:00Z): model 67 % / hand-written 33 % (survive:flee 15 %); Make wanted 87, acted 1; Survival "stay" blocked 43.
+- Respawn watch: 14 of 29 post-T respawns alert at y65/64 (sky true): the new spawn column is being dug. Alert only; decision escalated.
+- Sky check running (run 1 at 21:01Z); not a skill-improvement attempt.
+- Plan: C:/Users/hrisch/Documents/mindbot-actual-next-plan-20261127.md.

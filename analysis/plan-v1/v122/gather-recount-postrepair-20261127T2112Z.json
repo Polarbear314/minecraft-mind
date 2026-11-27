@@ -1,0 +1,99 @@
+{
+ "startedAt": "2026-11-27T21:12:42.806Z",
+ "finishedAt": "2026-11-27T21:15:00.636Z",
+ "days": [
+  "2026-11-18",
+  "2026-11-27",
+  10
+ ],
+ "rowsLabelled": 55039,
+ "parent": "gather-a0-empty.pt",
+ "plan": {
+  "ok": true,
+  "trainTo": 583,
+  "heldFrom": 584
+ },
+ "gate": {
+  "perClass": 30,
+  "perClassEncounters": 3,
+  "encounterGapMs": 600000,
+  "retentionMin": 30,
+  "hazardUnique": 150,
+  "hazardEncounters": 6
+ },
+ "preflightOk": false,
+ "problems": [
+  "held restraint: 113 unique rows from 1 encounters (need >= 30 from >= 3)",
+  "held gathering: 11 unique rows from 1 encounters (need >= 30 from >= 3)"
+ ],
+ "inventory": {
+  "rowsIn": 55039,
+  "uniqueRows": 34988,
+  "duplicatesDropped": 20051,
+  "train": {
+   "rows": 34864,
+   "labels": {
+    "dig ahead": 1113,
+    "nothing": 29227,
+    "pickup": 2658,
+    "dig ahead-down": 724,
+    "dig left": 257,
+    "dig behind": 263,
+    "dig behind-down": 126,
+    "dig left-down": 53,
+    "dig log": 197,
+    "dig right-up": 18,
+    "dig right": 149,
+    "dig ahead-up": 25,
+    "dig left-up": 17,
+    "dig behind-up": 6,
+    "dig right-down": 31
+   },
+   "byClass": {
+    "restraint": {
+     "rows": 29227,
+     "encounters": 115
+    },
+    "gathering": {
+     "rows": 5637,
+     "encounters": 261
+    }
+   },
+   "first": "2026-11-18T05:00:52.361Z",
+   "last": "2026-11-27T20:33:27.963Z",
+   "encounters": 115
+  },
+  "held": {
+   "rows": 124,
+   "labels": {
+    "nothing": 113,
+    "dig ahead": 2,
+    "dig right-up": 1,
+    "pickup": 5,
+    "dig right-down": 1,
+    "dig right": 1,
+    "dig behind": 1
+   },
+   "byClass": {
+    "restraint": {
+     "rows": 113,
+     "encounters": 1
+    },
+    "gathering": {
+     "rows": 11,
+     "encounters": 1
+    }
+   },
+   "first": "2026-11-27T20:34:15.881Z",
+   "last": "2026-11-27T21:12:32.746Z",
+   "encounters": 1,
+   "plannedRows": 124,
+   "scoredRowsAfterCap": 111
+  },
+  "retention": "not tested: no learned parent (cannot be claimed)"
+ },
+ "hazard": {
+  "unique": 1785,
+  "encounters": 37
+ }
+}

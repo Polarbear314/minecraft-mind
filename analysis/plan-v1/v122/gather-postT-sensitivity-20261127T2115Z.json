@@ -1,0 +1,64 @@
+{
+ "built": "2026-11-27T21:15:25.606Z",
+ "note": "dedup key = situation|keys|label (approximation of the gate unique-row rule; the gate itself is gather-recount-postrepair-*.json)",
+ "postCut": {
+  "from": "2026-11-26T23:57:02.823Z",
+  "to": "2026-11-27T21:15:25.606Z",
+  "rowsRaw": 8988,
+  "unique": 4027,
+  "by": {
+   "restraint": {
+    "uniqueRows": 3717,
+    "encWritten": 1,
+    "encV120": 44
+   },
+   "gathering": {
+    "uniqueRows": 310,
+    "encWritten": 16,
+    "encV120": 39
+   }
+  },
+  "meetsWritten": false,
+  "meetsV120": true
+ },
+ "preT_postCut": {
+  "from": "2026-11-26T23:57:02.823Z",
+  "to": "2026-11-27T16:30:00Z",
+  "rowsRaw": 7209,
+  "unique": 2498,
+  "by": {
+   "restraint": {
+    "uniqueRows": 2344,
+    "encWritten": 1,
+    "encV120": 15
+   },
+   "gathering": {
+    "uniqueRows": 154,
+    "encWritten": 12,
+    "encV120": 20
+   }
+  },
+  "meetsWritten": false,
+  "meetsV120": true
+ },
+ "postT": {
+  "from": "2026-11-27T16:30:00Z",
+  "to": "2026-11-27T21:15:25.606Z",
+  "rowsRaw": 1779,
+  "unique": 1556,
+  "by": {
+   "restraint": {
+    "uniqueRows": 1400,
+    "encWritten": 1,
+    "encV120": 30
+   },
+   "gathering": {
+    "uniqueRows": 156,
+    "encWritten": 4,
+    "encV120": 19
+   }
+  },
+  "meetsWritten": false,
+  "meetsV120": true
+ }
+}
