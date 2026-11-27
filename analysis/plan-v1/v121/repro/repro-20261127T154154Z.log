@@ -1,0 +1,33 @@
+2026-11-27T15:43:17.669Z isolation OK: game 25567, rcon 25577; jar sha 1066970b09e9c671 (= live); copy level.dat 29de8e556da84332
+  [rcon 25577] > list
+    There are 0 of a max of 4 players online: 
+  [rcon 25577] > worldborder get
+    The world border is currently 75 block(s) wide
+2026-11-27T15:43:37.008Z login: {"packets":[{"t":1795794213938,"kind":"position","phase":"login","x":-191.5,"y":50,"z":608.5,"flags":{"_value":0,"x":false,"y":false,"z":false,"yaw":false,"pitch":false,"dx":false,"dy":false,"dz":false,"yawDelta":false}}],"tag":"login (new identity, no playerdata)","grounded":{"x":-191.5,"y":50,"z":608.5},"onGround":true,"health":20,"food":20,"footing":"stone","footingFullCube":true,"firstBlockOverhead":"oak_fence@70","headSkyLight":0}
+  [rcon 25577] > kill SpawnProbe
+    Killed SpawnProbe
+2026-11-27T15:43:40.539Z repro-1: {"label":"repro-1","respawnPacket":{"t":1795794217058,"kind":"position","phase":"repro-1","x":-191.5,"y":50,"z":608.5,"flags":{"_value":0,"x":false,"y":false,"z":false,"yaw":false,"pitch":false,"dx":false,"dy":false,"dz":false,"yawDelta":false}},"tag":"repro-1","grounded":{"x":-191.5,"y":50,"z":608.5},"onGround":true,"health":20,"food":20,"footing":"stone","footingFullCube":true,"firstBlockOverhead":"oak_fence@70","headSkyLight":0}
+  [rcon 25577] > kill SpawnProbe
+    Killed SpawnProbe
+2026-11-27T15:43:44.053Z repro-2: {"label":"repro-2","respawnPacket":{"t":1795794220554,"kind":"position","phase":"repro-2","x":-191.5,"y":50,"z":608.5,"flags":{"_value":0,"x":false,"y":false,"z":false,"yaw":false,"pitch":false,"dx":false,"dy":false,"dz":false,"yawDelta":false}},"tag":"repro-2","grounded":{"x":-191.5,"y":50,"z":608.5},"onGround":true,"health":20,"food":20,"footing":"stone","footingFullCube":true,"firstBlockOverhead":"oak_fence@70","headSkyLight":0}
+  [rcon 25577] > setworldspawn -181 69 624
+    Set the world spawn point to -181, 69, 624 [0.0]
+  [rcon 25577] > kill SpawnProbe
+    Killed SpawnProbe
+2026-11-27T15:43:47.571Z cand -181,69,624 #1: {"label":"cand -181,69,624 #1","respawnPacket":{"t":1795794224102,"kind":"position","phase":"cand -181,69,624 #1","x":-180.5,"y":69,"z":624.5,"flags":{"_value":0,"x":false,"y":false,"z":false,"yaw":false,"pitch":false,"dx":false,"dy":false,"dz":false,"yawDelta":false}},"tag":"cand -181,69,624 #1","grounded":{"x":-180.5,"y":69,"z":624.5},"onGround":true,"health":20,"food":20,"footing":"grass_block","footingFullCube":true,"firstBlockOverhead":null,"headSkyLight":0,"pass":false}
+2026-11-27T15:43:47.572Z candidate -181,69,624: FAIL
+  [rcon 25577] > setworldspawn -172 67 618
+    Set the world spawn point to -172, 67, 618 [0.0]
+  [rcon 25577] > kill SpawnProbe
+    Killed SpawnProbe
+2026-11-27T15:43:51.086Z cand -172,67,618 #1: {"label":"cand -172,67,618 #1","respawnPacket":{"t":1795794227601,"kind":"position","phase":"cand -172,67,618 #1","x":-171.5,"y":67,"z":618.5,"flags":{"_value":0,"x":false,"y":false,"z":false,"yaw":false,"pitch":false,"dx":false,"dy":false,"dz":false,"yawDelta":false}},"tag":"cand -172,67,618 #1","grounded":{"x":-171.5,"y":67,"z":618.5},"onGround":true,"health":20,"food":20,"footing":"grass_block","footingFullCube":true,"firstBlockOverhead":null,"headSkyLight":15,"pass":true}
+  [rcon 25577] > kill SpawnProbe
+    Killed SpawnProbe
+2026-11-27T15:43:54.611Z cand -172,67,618 #2: {"label":"cand -172,67,618 #2","respawnPacket":{"t":1795794231102,"kind":"position","phase":"cand -172,67,618 #2","x":-171.5,"y":67,"z":618.5,"flags":{"_value":0,"x":false,"y":false,"z":false,"yaw":false,"pitch":false,"dx":false,"dy":false,"dz":false,"yawDelta":false}},"tag":"cand -172,67,618 #2","grounded":{"x":-171.5,"y":67,"z":618.5},"onGround":true,"health":20,"food":20,"footing":"grass_block","footingFullCube":true,"firstBlockOverhead":null,"headSkyLight":15,"pass":true}
+  [rcon 25577] > kill SpawnProbe
+    Killed SpawnProbe
+2026-11-27T15:43:58.130Z cand -172,67,618 #3: {"label":"cand -172,67,618 #3","respawnPacket":{"t":1795794234651,"kind":"position","phase":"cand -172,67,618 #3","x":-171.5,"y":67,"z":618.5,"flags":{"_value":0,"x":false,"y":false,"z":false,"yaw":false,"pitch":false,"dx":false,"dy":false,"dz":false,"yawDelta":false}},"tag":"cand -172,67,618 #3","grounded":{"x":-171.5,"y":67,"z":618.5},"onGround":true,"health":20,"food":20,"footing":"grass_block","footingFullCube":true,"firstBlockOverhead":null,"headSkyLight":15,"pass":true}
+2026-11-27T15:43:58.131Z candidate -172,67,618: PASS
+  [rcon 25577] > stop
+    Stopping the server
+2026-11-27T15:44:06.357Z done in 49 s

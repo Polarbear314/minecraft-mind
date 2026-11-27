@@ -1,0 +1,5 @@
+2026-11-27T15:41:54.381Z LIVE command: save-all flush (port 25575)
+2026-11-27T15:41:55.010Z   reply: Saving the game (this may take a moment!)Saved the game
+2026-11-27T15:41:58.365Z backup copied -> C:/Users/hrisch/Documents/minecraft-mind/sandbox/backups/terrarium-v121-20261127T154154Z
+2026-11-27T15:41:58.435Z repro copy -> C:/Users/hrisch/Documents/minecraft-mind/sandbox/spawnrepro-20261127T154154Z
+2026-11-27T15:41:58.520Z hashes: {"level.dat":"match","region/r.-1.1.mca":"match","playerdata/ed65e216-1dac-359f-8d9b-53f613ba4de2.dat":"match"}

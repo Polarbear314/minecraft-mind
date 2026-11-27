@@ -10,21 +10,27 @@ let fail = 0;
 const ok = (name, cond, got) => { if (cond) console.log(`PASS ${name}`); else { fail += 1; console.log(`FAIL ${name}: ${JSON.stringify(got)}`); } };
 const T = (s) => Date.parse(s);
 
-function world({ reached = false, measureCode = 0, hazard = { n: 100, enc: 3 }, skyVerdict = 'PASS' } = {}) {
+function world({ reached = false, reachedB = false, measureCode = 0, hazard = { n: 100, enc: 3 }, skyVerdict = 'PASS', epochT = null } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'coord-'));
   const code = path.join(root, 'code'); const m = path.join(root, 'm'); const home = path.join(root, 'home');
   fs.mkdirSync(path.join(code, 'analysis', 'plan-v1', 'v115'), { recursive: true });
   fs.mkdirSync(path.join(m, 'analysis', 'plan-v1', 'v115'), { recursive: true });
   fs.mkdirSync(path.join(m, 'logs', 'layers', 'write'), { recursive: true });
-  const calls = []; let skyDone = 0; const w = { root, code, m, home, calls, reached, measureCode, hazard, gatherCalls: 0 };
+  const calls = []; let skyDone = 0; const w = { root, code, m, home, calls, reached, reachedB, measureCode, hazard, gatherCalls: 0, audits: [], pros: [] };
   w.exec = async (cmd, args, opts = {}) => {
     const s = args.find((a) => /\.(js|py)$/.test(a)) || ''; const b = path.basename(s); calls.push(`${b} ${args[args.indexOf(s) + 1] || ''}`.trim());
-    if (b === 'measure_audit.js') return { code: w.measureCode, out: 'stats that must not be logged' };
-    if (b === 'prospective.js' && args.includes('support')) return { code: 0, out: JSON.stringify({ fresh: 10, freshLives: 4, eligiblePairs: w.reached ? 7 : 2, livesInEligible: w.reached ? 31 : 4, reached: w.reached }) };
+    if (b === 'measure_audit.js') {
+      w.audits.push(args.slice(1));
+      if (w.measureCode === 0 && args.includes('--dump')) fs.writeFileSync(args[args.indexOf('--dump') + 1], `{"dump":"${args.includes('--until') ? 'preT' : 'all'}"}\n`);
+      return { code: w.measureCode, out: 'stats that must not be logged' };
+    }
+    const epB = args.includes('--epoch') && args[args.indexOf('--epoch') + 1] === 'b';
+    if (b === 'prospective.js') w.pros.push({ cmd: args.includes('score') ? 'score' : 'support', epB, file: args[args.indexOf(s) + 2] });
+    if (b === 'prospective.js' && args.includes('support')) { const rr = epB ? w.reachedB : w.reached; return { code: 0, out: JSON.stringify({ fresh: 10, freshLives: 4, eligiblePairs: rr ? 7 : 2, livesInEligible: rr ? 31 : 4, reached: rr }) }; }
     if (b === 'prospective.js' && args.includes('score')) {
-      const f = path.join(code, 'analysis', 'plan-v1', 'v115', 'prospective-score.json');
+      const f = path.join(code, 'analysis', 'plan-v1', 'v115', epB ? 'prospective-score-v115b.json' : 'prospective-score.json');
       if (fs.existsSync(f)) return { code: 1, out: 'already scored once' };
-      fs.writeFileSync(f, JSON.stringify({ verdict: w.reached ? 'FAIL' : 'INCONCLUSIVE (support not reached by the checkpoint)', at: 'x' })); return { code: 0, out: '{}' };
+      fs.writeFileSync(f, JSON.stringify({ verdict: (epB ? w.reachedB : w.reached) ? 'FAIL' : 'INCONCLUSIVE (support not reached by the checkpoint)', at: 'x' })); return { code: 0, out: '{}' };
     }
     if (b === 'freeze_hazard_v2.py') {
       const base = T('2026-11-26T15:00:00Z'); const per = Math.ceil(w.hazard.n / w.hazard.enc); const rows = [];
@@ -40,7 +46,7 @@ function world({ reached = false, measureCode = 0, hazard = { n: 100, enc: 3 }, 
     return { code: 9, out: `unexpected ${b}` };
   };
   w.gatherAttempt = async (c, st) => { w.gatherCalls += 1; st.status = 'done'; st.record = { result: { passed: false }, promoted: false }; return 'fake attempt'; };
-  w.tick = (now) => C.tick({ now: T(now), home: w.home, m: w.m, code: w.code, exec: w.exec, python: 'python', gatherAttempt: w.gatherAttempt, log: () => {} });
+  w.tick = (now) => C.tick({ now: T(now), home: w.home, m: w.m, code: w.code, exec: w.exec, python: 'python', gatherAttempt: w.gatherAttempt, log: () => {}, epochT: epochT == null ? null : T(epochT) });
   w.state = () => JSON.parse(fs.readFileSync(path.join(home, 'state.json'), 'utf8'));
   w.count = (p) => calls.filter((x) => x.startsWith(p)).length;
   return w;
@@ -159,6 +165,37 @@ function world({ reached = false, measureCode = 0, hazard = { n: 100, enc: 3 }, 
   await w.tick('2026-11-27T22:30:00Z');
   ok('10 h window exhausted -> stop with a verdict on the recorded runs (frozen rule decides)', w.count('skyCheck.js run-next') === 3 && w.state().stages.sky.status === 'done' && /window exhausted after 3 runs/.test(w.state().stages.sky.record.stop), w.state().stages.sky);
   ok('sky no longer waits for the dream window (dream cannot train: Gather held, preflight)', true);
+
+  // 13. v1.21 epochs. Before T: unchanged (no --until, no epoch-b work).
+  const ET = '2026-11-27T16:30:00Z';
+  w = world({ epochT: ET });
+  await w.tick('2026-11-27T16:00:00Z');
+  ok('before T: original v115 unchanged (no --until), v115b not started', w.audits.length === 1 && !w.audits[0].includes('--until') && w.pros.every((p) => !p.epB) && w.state().stages.v115b.status === 'pending', { audits: w.audits, pros: w.pros });
+  // After T: ONE frozen pre-T dump for the archive (--until T), never rebuilt; v115b on its own dump with --epoch b.
+  await w.tick('2026-11-27T18:31:00Z');
+  const preA = w.audits.filter((a) => a.includes('--until'));
+  ok('after T: archive uses ONE --until T dump; v115b uses its own dump and --epoch b', preA.length === 1 && preA[0][preA[0].indexOf('--until') + 1] === new Date(T(ET)).toISOString() && w.pros.some((p) => p.epB && /v115b/.test(p.file)) && w.pros.filter((p) => !p.epB).slice(-1)[0].file.endsWith('tries-preT.jsonl'), { audits: w.audits, pros: w.pros });
+  ok('archive marked INTERRUPTED at T with the pre-T sha', w.state().stages.v115.interrupted && w.state().stages.v115.interrupted.at === new Date(T(ET)).toISOString() && w.state().stages.v115.preT.sha.length === 64, w.state().stages.v115);
+  await w.tick('2026-11-27T20:32:00Z');
+  ok('pre-T dump never rebuilt on later ticks', w.audits.filter((a) => a.includes('--until')).length === 1, w.audits);
+  // A changed frozen dump -> the archive fails closed, never re-dumped or scored.
+  fs.appendFileSync(path.join(w.home, 'v115', 'tries-preT.jsonl'), 'tamper\n');
+  await w.tick('2026-11-27T22:33:00Z');
+  ok('changed pre-T dump -> archive FAILED, no score', w.state().stages.v115.status === 'failed' && w.pros.filter((p) => p.cmd === 'score').length === 0, w.state().stages.v115);
+
+  // 14. Checkpoint: both epochs scored once each, separate files; the archive closing alone never launches sky.
+  w = world({ epochT: ET, reached: true, reachedB: false });
+  await w.tick('2026-11-27T17:00:00Z');
+  ok('archive at support -> scored once (pre-T file); sky does NOT launch while v115b is open', w.state().stages.v115.status === 'done' && w.count('skyCheck.js') === 0 && w.pros.filter((p) => p.cmd === 'score' && !p.epB).length === 1 && w.pros.filter((p) => p.cmd === 'score' && !p.epB)[0].file.endsWith('tries-preT.jsonl'), { pros: w.pros, sky: w.state().stages.sky });
+  await w.tick('2026-11-28T20:00:00Z');
+  const s14 = w.state().stages;
+  ok('v115b at its checkpoint -> one INCONCLUSIVE score in its own file; then sky launches', s14.v115b.status === 'done' && /INCONCLUSIVE/.test(s14.v115b.record.verdict) && /v115b/.test(s14.v115b.record.file) && w.pros.filter((p) => p.cmd === 'score').length === 2 && w.count('skyCheck.js run-next') === 3, { v115b: s14.v115b, pros: w.pros });
+  ok('archive verdict untouched by the v115b score', s14.v115.record.verdict === 'FAIL' && !/v115b/.test(s14.v115.record.file), s14.v115);
+
+  // 15. No epoch configured -> v115b is n/a and sky waits for v115 as before.
+  w = world({ reached: true });
+  await w.tick('2026-11-27T13:00:00Z');
+  ok('no epoch -> v115b n/a, old behaviour (sky after v115)', w.state().stages.v115b.record.verdict.startsWith('n/a') && w.count('skyCheck.js run-next') === 3, w.state().stages);
 
   console.log(fail ? `${fail} FAILED` : 'all passed');
   process.exit(fail ? 1 : 0);

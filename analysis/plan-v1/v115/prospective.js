@@ -6,14 +6,22 @@
 const fs = require('fs');
 const path = require('path');
 const S = require('./rate_spec');
-const FREEZE = Date.parse('2026-11-26T19:45:00Z'); // tries at or after this are fresh
+const FREEZE_A = Date.parse('2026-11-26T19:45:00Z'); // tries at or after this are fresh
 const CHECKPOINT = '2026-11-28T20:00:00Z';
 const MIN_PAIRS = 6; const MIN_LIVES_TOTAL = 30; const MIN_N = 5; const MIN_LIVES = 3; const NB = 2000;
 const [cmd, file] = process.argv.slice(2);
+// v1.21 (spawn repair, C:/Users/hrisch/Documents/mindbot-spawn-reproduction-and-conditional-repair-authorization-20261127.md):
+// `--epoch b` = v1.15b, the separate repaired-condition epoch. Same frozen table, measure, support and checkpoint;
+// fresh = tries at/after the intervention boundary T; its own single-score file. Without the flag nothing changes.
+const EPOCH_B_FROM = '2026-11-27T16:30:00Z';
+const EPOCH = process.argv.includes('--epoch') ? process.argv[process.argv.indexOf('--epoch') + 1] : 'a';
+if (!['a', 'b'].includes(EPOCH)) throw new Error(`unknown --epoch ${EPOCH}`);
 const read = () => fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).map((e) => ({ ...e, q: { keys: e.keys } }));
-const FROZEN = path.join(__dirname, 'frozen-recs.json'); const SCORED = path.join(__dirname, 'prospective-score.json');
+const FREEZE = EPOCH === 'b' ? Date.parse(EPOCH_B_FROM) : FREEZE_A;
+const FROZEN = path.join(__dirname, 'frozen-recs.json'); const SCORED = path.join(__dirname, EPOCH === 'b' ? 'prospective-score-v115b.json' : 'prospective-score.json');
 
 if (cmd === 'freeze') {
+  if (EPOCH !== 'a') throw new Error('freeze is epoch a only');
   if (fs.existsSync(FROZEN)) throw new Error('already frozen');
   const pre = read().filter((e) => e.t < FREEZE);
   const tab = S.table(pre);
@@ -54,7 +62,7 @@ if (cmd === 'score') {
     for (const k of Object.keys(out)) { out[k].A /= W || 1; out[k].B /= W || 1; }
     return out;
   };
-  const res = { support, reached, at: new Date().toISOString() };
+  const res = { epoch: EPOCH, freshFrom: new Date(FREEZE).toISOString(), support, reached, at: new Date().toISOString() };
   if (!reached) { res.verdict = 'INCONCLUSIVE (support not reached by the checkpoint)'; fs.writeFileSync(SCORED, JSON.stringify(res, null, 1)); console.log(JSON.stringify(res, null, 1)); process.exit(0); }
   const point = stats(elig, () => 1);
   const allL = [...new Set(elig.flatMap((s) => [...s.a, ...s.b].map((e) => e.life)))];

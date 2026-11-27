@@ -604,3 +604,38 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - **Escalated to the user:** keep the hold, or restore a surface spawn now with `setworldspawn` at a surface spot and no terrain edit.
   - **If restored now:** it is a disclosed world intervention, with its time pre-registered as a descriptive split point. The v1.15 primary rule and verdict are unchanged.
 - Nothing was changed in the world.
+
+## 2026-11-27 15:50 UTC: v1.21 spawn reproduction PASSED; intervention boundary T = 2026-11-27T16:30:00Z declared; v1.15 interrupted at T; v1.15b registered (plan owner)
+- **Authority:** `C:/Users/hrisch/Documents/mindbot-spawn-reproduction-and-conditional-repair-authorization-20261127.md`. Diagnosis: `C:/Users/hrisch/Documents/mindbot-respawn-root-cause-assessment.md`.
+- **Withdrawn:** my 09:45Z claim that the first underground respawn was at 07:02Z, and the before/after-07:02Z split.
+  - Since v1.4 (11-25 06:01Z), 289 of 291 respawns landed in the one spawn column. Its floor went from y 64 down to y 50, reached about 11-26 21Z.
+  - The condition developed earlier. That does not mean it explains every legacy trial: old verdicts stand, and the environmental confound is reported separately.
+- **Backup and the one flush:**
+  - One live `save-all flush` at 15:41:54Z (reply "Saved the game"). The largest live tick gap around it was 1.6 s, the normal tick spacing, so there was no interruption.
+  - Backup `sandbox/backups/terrarium-v121-20261127T154154Z`; copy `sandbox/spawnrepro-20261127T154154Z`.
+  - Hashes of level.dat, the region file and MindBot's playerdata match across live, backup and copy (`analysis/plan-v1/v121/backup-hashes.json`).
+- **Copied-world reproduction** (`analysis/plan-v1/v121/spawnRepro.js`, `repro/`):
+  - Setup: the same jar (sha matches live), game port 25567, RCON 25577. A `list` check refuses any command if MindBot is present. Probe identity "SpawnProbe", no personal respawn point. 49 s active, CPU only.
+  - **Login and 2 deaths:** the server's own position packet, before any physics, put the probe at **(-191.5, 50, 608.5)**: health 20, on stone, oak fence at y70 overhead, sky light 0.
+  - **The cause is reproduced on the actual 1.21.4 jar.** No rule is assumed from memory any more.
+  - **Candidate 1 (-181, 69, 624): FAIL.** No block overhead, but head sky light 0 on trial 1; pre-declared criterion, not re-tried.
+  - **Candidate 2 (-172, 67, 618): PASS, 3 of 3 consecutive deaths.** Packet and grounded position (-171.5, 67, 618.5), full-cube grass footing, no block overhead up to y319, sky light 15, health 20.
+  - spawnRadius stayed 0 throughout; no terrain or items were touched in the copy.
+- **Declared before any live change: T = 2026-11-27T16:30:00Z.** At or after T, in this order:
+  - a T snapshot (world backup from the last autosave, spawn settings, serving pointers and views, holds, coordinator state, body state);
+  - `setworldspawn -172 67 618`, refused unless the live footing and headroom match the copy;
+  - only if the body is still trapped (y < 60): ONE logged teleport to (-171.5, 67, 618.5), recorded in `logs/rescue-2026-11-27d.log`.
+  - No blocks, items, health, food, difficulty, rules or models change. No forced death. The teleport is an operator rescue that ends and censors the pre-T experience, not an unaided exit.
+- **v1.15, original (condition A, "respawn in the covered y50 pit"): INTERRUPTED at T.**
+  - Its one score runs on ONE frozen pre-T dump (`measure_audit.js --until T`: no window bridges T; windows cut at T are censored, not completed). The dump's sha is recorded and verified at every use.
+  - Same frozen table, support rule and single-score guard. It is scored at support or at its own 11-28 20:00Z checkpoint. INCONCLUSIVE is neither a pass nor a learning failure.
+  - Last support count before T: 17 of 30 lives (13:59Z), counts only.
+- **v1.15b (condition B, the repaired surface spawn): registered now, before any repaired outcome exists.**
+  - Fresh = tries at or after T (`prospective.js --epoch b`), with the same frozen recommendations, measure, support and safety guards, and the same 11-28 20:00Z checkpoint. No extension and no reward or threshold change.
+  - It tests transfer to the repaired starting condition. Pre-T data are development, not confirmation.
+  - The first post-T life starts from the operator teleport. It counts under the frozen life definition and is disclosed.
+  - Lives are never pooled across A and B.
+- **Coordinator:** `coordinator.js` per-epoch stages `v115` (archive) and `v115b` (active), each with its own dump, score file and record. Tests 37/37.
+  - The sky stage waits for **v1.15b**, the active epoch. Closing the archive alone launches nothing.
+  - Make, the Gather hold and the preservation scorer are unchanged. Survival a0 keeps serving, automatic Survival learning stays paused, and there is no training.
+- **Alert-only respawn check:** `analysis/plan-v1/v121/respawn_watch.py` (log only; no relocation, teleport or loop). Tested on today's five pit respawns: all flagged.

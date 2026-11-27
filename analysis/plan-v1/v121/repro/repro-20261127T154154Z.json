@@ -1,0 +1,276 @@
+{
+ "stamp": "20261127T154154Z",
+ "ident": {
+  "jarSha": "1066970b09e9c671844572291c4a871cc1ac2b85838bf7004fa0e778e10f1358",
+  "liveJarSha": "1066970b09e9c671844572291c4a871cc1ac2b85838bf7004fa0e778e10f1358",
+  "levelDatSha": "29de8e556da843320e5ebb3c12f0efbc6be85d24e208e9f4588d7506d92633b1"
+ },
+ "trials": [
+  {
+   "label": "repro-1",
+   "respawnPacket": {
+    "t": 1795794217058,
+    "kind": "position",
+    "phase": "repro-1",
+    "x": -191.5,
+    "y": 50,
+    "z": 608.5,
+    "flags": {
+     "_value": 0,
+     "x": false,
+     "y": false,
+     "z": false,
+     "yaw": false,
+     "pitch": false,
+     "dx": false,
+     "dy": false,
+     "dz": false,
+     "yawDelta": false
+    }
+   },
+   "tag": "repro-1",
+   "grounded": {
+    "x": -191.5,
+    "y": 50,
+    "z": 608.5
+   },
+   "onGround": true,
+   "health": 20,
+   "food": 20,
+   "footing": "stone",
+   "footingFullCube": true,
+   "firstBlockOverhead": "oak_fence@70",
+   "headSkyLight": 0
+  },
+  {
+   "label": "repro-2",
+   "respawnPacket": {
+    "t": 1795794220554,
+    "kind": "position",
+    "phase": "repro-2",
+    "x": -191.5,
+    "y": 50,
+    "z": 608.5,
+    "flags": {
+     "_value": 0,
+     "x": false,
+     "y": false,
+     "z": false,
+     "yaw": false,
+     "pitch": false,
+     "dx": false,
+     "dy": false,
+     "dz": false,
+     "yawDelta": false
+    }
+   },
+   "tag": "repro-2",
+   "grounded": {
+    "x": -191.5,
+    "y": 50,
+    "z": 608.5
+   },
+   "onGround": true,
+   "health": 20,
+   "food": 20,
+   "footing": "stone",
+   "footingFullCube": true,
+   "firstBlockOverhead": "oak_fence@70",
+   "headSkyLight": 0
+  },
+  {
+   "label": "cand -181,69,624 #1",
+   "respawnPacket": {
+    "t": 1795794224102,
+    "kind": "position",
+    "phase": "cand -181,69,624 #1",
+    "x": -180.5,
+    "y": 69,
+    "z": 624.5,
+    "flags": {
+     "_value": 0,
+     "x": false,
+     "y": false,
+     "z": false,
+     "yaw": false,
+     "pitch": false,
+     "dx": false,
+     "dy": false,
+     "dz": false,
+     "yawDelta": false
+    }
+   },
+   "tag": "cand -181,69,624 #1",
+   "grounded": {
+    "x": -180.5,
+    "y": 69,
+    "z": 624.5
+   },
+   "onGround": true,
+   "health": 20,
+   "food": 20,
+   "footing": "grass_block",
+   "footingFullCube": true,
+   "firstBlockOverhead": null,
+   "headSkyLight": 0,
+   "pass": false
+  },
+  {
+   "label": "cand -172,67,618 #1",
+   "respawnPacket": {
+    "t": 1795794227601,
+    "kind": "position",
+    "phase": "cand -172,67,618 #1",
+    "x": -171.5,
+    "y": 67,
+    "z": 618.5,
+    "flags": {
+     "_value": 0,
+     "x": false,
+     "y": false,
+     "z": false,
+     "yaw": false,
+     "pitch": false,
+     "dx": false,
+     "dy": false,
+     "dz": false,
+     "yawDelta": false
+    }
+   },
+   "tag": "cand -172,67,618 #1",
+   "grounded": {
+    "x": -171.5,
+    "y": 67,
+    "z": 618.5
+   },
+   "onGround": true,
+   "health": 20,
+   "food": 20,
+   "footing": "grass_block",
+   "footingFullCube": true,
+   "firstBlockOverhead": null,
+   "headSkyLight": 15,
+   "pass": true
+  },
+  {
+   "label": "cand -172,67,618 #2",
+   "respawnPacket": {
+    "t": 1795794231102,
+    "kind": "position",
+    "phase": "cand -172,67,618 #2",
+    "x": -171.5,
+    "y": 67,
+    "z": 618.5,
+    "flags": {
+     "_value": 0,
+     "x": false,
+     "y": false,
+     "z": false,
+     "yaw": false,
+     "pitch": false,
+     "dx": false,
+     "dy": false,
+     "dz": false,
+     "yawDelta": false
+    }
+   },
+   "tag": "cand -172,67,618 #2",
+   "grounded": {
+    "x": -171.5,
+    "y": 67,
+    "z": 618.5
+   },
+   "onGround": true,
+   "health": 20,
+   "food": 20,
+   "footing": "grass_block",
+   "footingFullCube": true,
+   "firstBlockOverhead": null,
+   "headSkyLight": 15,
+   "pass": true
+  },
+  {
+   "label": "cand -172,67,618 #3",
+   "respawnPacket": {
+    "t": 1795794234651,
+    "kind": "position",
+    "phase": "cand -172,67,618 #3",
+    "x": -171.5,
+    "y": 67,
+    "z": 618.5,
+    "flags": {
+     "_value": 0,
+     "x": false,
+     "y": false,
+     "z": false,
+     "yaw": false,
+     "pitch": false,
+     "dx": false,
+     "dy": false,
+     "dz": false,
+     "yawDelta": false
+    }
+   },
+   "tag": "cand -172,67,618 #3",
+   "grounded": {
+    "x": -171.5,
+    "y": 67,
+    "z": 618.5
+   },
+   "onGround": true,
+   "health": 20,
+   "food": 20,
+   "footing": "grass_block",
+   "footingFullCube": true,
+   "firstBlockOverhead": null,
+   "headSkyLight": 15,
+   "pass": true
+  }
+ ],
+ "login": {
+  "packets": [
+   {
+    "t": 1795794213938,
+    "kind": "position",
+    "phase": "login",
+    "x": -191.5,
+    "y": 50,
+    "z": 608.5,
+    "flags": {
+     "_value": 0,
+     "x": false,
+     "y": false,
+     "z": false,
+     "yaw": false,
+     "pitch": false,
+     "dx": false,
+     "dy": false,
+     "dz": false,
+     "yawDelta": false
+    }
+   }
+  ],
+  "tag": "login (new identity, no playerdata)",
+  "grounded": {
+   "x": -191.5,
+   "y": 50,
+   "z": 608.5
+  },
+  "onGround": true,
+  "health": 20,
+  "food": 20,
+  "footing": "stone",
+  "footingFullCube": true,
+  "firstBlockOverhead": "oak_fence@70",
+  "headSkyLight": 0
+ },
+ "border": "The world border is currently 75 block(s) wide",
+ "cand -181,69,624": "FAIL",
+ "cand -172,67,618": "PASS",
+ "chosen": [
+  -172,
+  67,
+  618
+ ],
+ "activeSeconds": 49
+}

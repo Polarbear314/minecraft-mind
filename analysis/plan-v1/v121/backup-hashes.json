@@ -1,0 +1,26 @@
+{
+ "stamp": "20261127T154154Z",
+ "flushAt": "2026-11-27T15:41:58.519Z",
+ "BACKUP": "C:/Users/hrisch/Documents/minecraft-mind/sandbox/backups/terrarium-v121-20261127T154154Z",
+ "REPRO": "C:/Users/hrisch/Documents/minecraft-mind/sandbox/spawnrepro-20261127T154154Z",
+ "files": {
+  "level.dat": {
+   "live": "29de8e556da843320e5ebb3c12f0efbc6be85d24e208e9f4588d7506d92633b1",
+   "backup": "29de8e556da843320e5ebb3c12f0efbc6be85d24e208e9f4588d7506d92633b1",
+   "repro": "29de8e556da843320e5ebb3c12f0efbc6be85d24e208e9f4588d7506d92633b1",
+   "liveMtime": "2026-11-27T15:41:55.006Z"
+  },
+  "region/r.-1.1.mca": {
+   "live": "53b43f79011670e8b6dd0a14f7d2f72a944d1308db691c8f80ad14c21f0588de",
+   "backup": "53b43f79011670e8b6dd0a14f7d2f72a944d1308db691c8f80ad14c21f0588de",
+   "repro": "53b43f79011670e8b6dd0a14f7d2f72a944d1308db691c8f80ad14c21f0588de",
+   "liveMtime": "2026-11-27T15:40:52.939Z"
+  },
+  "playerdata/ed65e216-1dac-359f-8d9b-53f613ba4de2.dat": {
+   "live": "19e0f71553177c78113007d53e1af05f31d3a6aa2e60de54e43e627efa4c9401",
+   "backup": "19e0f71553177c78113007d53e1af05f31d3a6aa2e60de54e43e627efa4c9401",
+   "repro": "19e0f71553177c78113007d53e1af05f31d3a6aa2e60de54e43e627efa4c9401",
+   "liveMtime": "2026-11-27T15:41:54.407Z"
+  }
+ }
+}

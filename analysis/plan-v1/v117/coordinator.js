@@ -35,6 +35,11 @@ const CFG = {
   SKY_RUN_MIN: 55, SKY_RUNS: 8,
   // v1.18 (s2 of mindbot-evidence-first-continuation-and-go-no-go-20261126.md): the sky stage's own operating window.
   SKY_LAUNCH_MS: 2 * 3600e3, SKY_WINDOW_MS: 10 * 3600e3, SKY_RUNS_PER_TICK: 3, SKY_TICK_MAX_MS: 2.5 * 3600e3,
+  // v1.21 spawn repair: the intervention boundary T. Before T: unchanged. From T: the ORIGINAL v1.15 is INTERRUPTED
+  // and scored (once, at its own rule) only on a frozen pre-T dump (measure_audit --until T: no window bridges T);
+  // v1.15b (repaired condition B) is a separate epoch (prospective.js --epoch b, its own dump, score file and
+  // record), same table/measure/support/checkpoint. The sky stage waits for the ACTIVE epoch (v1.15b), not the archive.
+  EPOCH_T: Date.parse('2026-11-27T16:30:00Z'),
   GATHER_MIN_UNIQUE: 150, GATHER_MIN_ENC: 6, ENC_GAP: 10 * 60e3, GATHER_VERSION: 101, PRE_DEATH_SECS: 120,
 };
 
@@ -82,32 +87,53 @@ function fail(st, now, why) {
 }
 
 // ---------------------------------------------------------------- stages
-async function stageV115(c, st) {
+function stageV115(c, st) { return stageEpoch(c, st, 'a'); }
+async function stageV115b(c, st) {
+  if (!c.epochT) { st.status = 'done'; st.record = { verdict: 'n/a (no repair epoch configured)' }; return 'v115b not configured'; }
+  if (c.now < c.epochT) return 'v115b not started (before T)';
+  return stageEpoch(c, st, 'b');
+}
+async function stageEpoch(c, st, ep) {
   const v115 = path.join(c.code, 'analysis', 'plan-v1', 'v115');
-  const scoredAny = [path.join(c.m, 'analysis', 'plan-v1', 'v115', 'prospective-score.json'), path.join(v115, 'prospective-score.json')].find((f) => fs.existsSync(f));
-  if (scoredAny) { const s = readJson(scoredAny, {}); st.status = 'done'; st.record = { verdict: s.verdict || '?', at: s.at || null, file: scoredAny, by: st.record && st.record.scoredByCoordinator ? 'coordinator' : 'found', closedAt: (st.record && st.record.closedAt) || iso(c.now) }; return 'v115 closed'; }
+  const scoreName = ep === 'b' ? 'prospective-score-v115b.json' : 'prospective-score.json';
+  const epArgs = ep === 'b' ? ['--epoch', 'b'] : [];
+  const tag = ep === 'b' ? 'v115b' : 'v115';
+  const interrupted = ep === 'a' && !!c.epochT && c.now >= c.epochT;
+  if (interrupted && !st.interrupted) st.interrupted = { at: iso(c.epochT), why: 'diagnosed spawn setup defect + operator spawn relocation (v1.21); scored only on the frozen pre-T dump' };
+  const scoredAny = [path.join(c.m, 'analysis', 'plan-v1', 'v115', scoreName), path.join(v115, scoreName)].find((f) => fs.existsSync(f));
+  if (scoredAny) { const s = readJson(scoredAny, {}); st.status = 'done'; st.record = { verdict: s.verdict || '?', at: s.at || null, file: scoredAny, by: st.record && st.record.scoredByCoordinator ? 'coordinator' : 'found', closedAt: (st.record && st.record.closedAt) || iso(c.now), interrupted: st.interrupted || null }; return `${tag} closed`; }
   const due = c.now >= CFG.CHECKPOINT;
-  if (!due && st.nextCheck && c.now < Date.parse(st.nextCheck)) return 'v115 not due';
-  const dir = path.join(c.home, 'v115'); fs.mkdirSync(dir, { recursive: true });
-  const tries = path.join(dir, 'tries.jsonl');
+  if (!due && st.nextCheck && c.now < Date.parse(st.nextCheck)) return `${tag} not due`;
+  const dir = path.join(c.home, tag); fs.mkdirSync(dir, { recursive: true });
   // The dump carries outcome windows; it is never printed or logged here (only the exit code is). Not to be read
   // before the score: see README.
-  const d = await c.exec(process.execPath, ['--max-old-space-size=8192', path.join(v115, 'measure_audit.js'), '--out', path.join(dir, 'measure-audit-do-not-read.json'), '--dump', tries]);
-  if (d.code !== 0) { fail(st, c.now, `measure_audit exit ${d.code}`); return 'v115 dump failed'; }
-  const s = await c.exec(process.execPath, [path.join(v115, 'prospective.js'), 'support', tries]);
+  let tries = path.join(dir, 'tries.jsonl');
+  if (interrupted) {
+    // The archived epoch: ONE frozen pre-T dump (made once, sha recorded, verified on every later use).
+    tries = path.join(dir, 'tries-preT.jsonl');
+    if (!st.preT) {
+      const d = await c.exec(process.execPath, ['--max-old-space-size=8192', path.join(v115, 'measure_audit.js'), '--until', iso(c.epochT), '--out', path.join(dir, 'measure-audit-preT-do-not-read.json'), '--dump', tries]);
+      if (d.code !== 0 || !fs.existsSync(tries)) { fail(st, c.now, `measure_audit --until exit ${d.code}`); return `${tag} pre-T dump failed`; }
+      st.preT = { until: iso(c.epochT), file: tries, sha: sha256(tries), at: iso(c.now) };
+    } else if (!fs.existsSync(tries) || sha256(tries) !== st.preT.sha) { st.status = 'failed'; st.record = { why: 'frozen pre-T dump missing or changed', at: iso(c.now) }; return `${tag} FAILED: pre-T dump changed`; }
+  } else {
+    const d = await c.exec(process.execPath, ['--max-old-space-size=8192', path.join(v115, 'measure_audit.js'), '--out', path.join(dir, 'measure-audit-do-not-read.json'), '--dump', tries]);
+    if (d.code !== 0) { fail(st, c.now, `measure_audit exit ${d.code}`); return `${tag} dump failed`; }
+  }
+  const s = await c.exec(process.execPath, [path.join(v115, 'prospective.js'), 'support', tries, ...epArgs]);
   let sup; try { sup = JSON.parse(s.out.slice(s.out.indexOf('{'))); } catch (_) { fail(st, c.now, `support unreadable (exit ${s.code})`); return 'v115 support failed'; }
   const counts = { at: iso(c.now), fresh: sup.fresh, freshLives: sup.freshLives, lastFresh: sup.lastFresh, eligiblePairs: sup.eligiblePairs, livesInEligible: sup.livesInEligible, reached: !!sup.reached };
   fs.appendFileSync(path.join(dir, 'support.jsonl'), JSON.stringify(counts) + '\n');
   st.lastSupport = counts; st.tries = 0;
-  if (!sup.reached && !due) { st.nextCheck = iso(c.now + CFG.EVERY); return `v115 support ${sup.eligiblePairs}/6 pairs, ${sup.livesInEligible}/30 lives`; }
+  if (!sup.reached && !due) { st.nextCheck = iso(c.now + CFG.EVERY); return `${tag} support ${sup.eligiblePairs}/6 pairs, ${sup.livesInEligible}/30 lives`; }
   st.record = { scoredByCoordinator: true, why: sup.reached ? 'support reached' : 'checkpoint due' };
-  const r = await c.exec(process.execPath, [path.join(v115, 'prospective.js'), 'score', tries]);
+  const r = await c.exec(process.execPath, [path.join(v115, 'prospective.js'), 'score', tries, ...epArgs]);
   fs.writeFileSync(path.join(dir, 'score.out'), r.out);
-  const f = path.join(v115, 'prospective-score.json');
-  if (r.code !== 0 || !fs.existsSync(f)) { fail(st, c.now, `score exit ${r.code}: ${r.out.slice(-200)}`); return 'v115 score failed'; }
+  const f = path.join(v115, scoreName);
+  if (r.code !== 0 || !fs.existsSync(f)) { fail(st, c.now, `score exit ${r.code}: ${r.out.slice(-200)}`); return `${tag} score failed`; }
   const res = readJson(f, {});
-  st.status = 'done'; st.record = { ...st.record, verdict: res.verdict, at: res.at, file: f, closedAt: iso(c.now) };
-  return `v115 SCORED: ${res.verdict}`;
+  st.status = 'done'; st.record = { ...st.record, verdict: res.verdict, at: res.at, file: f, closedAt: iso(c.now), interrupted: st.interrupted || null };
+  return `${tag} SCORED: ${res.verdict}`;
 }
 
 async function stageGather(c, st, state) {
@@ -183,8 +209,9 @@ async function stageMake(c, st) {
 }
 
 async function stageSky(c, st, state) {
-  const v = state.stages.v115;
-  if (!v || v.status !== 'done') return 'sky waits for v1.15 to close';
+  const active = c.epochT ? 'v115b' : 'v115'; // v1.21: the ACTIVE protected epoch, never the archived one
+  const v = state.stages[active];
+  if (!v || v.status !== 'done') return `sky waits for ${active} to close`;
   const sky = path.join(c.code, 'analysis', 'plan-v1', 'v117', 'skyCheck.js');
   const closed = Date.parse((v.record && (v.record.closedAt || v.record.at)) || iso(c.now));
   const t0 = Date.now(); const nowT = () => c.now + (Date.now() - t0);
@@ -219,7 +246,7 @@ async function stageSky(c, st, state) {
 
 // ---------------------------------------------------------------- one tick
 async function tick({ now = Date.now(), home = path.join(M, 'logs', 'layers', 'coord-v117'), m = M, code = CODE, exec = realExec,
-  python = path.join(M, 'agent', '.venv-laya', 'Scripts', 'python.exe'), gatherAttempt = realGatherAttempt, log = null } = {}) {
+  python = path.join(M, 'agent', '.venv-laya', 'Scripts', 'python.exe'), gatherAttempt = realGatherAttempt, log = null, epochT = CFG.EPOCH_T } = {}) {
   fs.mkdirSync(home, { recursive: true });
   const logf = path.join(home, 'coord.log');
   const say = log || ((s) => fs.appendFileSync(logf, `${iso(Date.now())} [tick ${iso(now)}] ${s}\n`));
@@ -230,14 +257,14 @@ async function tick({ now = Date.now(), home = path.join(M, 'logs', 'layers', 'c
   fs.writeFileSync(lockf, JSON.stringify({ pid: process.pid, ts: iso(Date.now()) }));
   const sf = path.join(home, 'state.json');
   const state = readJson(sf) || { created: iso(now), expiry: iso(CFG.EXPIRY), stages: {} };
-  for (const k of ['v115', 'gather', 'make', 'sky']) state.stages[k] = state.stages[k] || { status: 'pending' };
+  for (const k of ['v115', 'v115b', 'gather', 'make', 'sky']) state.stages[k] = state.stages[k] || { status: 'pending' };
   const save = () => { state.lastTick = iso(now); writeJson(sf, state); };
-  const c = { now, home, m, code, exec, python, gatherAttempt, save };
+  const c = { now, home, m, code, exec, python, gatherAttempt, save, epochT };
   const msgs = [];
   try {
     // A stage left "running" by a killed tick is resumable: back to pending (its own records decide what is left).
     for (const [k, st] of Object.entries(state.stages)) if (st.status === 'running') { say(`${k} was running in a dead tick: resuming as pending`); st.status = 'pending'; }
-    const skyAlive = state.stages.v115.status === 'done' && !['done', 'failed', 'expired', 'blocked'].includes(state.stages.sky.status);
+    const skyAlive = state.stages[epochT ? 'v115b' : 'v115'].status === 'done' && !['done', 'failed', 'expired', 'blocked'].includes(state.stages.sky.status);
     if (now >= CFG.EXPIRY && skyAlive) {
       // v1.18: the sky stage has its own window (launch <= 2 h after v1.15 closes, <= 10 h of runs); others expired.
       for (const [k, st] of Object.entries(state.stages)) if (k !== 'sky' && !['done', 'failed', 'expired'].includes(st.status)) { st.status = 'expired'; st.record = { ...(st.record || {}), checkpoint: `expired ${iso(CFG.EXPIRY)} unfinished`, at: iso(now) }; msgs.push(`${k} expired`); }
@@ -246,7 +273,7 @@ async function tick({ now = Date.now(), home = path.join(M, 'logs', 'layers', 'c
       for (const [k, st] of Object.entries(state.stages)) if (!['done', 'failed', 'expired', 'blocked'].includes(st.status)) { st.status = 'expired'; st.record = { ...(st.record || {}), checkpoint: `expired ${iso(CFG.EXPIRY)} unfinished`, at: iso(now) }; msgs.push(`${k} expired`); }
       state.finished = state.finished || iso(now);
     } else {
-      const order = [['v115', stageV115], ['gather', stageGather], ['make', stageMake], ['sky', stageSky]];
+      const order = [['v115', stageV115], ['v115b', stageV115b], ['gather', stageGather], ['make', stageMake], ['sky', stageSky]];
       for (const [k, fn] of order) {
         const st = state.stages[k];
         if (['done', 'failed', 'expired', 'blocked'].includes(st.status)) continue;
@@ -269,4 +296,4 @@ if (require.main === module) {
   else console.log('usage: node coordinator.js tick|status');
 }
 
-module.exports = { tick, CFG, inBlackout, freeMinutes, hazardCounts, stageV115, stageGather, stageMake, stageSky };
+module.exports = { tick, CFG, inBlackout, freeMinutes, hazardCounts, stageV115, stageV115b, stageGather, stageMake, stageSky };
