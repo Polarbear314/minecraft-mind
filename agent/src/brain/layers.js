@@ -58,6 +58,10 @@ const NIGHT_HAND = (process.env.SURVIVAL_NIGHT || '').trim().toLowerCase() === '
 // SURVIVAL_DUSKPREP=hand (sandbox trial v4, docs/sandbox-plan-v4-2026-11-22.md): in the last
 // stretch of the afternoon, hand-written rules get it ready for the night before Shelter takes over.
 const DUSK_PREP = (process.env.SURVIVAL_DUSKPREP || '').trim().toLowerCase() === 'hand';
+// SURVIVE_FLEE=off (SP1 sandbox experiment ONLY, analysis/plan-v1/sp1/PROTOCOL-SP1.md): the hand-written hostile-flee
+// branches of Survive (creeper reflex, evening hostile-on-top, fear flee) do not act, so Survival's own model choice
+// meets the hostile. Border return, hazard avoidance and eating are unchanged. Unset (the real creature): unchanged.
+const SURVIVE_FLEE_OFF = (process.env.SURVIVE_FLEE || '').trim().toLowerCase() === 'off';
 const PREP_TICKS = 2400; // game ticks before DUSK (2 minutes of game time)
 const PREP_FOOD = 18; // eat up to this before dark, if carrying food
 // An act refused this many times in a row is set aside for a while, and the layers choose
@@ -126,13 +130,13 @@ function createLayerStack({
   // ------------------------------------------------------------ 0 Survive
   function survive(drives, o, rx) {
     if (o.borderDistance != null && o.borderDistance <= BORDER_MARGIN) return { type: 'returnInside' };
-    const c = rx.creeper(o);
+    const c = SURVIVE_FLEE_OFF ? null : rx.creeper(o);
     if (c) return c;
     // Evening and something right on top of us while still out: run.
-    if (isEvening(o) && !(o.affordances && o.affordances.enclosed) && hostileWithin(o, HOSTILE_ON_TOP)) {
+    if (!SURVIVE_FLEE_OFF && isEvening(o) && !(o.affordances && o.affordances.enclosed) && hostileWithin(o, HOSTILE_ON_TOP)) {
       return { type: 'flee', target: o.nearestHostile };
     }
-    if (drives.fear > FEAR_THRESHOLD && hostileWithin(o, FLEE_RANGE) && !(isEvening(o) && o.affordances && o.affordances.enclosed)) {
+    if (!SURVIVE_FLEE_OFF && drives.fear > FEAR_THRESHOLD && hostileWithin(o, FLEE_RANGE) && !(isEvening(o) && o.affordances && o.affordances.enclosed)) {
       return { type: 'flee', target: o.nearestHostile };
     }
     const hazard = (o.nearbyBlocks || []).find(

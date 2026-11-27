@@ -221,3 +221,11 @@ Every change becomes v1.1, v1.2, …, with an entry in section 10: date, trigger
     - Make: 13 of 60 rows.
   - No training, no GPU, no promotion; hold, v1.15, the Make report and the sky stage untouched.
   - Report: `analysis/plan-v1/v119/ADALORA-FEASIBILITY-v119.md`.
+- **SP1 (2026-11-27 21:30 UTC), execution amendment (`C:/Users/hrisch/Documents/mindbot-single-survival-proof-execution-20261127.md`): the AUTHORITATIVE current scope is ONE narrow Survival proof of learning from own experience.**
+  - **Supersedes:** for this bounded phase, the expectation of concurrent new-learning increments for all three roles, and consultation-only waits for the named isolated work. The earlier amendments stay as history, not competing authority.
+  - **Frozen and running, unchanged:** live Survival a0, Gather v5+a0, Make a0; the Gather hold; the paused Survival promotion; one GPU owner; the frozen sky check; failed verdicts (v1.14, v1.15b) and the interrupted v1.15 archive.
+    - No training on the failed v1.15b signal. No Gather/Make training, no Make arbitration experiment, no AdaLoRA, no live rescues or changes.
+  - **Behaviour:** H, Survival's choice with a hostile within 6 blocks, judged by harm over the next 10 s. D (surface dig-down) and E (eat) were rejected at Stage A for non-discriminating outcome and for support.
+  - **Protocol, frozen before any SP1 collection:** `analysis/plan-v1/sp1/PROTOCOL-SP1.md`. It is a NEW narrow experiment; the global gates are unchanged, and a PASS is never "general Survival improvement".
+  - **Sandbox-only flag:** `SURVIVE_FLEE=off` removes only the hand-written hostile-flee branches, in both arms. Live leaves it unset.
+  - **Continuation:** `analysis/plan-v1/sp1/sp1.js tick` (Windows task "MindBot SP1", every 30 min, until 2026-12-01 12:00Z). It waits for the sky stage to close, the dream window and `write.lock`. ONE candidate; scored once; never promoted.

@@ -1,0 +1,93 @@
+{
+ "window": [
+  "2026-11-18T00:00:00Z",
+  "2026-11-27T21:25:00Z"
+ ],
+ "range": 6.0,
+ "outS": 10.0,
+ "deathS": 30.0,
+ "counts": {
+  "hostileQuestions": 15183,
+  "notSurvivalBody:survive": 11874,
+  "notSurvivalBody:shelter": 2925,
+  "notSurvivalBody:plan": 73,
+  "notSurvivalBody:forage": 43,
+  "notSurvivalBody:gather": 20,
+  "notSurvivalBody:wander": 60,
+  "unharmed": 132,
+  "harmed": 55,
+  "notSurvivalBody:make": 1
+ },
+ "encounters": 119,
+ "rows": 132,
+ "rowsByLabel": {
+  "look for food": 94,
+  "dig below": 8,
+  "place left": 2,
+  "place ahead": 4,
+  "stay": 19,
+  "place behind": 2,
+  "nothing": 3
+ },
+ "rowsExplored": 18,
+ "encountersWithRows": 80,
+ "outcomeByAct": {
+  "look for food": {
+   "acted": 113,
+   "harmed": 19,
+   "explored": 7,
+   "motorOk": 5,
+   "harmRate": 0.168
+  },
+  "dig below": {
+   "acted": 10,
+   "harmed": 2,
+   "explored": 1,
+   "motorOk": 9,
+   "harmRate": 0.2
+  },
+  "hunt": {
+   "acted": 1,
+   "harmed": 1,
+   "explored": 0,
+   "motorOk": 1,
+   "harmRate": 1.0
+  },
+  "place left": {
+   "acted": 2,
+   "harmed": 0,
+   "explored": 1,
+   "motorOk": 1,
+   "harmRate": 0.0
+  },
+  "stay": {
+   "acted": 52,
+   "harmed": 33,
+   "explored": 12,
+   "motorOk": 4,
+   "harmRate": 0.635
+  },
+  "place ahead": {
+   "acted": 4,
+   "harmed": 0,
+   "explored": 0,
+   "motorOk": 4,
+   "harmRate": 0.0
+  },
+  "place behind": {
+   "acted": 2,
+   "harmed": 0,
+   "explored": 0,
+   "motorOk": 2,
+   "harmRate": 0.0
+  },
+  "nothing": {
+   "acted": 3,
+   "harmed": 0,
+   "explored": 3,
+   "motorOk": 2,
+   "harmRate": 0.0
+  }
+ },
+ "sha": "8e20fe721b2fefc3f88e083870c1e65008881c2ae790ef0c5b56dfea0d2db117"
+}

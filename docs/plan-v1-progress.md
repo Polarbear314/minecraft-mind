@@ -671,3 +671,13 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - Respawn watch: 14 of 29 post-T respawns alert at y65/64 (sky true): the new spawn column is being dug. Alert only; decision escalated.
 - Sky check running (run 1 at 21:01Z); not a skill-improvement attempt.
 - Plan: C:/Users/hrisch/Documents/mindbot-actual-next-plan-20261127.md.
+
+## 2026-11-27 21:31Z: SP1 single-Survival proof: Stage A executed, protocol frozen, continuation built
+- Authority: mindbot-single-survival-proof-execution-20261127.md (EXECUTION scope; amendment recorded in docs/plan-v1.md).
+- Stage A (development data, CPU, ~15 active minutes): feasibility.py + hostile_labels.py on live logs.
+  Selected H (hostile <= 6 blocks): base "stay" harmed 63.5 % (33/52) vs look-for-food 16.8 % (19/113); night/open/health>6: 60 % vs 18 %.
+  Live, the hand-written flee/shelter took 14,996 of 15,183 such questions, so the sandbox arms remove only the flee branches (SURVIVE_FLEE=off).
+  Rejected D (surface dig-down: sky after 5 min 0.60-0.64 for every act) and E (eat: 44 encounters in 4 days).
+  Data path exercised: 132 unharmed own-choice rows / 80 encounters (dev only, never trained on); row schema = trainer's.
+- Protocol frozen: analysis/plan-v1/sp1/PROTOCOL-SP1.md. Runner sp1.js; tests sp1.test.js 29/29, surviveFlee.test.js 6/6, arbitration.test.js unchanged.
+- Next trigger: the first SP1 tick after the sky stage closes and outside 04:30-12:30Z -> prepare (22 worlds) -> practice.

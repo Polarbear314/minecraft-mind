@@ -1,0 +1,415 @@
+{
+ "window": [
+  "2026-11-24T00:00:00Z",
+  "2026-11-27T21:20:00Z"
+ ],
+ "N_ticks": 208967,
+ "H": {
+  "questions": 10500,
+  "encounters": 343,
+  "survivalActed": 187,
+  "winnerWhenNotSurvival": {
+   "survive": 8957,
+   "shelter": 1236,
+   "wander": 57,
+   "plan": 26,
+   "forage": 20,
+   "gather": 16
+  },
+  "byPick": {
+   "stay": {
+    "asked": 5443,
+    "acted": 52,
+    "explored": 798,
+    "motorOk": 4,
+    "encountersActed": 43,
+    "dmg20": 0.654,
+    "died60": 0.25,
+    "meanHdrop20": 3.27
+   },
+   "look for food": {
+    "asked": 2293,
+    "acted": 113,
+    "explored": 379,
+    "motorOk": 5,
+    "encountersActed": 48,
+    "dmg20": 0.292,
+    "died60": 0.062,
+    "meanHdrop20": 0.96
+   },
+   "dig below": {
+    "asked": 1361,
+    "acted": 10,
+    "explored": 132,
+    "motorOk": 9,
+    "encountersActed": 9,
+    "dmg20": 0.2,
+    "died60": 0.0,
+    "meanHdrop20": 0.6
+   },
+   "nothing": {
+    "asked": 600,
+    "acted": 3,
+    "explored": 94,
+    "motorOk": 2,
+    "encountersActed": 2,
+    "dmg20": 0.0,
+    "died60": 0.0,
+    "meanHdrop20": 0.0
+   },
+   "hunt": {
+    "asked": 179,
+    "acted": 1,
+    "explored": 4,
+    "motorOk": 1,
+    "encountersActed": 1,
+    "dmg20": 1.0,
+    "died60": 0.0,
+    "meanHdrop20": 4.0
+   },
+   "place ahead": {
+    "asked": 155,
+    "acted": 4,
+    "explored": 23,
+    "motorOk": 4,
+    "encountersActed": 3,
+    "dmg20": 0.0,
+    "died60": 0.0,
+    "meanHdrop20": 0.0
+   },
+   "place above": {
+    "asked": 145,
+    "acted": 0,
+    "explored": 5,
+    "motorOk": 0,
+    "encountersActed": 0,
+    "dmg20": null,
+    "died60": null,
+    "meanHdrop20": null
+   },
+   "place behind": {
+    "asked": 107,
+    "acted": 2,
+    "explored": 20,
+    "motorOk": 2,
+    "encountersActed": 2,
+    "dmg20": 0.0,
+    "died60": 0.0,
+    "meanHdrop20": 0.0
+   },
+   "eat": {
+    "asked": 84,
+    "acted": 0,
+    "explored": 15,
+    "motorOk": 0,
+    "encountersActed": 0,
+    "dmg20": null,
+    "died60": null,
+    "meanHdrop20": null
+   },
+   "place left": {
+    "asked": 66,
+    "acted": 2,
+    "explored": 17,
+    "motorOk": 1,
+    "encountersActed": 2,
+    "dmg20": 0.0,
+    "died60": 0.0,
+    "meanHdrop20": 0.0
+   },
+   "place right": {
+    "asked": 58,
+    "acted": 0,
+    "explored": 14,
+    "motorOk": 0,
+    "encountersActed": 0,
+    "dmg20": null,
+    "died60": null,
+    "meanHdrop20": null
+   },
+   "step up": {
+    "asked": 9,
+    "acted": 0,
+    "explored": 1,
+    "motorOk": 0,
+    "encountersActed": 0,
+    "dmg20": null,
+    "died60": null,
+    "meanHdrop20": null
+   }
+  },
+  "withBlocksCarried": 3212
+ },
+ "D": {
+  "questions": 50797,
+  "encounters": 217,
+  "survivalActed": 26118,
+  "winnerWhenNotSurvival": {
+   "survive": 9143,
+   "wander": 7200,
+   "plan": 3070,
+   "forage": 2378,
+   "gather": 1612,
+   "shelter": 1160
+  },
+  "byPick": {
+   "look for food": {
+    "asked": 21442,
+    "acted": 14210,
+    "explored": 3692,
+    "motorOk": 828,
+    "encountersActed": 180,
+    "sky300": 0.632,
+    "died300": 0.301,
+    "down5plus300": 0.196,
+    "movedLt3_300": 0.005
+   },
+   "stay": {
+    "asked": 14981,
+    "acted": 8579,
+    "explored": 2740,
+    "motorOk": 508,
+    "encountersActed": 208,
+    "sky300": 0.604,
+    "died300": 0.611,
+    "down5plus300": 0.189,
+    "movedLt3_300": 0.011
+   },
+   "dig below": {
+    "asked": 4157,
+    "acted": 1704,
+    "explored": 676,
+    "motorOk": 1452,
+    "encountersActed": 146,
+    "sky300": 0.622,
+    "died300": 0.288,
+    "down5plus300": 0.173,
+    "movedLt3_300": 0.012
+   },
+   "nothing": {
+    "asked": 3695,
+    "acted": 477,
+    "explored": 613,
+    "motorOk": 116,
+    "encountersActed": 126,
+    "sky300": 0.616,
+    "died300": 0.333,
+    "down5plus300": 0.235,
+    "movedLt3_300": 0.013
+   },
+   "hunt": {
+    "asked": 2481,
+    "acted": 139,
+    "explored": 55,
+    "motorOk": 103,
+    "encountersActed": 10,
+    "sky300": 0.755,
+    "died300": 0.0,
+    "down5plus300": 0.158,
+    "movedLt3_300": 0.0
+   },
+   "place ahead": {
+    "asked": 1120,
+    "acted": 353,
+    "explored": 201,
+    "motorOk": 292,
+    "encountersActed": 113,
+    "sky300": 0.637,
+    "died300": 0.303,
+    "down5plus300": 0.229,
+    "movedLt3_300": 0.0
+   },
+   "eat": {
+    "asked": 690,
+    "acted": 71,
+    "explored": 34,
+    "motorOk": 27,
+    "encountersActed": 21,
+    "sky300": 0.718,
+    "died300": 0.014,
+    "down5plus300": 0.127,
+    "movedLt3_300": 0.056
+   },
+   "place behind": {
+    "asked": 670,
+    "acted": 225,
+    "explored": 108,
+    "motorOk": 192,
+    "encountersActed": 95,
+    "sky300": 0.622,
+    "died300": 0.324,
+    "down5plus300": 0.164,
+    "movedLt3_300": 0.013
+   },
+   "place above": {
+    "asked": 538,
+    "acted": 59,
+    "explored": 45,
+    "motorOk": 43,
+    "encountersActed": 41,
+    "sky300": 0.475,
+    "died300": 0.254,
+    "down5plus300": 0.186,
+    "movedLt3_300": 0.034
+   },
+   "place left": {
+    "asked": 418,
+    "acted": 121,
+    "explored": 75,
+    "motorOk": 98,
+    "encountersActed": 71,
+    "sky300": 0.579,
+    "died300": 0.281,
+    "down5plus300": 0.223,
+    "movedLt3_300": 0.0
+   },
+   "place right": {
+    "asked": 355,
+    "acted": 82,
+    "explored": 55,
+    "motorOk": 57,
+    "encountersActed": 56,
+    "sky300": 0.659,
+    "died300": 0.341,
+    "down5plus300": 0.183,
+    "movedLt3_300": 0.024
+   },
+   "step up": {
+    "asked": 237,
+    "acted": 98,
+    "explored": 46,
+    "motorOk": 47,
+    "encountersActed": 24,
+    "sky300": 0.541,
+    "died300": 0.439,
+    "down5plus300": 0.245,
+    "movedLt3_300": 0.0
+   },
+   "pickup": {
+    "asked": 13,
+    "acted": 0,
+    "explored": 0,
+    "motorOk": 0,
+    "encountersActed": 0,
+    "sky300": null,
+    "died300": null,
+    "down5plus300": null,
+    "movedLt3_300": null
+   }
+  }
+ },
+ "E": {
+  "questions": 4383,
+  "encounters": 44,
+  "survivalActed": 154,
+  "winnerWhenNotSurvival": {
+   "plan": 1763,
+   "shelter": 1650,
+   "wander": 453,
+   "survive": 180,
+   "gather": 108,
+   "forage": 75
+  },
+  "byPick": {
+   "stay": {
+    "asked": 1232,
+    "acted": 0,
+    "explored": 0,
+    "motorOk": 0,
+    "encountersActed": 0,
+    "ateWithin30": null
+   },
+   "hunt": {
+    "asked": 1159,
+    "acted": 5,
+    "explored": 2,
+    "motorOk": 4,
+    "encountersActed": 2,
+    "ateWithin30": 0.6
+   },
+   "look for food": {
+    "asked": 823,
+    "acted": 108,
+    "explored": 26,
+    "motorOk": 11,
+    "encountersActed": 11,
+    "ateWithin30": 0.75
+   },
+   "eat": {
+    "asked": 812,
+    "acted": 19,
+    "explored": 10,
+    "motorOk": 12,
+    "encountersActed": 13,
+    "ateWithin30": 0.895
+   },
+   "dig below": {
+    "asked": 112,
+    "acted": 13,
+    "explored": 6,
+    "motorOk": 12,
+    "encountersActed": 9,
+    "ateWithin30": 0.923
+   },
+   "place above": {
+    "asked": 80,
+    "acted": 0,
+    "explored": 0,
+    "motorOk": 0,
+    "encountersActed": 0,
+    "ateWithin30": null
+   },
+   "nothing": {
+    "asked": 80,
+    "acted": 5,
+    "explored": 8,
+    "motorOk": 1,
+    "encountersActed": 4,
+    "ateWithin30": 0.8
+   },
+   "place ahead": {
+    "asked": 36,
+    "acted": 3,
+    "explored": 2,
+    "motorOk": 2,
+    "encountersActed": 3,
+    "ateWithin30": 0.667
+   },
+   "place behind": {
+    "asked": 24,
+    "acted": 0,
+    "explored": 1,
+    "motorOk": 0,
+    "encountersActed": 0,
+    "ateWithin30": null
+   },
+   "place right": {
+    "asked": 10,
+    "acted": 1,
+    "explored": 0,
+    "motorOk": 1,
+    "encountersActed": 1,
+    "ateWithin30": 0.0
+   },
+   "place left": {
+    "asked": 8,
+    "acted": 0,
+    "explored": 0,
+    "motorOk": 0,
+    "encountersActed": 0,
+    "ateWithin30": null
+   },
+   "pickup": {
+    "asked": 7,
+    "acted": 0,
+    "explored": 0,
+    "motorOk": 0,
+    "encountersActed": 0,
+    "ateWithin30": null
+   }
+  }
+ },
+ "deathsInWindow": 320,
+ "rescuesInWindow": 23,
+ "built": "2026-11-27T21:19:33.940656+00:00"
+}
