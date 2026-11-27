@@ -554,3 +554,12 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - No retained gameplay win yet.
 
 **02:35Z follow-up:** AdaLoRA NOT endorsed as a system redesign (verdict file `C:/Users/hrisch/Documents/mindbot-adalora-claude-verdict.md`); the prototype is kept and parked; no integrated design proposed.
+
+## 2026-11-27 04:15 UTC: ninth logged rescue disclosed (plan owner)
+- Reported by session whole-agent-204f60 (detail in `docs/whole-agent-mission-progress.md`, log `logs/rescue-2026-11-27.{js,log}`):
+  - Watcher STALL at 04:11Z at (-211.6, -13, 633.5), health 16, food 1, 1 flint.
+  - In the 30 min before, Survival chose stepUp 142 times; y went from -12 to -13 (breaking deepslate by hand). No height gained, so it counts as not climbing.
+  - Logged rescue 04:13:38Z to (-202.5, 67, 629.5); nothing else changed. Health 10, food 0 after.
+- **Disclose 03:40-04:13Z** (from when height stopped being gained) in every post-switch number, with the earlier windows.
+- **v1.15:** the frozen rule is unchanged. A rescue is an endpoint event (death-or-rescue), and the rescue-excluded sensitivity is reported beside the primary. No outcome was opened for this note.
+- **Step-up, live:** in deepslate, manual step-up gained no height in 30 min. That is one observation, not a verdict; shallower cases are still unobserved.
