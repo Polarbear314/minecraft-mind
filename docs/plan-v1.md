@@ -191,3 +191,13 @@ Every change becomes v1.1, v1.2, …, with an entry in section 10: date, trigger
   - Proposed next intervention (the lead decides): deploy OBS_SKY at a declared transition after v1.15 is scored, behind one frozen matched sandbox no-harm check (AUDIT section 7). Words only: no menu, arbitration, reward, gate or weight change.
   - Five-dream rule: 1 of 5 used. Make cannot reach 30 + 30 rows at its current rate and is reported as "never obtained trainable data", not extended.
   - Unchanged: v1.14 FAILED, v1.15 frozen test, a0 serving, Survival learning paused, Gather's bounded attempt at 150 (now 135).
+- **v1.17 (2026-11-27 00:00 UTC), trigger T4 (the user delegated again: `C:/Users/hrisch/Documents/mindbot-sky-validation-and-bounded-execution-authorization-20261126.md`): bounded execution, a frozen sky-word check, a valid physical-sky diagnostic.**
+  - **Coordinator:** `analysis/plan-v1/v117/coordinator.js`, run every 30 min by the Windows Scheduled Task "MindBot v117 Coordinator" until it expires at 2026-11-28 22:00Z.
+    - It runs only the already-authorized stages: v1.15 count-only support every 2 h and the ONE score (at support or at the 11-28 20:00Z checkpoint); Gather hazard counts every 2 h and then ONE bounded attempt; the Make one-day report at 11-27 18:14Z; the sky check after v1.15 closes.
+    - It never promotes, deploys, restarts the live agent, rescues or changes a threshold.
+    - Rollback: `register-task.ps1 -Remove`.
+  - **Gather attempt water check:** the v1.13 C amendment (fresh v2 CONFIRMATION set, >= live v5 - 0.05) was not wired: `adapter_learn.py --water` only reads the 11-23 set. Now `--water-cases`; absent = unchanged (the dawn dream does not pass it).
+  - **Sky check:** `SKY-CHECK-v117.md`, frozen before any run. 4 new seeds × OBS_SKY off/on, ABBA, 2 MC days, no rescues, agent at 748047c in both arms. Guards: (deaths + stalls)/alive h on <= 1.2 × off; traps on <= off. INCONCLUSIVE rules predeclared. Only after v1.15 closes, and only if all 8 runs fit before expiry.
+  - **Deployment on PASS** is authorized but NOT automated: it needs a live merge, an .env change and a restart, and a rollback monitor would outlive the coordinator.
+  - **Diagnostic repair:** `PROBE-PHYS-v117.md` bins the v1.12 probe questions by the logged 24-block sky scan. 637 of the 748 physically covered questions had been shown "Open sky above". The v1.12 results are kept but are no longer called physical bins. If v1.15 passes, its dry run uses the new bins.
+  - **Not changed:** v1.14 FAILED, v1.15 frozen test, a0 serving, Survival learning paused, the experience labeller's roof/sky grouping (documented, not repaired), tie readout, the "look for food" random walk, Survival's priority.

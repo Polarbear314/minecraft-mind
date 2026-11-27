@@ -429,3 +429,51 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
   - Retention: untested.
   - Gameplay: not better.
   - Make: absent, cannot become trainable at the current rate.
+
+## 2026-11-27 00:05 UTC: v1.17 bounded execution (Hermes-delegated, `mindbot-sky-validation-and-bounded-execution-authorization-20261126.md`)
+**Implementation (engineering, not learning):**
+- **Coordinator:** `analysis/plan-v1/v117/coordinator.js` (phase2 6d07fc1).
+  - Tests `coordinator.test.js` 24/24, with fake executors and temporary roots. Covered: restart of a killed tick, duplicate invocation, dead-lock takeover, support not met, one score at support, one score at the checkpoint (INCONCLUSIVE), a score file already present, bounded retry/backoff then "failed", expiry checkpoint, Gather 149/150 and 5/6 encounters, eligible -> one attempt, dream window and write.lock waits, Make due time, sky waits for v1.15, sky not started when 8 runs cannot fit, one sky run per tick.
+  - No real score was consumed.
+- **Gather water check:** the v1.13 C amendment was not wired: `adapter_learn.py --water` filters to the 11-23 window. Added `--water-cases` (`water_v2.py`; the live reference is the recorded live probabilities; candidate >= live - 0.05); absent = unchanged. `test_water_v2.py` 8/8; the wiring checks failed before the change.
+- **Other tests:** `skyCheck.test.js` 17/17; `arbitration.test.js` 8/8 (unchanged).
+- **Launch:** Windows Scheduled Task **"MindBot v117 Coordinator"**.
+  - `node analysis/plan-v1/v117/coordinator.js tick`, every 30 min from 23:57:02Z, task end 2026-11-28 22:30Z.
+  - The script expires at 22:00Z. Settings: IgnoreNew, 4 h limit, StartWhenAvailable.
+  - State `logs/layers/coord-v117/state.json`, log `coord.log`; `node coordinator.js status` prints the state.
+  - Rollback: `register-task.ps1 -Remove`.
+  - It runs only while this Windows user is logged on. A missed tick runs on wake.
+
+**First tick (23:57:02Z, PID 50868), verified from its state file:**
+- **v1.15 support (counts only):** 6,384 fresh tries, 4 fresh lives, 24 pairs with >= 5 tries / >= 3 lives per act, 4 of 30 lives. Not reached. Next check 01:57Z; score at support or at 11-28 20:00Z.
+- **Gather:** the hazard set rebuilt with the frozen script at 23:57:02Z.
+  - 179 unique liquid-fact questions from 17 encounters: ELIGIBLE (>= 150, >= 6).
+  - Frozen there: `logs/layers/coord-v117/gather/build-2026-11-26T235702823Z/`, sha256 dev e8d2c3e4..., confirm 4d9b9c33....
+  - The ONE bounded attempt started at 23:59:26Z under write.lock: adapter_learn PID 36736, gather-a101, train to mcDay 520 and held from 521 (the dream's own plan code), 180 held rows, v1 gates + the v2 CONFIRMATION water check, `--harm-weight 10`, parent gathera (v5 stack + empty adapter).
+  - Output `logs/layers/coord-v117/gather/attempt/`; never promoted.
+- **Make:** report due 11-27 18:14Z (`makeDay.py`, data only, no Survival outcome).
+- **Sky:** waiting for v1.15 to close.
+
+**Sky check prepared and frozen (not run):**
+- Design: `SKY-CHECK-v117.md`. Manifest `sandbox/sky-v117/manifest.json` at 23:56:48Z:
+  - agent at 748047c (tree sha 1592cafb), live vault snapshot 6e77ed00, brain-map 22a3d923;
+  - 4 new worlds 1127101-4 (sha fd8978ea / 184f3bbc / 9b28685e / 51615e5f; spawn centres read from level.dat, (0,0) for two seeds, as in N1);
+  - the live behaviour env, with dreams, writes, teacher and viewer off;
+  - serving at the freeze: survivala a0, gathera v5+a0, makea a0.
+- It runs only after v1.15 closes and only if all 8 runs fit before 22:00Z on 11-28. **If v1.15 closes at the 20:00Z checkpoint, the sky check cannot run inside this coordinator** (7.3 h are needed); it is checkpointed as "not started", not run partially.
+- Deployment on PASS is authorized but not automated (live merge, .env, restart, rollback monitor).
+
+**Diagnostic repair (C):** `PROBE-PHYS-v117.md`, frozen before reading any candidate score.
+- The v1.12 probe questions re-binned by the logged 24-block scan: 0 unknown.
+- 637 of the 748 physically covered questions had been shown "Open sky above"; all 115 physically open ones were.
+- New sets: covered 300, open 115.
+- The v1.12 results are kept as recorded and are no longer described as physical bins.
+
+**Disclosed open issue:** the dawn dream (`DREAM_LAYERS=gather,make`, ~05-12Z) will also train Gather under its old gates (the 11-23 water set) on overlapping data, and can promote. This pre-existing nightly route was left unchanged; the bounded attempt never promotes.
+
+**Ledger:**
+- Engineering: the coordinator, the water-check wiring, the sky harness, the diagnostic.
+- Learning: a Gather candidate is training (result pending; gates decide; not promoted).
+- Serving: unchanged (a0 / v5+a0 / a0).
+- Retention: not measured.
+- Gameplay: not better.
