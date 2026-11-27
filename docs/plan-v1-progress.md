@@ -596,3 +596,11 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
   - **Confound:** lives that begin in the shaft are a different starting condition. The v1.15 report will add a descriptive split, lives starting before vs after the first underground respawn (07:02Z). The split is labelled post hoc and does not change the primary verdict.
 - **For the user, after v1.15 closes:** whether to restore a surface spawn (e.g. `setworldspawn` at a surface spot, or filling the column) before the sky check. Starting underground would bias that check toward "no sky". This is not decided here.
 - Rescues continue under the existing logged-rescue policy.
+
+## 2026-11-27 11:08 UTC: rescues held after the spawn shaft undid rescue 11; the no-change decision now stalls v1.15 (plan owner)
+- Reported by session whole-agent-204f60: died 09:46Z, respawned in the spawn shaft at y 50, went back down; STALL at 11:05Z at y -37 (stepUp 127 times in 30 min, no height, health 6, food 0). Rescues are held, because repeating them would be an hourly teleport loop, which the policy forbids. The watcher is paused.
+- **Agreed:** holding rescues is correct under the policy.
+- **New cost of the 09:45 decision:** the server runs on difficulty easy, where hunger stops hurting at 10 health. At health 6 the body cannot starve to death. It can die only to mobs or falls, so v1.15 may gain no new lives and could close INCONCLUSIVE at 11-28 20:00Z for a world reason, not a learning one.
+- **Escalated to the user:** keep the hold, or restore a surface spawn now with `setworldspawn` at a surface spot and no terrain edit.
+  - **If restored now:** it is a disclosed world intervention, with its time pre-registered as a descriptive split point. The v1.15 primary rule and verdict are unchanged.
+- Nothing was changed in the world.
