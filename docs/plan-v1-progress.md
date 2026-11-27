@@ -552,3 +552,5 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - Authority is high but unbalanced.
 - Make is untrained.
 - No retained gameplay win yet.
+
+**02:35Z follow-up:** AdaLoRA NOT endorsed as a system redesign (verdict file `C:/Users/hrisch/Documents/mindbot-adalora-claude-verdict.md`); the prototype is kept and parked; no integrated design proposed.

@@ -136,3 +136,12 @@ hazard set has been frozen either. The consumed a101 confirmation cut is not reu
   - a recorded lead decision about Survival after the v1.15 verdict, under GO-NO-GO-v118.
 - Even then, it is one single-seed exploratory pair (≤ 60 GPU min, under `write.lock`, outputs isolated, no promotion).
   A passed offline result would not be a retained gameplay benefit.
+
+## Verdict on the system-rethink follow-up (2026-11-27 ~02:35Z)
+**NOT endorsed as the basis for a redesign; no integrated AdaLoRA design is proposed.**
+- The measured failures are label validity, opportunity, held-data support and untestable retention. None of them is
+  rank allocation.
+- Importance follows our questionable loss.
+- AdaLoRA has no retention term.
+- Full text: `C:/Users/hrisch/Documents/mindbot-adalora-claude-verdict.md`.
+- The verdict would change only after a validated signal plus a gated fixed-LoRA candidate that shows a capacity-type limit.
