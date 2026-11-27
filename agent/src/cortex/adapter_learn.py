@@ -148,9 +148,26 @@ if DEATHS:
 else:
     def pre_death(c):
         return False
+# v1.20 (opt-in, default "legacy" unchanged): --split v2 = preserve_data.split_v2: duplicate families dropped, validation
+# by whole encounter (not per-row hash), an encounter spanning the train/held boundary dropped, one separating encounter
+# before held, deaths (--deaths) and logged rescues (--rescues <json ISO list>) start new encounters. Fixed before any
+# model is scored; never enabled by a scheduled dream; it does not reinterpret earlier verdicts.
+SPLIT = arg("split", "legacy")
+split_report = None
+if SPLIT == "v2":
+    import preserve_data as pdat
+    _breaks = (json.load(open(DEATHS, encoding="utf8")) if DEATHS else []) + (json.load(open(arg("rescues"), encoding="utf8")) if arg("rescues") else [])
+    _sv2 = pdat.split_v2([r for r in rows if r["mcDay"] <= TRAIN_TO or HELD_FROM <= r["mcDay"] <= HELD_TO], HELD_FROM,
+                         HELD_TO if HELD_TO < 10 ** 9 else None, breaks=_breaks, role=LAYER)
+    train = [case(r, "train") for r in _sv2["train"]]
+    val = [case(r, "train") for r in _sv2["val"]]
+    split_report = _sv2["report"]
+    say("split v2:", json.dumps({k: split_report[k] for k in ("before", "after", "splits", "leakage", "bufferEncounters", "crossSplitFamiliesDropped")}))
+elif SPLIT != "legacy":
+    raise SystemExit(f"unknown --split {SPLIT}")
 new = [c for c in train if PARENT_TO is None or c["mcDay"] > PARENT_TO or pre_death(c)]
 old = [c for c in train if PARENT_TO is not None and c["mcDay"] <= PARENT_TO and not pre_death(c)]
-held_all = [case(r, "held") for r in rows if HELD_FROM <= r["mcDay"] <= HELD_TO]
+held_all = [case(r, "held") for r in _sv2["held"]] if SPLIT == "v2" else [case(r, "held") for r in rows if HELD_FROM <= r["mcDay"] <= HELD_TO]
 held = [c for k in sorted(by_cls(held_all)) for c in spread(by_cls(held_all)[k], HELD_PER)]
 val = [c for k in sorted(by_cls(val)) for c in spread(by_cls(val)[k], VAL_PER)]
 ret = []
@@ -172,7 +189,7 @@ if WATER_CASES:
 assert not ({c["id"] for c in held} & {c["id"] for c in train}), "a held-out row is in training"
 counts = {"train": {k: len(v) for k, v in by_cls(train).items()}, "new": {k: len(v) for k, v in by_cls(new).items()},
           "replayPool": {k: len(v) for k, v in by_cls(old).items()}, "val": len(val), "held": {k: len(v) for k, v in by_cls(held).items()},
-          "retention": len(ret), "water": len(water), **({"waterV2": len(water_v2), "waterDev": len(water_dev)} if WATER_CASES else {}),
+          "retention": len(ret), "water": len(water), "split": SPLIT, **({"splitV2": split_report} if split_report else {}), **({"waterV2": len(water_v2), "waterDev": len(water_dev)} if WATER_CASES else {}),
           "preDeath": {"train": sum(pre_death(c) for c in train), "fromOlderDays": sum(1 for c in new if PARENT_TO is not None and c["mcDay"] <= PARENT_TO),
                        "held": sum(pre_death(c) for c in held_all), "deathsKnown": len(death_ms), "secs": PRE_DEATH}}
 say(f"sampling: {SAMPLE}")
