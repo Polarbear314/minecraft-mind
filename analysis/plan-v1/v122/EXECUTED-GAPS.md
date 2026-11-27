@@ -115,3 +115,22 @@
   - **Automatic:** the post-T opportunity window, a background job in this session at 17:31Z.
   - **Not automatic:** a Gather recount on post-T data after 18:30Z, which the plan owner runs by hand.
 - The Gather hold stays until the lead records a decision.
+
+## Addendum 17:31Z: first post-T window (condition B, separate; never pooled)
+- **Command:** 17:31:21Z, `node analysis/plan-v1/v122/opportunity.js 2026-11-27T16:30:00Z 2026-11-27T17:30:00Z opportunity-postT1.json`.
+- **Window:** 2,324 ticks, 59.8 observed minutes, 7 lives (5 deaths inside the window; the operator teleport counted as 1 rescue).
+
+| | Pre-T | Post-T, 1 h |
+|---|---|---|
+| y ≥ 62 | 2.3 % | **89.5 %** |
+| y < 40 | 92.9 % | 0.6 % |
+| Sky sensor | 1.6 % | 60.4 % |
+| Prompt "Open sky" while sensor closed | 81.8 % | 36.8 % |
+| Wood carried | 0.19 % | 0.56 % (13 ticks) |
+
+- **Make chain:** 3 questions; all 3 had a non-nothing offer, and 2 top picks were acts. **Arbitration: 0 Make acts.** The first failed link is still arbitration.
+- **Winners:** survival 1,553; wander 375; **survive (hand-written reflex) 311**; gather 83; forage 2.
+- **Respawns (alert-only watch):** 6 natural deaths from 16:33Z to 17:30Z. **All 6 respawned at (-171.5, 67, 618.5) with sky true; 0 alerts.**
+  - The live repair is verified on real respawns, not only in the copy.
+- **Observation, not a verdict:** deaths are frequent (6 in 1 h) at the surface, where the reflex `survive` acts much more often (311 ticks). This is the repaired condition's own data, for v1.15b.
+- **Opportunity recovery:** surface exposure is restored. Material access (wood) and Make action are not yet.
