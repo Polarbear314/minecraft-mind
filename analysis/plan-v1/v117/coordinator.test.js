@@ -197,6 +197,30 @@ function world({ reached = false, reachedB = false, measureCode = 0, hazard = { 
   await w.tick('2026-11-27T13:00:00Z');
   ok('no epoch -> v115b n/a, old behaviour (sky after v115)', w.state().stages.v115b.record.verdict.startsWith('n/a') && w.count('skyCheck.js run-next') === 3, w.state().stages);
 
+  // 16. SP1 deadline amendment: suspension at a run boundary, resume, window extended by the suspended time.
+  w = world({ reached: true });
+  await w.tick('2026-11-27T13:00:00Z'); // 3 runs; window 13:00 -> 23:00
+  fs.mkdirSync(w.home, { recursive: true });
+  fs.writeFileSync(path.join(w.home, 'sky-suspend.json'), JSON.stringify({ by: 'sp1', at: '2026-11-27T13:50:00Z' }));
+  await w.tick('2026-11-27T14:00:00Z');
+  let s16 = w.state().stages.sky;
+  ok('suspend file -> no run, status suspended (not done/failed/blocked, no verdict)', w.count('skyCheck.js') === 3 && s16.status === 'suspended' && !s16.record && s16.suspension.by === 'sp1', s16);
+  await w.tick('2026-11-28T01:00:00Z'); // past the original 23:00 window end and the 22:00 expiry
+  s16 = w.state().stages.sky;
+  ok('still suspended past the original window and the expiry: nothing run, not exhausted, no verdict', w.count('skyCheck.js') === 3 && s16.status === 'suspended' && !s16.record, s16);
+  fs.unlinkSync(path.join(w.home, 'sky-suspend.json'));
+  await w.tick('2026-11-28T02:00:00Z'); // suspended 14:00 -> 02:00 = 12 h; window now ends 11:00
+  s16 = w.state().stages.sky;
+  ok('resume: continues the frozen queue (3 more runs), window extended by 12 h', w.count('skyCheck.js run-next') === 6 && s16.runs === 6 && Math.abs(s16.suspendedMs - 12 * 3600e3) < 1000 && Math.abs(Date.parse(s16.windowEnd) - Date.parse('2026-11-28T11:00:00Z')) < 1000 && s16.suspensions.length === 1 && s16.status === 'pending', s16);
+  await w.tick('2026-11-28T03:00:00Z');
+  s16 = w.state().stages.sky;
+  ok('after resume: all 8 runs then one verdict', w.count('skyCheck.js run-next') === 8 && w.count('skyCheck.js verdict') === 1 && s16.status === 'done', s16);
+  // a suspend file before sky ever started does not change the launch rule
+  w = world({ reached: true });
+  fs.mkdirSync(w.home, { recursive: true }); fs.writeFileSync(path.join(w.home, 'sky-suspend.json'), JSON.stringify({ by: 'sp1' }));
+  await w.tick('2026-11-27T13:00:00Z');
+  ok('suspend file before launch: the 2 h launch rule is unchanged (launches), then holds at the next run boundary', w.count('skyCheck.js run-next') === 1 && w.state().stages.sky.status === 'suspended', w.state().stages.sky);
+
   console.log(fail ? `${fail} FAILED` : 'all passed');
   process.exit(fail ? 1 : 0);
 })();

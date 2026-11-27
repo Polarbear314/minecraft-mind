@@ -225,9 +225,30 @@ async function stageSky(c, st, state) {
     st.status = 'done'; st.record = { ...(vm ? JSON.parse(vm[1]) : { verdict: 'INCONCLUSIVE', why: [`verdict tool exit ${vr.code}`] }), stop: why, at: iso(nowT()) };
     return `sky ${why}: verdict ${st.record.verdict} (deployment is NOT done by the coordinator)`;
   };
+  // SP1 deadline amendment (mindbot-first-learning-morning-deadline-20261127.md, item 2): a scheduling-only suspension at
+  // a RUN boundary (this check runs only between runs; a playing run is never stopped). While <home>/sky-suspend.json
+  // exists the stage records status "suspended" (not a verdict, not failed/blocked) and starts no run; the frozen order,
+  // recorded runs, worlds and manifest are untouched. When the file is removed the stage resumes where it stopped and
+  // its 10 h run window is extended by the suspended time (so the suspension never exhausts it).
+  const suspended = () => {
+    const susp = st.started ? readJson(path.join(c.home, 'sky-suspend.json')) : null;
+    if (susp) {
+      if (st.status !== 'suspended') { st.suspendedAt = iso(nowT()); st.suspension = susp; }
+      st.status = 'suspended'; c.save();
+      return `sky SUSPENDED for ${susp.by || 'unknown'} at a run boundary (${st.runs || 0}/${CFG.SKY_RUNS} runs recorded; frozen order and remaining queue kept; not a verdict)`;
+    }
+    if (st.status === 'suspended') {
+      const ms = Math.max(0, nowT() - Date.parse(st.suspendedAt)); st.suspendedMs = (st.suspendedMs || 0) + ms;
+      (st.suspensions = st.suspensions || []).push({ ...(st.suspension || {}), from: st.suspendedAt, to: iso(nowT()), ms });
+      delete st.suspendedAt; delete st.suspension; st.status = 'pending';
+      st.windowEnd = iso(Date.parse(st.started) + CFG.SKY_WINDOW_MS + st.suspendedMs); c.save();
+    }
+    return null;
+  };
   for (let k = 0; k < CFG.SKY_RUNS_PER_TICK; k++) {
     if ((st.runs || 0) >= CFG.SKY_RUNS) return finish('all runs recorded');
-    const end = st.started ? Date.parse(st.started) + CFG.SKY_WINDOW_MS : nowT() + CFG.SKY_WINDOW_MS;
+    const sus = suspended(); if (sus) return sus;
+    const end = st.started ? Date.parse(st.started) + CFG.SKY_WINDOW_MS + (st.suspendedMs || 0) : nowT() + CFG.SKY_WINDOW_MS;
     if (nowT() + CFG.SKY_RUN_MIN * 60e3 > end) return finish(`10 h window exhausted after ${st.runs || 0} runs`);
     if (Date.now() - t0 > CFG.SKY_TICK_MAX_MS) return `sky: ${st.runs || 0} runs, continuing next tick`;
     const held = writeLockHeld(c.m, nowT()); if (held) { st.lastWait = `write.lock held by ${held.by || held.pid} at ${iso(nowT())}`; return `sky waiting: ${st.lastWait}`; }

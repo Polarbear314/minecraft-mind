@@ -28,7 +28,9 @@ const MANIFEST = path.join(HOME, 'manifest.json');
 const PY = path.join(M, 'agent', '.venv-laya', 'Scripts', 'python.exe');
 const HERE = __dirname;
 const CFG = {
-  EXPIRY: Date.parse('2026-12-01T12:00:00Z'), BLACKOUT_UTC: [4.5, 12.5], TICK_MAX_MS: 2.5 * 3600e3, WRITE_LOCK_LIVE: 3 * 3600e3,
+  // Timing amendment 2026-11-27 23:50Z (mindbot-first-learning-morning-deadline-20261127.md items 3-4), scheduling only:
+  // the blanket 04:30-12:30Z blackout is removed (was [4.5, 12.5]); write.lock, ports and every scientific rule unchanged.
+  EXPIRY: Date.parse('2026-12-01T12:00:00Z'), BLACKOUT_UTC: null, TICK_MAX_MS: 2.5 * 3600e3, WRITE_LOCK_LIVE: 3 * 3600e3,
   MC_PORT: 25568, RCON_PORT: 25578, CORTEX_PORT: 3011, BOT: 'MindBot',
   START_TIME: 13000, GAME_TICKS: 10000, WALL_CAP_MIN: 12,
   PRACTICE_SEEDS: Array.from({ length: 12 }, (_, i) => String(1128201 + i)), PRACTICE_PER_SEED: 2, PRACTICE_CAP: 24,
@@ -47,7 +49,7 @@ const readJson = (f, d = null) => { try { return JSON.parse(fs.readFileSync(f, '
 const writeJson = (f, x) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(`${f}.tmp`, JSON.stringify(x, null, 1)); fs.renameSync(`${f}.tmp`, f); };
 const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 function alive(pid) { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } }
-function inBlackout(now) { const d = new Date(now); const h = d.getUTCHours() + d.getUTCMinutes() / 60; return h >= CFG.BLACKOUT_UTC[0] && h < CFG.BLACKOUT_UTC[1]; }
+function inBlackout(now) { if (!CFG.BLACKOUT_UTC) return false; const d = new Date(now); const h = d.getUTCHours() + d.getUTCMinutes() / 60; return h >= CFG.BLACKOUT_UTC[0] && h < CFG.BLACKOUT_UTC[1]; }
 function copyDir(src, dst, skip = () => false) { fs.mkdirSync(dst, { recursive: true }); for (const e of fs.readdirSync(src, { withFileTypes: true })) { if (skip(e.name)) continue; const s = path.join(src, e.name); const d = path.join(dst, e.name); if (e.isDirectory()) copyDir(s, d, skip); else fs.copyFileSync(s, d); } }
 function treeHash(dir, skip = () => false) { const h = crypto.createHash('sha256'); const walk = (d, rel) => { for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) { if (skip(e.name)) continue; const p = path.join(d, e.name); const r = `${rel}/${e.name}`; if (e.isDirectory()) walk(p, r); else { h.update(r); h.update(fs.readFileSync(p)); } } }; walk(dir, ''); return h.digest('hex'); }
 const portOpen = (port) => new Promise((res) => { const c = net.connect(port, '127.0.0.1'); c.on('connect', () => { c.destroy(); res(true); }); c.on('error', () => res(false)); });
@@ -128,8 +130,9 @@ function verdictOf(eps) {
 function gate({ now, skyStatus, writeLock, state }) {
   if (now >= CFG.EXPIRY) return { act: false, why: 'expired' };
   if (['done', 'nogo', 'fail', 'expired', 'failed'].includes(state.phase)) return { act: false, why: `finished: ${state.phase}` };
-  if (!['done', 'failed', 'expired', 'blocked'].includes(skyStatus)) return { act: false, why: `sky stage ${skyStatus || 'unknown'}: the sandbox resources stay with it` };
-  if (inBlackout(now)) return { act: false, why: 'dream window (04:30-12:30Z)' };
+  // "suspended" = the v117 coordinator acknowledged the SP1 suspension at a run boundary (no sky run is playing).
+  if (!['done', 'failed', 'expired', 'blocked', 'suspended'].includes(skyStatus)) return { act: false, why: `sky stage ${skyStatus || 'unknown'}: the sandbox resources stay with it` };
+  if (inBlackout(now)) return { act: false, why: 'dream window' };
   if (writeLock && now - Date.parse(writeLock.ts) < CFG.WRITE_LOCK_LIVE && writeLock.by !== 'sp1') return { act: false, why: `write.lock held by ${writeLock.by || writeLock.pid}` };
   return { act: true };
 }
@@ -436,6 +439,15 @@ async function step(st) {
   return `nothing to do in ${st.phase}`;
 }
 
+// The sky suspension (v117 coordinator, deadline amendment item 2) is SP1's: released (kept as a record, never deleted)
+// as soon as SP1 reaches a terminal phase, so the sky check resumes its frozen queue at the next coordinator tick.
+const TERMINAL = ['done', 'nogo', 'fail', 'failed', 'expired'];
+function releaseSky(home = path.join(M, 'logs', 'layers', 'coord-v117')) {
+  const f = path.join(home, 'sky-suspend.json'); const s = readJson(f);
+  if (!s || s.by !== 'sp1') return null;
+  const to = path.join(home, `sky-suspend-released-${iso().replace(/[:.]/g, '')}.json`); fs.renameSync(f, to); return to;
+}
+
 async function tick({ now = Date.now(), maxMs = CFG.TICK_MAX_MS } = {}) {
   fs.mkdirSync(HOME, { recursive: true });
   const held = readJson(LOCK); if (held && alive(held.pid)) return say(`another SP1 tick runs (pid ${held.pid})`);
@@ -447,11 +459,15 @@ async function tick({ now = Date.now(), maxMs = CFG.TICK_MAX_MS } = {}) {
     const t0 = Date.now();
     for (;;) {
       const g = gate({ now: Date.now(), skyStatus, writeLock: readJson(path.join(M, 'logs', 'layers', 'write', 'write.lock')), state: st });
-      if (!g.act) { if (g.why === 'expired' && !['done', 'nogo', 'fail', 'failed'].includes(st.phase)) { st.phase = 'expired'; st.why = `expired in ${st.phase}`; } st.lastWait = `${iso()} ${g.why}`; say(`waiting: ${g.why}`); break; }
+      if (!g.act) { if (g.why === 'expired' && !['done', 'nogo', 'fail', 'failed'].includes(st.phase)) { st.phase = 'expired'; st.why = `expired in ${st.phase}`; } if (!(st.lastWait || '').endsWith(` ${g.why}`)) say(`waiting: ${g.why}`); st.lastWait = `${iso()} ${g.why}`; break; }
       const r = await step(st); st.last = `${iso()} ${r}`; say(r); writeJson(STATE, st);
       if (Date.now() - t0 > maxMs || ['done', 'nogo', 'fail', 'failed', 'expired'].includes(st.phase)) break;
     }
-  } finally { await stopService(); writeJson(STATE, st); try { fs.unlinkSync(LOCK); } catch (_) { /* gone */ } }
+  } finally {
+    await stopService();
+    if (TERMINAL.includes(st.phase)) { const r = releaseSky(); if (r) { st.skyReleased = r; say(`sky suspension released (${r})`); } }
+    writeJson(STATE, st); try { fs.unlinkSync(LOCK); } catch (_) { /* gone */ }
+  }
   return st;
 }
 
@@ -463,4 +479,4 @@ if (require.main === module) {
     console.log('usage: node sp1.js tick|status');
   })().catch((e) => { say(`failed: ${e.stack || e.message}`); process.exitCode = 1; });
 }
-module.exports = { CFG, practiceSlots, evalSlots, practiceDecision, nextSlot, signFlipP, verdictOf, gate, evalHoursUsed };
+module.exports = { releaseSky, TERMINAL, inBlackout, CFG, practiceSlots, evalSlots, practiceDecision, nextSlot, signFlipP, verdictOf, gate, evalHoursUsed };

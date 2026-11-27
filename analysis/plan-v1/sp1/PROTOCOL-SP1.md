@@ -134,3 +134,16 @@ When a hostile is within 6 blocks at Survival's question, Survival's own choice 
   - no other SP1 tick is running (its own lock).
 - **State:** `sandbox/sp1/state.json`, with single-run status and ledgers. Every step is resumable, there are no duplicates, and nothing is ever promoted.
 - **Expiry:** an unfinished state is recorded as expired, not passed.
+
+## Amendment T1 (timing only), declared 2026-11-27 23:47Z, before any SP1 collection
+- **Authority:** `C:/Users/hrisch/Documents/mindbot-first-learning-morning-deadline-20261127.md`. The user set a deadline: one completed learning cycle by Saturday 2026-11-28 09:00 Eastern (14:00Z).
+- **What changes (scheduling only):**
+  1. **Sky suspension.** The v117 sky check is suspended at a run boundary, after run 4 (seed 1127102, sky words off). That completes its second ABBA pair. The mechanism:
+     - a temporary `write.lock` (by:'sp1', not a GPU job) makes the coordinator tick then running return before run 5; it is released once that tick exits;
+     - then `logs/layers/coord-v117/sky-suspend.json` makes the coordinator record status `suspended`. That is not a verdict and not failed or blocked.
+     - Sky's recorded runs, frozen order, worlds, manifest and remaining queue are untouched, and no partial sky result is read or scored.
+     - Its 10-hour run window is extended by the suspended time. SP1 releases the suspension, keeping the file as a record, as soon as it reaches any terminal phase. The sky check then resumes at run 5.
+  2. **Blackout removed.** SP1's blanket 04:30–12:30Z blackout no longer applies. `write.lock` (one GPU owner, which includes the live dream), ports 25568/25578/3011 and the tick lock are unchanged.
+  3. **Gate.** SP1 now also acts when the sky stage is `suspended`, meaning the coordinator acknowledged the suspension and no sky run is playing.
+  4. **Cadence.** The Windows task runs every 5 minutes instead of 30. A tick already chains steps for up to 2.5 hours. IgnoreNew plus the tick lock keep it to one worker, and the longest step (training, killed at 45 minutes) keeps a tick inside the task's 4-hour limit.
+- **Unchanged:** behaviour H, the labeller, the support rules (stop at ≥ 300 rows and 60 encounters; NO-GO under 80 / 25 at the cap), the 24-episode practice cap, ONE candidate within 45 GPU minutes, 10 untouched evaluation seeds in ABBA order with the 4-hour cap, the primary test, all guards, scored once, preservation, no promotion and no live deployment. The deadline is not a stop rule. If the cycle cannot finish by 14:00Z, the projected miss is recorded and the bounded attempt continues unchanged.

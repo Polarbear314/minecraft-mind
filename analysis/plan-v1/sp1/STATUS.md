@@ -1,5 +1,19 @@
 # SP1 status (the one current-scope record; the protocol itself is PROTOCOL-SP1.md, frozen)
 
+## 2026-11-27 23:47Z: Amendment T1 (timing only, user deadline 2026-11-28 14:00Z), handoff in progress
+- The user set a deadline: "at least one learning experience done by tomorrow morning", with encouragement ("I know this is hard but I believe in it"). The brief is `mindbot-first-learning-morning-deadline-20261127.md`.
+- **Amendment T1, declared before any collection** (see PROTOCOL-SP1.md):
+  - the sky check is suspended at a run boundary after run 4 (completes pair 2);
+  - SP1's 04:30–12:30Z blackout is removed;
+  - the gate accepts sky `suspended`;
+  - 5-minute watchdog cadence;
+  - every scientific rule is unchanged.
+- **Handoff:**
+  - 23:44:35Z: a temporary `write.lock` (by:'sp1', not a GPU job) makes the running coordinator tick (pid 7988) return before sky run 5;
+  - `sky-suspend.json` is written;
+  - sky run 4 is let finish (expected about 00:10Z), with no episode killed.
+- **Tests:** `sp1.test.js` 36/36 (7 new); `coordinator.test.js` 43/43 (5 new suspension tests).
+
 ## 2026-11-27 21:35Z: Stage A done, continuation live, waiting on the sky check
 - **Stage A (CPU, about 15 active minutes of the 90 allowed), commands:**
   - `python analysis/plan-v1/sp1/feasibility.py 2026-11-24T00:00:00Z 2026-11-27T21:20:00Z feasibility-dev.json`

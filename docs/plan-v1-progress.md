@@ -681,3 +681,8 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
   Data path exercised: 132 unharmed own-choice rows / 80 encounters (dev only, never trained on); row schema = trainer's.
 - Protocol frozen: analysis/plan-v1/sp1/PROTOCOL-SP1.md. Runner sp1.js; tests sp1.test.js 29/29, surviveFlee.test.js 6/6, arbitration.test.js unchanged.
 - Next trigger: the first SP1 tick after the sky stage closes and outside 04:30-12:30Z -> prepare (22 worlds) -> practice.
+
+## 2026-11-27 23:47Z: SP1 amendment T1 (timing only) for the user's morning deadline
+- User deadline: one completed learning cycle by 2026-11-28 14:00Z (brief `mindbot-first-learning-morning-deadline-20261127.md`).
+- The sky check is suspended at the run-4 boundary (status `suspended`, not a verdict; window extended by the suspended time; resumes at run 5 when SP1 ends). SP1's blackout is removed and its cadence is 5 minutes. Scientific rules are unchanged.
+- Tests: sp1 36/36, coordinator 43/43.

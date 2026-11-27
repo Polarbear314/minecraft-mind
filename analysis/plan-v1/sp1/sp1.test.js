@@ -22,7 +22,22 @@ ok('cap with enough -> train', S.practiceDecision(Array.from({ length: 24 }, (_,
 // gate
 const st = { phase: 'practice' }; const day = Date.parse('2026-11-28T14:00:00Z');
 ok('gate: sky running -> wait', !S.gate({ now: day, skyStatus: 'running', writeLock: null, state: st }).act, null);
-ok('gate: dream window -> wait', !S.gate({ now: Date.parse('2026-11-28T05:00:00Z'), skyStatus: 'done', writeLock: null, state: st }).act, null);
+// timing amendment 2026-11-27 (deadline brief items 2-4): blackout removed; sky "suspended" frees the sandbox; locks unchanged
+ok('amendment: 05:00Z (former blackout) -> act', S.gate({ now: Date.parse('2026-11-28T05:00:00Z'), skyStatus: 'done', writeLock: null, state: st }).act && !S.inBlackout(Date.parse('2026-11-28T08:00:00Z')), null);
+ok('amendment: sky suspended (acknowledged at a run boundary) -> act', S.gate({ now: day, skyStatus: 'suspended', writeLock: null, state: st }).act, null);
+ok('amendment: sky pending between runs (not acknowledged) -> wait', !S.gate({ now: day, skyStatus: 'pending', writeLock: null, state: st }).act, null);
+ok('amendment: write.lock held by the dream still blocks at 05:00Z', !S.gate({ now: Date.parse('2026-11-28T05:00:00Z'), skyStatus: 'suspended', writeLock: { by: 'dream', ts: '2026-11-28T04:59:00Z' }, state: st }).act, null);
+{
+  const os = require('os'); const fs = require('fs'); const path = require('path');
+  const h = fs.mkdtempSync(path.join(os.tmpdir(), 'sp1rel-'));
+  ok('releaseSky: nothing to release -> null', S.releaseSky(h) === null, null);
+  fs.writeFileSync(path.join(h, 'sky-suspend.json'), JSON.stringify({ by: 'someone else' }));
+  ok('releaseSky: never releases another holder', S.releaseSky(h) === null && fs.existsSync(path.join(h, 'sky-suspend.json')), null);
+  fs.writeFileSync(path.join(h, 'sky-suspend.json'), JSON.stringify({ by: 'sp1' }));
+  const r = S.releaseSky(h);
+  ok('releaseSky: own suspension renamed to a kept record', r && !fs.existsSync(path.join(h, 'sky-suspend.json')) && fs.existsSync(r), r);
+  ok('terminal phases cover every finish', ['done', 'nogo', 'fail', 'failed', 'expired'].every((p) => S.TERMINAL.includes(p)), S.TERMINAL);
+}
 ok('gate: write.lock held by another -> wait', !S.gate({ now: day, skyStatus: 'done', writeLock: { by: 'dream', ts: new Date(day - 60e3).toISOString() }, state: st }).act, null);
 ok('gate: stale write.lock ignored', S.gate({ now: day, skyStatus: 'done', writeLock: { by: 'dream', ts: new Date(day - 4 * 3600e3).toISOString() }, state: st }).act, null);
 ok('gate: own write.lock ignored', S.gate({ now: day, skyStatus: 'done', writeLock: { by: 'sp1', ts: new Date(day).toISOString() }, state: st }).act, null);
