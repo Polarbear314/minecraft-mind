@@ -1158,3 +1158,10 @@ Gates, applied as declared:
 - **Step-up check:** in the last 30 min Survival chose stepUp 117 times and "look for food" 458 times. The body gained no height: it went from y −12 to −13, and fell to −16 before the rescue.
 - Rescue 9 had placed it only about 10 blocks from this shaft. This rescue (`logs/rescue-2026-11-27b.js` / `.log`) orders its candidate spots by distance from the six known open shafts, and uses only spots at least 15 blocks from all of them. It teleported MindBot to (-198.5, 65, 588.5) at 06:53:43 UTC. Nothing else was changed. It was on the surface at y 61 by 06:54:01, at health 8 and food 0. The watcher was restarted.
 - So far, step-up has not freed the body once in live play. Re-entering open shafts now accounts for three of the last five rescues (8, 10, and partly 9).
+
+## 2026-11-27 09:41 UTC: eleventh logged rescue (09:40 UTC), after two deaths that respawned it inside the dug spawn column
+- **Alert:** STALL at 09:39 UTC at (-205.5, -28, 639.7), next to the deep shaft from rescues 9 and 10. Health 10, food 0, empty inventory.
+- **Climbing check:** in the last 30 minutes Survival chose step up 148 times, but y stayed between -29 and -26, so it gained no height. This rescue is marked as made during step-up attempts.
+- **How it got there:** rescue 10 left it on the surface at 06:53 UTC. It then died twice, at 07:02 and 07:33 UTC. Each time it respawned at **(-191.5, 50, 608.5)**, which is 22 blocks below the world spawn surface (y 72), inside a dug shaft. From there it walked down through shafts and caves to y -28.
+- **New finding:** the world spawn column is now a shaft, so every death respawns MindBot underground. Rescues cannot fix this, because the next death undoes the rescue. Fixing it would mean a world or spawn change, which is for the plan session or the user to decide. I have made no such change.
+- **Rescue:** teleport only, to (-204.5, 63, 577.5). Nothing else was changed. Log: `logs/rescue-2026-11-27c.log`. Three newly seen shafts and cave entries were added to the distance filter.
