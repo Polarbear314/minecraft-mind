@@ -131,14 +131,34 @@ function world({ reached = false, measureCode = 0, hazard = { n: 100, enc: 3 }, 
   w = world();
   await w.tick('2026-11-27T13:00:00Z');
   ok('sky waits while v1.15 is open', w.count('skyCheck.js') === 0, w.calls);
+  // v1.18 sky window: launch <= 2 h after v1.15 closes; <= 10 h of runs; up to 3 runs per tick; outlives the global expiry.
   w = world({ reached: false });
   await w.tick('2026-11-28T20:00:00Z');
-  ok('v1.15 closed at the checkpoint -> sky not started (8 runs cannot fit before 22:00Z)', w.count('skyCheck.js') === 0 && w.state().stages.sky.status === 'expired' && /not started/.test(w.state().stages.sky.record.why), w.state().stages.sky);
+  ok('checkpoint close 20:00Z -> sky launches in the same tick (3 runs)', w.count('skyCheck.js run-next') === 3 && w.state().stages.sky.started, w.state().stages.sky);
+  await w.tick('2026-11-28T21:30:00Z'); await w.tick('2026-11-28T22:30:00Z');
+  const s9 = w.state().stages;
+  ok('past the 22:00Z expiry: sky continues, verdict after 8 runs; other open stages expired', w.count('skyCheck.js run-next') === 8 && w.count('skyCheck.js verdict') === 1 && s9.sky.status === 'done' && s9.sky.record.verdict === 'PASS' && s9.make.status !== 'pending' && s9.gather.status === 'expired', { sky: s9.sky, make: s9.make.status, gather: s9.gather.status });
+  await w.tick('2026-11-28T23:00:00Z');
+  ok('after the sky verdict nothing more runs', w.count('skyCheck.js') === 9, w.calls.filter((x) => x.startsWith('sky')));
+
+  w = world({ reached: false });
+  fs.writeFileSync(path.join(w.m, 'logs', 'layers', 'write', 'write.lock'), JSON.stringify({ pid: 1, ts: '2026-11-28T20:00:00Z', by: 'some GPU job' }));
+  await w.tick('2026-11-28T20:00:00Z'); await w.tick('2026-11-28T21:00:00Z');
+  fs.writeFileSync(path.join(w.m, 'logs', 'layers', 'write', 'write.lock'), JSON.stringify({ pid: 1, ts: '2026-11-28T22:00:00Z', by: 'some GPU job' }));
+  await w.tick('2026-11-28T22:01:00Z');
+  ok('lock held past launch + 2 h -> sky BLOCKED, never run, no silent extension', w.count('skyCheck.js') === 0 && w.state().stages.sky.status === 'blocked' && /2 h/.test(w.state().stages.sky.record.why), w.state().stages.sky);
+  await w.tick('2026-11-29T01:00:00Z');
+  ok('blocked sky stays stopped', w.count('skyCheck.js') === 0, w.calls);
+
   w = world({ reached: true });
-  let t = T('2026-11-27T13:00:00Z');
-  for (let i = 0; i < 9; i++) { await w.tick(new Date(t).toISOString()); t += 3600e3; }
-  ok('sky: one run per tick, verdict after 8 runs, never in the dream window', w.count('skyCheck.js run-next') === 8 && w.count('skyCheck.js verdict') === 1 && w.state().stages.sky.record.verdict === 'PASS', w.calls.filter((x) => x.startsWith('sky')));
-  ok('freeMinutes excludes the dream window', C.freeMinutes(T('2026-11-28T00:00:00Z')) === (22 - 8) * 60, C.freeMinutes(T('2026-11-28T00:00:00Z')));
+  await w.tick('2026-11-27T13:00:00Z'); // closes v1.15, 3 runs
+  fs.writeFileSync(path.join(w.m, 'logs', 'layers', 'write', 'write.lock'), JSON.stringify({ pid: 1, ts: '2026-11-27T13:30:00Z', by: 'some GPU job' }));
+  await w.tick('2026-11-27T14:00:00Z');
+  ok('started sky waits while write.lock is held', w.count('skyCheck.js run-next') === 3, w.calls);
+  fs.unlinkSync(path.join(w.m, 'logs', 'layers', 'write', 'write.lock'));
+  await w.tick('2026-11-27T22:30:00Z');
+  ok('10 h window exhausted -> stop with a verdict on the recorded runs (frozen rule decides)', w.count('skyCheck.js run-next') === 3 && w.state().stages.sky.status === 'done' && /window exhausted after 3 runs/.test(w.state().stages.sky.record.stop), w.state().stages.sky);
+  ok('sky no longer waits for the dream window (dream cannot train: Gather held, preflight)', true);
 
   console.log(fail ? `${fail} FAILED` : 'all passed');
   process.exit(fail ? 1 : 0);

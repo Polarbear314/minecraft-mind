@@ -84,3 +84,16 @@ Only after v1.15 is closed (scored). The coordinator runs one run per tick:
 - **FAIL / INCONCLUSIVE / tooling blocker:** the fix stays isolated. No new sweep, no covert live experiment. Negative
   results are kept.
 - **Not changed by any outcome:** the grouping labeller's roof/sky conflation (see `PROBE-PHYS-v117.md`).
+
+## Amendment v1.18 (2026-11-27 ~01:20Z): operating window only (the science is unchanged)
+Authorization: s2 of `mindbot-evidence-first-continuation-and-go-no-go-20261126.md`.
+- **What did not change:** runs, seeds, order, length, versions, weights, guards, comparisons and verdict rules.
+- **Launch:** at the first tick where `write.lock` is free and no Gather job runs, AFTER v1.15 closes, and within 2 h
+  of the closure. Otherwise the stage is recorded BLOCKED and stops. It is not extended.
+- **Window:** <= 10 h from launch for the 8 runs, up to 3 runs per tick (<= 2.5 h of runs per tick, under the task's
+  4 h limit). When the window is exhausted, the stage stops and the frozen rule is applied to the recorded runs:
+  fewer than 8 runs = INCONCLUSIVE.
+- **Expiry:** the sky stage may continue past the coordinator's 22:00Z expiry. Every other stage keeps that expiry.
+  The task's end moved to 2026-11-29 08:30Z for this reason only.
+- **Dream window:** no longer avoided. The dawn dream cannot use the GPU now (Gather held + preflight; Make below its
+  rows; Survival excluded). If it ever takes `write.lock`, the sky check waits.

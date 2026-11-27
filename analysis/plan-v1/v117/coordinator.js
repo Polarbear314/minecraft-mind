@@ -33,6 +33,8 @@ const CFG = {
   EVERY: 2 * 3600e3, BACKOFF: 3600e3, MAX_TRIES: 3, LOCK_STALE: 8 * 3600e3, WRITE_LOCK_LIVE: 3 * 3600e3,
   BLACKOUT_UTC: [4.5, 12.5], // the dawn dream fires at the first in-game dawn inside local 00:00-07:00 (UTC-5) = 05-12Z
   SKY_RUN_MIN: 55, SKY_RUNS: 8,
+  // v1.18 (s2 of mindbot-evidence-first-continuation-and-go-no-go-20261126.md): the sky stage's own operating window.
+  SKY_LAUNCH_MS: 2 * 3600e3, SKY_WINDOW_MS: 10 * 3600e3, SKY_RUNS_PER_TICK: 3, SKY_TICK_MAX_MS: 2.5 * 3600e3,
   GATHER_MIN_UNIQUE: 150, GATHER_MIN_ENC: 6, ENC_GAP: 10 * 60e3, GATHER_VERSION: 101, PRE_DEATH_SECS: 120,
 };
 
@@ -83,7 +85,7 @@ function fail(st, now, why) {
 async function stageV115(c, st) {
   const v115 = path.join(c.code, 'analysis', 'plan-v1', 'v115');
   const scoredAny = [path.join(c.m, 'analysis', 'plan-v1', 'v115', 'prospective-score.json'), path.join(v115, 'prospective-score.json')].find((f) => fs.existsSync(f));
-  if (scoredAny) { const s = readJson(scoredAny, {}); st.status = 'done'; st.record = { verdict: s.verdict || '?', at: s.at || null, file: scoredAny, by: st.record && st.record.scoredByCoordinator ? 'coordinator' : 'found' }; return 'v115 closed'; }
+  if (scoredAny) { const s = readJson(scoredAny, {}); st.status = 'done'; st.record = { verdict: s.verdict || '?', at: s.at || null, file: scoredAny, by: st.record && st.record.scoredByCoordinator ? 'coordinator' : 'found', closedAt: (st.record && st.record.closedAt) || iso(c.now) }; return 'v115 closed'; }
   const due = c.now >= CFG.CHECKPOINT;
   if (!due && st.nextCheck && c.now < Date.parse(st.nextCheck)) return 'v115 not due';
   const dir = path.join(c.home, 'v115'); fs.mkdirSync(dir, { recursive: true });
@@ -104,7 +106,7 @@ async function stageV115(c, st) {
   const f = path.join(v115, 'prospective-score.json');
   if (r.code !== 0 || !fs.existsSync(f)) { fail(st, c.now, `score exit ${r.code}: ${r.out.slice(-200)}`); return 'v115 score failed'; }
   const res = readJson(f, {});
-  st.status = 'done'; st.record = { ...st.record, verdict: res.verdict, at: res.at, file: f };
+  st.status = 'done'; st.record = { ...st.record, verdict: res.verdict, at: res.at, file: f, closedAt: iso(c.now) };
   return `v115 SCORED: ${res.verdict}`;
 }
 
@@ -181,30 +183,38 @@ async function stageMake(c, st) {
 }
 
 async function stageSky(c, st, state) {
-  if (!state.stages.v115 || state.stages.v115.status !== 'done') return 'sky waits for v1.15 to close';
+  const v = state.stages.v115;
+  if (!v || v.status !== 'done') return 'sky waits for v1.15 to close';
   const sky = path.join(c.code, 'analysis', 'plan-v1', 'v117', 'skyCheck.js');
-  if (!st.started) {
-    const need = CFG.SKY_RUNS * CFG.SKY_RUN_MIN; const free = freeMinutes(c.now);
-    if (free < need) { st.status = 'expired'; st.record = { why: `not started: ${free} free min before expiry, ${need} needed for all ${CFG.SKY_RUNS} runs (a partial check is INCONCLUSIVE by the frozen rule)`, at: iso(c.now) }; return st.record.why; }
+  const closed = Date.parse((v.record && (v.record.closedAt || v.record.at)) || iso(c.now));
+  const t0 = Date.now(); const nowT = () => c.now + (Date.now() - t0);
+  if (!st.started && nowT() > closed + CFG.SKY_LAUNCH_MS) {
+    st.status = 'blocked'; st.record = { why: `not launched within 2 h of the v1.15 closure (${iso(closed)}); last wait: ${st.lastWait || 'none recorded'}`, at: iso(nowT()) };
+    return `sky BLOCKED: ${st.record.why}`;
   }
-  if (inBlackout(c.now)) return 'sky waiting: dawn-dream window';
-  const held = writeLockHeld(c.m, c.now); if (held) return `sky waiting: write.lock held by ${held.by || held.pid}`;
-  if (state.stages.gather && state.stages.gather.status === 'running') return 'sky waiting: gather attempt';
-  if (c.now + CFG.SKY_RUN_MIN * 60e3 > CFG.EXPIRY) return 'sky: no run fits before expiry';
-  if (st.nextCheck && c.now < Date.parse(st.nextCheck)) return 'sky backoff';
-  st.started = st.started || iso(c.now); st.status = 'running'; c.save();
-  const r = await c.exec(process.execPath, [sky, 'run-next']);
-  st.status = 'pending';
-  const m = r.out.match(/SKY (\{.*\})/);
-  const info = m ? JSON.parse(m[1]) : null;
-  if (r.code !== 0 || !info) { fail(st, c.now, `skyCheck run-next exit ${r.code}: ${r.out.slice(-200)}`); return 'sky run failed (recorded)'; }
-  st.runs = info.done; st.tries = 0;
-  if (info.done < CFG.SKY_RUNS) return `sky run ${info.done}/${CFG.SKY_RUNS} recorded`;
-  const v = await c.exec(process.execPath, [sky, 'verdict']);
-  const vm = v.out.match(/VERDICT (\{.*\})/);
-  if (!vm) { fail(st, c.now, `verdict exit ${v.code}`); return 'sky verdict failed'; }
-  st.status = 'done'; st.record = JSON.parse(vm[1]);
-  return `sky verdict ${st.record.verdict} (deployment is NOT done by the coordinator)`;
+  const finish = async (why) => {
+    const vr = await c.exec(process.execPath, [sky, 'verdict']);
+    const vm = vr.out.match(/VERDICT (\{.*\})/);
+    st.status = 'done'; st.record = { ...(vm ? JSON.parse(vm[1]) : { verdict: 'INCONCLUSIVE', why: [`verdict tool exit ${vr.code}`] }), stop: why, at: iso(nowT()) };
+    return `sky ${why}: verdict ${st.record.verdict} (deployment is NOT done by the coordinator)`;
+  };
+  for (let k = 0; k < CFG.SKY_RUNS_PER_TICK; k++) {
+    if ((st.runs || 0) >= CFG.SKY_RUNS) return finish('all runs recorded');
+    const end = st.started ? Date.parse(st.started) + CFG.SKY_WINDOW_MS : nowT() + CFG.SKY_WINDOW_MS;
+    if (nowT() + CFG.SKY_RUN_MIN * 60e3 > end) return finish(`10 h window exhausted after ${st.runs || 0} runs`);
+    if (Date.now() - t0 > CFG.SKY_TICK_MAX_MS) return `sky: ${st.runs || 0} runs, continuing next tick`;
+    const held = writeLockHeld(c.m, nowT()); if (held) { st.lastWait = `write.lock held by ${held.by || held.pid} at ${iso(nowT())}`; return `sky waiting: ${st.lastWait}`; }
+    if (state.stages.gather && state.stages.gather.status === 'running') { st.lastWait = 'gather job running'; return 'sky waiting: gather job'; }
+    if (st.nextCheck && nowT() < Date.parse(st.nextCheck)) return 'sky backoff';
+    if (!st.started) { st.started = iso(nowT()); st.windowEnd = iso(nowT() + CFG.SKY_WINDOW_MS); }
+    st.status = 'running'; c.save();
+    const r = await c.exec(process.execPath, [sky, 'run-next']);
+    st.status = 'pending';
+    const m = r.out.match(/SKY (\{.*\})/);
+    if (r.code !== 0 || !m) { fail(st, nowT(), `skyCheck run-next exit ${r.code}: ${r.out.slice(-200)}`); if (st.status === 'failed') return finish('tooling failure (3 tries)'); return 'sky run failed (recorded, bounded retry)'; }
+    st.runs = JSON.parse(m[1]).done; st.tries = 0; c.save();
+  }
+  return (st.runs || 0) >= CFG.SKY_RUNS ? finish('all runs recorded') : `sky ${st.runs}/${CFG.SKY_RUNS} runs recorded`;
 }
 
 // ---------------------------------------------------------------- one tick
@@ -227,14 +237,19 @@ async function tick({ now = Date.now(), home = path.join(M, 'logs', 'layers', 'c
   try {
     // A stage left "running" by a killed tick is resumable: back to pending (its own records decide what is left).
     for (const [k, st] of Object.entries(state.stages)) if (st.status === 'running') { say(`${k} was running in a dead tick: resuming as pending`); st.status = 'pending'; }
-    if (now >= CFG.EXPIRY) {
-      for (const [k, st] of Object.entries(state.stages)) if (!['done', 'failed', 'expired'].includes(st.status)) { st.status = 'expired'; st.record = { ...(st.record || {}), checkpoint: `expired ${iso(CFG.EXPIRY)} unfinished`, at: iso(now) }; msgs.push(`${k} expired`); }
+    const skyAlive = state.stages.v115.status === 'done' && !['done', 'failed', 'expired', 'blocked'].includes(state.stages.sky.status);
+    if (now >= CFG.EXPIRY && skyAlive) {
+      // v1.18: the sky stage has its own window (launch <= 2 h after v1.15 closes, <= 10 h of runs); others expired.
+      for (const [k, st] of Object.entries(state.stages)) if (k !== 'sky' && !['done', 'failed', 'expired'].includes(st.status)) { st.status = 'expired'; st.record = { ...(st.record || {}), checkpoint: `expired ${iso(CFG.EXPIRY)} unfinished`, at: iso(now) }; msgs.push(`${k} expired`); }
+      try { msgs.push(`sky: ${await stageSky(c, state.stages.sky, state)}`); } catch (e) { fail(state.stages.sky, now, e.message); msgs.push(`sky: error ${e.message}`); }
+    } else if (now >= CFG.EXPIRY) {
+      for (const [k, st] of Object.entries(state.stages)) if (!['done', 'failed', 'expired', 'blocked'].includes(st.status)) { st.status = 'expired'; st.record = { ...(st.record || {}), checkpoint: `expired ${iso(CFG.EXPIRY)} unfinished`, at: iso(now) }; msgs.push(`${k} expired`); }
       state.finished = state.finished || iso(now);
     } else {
       const order = [['v115', stageV115], ['gather', stageGather], ['make', stageMake], ['sky', stageSky]];
       for (const [k, fn] of order) {
         const st = state.stages[k];
-        if (['done', 'failed', 'expired'].includes(st.status)) continue;
+        if (['done', 'failed', 'expired', 'blocked'].includes(st.status)) continue;
         try { msgs.push(`${k}: ${await fn(c, st, state)}`); } catch (e) { fail(st, now, e.message); msgs.push(`${k}: error ${e.message}`); }
         save();
       }
