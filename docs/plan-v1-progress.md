@@ -477,3 +477,16 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - Serving: unchanged (a0 / v5+a0 / a0).
 - Retention: not measured.
 - Gameplay: not better.
+
+## 2026-11-27 00:15 UTC: v1.17 Gather bounded attempt result (the ONE attempt; FAILED its gates; not promoted)
+- **gather-a101:** 14.1 GPU min beside the service, write.lock released at the end. Log `logs/layers/coord-v117/gather/gather-a101.log`, report `gather/attempt/gather-a101.json`.
+- **Data:** 41,278 training rows (35,938 "nothing", 5,340 "gather"); 100 held rows from mcDay >= 521, **all of class "nothing"** (no held "gather" row); 1,145 pre-death rows.
+- **Held balanced:** candidate 0.87, unedited 0.78, parent (live gathera = v5 stack + empty adapter) 0.96.
+- **Gates:**
+  - A0 weights moved: PASS.
+  - **A1 held-out: FAIL.** The candidate beats unedited + 0.05 but is below parent - 0.01: it says "nothing" less often than the live model on held "nothing" rows.
+  - A3 drift: PASS.
+  - **v2 water check (CONFIRMATION, first and only look): PASS.** The candidate picked "nothing" on 0.667 of 90 cases vs live 0.567 (needed >= 0.517).
+  - Development half (reported, not gated): candidate 0.685 vs live recorded 0.787.
+- **Verdict:** NOT passed; not promoted (the coordinator never promotes). The one authorized bounded attempt is used. The failure is kept; no retry with other settings.
+- **Reading:** the held split only tests "nothing", so A1 measures yielding, not gathering skill. The update moved the model away from yielding on held rows while looking safer on fresh water-edge questions. This is no evidence of a learned Gather improvement.
