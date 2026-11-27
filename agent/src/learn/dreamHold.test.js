@@ -12,7 +12,9 @@ function setup() {
   const logs = fs.mkdtempSync(path.join(os.tmpdir(), 'hold-'));
   const rows = path.join(logs, 'layers', 'dream', 'rows'); fs.mkdirSync(rows, { recursive: true });
   const patches = path.join(logs, 'layers', 'patches'); fs.mkdirSync(patches, { recursive: true });
-  const lines = []; for (let i = 0; i < 400; i++) lines.push(JSON.stringify({ id: `g${i}`, ts: new Date(Date.UTC(2026, 10, 20, 0, i)).toISOString(), mcDay: 1 + Math.floor(i / 100), label: i % 3 ? 'nothing' : 'gather' }));
+  // 400 distinct rows, one per 15 min (so every row is its own encounter), both classes in every day; a fresh hazard set.
+  const lines = []; for (let i = 0; i < 400; i++) lines.push(JSON.stringify({ id: `g${i}`, ts: new Date(Date.UTC(2026, 10, 20) + i * 15 * 60e3).toISOString(), mcDay: 1 + Math.floor(i / 100), situation: `s${i}`, keys: ['pickup', 'nothing'], label: i % 3 ? 'nothing' : 'pickup' }));
+  fs.writeFileSync(path.join(logs, 'layers', 'dream', 'gather-hazard.json'), JSON.stringify({ cut: '2026-11-28T00:00:00Z', unique: 160, encounters: 7 }));
   fs.writeFileSync(path.join(rows, 'gather-rows-2026-11-20.jsonl'), lines.join('\n') + '\n');
   const cur = { file: 'gather-v5.pt', adapter: 'gather-a0-empty.pt', version: 'a0' };
   fs.writeFileSync(path.join(patches, 'gathera-current.json'), JSON.stringify(cur));
@@ -54,6 +56,11 @@ const ops = { stop: () => false, start: () => {}, sleep: async () => {}, healthy
   w = setup(); hold(w.logs, '{not json');
   ok('corrupt hold.json holds every layer', Object.keys(heldLayers(w.logs)).sort().join() === 'gather,make,survival');
   ok('missing hold.json holds nothing', Object.keys(heldLayers(setup().logs)).length === 0);
+
+  // 6. No hold, but no fresh hazard set: the v1.18 preflight blocks the GPU job inside dream().
+  w = setup(); fs.unlinkSync(path.join(w.logs, 'layers', 'dream', 'gather-hazard.json')); trained = 0;
+  r = await dream({ layers: ['gather'], logs: w.logs, mode: 'beside', log: quiet, ops, runImpl: runC, endpoint: 'http://127.0.0.1:1' });
+  ok('no fresh hazard set -> PREFLIGHT blocks training inside dream()', r.layers.gather.plan.ok === false && /PREFLIGHT/.test(r.layers.gather.plan.why) && trained === 0, r.layers.gather.plan.why);
 
   // 5. The live hold file (if present) parses and names gather only.
   const live = path.join('C:/Users/hrisch/Documents/minecraft-mind', 'logs');

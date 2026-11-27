@@ -169,6 +169,15 @@ async function dream({ layers = ['survival', 'gather', 'make'], dry = false, mod
     let p = planLayer({ layer, rows, parent });
     const hold = heldLayers(logs)[layer];
     if (hold) p = { ...p, ok: false, held: hold, why: `HELD (logs/layers/dream/hold.json: ${hold.reason || 'no reason given'}); data plan was ${p.ok ? 'trainable' : p.why}` };
+    // Plan v1.18: the Gather evidence preflight (learn/gatherPreflight.js) before any GPU time. The hazard set must be a
+    // fresh frozen one (logs/layers/dream/gather-hazard.json), never a consumed cut (gather-hazard-consumed.json).
+    if (layer === 'gather' && p.ok) {
+      const rd = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(dreamDir, f), 'utf8')); } catch (_) { return d; } };
+      const hz = rd('gather-hazard.json', null);
+      const pre = require('./gatherPreflight').preflight({ rows, plan: p, parent, hazard: hz && { ...hz, consumedCuts: rd('gather-hazard-consumed.json', []) } });
+      report.layers[layer].preflight = { ok: pre.ok, problems: pre.problems, held: pre.inventory && pre.inventory.held, retention: pre.inventory && pre.inventory.retention };
+      if (!pre.ok) p = { ...p, ok: false, why: `PREFLIGHT: ${pre.problems.join('; ')}` };
+    }
     Object.assign(report.layers[layer], { parent: parent ? parent.name : null, stack: parent ? parent.stack : null, plan: p });
     log(`[dream] ${layer}: ${p.ok ? `train to day ${p.trainTo}, held from ${p.heldFrom}, retention ${p.retention || 'none'}, ${JSON.stringify(p.counts)}` : `not training: ${p.why}`}; parent ${parent && parent.name ? parent.name : 'none'}${parent && parent.stack ? ` (stack ${parent.stack})` : ''}`);
     if (p.ok) todo.push({ layer, parent, p, version: nextVersion(layer, [adapters, patches, path.join(ROOT, 'sandbox', 'whole-agent', 'adapters')]) });

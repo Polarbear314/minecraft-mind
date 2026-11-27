@@ -407,4 +407,10 @@ with open(os.path.join(OUT, f"{LAYER}-a{VERSION}.json"), "w", encoding="utf8") a
 if report["passed"]:
     with open(os.path.join(OUT, f"{LAYER}-adapter-current.json"), "w", encoding="utf8") as f:
         json.dump({"file": fname, "version": VERSION, "ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "held": nw["held"], "gates": gates}, f, indent=1)
-say(f"RESULT {json.dumps({'layer': LAYER, 'version': VERSION, 'passed': report['passed'], 'gates': gates, 'held': nw['held']['balanced'], 'unedited': u['held']['balanced'], 'minutes': report['minutes']})}")
+# v1.18: what the gates actually covered, stated in the result (a one-class held set is a yield/act rate, not a balanced
+# multi-skill score; a missing retention set is "not tested", never a pass).
+report["coverage"] = {"heldClasses": sorted(nw["held"].get("byClass", {}).keys()), "heldBalancedOverClasses": len(nw["held"].get("byClass", {})) >= 2,
+                      "retentionTested": bool(ret and PARENT), "waterSet": "v2-confirm" if WATER_CASES else ("11-23" if WATER else "none")}
+with open(os.path.join(OUT, f"{LAYER}-a{VERSION}.json"), "w", encoding="utf8") as f:
+    json.dump(report, f, indent=1)
+say(f"RESULT {json.dumps({'layer': LAYER, 'version': VERSION, 'passed': report['passed'], 'gates': gates, 'held': nw['held']['balanced'], 'unedited': u['held']['balanced'], 'minutes': report['minutes'], 'coverage': report['coverage']})}")
