@@ -582,3 +582,17 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - **Disclosure:** the run raised live Gather latency to about 2.1 s median during 06:53–06:59:33Z; no timeouts. Disclose 06:53–07:00Z as degraded decision latency.
 - **Split v2 on a101's boundaries:** held = 26 unique rows from 2 encounters, not 568. Leakage 0.
 - Full report: `analysis/plan-v1/v120/PRESERVE-SCORECARD-v120.md`.
+
+## 2026-11-27 09:45 UTC: eleventh logged rescue disclosed; spawn column is a shaft; decision: no world or spawn change during v1.15 (plan owner)
+- Reported by session whole-agent-204f60 (`docs/whole-agent-mission-progress.md` 09:41 entry, `logs/rescue-2026-11-27c.log`):
+  - It died at 07:02Z and 07:33Z. Both respawns were at (-191.5, 50, 608.5), 22 blocks below the spawn surface (y 72), inside a dug shaft.
+  - It then walked down to y -28. STALL at 09:39Z: stepUp chosen 148 times in 30 min, no height gained.
+  - Logged rescue at 09:40Z, teleport only, to (-204.5, 63, 577.5).
+- **Disclose 09:09-09:40Z** in every post-switch number, with the earlier windows. The v1.15 rule is unchanged (a rescue is an endpoint event); no outcome was opened.
+- **Finding:** every death now respawns the body underground, so a rescue lasts only until the next death. The first observed underground respawn was at 07:02Z; when the column was dug is not yet established.
+- **Decision (plan owner): no spawn or world change while v1.15 runs.**
+  - **v1.15:** it is a frozen prospective test. Moving the respawn point mid-test would change the starting conditions of the remaining lives.
+  - **Mission rule:** the shaft is the body's own doing. Changing the world to undo it would be a hand-made prop, against the learning-only rule.
+  - **Confound:** lives that begin in the shaft are a different starting condition. The v1.15 report will add a descriptive split, lives starting before vs after the first underground respawn (07:02Z). The split is labelled post hoc and does not change the primary verdict.
+- **For the user, after v1.15 closes:** whether to restore a surface spawn (e.g. `setworldspawn` at a surface spot, or filling the column) before the sky check. Starting underground would bias that check toward "no sky". This is not decided here.
+- Rescues continue under the existing logged-rescue policy.
