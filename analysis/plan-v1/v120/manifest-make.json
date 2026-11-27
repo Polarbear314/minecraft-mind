@@ -1,0 +1,96 @@
+{
+ "schema": "preserve-manifest/1",
+ "role": "make",
+ "sources": [
+  {
+   "path": "C:/Users/hrisch/Documents/minecraft-mind/logs/layers/dream/rows/make-rows-experience-2026-11-24.jsonl",
+   "sha256": "264ab33a75968230910215b8b91908af66869f5bf2bdda645850f39f8346cfcb",
+   "bytes": 3221,
+   "rows": 2
+  },
+  {
+   "path": "C:/Users/hrisch/Documents/minecraft-mind/logs/layers/dream/rows/make-rows-experience-2026-11-25.jsonl",
+   "sha256": "47fa3d793c85fd58e7c4b6fc0092ff17ded362cc673546f3ca92be0320734d1f",
+   "bytes": 13681,
+   "rows": 9
+  },
+  {
+   "path": "C:/Users/hrisch/Documents/minecraft-mind/logs/layers/dream/rows/make-rows-experience-2026-11-26.jsonl",
+   "sha256": "5df8c1524afe46aacc761335426f808095b2cd653033888670772c082de04532",
+   "bytes": 2903,
+   "rows": 2
+  }
+ ],
+ "rowsIn": 13,
+ "boundaries": {
+  "mcDayMin": 77,
+  "excludeFrom": "2026-11-26T23:57:02.823Z",
+  "confirmFrom": "2026-11-26T00:00:00Z",
+  "obsV2From": "2026-11-26T14:14:18Z"
+ },
+ "definitions": {
+  "encounterGapMs": 600000,
+  "breaks": 513,
+  "family": "label + sorted keys + situation (lowercase, numbers -> #)",
+  "support": {
+   "unique": 30,
+   "encounters": 3
+  },
+  "selection": "round-robin over encounters in time order, cap 400 per bucket"
+ },
+ "excluded": {
+  "beforeMcDayMin": 0,
+  "afterExcludeFrom": 0,
+  "noBucket": 2
+ },
+ "exclusionsNote": "Survival excluded until v1.15 closes; rows at/after the consumed a101 hazard cut (2026-11-26T23:57:02.823Z) excluded; days <= 76 excluded (gather-v5 trained/held there)",
+ "dedup": {
+  "nearDuplicatesDropped": 0,
+  "ofWhichExact": 0,
+  "families": 11
+ },
+ "buckets": {
+  "make.craft": {
+   "status": "NOT SUPPORTED",
+   "support": {
+    "unique": 8,
+    "encounters": 5,
+    "required": {
+     "unique": 30,
+     "encounters": 3
+    },
+    "ok": false
+   },
+   "cases": [],
+   "obs": {
+    "v1": 8
+   },
+   "source": {
+    "experience": 8
+   },
+   "selectedSource": {}
+  }
+ },
+ "confirmation": {
+  "ids": [
+   "exp-2026-11-26T03:37:10.359Z",
+   "exp-2026-11-26T09:55:26.070Z",
+   "exp-2026-11-26T11:32:00.033Z"
+  ],
+  "scored": false,
+  "support": {
+   "make.craft": {
+    "unique": 3,
+    "encounters": 3,
+    "required": {
+     "unique": 30,
+     "encounters": 3
+    },
+    "ok": false
+   }
+  },
+  "note": "kept untouched: never scored while building or debugging this harness"
+ },
+ "builtAt": "2026-11-27T06:51:26Z",
+ "hash": "0168c3971329d4b975b94d2a98149f1f9637be09ac23db0c62e60416f2202a4b"
+}

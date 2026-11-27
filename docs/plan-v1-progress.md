@@ -573,3 +573,12 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - **Disclose 06:14-06:53Z** in every post-switch number, with the earlier windows. The v1.15 rule is unchanged (a rescue is an endpoint event); no outcome was opened.
 - **Live step-up:** it has not freed the body once yet. Re-entering open shafts now drives most rescues. These are observations, not a verdict.
 - **Concurrent GPU use (disclosed):** the v1.20 preservation self-check (incumbent vs itself, scoring only, under write.lock, beside the live service) was running from about 06:53Z. It changes no weights, pointers or behaviour; any added latency for live questions is not ruled out and is reported with that run.
+
+## 2026-11-27 07:10 UTC: v1.20 preservation scorecard built and self-checked (evaluation plumbing, not learning)
+- **Code:** `cortex/preserve_data.py`, `cortex/preserve_eval.py`, and opt-in `adapter_learn --split v2` (default unchanged). CPU tests 22/22.
+- **Manifests:** Gather gathering 3,010 unique rows from 226 encounters, restraint 9,987 from 345, both SUPPORTED. Make NOT SUPPORTED (8 unique of 30). Survival excluded until v1.15 closes.
+- **GPU self-check:** incumbent gathera v5+a0 vs itself, 800 cases, 400 s, PASS with exactly zero (0 flips, max |Δp| 0).
+- **Baseline:** restraint 0.638 vs chance 0.441 (a real ability). Gathering 0.545 vs chance 0.583 (none to preserve).
+- **Disclosure:** the run raised live Gather latency to about 2.1 s median during 06:53–06:59:33Z; no timeouts. Disclose 06:53–07:00Z as degraded decision latency.
+- **Split v2 on a101's boundaries:** held = 26 unique rows from 2 encounters, not 568. Leakage 0.
+- Full report: `analysis/plan-v1/v120/PRESERVE-SCORECARD-v120.md`.

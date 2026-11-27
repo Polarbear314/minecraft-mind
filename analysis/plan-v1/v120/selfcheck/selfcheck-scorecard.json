@@ -1,0 +1,155 @@
+{
+ "selfCheck": {
+  "pass": true,
+  "tolerance": {
+   "picks": "identical",
+   "accDelta": 0.0,
+   "maxAbsProb": 0.0001
+  },
+  "problems": [],
+  "flips": 0,
+  "maxAbsProbDiff": 0.0,
+  "accDelta": {
+   "gather.gathering": 0.0,
+   "gather.restraint": 0.0
+  },
+  "drift": {
+   "role": "secondary: agreement is not competence",
+   "n": 800,
+   "matched": 800,
+   "supportMismatch": 0,
+   "missing": 0,
+   "tvMean": 0.0,
+   "tvMax": 0.0,
+   "klMean": 0.0,
+   "flips": 0,
+   "flipRate": 0.0,
+   "ties": {
+    "incumbent": 0,
+    "candidate": 0
+   }
+  }
+ },
+ "scorecard": {
+  "schema": "preserve-scorecard/1",
+  "incumbent": {
+   "name": "incumbent-run1"
+  },
+  "candidate": {
+   "name": "incumbent-run2"
+  },
+  "R": {
+   "incumbent-run1": {
+    "gather.gathering": 0.545,
+    "gather.restraint": 0.6375
+   },
+   "incumbent-run2": {
+    "gather.gathering": 0.545,
+    "gather.restraint": 0.6375
+   }
+  },
+  "perSkill": {
+   "gather.gathering": {
+    "incumbent": {
+     "n": 400,
+     "correct": 218,
+     "acc": 0.545,
+     "encounters": 226
+    },
+    "candidate": {
+     "n": 400,
+     "correct": 218,
+     "acc": 0.545,
+     "encounters": 226
+    },
+    "delta": {
+     "delta": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "clusters": 226,
+     "n": 400,
+     "boot": 2000,
+     "seed": 0
+    },
+    "drift": {
+     "role": "secondary: agreement is not competence",
+     "n": 400,
+     "matched": 400,
+     "supportMismatch": 0,
+     "missing": 0,
+     "tvMean": 0.0,
+     "tvMax": 0.0,
+     "klMean": 0.0,
+     "flips": 0,
+     "flipRate": 0.0,
+     "ties": {
+      "incumbent": 0,
+      "candidate": 0
+     }
+    }
+   },
+   "gather.restraint": {
+    "incumbent": {
+     "n": 400,
+     "correct": 255,
+     "acc": 0.6375,
+     "encounters": 345
+    },
+    "candidate": {
+     "n": 400,
+     "correct": 255,
+     "acc": 0.6375,
+     "encounters": 345
+    },
+    "delta": {
+     "delta": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "clusters": 345,
+     "n": 400,
+     "boot": 2000,
+     "seed": 0
+    },
+    "drift": {
+     "role": "secondary: agreement is not competence",
+     "n": 400,
+     "matched": 400,
+     "supportMismatch": 0,
+     "missing": 0,
+     "tvMean": 0.0,
+     "tvMax": 0.0,
+     "klMean": 0.0,
+     "flips": 0,
+     "flipRate": 0.0,
+     "ties": {
+      "incumbent": 0,
+      "candidate": 0
+     }
+    }
+   }
+  },
+  "regressions": [],
+  "regressionRule": "95% paired encounter-cluster interval entirely below 0",
+  "drift": {
+   "role": "secondary: agreement is not competence",
+   "n": 800,
+   "matched": 800,
+   "supportMismatch": 0,
+   "missing": 0,
+   "tvMean": 0.0,
+   "tvMax": 0.0,
+   "klMean": 0.0,
+   "flips": 0,
+   "flipRate": 0.0,
+   "ties": {
+    "incumbent": 0,
+    "candidate": 0
+   }
+  },
+  "claims": {
+   "baselinePreservation": "measured (candidate vs serving incumbent)",
+   "retentionAcrossUpdate": "not measured: needs an UPDATED descendant scored on earlier abilities",
+   "gameplay": "not measured"
+  }
+ }
+}

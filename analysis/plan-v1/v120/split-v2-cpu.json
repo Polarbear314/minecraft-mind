@@ -1,0 +1,78 @@
+{
+ "split": "v2",
+ "train": {
+  "gather": 3359,
+  "nothing": 10476
+ },
+ "val": 120,
+ "valByClass": {
+  "gather": 60,
+  "nothing": 60
+ },
+ "heldAll": {
+  "nothing": 19,
+  "gather": 7
+ },
+ "heldScored": {
+  "gather": 7,
+  "nothing": 19
+ },
+ "splitV2": {
+  "before": {
+   "rows": 46452,
+   "unique": 15872,
+   "encounters": 457,
+   "byClass": {
+    "gather": 5968,
+    "nothing": 40484
+   }
+  },
+  "after": {
+   "rows": 15595,
+   "unique": 15595,
+   "encounters": 434,
+   "byClass": {
+    "gather": 3715,
+    "nothing": 11880
+   }
+  },
+  "splits": {
+   "train": {
+    "rows": 13835,
+    "unique": 13835,
+    "encounters": 389,
+    "byClass": {
+     "gather": 3359,
+     "nothing": 10476
+    }
+   },
+   "val": {
+    "rows": 1734,
+    "unique": 1734,
+    "encounters": 43,
+    "byClass": {
+     "gather": 349,
+     "nothing": 1385
+    }
+   },
+   "held": {
+    "rows": 26,
+    "unique": 26,
+    "encounters": 2,
+    "byClass": {
+     "nothing": 19,
+     "gather": 7
+    }
+   }
+  },
+  "leakage": {
+   "sharedIds": 0,
+   "sharedFamilies": 0,
+   "sharedEncounters": 0
+  },
+  "bufferEncounters": 1,
+  "boundaryEncountersDropped": 1,
+  "nearDuplicatesDropped": 27342,
+  "crossSplitFamiliesDropped": 471
+ }
+}

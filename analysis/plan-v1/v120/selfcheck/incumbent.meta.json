@@ -1,0 +1,30 @@
+{
+ "spec": {
+  "name": "gathera:v5+a0",
+  "view": "gathera",
+  "base": "Qwen/Qwen3-1.7B",
+  "parts": {
+   "path": "C:/Users/hrisch/Documents/minecraft-mind/logs/layers/patches/gather-v5.pt",
+   "sha256": "e04be66a4f263b6fa478cd49c366680ad0c20e7ee69c011d6a9ffb33191e3fd4",
+   "bytes": 2102325
+  },
+  "adapter": {
+   "path": "C:/Users/hrisch/Documents/minecraft-mind/logs/layers/patches/gather-a0-empty.pt",
+   "sha256": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a",
+   "bytes": 9995343
+  }
+ },
+ "manifest": "C:/Users/hrisch/Documents/minecraft-mind/logs/layers/eval/preserve-v120/manifest-gather.json",
+ "manifestHash": "e789091aca1b75df3b459fc20f09fab67103266057cb07c3fe36efd674bd4e60",
+ "cases": 800,
+ "droppedTrainedDays": 0,
+ "readout": "letters, steer_trial.score_case, PASSES=2 orders per case seeded by id",
+ "base": "Qwen/Qwen3-1.7B",
+ "files": [
+  "logs/layers/eval/preserve-v120/selfcheck/incumbent-run1.jsonl",
+  "logs/layers/eval/preserve-v120/selfcheck/incumbent-run2.jsonl"
+ ],
+ "secs": 400,
+ "gpuMemGB": 2.35,
+ "ts": "2026-11-27T06:59:33Z"
+}

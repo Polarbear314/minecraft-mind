@@ -1,0 +1,21 @@
+{
+ "split": "legacy",
+ "train": {
+  "gather": 5340,
+  "nothing": 35938
+ },
+ "val": 120,
+ "valByClass": {
+  "gather": 60,
+  "nothing": 60
+ },
+ "heldAll": {
+  "nothing": 555,
+  "gather": 13
+ },
+ "heldScored": {
+  "gather": 13,
+  "nothing": 100
+ },
+ "splitV2": null
+}
