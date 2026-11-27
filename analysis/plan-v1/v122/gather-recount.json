@@ -1,0 +1,93 @@
+{
+ "startedAt": "2026-11-27T15:53:17.853Z",
+ "finishedAt": "2026-11-27T15:55:44.736Z",
+ "days": [
+  "2026-11-18",
+  "2026-11-27",
+  10
+ ],
+ "rowsLabelled": 53010,
+ "parent": "gather-a0-empty.pt",
+ "plan": {
+  "ok": true,
+  "trainTo": 567,
+  "heldFrom": 568
+ },
+ "gate": {
+  "perClass": 30,
+  "perClassEncounters": 3,
+  "encounterGapMs": 600000,
+  "retentionMin": 30,
+  "hazardUnique": 150,
+  "hazardEncounters": 6
+ },
+ "preflightOk": false,
+ "problems": [
+  "held restraint: 25 unique rows from 1 encounters (need >= 30 from >= 3)",
+  "held gathering: 0 unique rows from 0 encounters (need >= 30 from >= 3)"
+ ],
+ "inventory": {
+  "rowsIn": 53010,
+  "uniqueRows": 33432,
+  "duplicatesDropped": 19578,
+  "train": {
+   "rows": 33407,
+   "labels": {
+    "dig ahead": 1086,
+    "nothing": 27915,
+    "pickup": 2575,
+    "dig ahead-down": 717,
+    "dig left": 253,
+    "dig behind": 257,
+    "dig behind-down": 123,
+    "dig left-down": 51,
+    "dig log": 197,
+    "dig right-up": 16,
+    "dig right": 143,
+    "dig ahead-up": 25,
+    "dig left-up": 15,
+    "dig behind-up": 5,
+    "dig right-down": 29
+   },
+   "byClass": {
+    "restraint": {
+     "rows": 27915,
+     "encounters": 115
+    },
+    "gathering": {
+     "rows": 5492,
+     "encounters": 257
+    }
+   },
+   "first": "2026-11-18T05:00:52.361Z",
+   "last": "2026-11-27T15:13:05.537Z",
+   "encounters": 115
+  },
+  "held": {
+   "rows": 25,
+   "labels": {
+    "nothing": 25
+   },
+   "byClass": {
+    "restraint": {
+     "rows": 25,
+     "encounters": 1
+    },
+    "gathering": {
+     "rows": 0,
+     "encounters": 0
+    }
+   },
+   "first": "2026-11-27T15:13:47.517Z",
+   "last": "2026-11-27T15:44:39.195Z",
+   "encounters": 1,
+   "plannedRows": 25,
+   "scoredRowsAfterCap": 25
+  },
+  "retention": "not tested: no learned parent (cannot be claimed)"
+ },
+ "hazard": {
+  "unique": 1141,
+  "encounters": 28
+ }
+}

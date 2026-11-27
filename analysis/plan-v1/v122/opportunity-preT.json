@@ -1,0 +1,864 @@
+{
+ "window": [
+  "2026-11-26T19:45:00Z",
+  "2026-11-27T16:30:00Z"
+ ],
+ "built": "2026-11-27T15:57:42.683Z",
+ "N": {
+  "ticks": 46693,
+  "questions": 91024,
+  "lives": 20,
+  "deaths": 16,
+  "rescues": 6,
+  "minutes": 1208.8
+ },
+ "totals": {
+  "ticks": 46693,
+  "min": 1208.8,
+  "skySensor": 736,
+  "yGe62": 1060,
+  "yLt40": 43369,
+  "woodCarried": 90,
+  "tableCarried": 0,
+  "gatherQ": 45172,
+  "gatherWoodKeyOffered": 66,
+  "makeQ": 95,
+  "makeFeasible": 95,
+  "makeModelPick": 75,
+  "makeArbWin": 9,
+  "makeExecOk": 9,
+  "makeExecFail": 0,
+  "promptSkyOpen": 37580,
+  "promptSkyOpenSensorClosed": 37034,
+  "promptSkyChecked": 45267
+ },
+ "shares": {
+  "skySensor": 0.01576253399867218,
+  "yGe62": 0.022701475595913734,
+  "yLt40": 0.9288115991690403,
+  "woodCarried": 0.0019274837770115434,
+  "promptSkyOpenWhileSensorClosed": 0.8181235778823426
+ },
+ "makeFunnel": [
+  {
+   "link": "materials: ticks carrying wood",
+   "n": 90,
+   "of": 46693
+  },
+  {
+   "link": "menu: Make questions with a non-nothing (feasible) offer",
+   "n": 95,
+   "of": 95
+  },
+  {
+   "link": "selection: Make model top pick is an act",
+   "n": 75,
+   "of": 95
+  },
+  {
+   "link": "arbitration: Make acted (ticks)",
+   "n": 9,
+   "of": 46693
+  },
+  {
+   "link": "execution: ok results when Make acted",
+   "n": 9,
+   "of": 9
+  },
+  {
+   "link": "attribution: Make episodes extracted (existing extractor)",
+   "n": 34,
+   "of": 9
+  }
+ ],
+ "firstFailedLink": "none (all links non-zero)",
+ "makeExtractorStats": {
+  "another layer had the body": 94,
+  "creation: nothing": 87,
+  "creation: nothing, died soon": 7,
+  "make acted (model pick)": 1,
+  "creation: placed": 1
+ },
+ "makeEpisodes": [
+  {
+   "ts": "2026-11-26T20:32:23.637Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-26T20:32:31.172Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-26T20:43:17.091Z",
+   "chose": "nothing",
+   "cls": "nothing, died soon"
+  },
+  {
+   "ts": "2026-11-26T21:00:08.985Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-26T21:00:54.982Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-26T21:01:25.939Z",
+   "chose": "place coarse_dirt",
+   "cls": "placed"
+  },
+  {
+   "ts": "2026-11-26T21:28:59.858Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-26T21:29:22.610Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-26T21:29:45.293Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-26T21:30:56.885Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-26T21:37:45.144Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-26T21:38:23.204Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-26T21:39:16.336Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-26T21:40:16.980Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-26T21:40:39.856Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-26T21:41:33.051Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-26T21:42:03.345Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-26T21:44:12.760Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-26T21:44:55.339Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-26T22:17:55.066Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-26T22:45:29.296Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-27T00:49:07.360Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-27T00:55:17.858Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-27T01:00:06.742Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-27T01:03:27.723Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-27T01:04:20.615Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-27T04:16:02.169Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-27T04:18:48.086Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-27T04:58:24.146Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-27T05:10:11.449Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-27T05:11:42.111Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-27T05:23:10.257Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-27T09:43:27.915Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  },
+  {
+   "ts": "2026-11-27T09:44:14.751Z",
+   "chose": "nothing",
+   "cls": "nothing"
+  }
+ ],
+ "perLife": {
+  "0": {
+   "ticks": 467,
+   "min": 11.98743333333333,
+   "skySensor": 0,
+   "yGe62": 0,
+   "yLt40": 461,
+   "woodCarried": 0,
+   "tableCarried": 0,
+   "sources": {
+    "layer:survival": 388,
+    "layer:wander": 59,
+    "layer:gather": 18,
+    "layer:forage": 2
+   },
+   "learned": {
+    "survival": 388,
+    "gather": 18
+   },
+   "gatherQ": 455,
+   "gatherWoodKeyOffered": 0,
+   "makeQ": 0,
+   "makeFeasible": 0,
+   "makeModelPick": 0,
+   "makeArbWin": 0,
+   "makeExecOk": 0,
+   "makeExecFail": 0,
+   "promptSkyOpen": 369,
+   "promptSkyOpenSensorClosed": 369,
+   "promptSkyChecked": 455
+  },
+  "1": {
+   "ticks": 1793,
+   "min": 46.24949999999966,
+   "skySensor": 0,
+   "yGe62": 0,
+   "yLt40": 1588,
+   "woodCarried": 0,
+   "tableCarried": 0,
+   "sources": {
+    "layer:wander": 349,
+    "layer:survival": 1376,
+    "layer:gather": 65,
+    "layer:forage": 3
+   },
+   "learned": {
+    "survival": 1376,
+    "gather": 65
+   },
+   "gatherQ": 1741,
+   "gatherWoodKeyOffered": 0,
+   "makeQ": 6,
+   "makeFeasible": 6,
+   "makeModelPick": 5,
+   "makeArbWin": 0,
+   "makeExecOk": 0,
+   "makeExecFail": 0,
+   "promptSkyOpen": 1312,
+   "promptSkyOpenSensorClosed": 1312,
+   "promptSkyChecked": 1747
+  },
+  "2": {
+   "ticks": 781,
+   "min": 20.17163333333331,
+   "skySensor": 11,
+   "yGe62": 0,
+   "yLt40": 716,
+   "woodCarried": 0,
+   "tableCarried": 0,
+   "sources": {
+    "layer:survival": 597,
+    "layer:wander": 138,
+    "layer:gather": 39,
+    "layer:make": 7
+   },
+   "learned": {
+    "survival": 597,
+    "gather": 38,
+    "make": 7
+   },
+   "gatherQ": 754,
+   "gatherWoodKeyOffered": 0,
+   "makeQ": 9,
+   "makeFeasible": 9,
+   "makeModelPick": 9,
+   "makeArbWin": 7,
+   "makeExecOk": 7,
+   "makeExecFail": 0,
+   "promptSkyOpen": 615,
+   "promptSkyOpenSensorClosed": 606,
+   "promptSkyChecked": 763
+  },
+  "3": {
+   "ticks": 722,
+   "min": 18.795133333333318,
+   "skySensor": 1,
+   "yGe62": 0,
+   "yLt40": 332,
+   "woodCarried": 0,
+   "tableCarried": 0,
+   "sources": {
+    "layer:survival": 549,
+    "layer:wander": 146,
+    "layer:gather": 27
+   },
+   "learned": {
+    "survival": 549,
+    "gather": 25
+   },
+   "gatherQ": 695,
+   "gatherWoodKeyOffered": 0,
+   "makeQ": 0,
+   "makeFeasible": 0,
+   "makeModelPick": 0,
+   "makeArbWin": 0,
+   "makeExecOk": 0,
+   "makeExecFail": 0,
+   "promptSkyOpen": 550,
+   "promptSkyOpenSensorClosed": 549,
+   "promptSkyChecked": 695
+  },
+  "4": {
+   "ticks": 2046,
+   "min": 52.75839999999942,
+   "skySensor": 1,
+   "yGe62": 0,
+   "yLt40": 1803,
+   "woodCarried": 0,
+   "tableCarried": 0,
+   "sources": {
+    "layer:wander": 377,
+    "layer:survival": 1562,
+    "layer:gather": 100,
+    "layer:make": 1,
+    "layer:forage": 6
+   },
+   "learned": {
+    "survival": 1562,
+    "gather": 97,
+    "make": 1
+   },
+   "gatherQ": 1987,
+   "gatherWoodKeyOffered": 0,
+   "makeQ": 27,
+   "makeFeasible": 27,
+   "makeModelPick": 20,
+   "makeArbWin": 1,
+   "makeExecOk": 1,
+   "makeExecFail": 0,
+   "promptSkyOpen": 1588,
+   "promptSkyOpenSensorClosed": 1587,
+   "promptSkyChecked": 2014
+  },
+  "5": {
+   "ticks": 5336,
+   "min": 137.76611666666295,
+   "skySensor": 0,
+   "yGe62": 0,
+   "yLt40": 5014,
+   "woodCarried": 0,
+   "tableCarried": 0,
+   "sources": {
+    "layer:wander": 868,
+    "layer:survival": 4209,
+    "layer:gather": 235,
+    "layer:forage": 24
+   },
+   "learned": {
+    "survival": 4209,
+    "gather": 235
+   },
+   "gatherQ": 4966,
+   "gatherWoodKeyOffered": 0,
+   "makeQ": 18,
+   "makeFeasible": 18,
+   "makeModelPick": 14,
+   "makeArbWin": 0,
+   "makeExecOk": 0,
+   "makeExecFail": 0,
+   "promptSkyOpen": 4180,
+   "promptSkyOpenSensorClosed": 4180,
+   "promptSkyChecked": 4984
+  },
+  "6": {
+   "ticks": 152,
+   "min": 4.061949999999999,
+   "skySensor": 0,
+   "yGe62": 0,
+   "yLt40": 73,
+   "woodCarried": 0,
+   "tableCarried": 0,
+   "sources": {
+    "layer:wander": 41,
+    "layer:survival": 106,
+    "layer:gather": 5
+   },
+   "learned": {
+    "survival": 106,
+    "gather": 2
+   },
+   "gatherQ": 139,
+   "gatherWoodKeyOffered": 0,
+   "makeQ": 0,
+   "makeFeasible": 0,
+   "makeModelPick": 0,
+   "makeArbWin": 0,
+   "makeExecOk": 0,
+   "makeExecFail": 0,
+   "promptSkyOpen": 108,
+   "promptSkyOpenSensorClosed": 108,
+   "promptSkyChecked": 139
+  },
+  "7": {
+   "ticks": 1723,
+   "min": 45.153816666666394,
+   "skySensor": 0,
+   "yGe62": 0,
+   "yLt40": 1534,
+   "woodCarried": 0,
+   "tableCarried": 0,
+   "sources": {
+    "layer:wander": 347,
+    "layer:survival": 1287,
+    "layer:gather": 83,
+    "layer:forage": 6
+   },
+   "learned": {
+    "survival": 1287,
+    "gather": 83
+   },
+   "gatherQ": 1671,
+   "gatherWoodKeyOffered": 0,
+   "makeQ": 10,
+   "makeFeasible": 10,
+   "makeModelPick": 5,
+   "makeArbWin": 0,
+   "makeExecOk": 0,
+   "makeExecFail": 0,
+   "promptSkyOpen": 1371,
+   "promptSkyOpenSensorClosed": 1371,
+   "promptSkyChecked": 1681
+  },
+  "8": {
+   "ticks": 618,
+   "min": 16.105866666666653,
+   "skySensor": 0,
+   "yGe62": 0,
+   "yLt40": 607,
+   "woodCarried": 0,
+   "tableCarried": 0,
+   "sources": {
+    "layer:survival": 446,
+    "layer:wander": 130,
+    "layer:gather": 42
+   },
+   "learned": {
+    "survival": 446,
+    "gather": 39
+   },
+   "gatherQ": 598,
+   "gatherWoodKeyOffered": 0,
+   "makeQ": 0,
+   "makeFeasible": 0,
+   "makeModelPick": 0,
+   "makeArbWin": 0,
+   "makeExecOk": 0,
+   "makeExecFail": 0,
+   "promptSkyOpen": 550,
+   "promptSkyOpenSensorClosed": 550,
+   "promptSkyChecked": 598
+  },
+  "9": {
+   "ticks": 2845,
+   "min": 74.2925333333318,
+   "skySensor": 0,
+   "yGe62": 0,
+   "yLt40": 2809,
+   "woodCarried": 0,
+   "tableCarried": 0,
+   "sources": {
+    "layer:survival": 2229,
+    "layer:wander": 461,
+    "layer:gather": 109,
+    "layer:forage": 45,
+    "layer:shelter": 1
+   },
+   "learned": {
+    "survival": 2229,
+    "gather": 106
+   },
+   "gatherQ": 2733,
+   "gatherWoodKeyOffered": 0,
+   "makeQ": 0,
+   "makeFeasible": 0,
+   "makeModelPick": 0,
+   "makeArbWin": 0,
+   "makeExecOk": 0,
+   "makeExecFail": 0,
+   "promptSkyOpen": 2330,
+   "promptSkyOpenSensorClosed": 2330,
+   "promptSkyChecked": 2733
+  },
+  "10": {
+   "ticks": 3024,
+   "min": 77.66444999999781,
+   "skySensor": 0,
+   "yGe62": 0,
+   "yLt40": 3017,
+   "woodCarried": 0,
+   "tableCarried": 0,
+   "sources": {
+    "layer:wander": 434,
+    "layer:survival": 2451,
+    "layer:gather": 134,
+    "layer:forage": 5
+   },
+   "learned": {
+    "survival": 2451,
+    "gather": 132
+   },
+   "gatherQ": 2978,
+   "gatherWoodKeyOffered": 0,
+   "makeQ": 0,
+   "makeFeasible": 0,
+   "makeModelPick": 0,
+   "makeArbWin": 0,
+   "makeExecOk": 0,
+   "makeExecFail": 0,
+   "promptSkyOpen": 2681,
+   "promptSkyOpenSensorClosed": 2681,
+   "promptSkyChecked": 2978
+  },
+  "11": {
+   "ticks": 574,
+   "min": 14.612933333333311,
+   "skySensor": 387,
+   "yGe62": 559,
+   "yLt40": 0,
+   "woodCarried": 8,
+   "tableCarried": 0,
+   "sources": {
+    "layer:survival": 413,
+    "layer:wander": 115,
+    "layer:gather": 22,
+    "layer:forage": 2,
+    "layer:survive": 22
+   },
+   "learned": {
+    "survival": 413,
+    "gather": 22
+   },
+   "gatherQ": 510,
+   "gatherWoodKeyOffered": 20,
+   "makeQ": 3,
+   "makeFeasible": 3,
+   "makeModelPick": 2,
+   "makeArbWin": 0,
+   "makeExecOk": 0,
+   "makeExecFail": 0,
+   "promptSkyOpen": 457,
+   "promptSkyOpenSensorClosed": 131,
+   "promptSkyChecked": 513
+  },
+  "12": {
+   "ticks": 1309,
+   "min": 34.131833333333276,
+   "skySensor": 2,
+   "yGe62": 0,
+   "yLt40": 1046,
+   "woodCarried": 0,
+   "tableCarried": 0,
+   "sources": {
+    "layer:survival": 1024,
+    "layer:wander": 244,
+    "layer:gather": 39,
+    "layer:forage": 2
+   },
+   "learned": {
+    "survival": 1024,
+    "gather": 37
+   },
+   "gatherQ": 1276,
+   "gatherWoodKeyOffered": 0,
+   "makeQ": 3,
+   "makeFeasible": 3,
+   "makeModelPick": 3,
+   "makeArbWin": 0,
+   "makeExecOk": 0,
+   "makeExecFail": 0,
+   "promptSkyOpen": 1048,
+   "promptSkyOpenSensorClosed": 1046,
+   "promptSkyChecked": 1279
+  },
+  "13": {
+   "ticks": 945,
+   "min": 24.33383333333332,
+   "skySensor": 1,
+   "yGe62": 0,
+   "yLt40": 939,
+   "woodCarried": 0,
+   "tableCarried": 0,
+   "sources": {
+    "layer:survival": 752,
+    "layer:wander": 156,
+    "layer:gather": 32,
+    "layer:make": 1,
+    "layer:forage": 2,
+    "layer:survive": 2
+   },
+   "learned": {
+    "survival": 752,
+    "gather": 32,
+    "make": 1
+   },
+   "gatherQ": 909,
+   "gatherWoodKeyOffered": 0,
+   "makeQ": 3,
+   "makeFeasible": 3,
+   "makeModelPick": 2,
+   "makeArbWin": 1,
+   "makeExecOk": 1,
+   "makeExecFail": 0,
+   "promptSkyOpen": 768,
+   "promptSkyOpenSensorClosed": 767,
+   "promptSkyChecked": 912
+  },
+  "14": {
+   "ticks": 3382,
+   "min": 86.8358333333302,
+   "skySensor": 7,
+   "yGe62": 0,
+   "yLt40": 3237,
+   "woodCarried": 0,
+   "tableCarried": 0,
+   "sources": {
+    "layer:survival": 2717,
+    "layer:wander": 546,
+    "layer:gather": 114,
+    "layer:forage": 5
+   },
+   "learned": {
+    "survival": 2717,
+    "gather": 112
+   },
+   "gatherQ": 3315,
+   "gatherWoodKeyOffered": 0,
+   "makeQ": 0,
+   "makeFeasible": 0,
+   "makeModelPick": 0,
+   "makeArbWin": 0,
+   "makeExecOk": 0,
+   "makeExecFail": 0,
+   "promptSkyOpen": 3147,
+   "promptSkyOpenSensorClosed": 3140,
+   "promptSkyChecked": 3315
+  },
+  "15": {
+   "ticks": 333,
+   "min": 8.554216666666667,
+   "skySensor": 207,
+   "yGe62": 283,
+   "yLt40": 1,
+   "woodCarried": 0,
+   "tableCarried": 0,
+   "sources": {
+    "layer:survival": 192,
+    "layer:wander": 116,
+    "layer:gather": 13,
+    "layer:forage": 11,
+    "layer:survive": 1
+   },
+   "learned": {
+    "survival": 192,
+    "gather": 13
+   },
+   "gatherQ": 171,
+   "gatherWoodKeyOffered": 13,
+   "makeQ": 0,
+   "makeFeasible": 0,
+   "makeModelPick": 0,
+   "makeArbWin": 0,
+   "makeExecOk": 0,
+   "makeExecFail": 0,
+   "promptSkyOpen": 169,
+   "promptSkyOpenSensorClosed": 68,
+   "promptSkyChecked": 171
+  },
+  "16": {
+   "ticks": 1212,
+   "min": 31.219266666666737,
+   "skySensor": 1,
+   "yGe62": 0,
+   "yLt40": 1111,
+   "woodCarried": 0,
+   "tableCarried": 0,
+   "sources": {
+    "layer:survival": 972,
+    "layer:wander": 185,
+    "layer:gather": 54,
+    "layer:shelter": 1
+   },
+   "learned": {
+    "survival": 972,
+    "gather": 53
+   },
+   "gatherQ": 1173,
+   "gatherWoodKeyOffered": 0,
+   "makeQ": 0,
+   "makeFeasible": 0,
+   "makeModelPick": 0,
+   "makeArbWin": 0,
+   "makeExecOk": 0,
+   "makeExecFail": 0,
+   "promptSkyOpen": 955,
+   "promptSkyOpenSensorClosed": 954,
+   "promptSkyChecked": 1173
+  },
+  "17": {
+   "ticks": 4882,
+   "min": 126.67216666666116,
+   "skySensor": 1,
+   "yGe62": 0,
+   "yLt40": 4815,
+   "woodCarried": 0,
+   "tableCarried": 0,
+   "sources": {
+    "layer:survival": 3900,
+    "layer:wander": 717,
+    "layer:gather": 251,
+    "layer:forage": 13,
+    "layer:survive": 1
+   },
+   "learned": {
+    "survival": 3900,
+    "gather": 248
+   },
+   "gatherQ": 4810,
+   "gatherWoodKeyOffered": 0,
+   "makeQ": 0,
+   "makeFeasible": 0,
+   "makeModelPick": 0,
+   "makeArbWin": 0,
+   "makeExecOk": 0,
+   "makeExecFail": 0,
+   "promptSkyOpen": 4176,
+   "promptSkyOpenSensorClosed": 4175,
+   "promptSkyChecked": 4810
+  },
+  "18": {
+   "ticks": 254,
+   "min": 6.419449999999993,
+   "skySensor": 116,
+   "yGe62": 218,
+   "yLt40": 0,
+   "woodCarried": 82,
+   "tableCarried": 0,
+   "sources": {
+    "layer:survival": 181,
+    "layer:wander": 43,
+    "layer:gather": 11,
+    "layer:survive": 19
+   },
+   "learned": {
+    "survival": 181,
+    "gather": 11
+   },
+   "gatherQ": 224,
+   "gatherWoodKeyOffered": 33,
+   "makeQ": 16,
+   "makeFeasible": 16,
+   "makeModelPick": 15,
+   "makeArbWin": 0,
+   "makeExecOk": 0,
+   "makeExecFail": 0,
+   "promptSkyOpen": 230,
+   "promptSkyOpenSensorClosed": 134,
+   "promptSkyChecked": 240
+  },
+  "19": {
+   "ticks": 14295,
+   "min": 370.97801666668596,
+   "skySensor": 1,
+   "yGe62": 0,
+   "yLt40": 14266,
+   "woodCarried": 0,
+   "tableCarried": 0,
+   "sources": {
+    "layer:survival": 11399,
+    "layer:gather": 533,
+    "layer:wander": 2294,
+    "layer:survive": 1,
+    "layer:forage": 68
+   },
+   "learned": {
+    "survival": 11399,
+    "gather": 531
+   },
+   "gatherQ": 14067,
+   "gatherWoodKeyOffered": 0,
+   "makeQ": 0,
+   "makeFeasible": 0,
+   "makeModelPick": 0,
+   "makeArbWin": 0,
+   "makeExecOk": 0,
+   "makeExecFail": 0,
+   "promptSkyOpen": 10976,
+   "promptSkyOpenSensorClosed": 10976,
+   "promptSkyChecked": 14067
+  }
+ }
+}

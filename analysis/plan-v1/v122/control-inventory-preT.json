@@ -1,0 +1,108 @@
+{
+ "N": {
+  "ticks": 46728,
+  "questions": 91094
+ },
+ "winner": {
+  "survival": 36779,
+  "wander": 7770,
+  "gather": 1928,
+  "forage": 194,
+  "make": 9,
+  "shelter": 2,
+  "survive": 46
+ },
+ "winnerLearned": {
+  "survival": 36779,
+  "gather": 1901,
+  "make": 9
+ },
+ "handWrittenWinner": {
+  "wander:explore": 6610,
+  "wander:jump": 544,
+  "wander:dig": 535,
+  "forage:seekFood": 194,
+  "wander:place": 80,
+  "survive:flee": 38,
+  "gather:dig": 24,
+  "survive:returnInside": 7,
+  "gather:pickup": 3,
+  "shelter:dig": 1,
+  "wander:swingAt": 1,
+  "survive:eat": 1
+ },
+ "survivalPick": {
+  "stay": 15380,
+  "look for food": 13161,
+  "dig below": 5775,
+  "place behind": 281,
+  "step up": 5472,
+  "nothing": 5544,
+  "place above": 293,
+  "place left": 142,
+  "place right": 135,
+  "place ahead": 321
+ },
+ "survivalFlags": {
+  "explored": 9262,
+  "gone": 1532
+ },
+ "makeWanted": 299,
+ "makeWantedBlockedBy": {
+  "wander (hand)": 51,
+  "survival (model)": 221,
+  "gather (model)": 19,
+  "survive (hand)": 1
+ },
+ "makeWantedBlockedBySurvivalPick": {
+  "stay": 114,
+  "look for food": 63,
+  "place behind": 5,
+  "place ahead": 10,
+  "dig below": 9,
+  "step up": 11,
+  "place above": 5,
+  "nothing": 3,
+  "place left": 1
+ },
+ "explored": {
+  "survival": 9262,
+  "gather": 9288,
+  "make": 106
+ },
+ "setAside": 0,
+ "gatherGated": 0,
+ "belowSure": {
+  "wander": 5451,
+  "survival": 721,
+  "forage": 1019,
+  "gather": 1
+ },
+ "ties": {
+  "survival": {
+   "questions": 45604,
+   "topTie": 384
+  },
+  "gather": {
+   "questions": 45395,
+   "topTie": 46
+  },
+  "make": {
+   "questions": 95,
+   "topTie": 35
+  }
+ },
+ "motorFail": {
+  "survival:stepUp": 137
+ },
+ "window": [
+  "2026-11-26T19:45:00Z",
+  "2026-11-27T16:30:00Z"
+ ],
+ "built": "2026-11-27T15:58:35.550Z",
+ "shares": {
+  "modelActed": 0.8279618216058894,
+  "handWritten": 0.17203817839411062,
+  "makeWantedButBlocked": 0.9698996655518395
+ }
+}
