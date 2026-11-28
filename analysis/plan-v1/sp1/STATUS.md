@@ -49,3 +49,12 @@
   - score once;
   - offline preservation.
 - **Not yet observed:** episode wall time and question yield. The first practice episode is the pilot, and it is reported when it happens. The caps do not change after it.
+
+## 2026-11-28 00:10–00:25Z: handoff done; a runner tooling fault, repaired and disclosed
+- 00:10:03Z: sky run 4 recorded. The running coordinator tick stopped at the handoff `write.lock` (no run 5 started), and the lock was released (kept as `write.lock.sp1-handoff-released-*`).
+- 00:10:22Z: a coordinator tick on the new code recorded sky as `suspended` (4/8 runs, no verdict).
+- 00:10:33Z: the first SP1 tick hit a TOOLING fault. `prepare` piped `git archive | tar` through `shell:'bash'`; under Task Scheduler that resolved to WSL's `bash.exe`. All 3 prepare tries ran within 0.3 s (no backoff), so the runner wrote phase `nogo` and released the sky suspension.
+  - No world, episode, row, label or weight existed, so this is not a scientific NO-GO.
+  - The sky suspension was rewritten within a minute; no coordinator tick ran in between, so sky stayed `suspended`.
+- **Repair:** `git archive -o` plus Windows `tar.exe`, with no shell (smoke-tested with a PATH like the task's). Prepare retries are now 5 minutes apart. Tests: `sp1.test.js` 38/38.
+- **State:** phase reset `nogo` → `prepare`, with the fault recorded under `incidents` in `state.json`. No protocol, gate or support rule changed.

@@ -37,7 +37,7 @@ const CFG = {
   STOP_ROWS: 300, STOP_ENC: 60, NOGO_ROWS: 80, NOGO_ENC: 25,
   EVAL_SEEDS: Array.from({ length: 10 }, (_, i) => String(1128301 + i)), EVAL_CAP_H: 4,
   TRAIN_STEPS: 300, TRAIN_MAX_MS: 45 * 60e3, PARENT_ADAPTER: 'survival-a0-empty.pt',
-  MIN_Q: 5, MIN_PAIRS: 6, AUTHORITY: 0.8, PREP_TRIES: 3, EPISODE_RETRIES: 1,
+  MIN_Q: 5, MIN_PAIRS: 6, AUTHORITY: 0.8, PREP_TRIES: 3, PREP_BACKOFF_MS: 5 * 60e3, EPISODE_RETRIES: 1,
 };
 const KEEP = /^(MIND|STACK|SURVIVAL_MODE|MAKE_MODE|GATHER_MODE|OWN_LIFE|SURVIVAL_REACH|GATHER_RULE|EXPLORE|SURVIVAL_SERVICE|SURVIVAL_VIEW|MAKE_SERVICE|MAKE_VIEW|GATHER_VIEW|OBS_SCHEMA|ACT_STEP_UP|MAKE_FEASIBLE|TICK_INTERVAL_MS|MC_VERSION|MC_USERNAME|MC_AUTH|MC_HOST|EMBED_MODEL|LEARNED_LAYERS|UPPER_LAYERS|ACT_SCORING|DECISION_MODE)=/;
 const FORCED = { DECISION_MODE: 'rules', VIEWER_PORT: '0', CONVERSE: 'off', NIGHTLY_DREAM: 'off', TEACHER: '', TEACHER_TRAIN: 'off', NIGHTLY_WRITE: '', DREAM_INTERVAL_MS: '0', SURVIVE_FLEE: 'off' };
@@ -161,7 +161,10 @@ async function prepare(st) {
   const commit = execSync(`git -C "${M}" rev-parse mindbot-phase2`).toString().trim();
   if (!fs.existsSync(AGENT)) {
     fs.mkdirSync(CODE, { recursive: true });
-    execSync(`git -C "${M}" archive ${commit} agent/src agent/package.json | tar --force-local -x -C "${CODE}"`, { shell: 'bash' });
+    // (no shell pipe: under Task Scheduler "bash" resolved to WSL's bash.exe and failed on Windows paths, 2026-11-28 00:10Z)
+    const tarFile = path.join(HOME, `agent-${commit.slice(0, 12)}.tar`);
+    execFileSync('git', ['-C', M, 'archive', '-o', tarFile, commit, 'agent/src', 'agent/package.json']);
+    execFileSync(path.join(process.env.SystemRoot || 'C:/Windows', 'System32', 'tar.exe'), ['-xf', tarFile, '-C', CODE]);
     execSync(`cmd /c mklink /J "${path.join(AGENT, 'node_modules')}" "${path.join(M, 'agent', 'node_modules')}"`);
   }
   if (!/SURVIVE_FLEE_OFF/.test(fs.readFileSync(path.join(AGENT, 'src', 'brain', 'layers.js'), 'utf8'))) throw new Error('agent copy lacks SURVIVE_FLEE');
@@ -396,7 +399,9 @@ async function preserve() {
 async function step(st) {
   if (st.phase === 'wait') { st.phase = 'prepare'; return 'starting'; }
   if (st.phase === 'prepare') {
-    try { await prepare(st); st.phase = 'practice'; return 'prepared'; } catch (e) { st.prepTries = (st.prepTries || 0) + 1; st.lastError = e.message; if (st.prepTries >= CFG.PREP_TRIES) { st.phase = 'nogo'; st.why = `prepare failed ${st.prepTries} times: ${e.message}`; } return `prepare failed: ${e.message}`; }
+    // retries are spaced (PREP_BACKOFF_MS) so a transient fault cannot use all PREP_TRIES within one second (fixed 00:10Z)
+    if (st.prepRetryAt && Date.now() < Date.parse(st.prepRetryAt)) return `WAIT prepare retry at ${st.prepRetryAt}`;
+    try { await prepare(st); st.phase = 'practice'; delete st.prepRetryAt; return 'prepared'; } catch (e) { st.prepTries = (st.prepTries || 0) + 1; st.lastError = e.message; if (st.prepTries >= CFG.PREP_TRIES) { st.phase = 'nogo'; st.why = `prepare failed ${st.prepTries} times: ${e.message}`; } else st.prepRetryAt = iso(Date.now() + CFG.PREP_BACKOFF_MS); return `prepare failed: ${e.message}`; }
   }
   if (st.phase === 'practice') {
     const eps = ledger();
@@ -460,7 +465,8 @@ async function tick({ now = Date.now(), maxMs = CFG.TICK_MAX_MS } = {}) {
     for (;;) {
       const g = gate({ now: Date.now(), skyStatus, writeLock: readJson(path.join(M, 'logs', 'layers', 'write', 'write.lock')), state: st });
       if (!g.act) { if (g.why === 'expired' && !['done', 'nogo', 'fail', 'failed'].includes(st.phase)) { st.phase = 'expired'; st.why = `expired in ${st.phase}`; } if (!(st.lastWait || '').endsWith(` ${g.why}`)) say(`waiting: ${g.why}`); st.lastWait = `${iso()} ${g.why}`; break; }
-      const r = await step(st); st.last = `${iso()} ${r}`; say(r); writeJson(STATE, st);
+      const r = await step(st); if (String(r).startsWith('WAIT ')) { st.lastWait = `${iso()} ${r.slice(5)}`; break; }
+      st.last = `${iso()} ${r}`; say(r); writeJson(STATE, st);
       if (Date.now() - t0 > maxMs || ['done', 'nogo', 'fail', 'failed', 'expired'].includes(st.phase)) break;
     }
   } finally {
@@ -479,4 +485,4 @@ if (require.main === module) {
     console.log('usage: node sp1.js tick|status');
   })().catch((e) => { say(`failed: ${e.stack || e.message}`); process.exitCode = 1; });
 }
-module.exports = { releaseSky, TERMINAL, inBlackout, CFG, practiceSlots, evalSlots, practiceDecision, nextSlot, signFlipP, verdictOf, gate, evalHoursUsed };
+module.exports = { step, releaseSky, TERMINAL, inBlackout, CFG, practiceSlots, evalSlots, practiceDecision, nextSlot, signFlipP, verdictOf, gate, evalHoursUsed };

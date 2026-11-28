@@ -57,4 +57,11 @@ ok('verdict: low authority -> FAIL', S.verdictOf(evals(0.2, 0.6, { hostileQ: 40 
 ok('verdict: adapter not verified -> FAIL', S.verdictOf(evals(0.2, 0.6, { patchOk: false })).verdict === 'FAIL', null);
 ok('verdict: too few questions -> INSUFFICIENT', S.verdictOf(S.CFG.EVAL_SEEDS.flatMap((s) => [{ kind: 'eval', status: 'ok', seed: s, arm: 'parent', m: m(3, 2) }, { kind: 'eval', status: 'ok', seed: s, arm: 'candidate', m: m(3, 0) }])).verdict === 'INSUFFICIENT', null);
 ok('verdict: failed episodes never count', S.verdictOf(evals(0.2, 0.6).map((e) => (e.arm === 'candidate' && e.seed > '1128305' ? { ...e, status: 'failed' } : e))).validPairs === 5, null);
-console.log(fail ? `${fail} FAILED` : 'all passed'); process.exit(fail ? 1 : 0);
+
+(async () => {
+  const st2 = { phase: 'prepare', prepTries: 1, prepRetryAt: new Date(Date.now() + 60e3).toISOString() };
+  const r = await S.step(st2);
+  ok('prepare backoff (async): retry time in the future -> WAIT, tries stay 1, phase stays prepare', /^WAIT /.test(r) && st2.prepTries === 1 && st2.phase === 'prepare', { r, st2 });
+  ok('PREP_BACKOFF_MS is 5 min', S.CFG.PREP_BACKOFF_MS === 5 * 60e3, S.CFG.PREP_BACKOFF_MS);
+  console.log(fail ? `${fail} FAILED` : 'all passed'); process.exit(fail ? 1 : 0);
+})();
