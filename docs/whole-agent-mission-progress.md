@@ -1178,7 +1178,7 @@ Gates, applied as declared:
 - **New alert:** STALL at 11:32 UTC at (-215.5, 2, 636.5), next to the known (-211, 635) shaft. y has stayed between 1 and 18 for the last hour. Health 2, food 0, empty inventory. The last action was dig, chosen by Gather.
 - **Action:** none. The watcher is alert-only, so I made no teleport. Any rescue needs a decision from the plan session or the user. The watcher is paused until then.
 
-## 2026-11-28 11:36 UTC: twelfth logged rescue (11:34:52 UTC), run by the plan session
+## 2026-11-28 11:35 UTC: twelfth logged rescue (11:34:52 UTC), run by the plan session
 - **Sequence:** the stall watcher raised STALL alerts at 11:32 and 11:33 UTC. The plan session decided on no rescue while it was night. Day began at 11:33:48 UTC with MindBot still trapped and alive at (-215.5, 1, 636.6), health 2, food 0.
 - **Rescue:** the plan session teleported it to a checked surface spot, (-172.5, 63, 577.5), at 11:34:52 UTC in daylight. Nothing else was changed. Script and log: `logs/rescue-2026-11-28.js` and `.log`.
 - **Disclosure:** the trap interval, about 10:30 to 11:34:52 UTC, counts as a rescue in any evaluation. MindBot may still starve, since food is 0.
