@@ -1190,7 +1190,7 @@ Gates, applied as declared:
 - **The new spawn column is being dug down too:** `respawn-watch-v121.log` shows respawns at y 64 (11-27 23:07), then y 63 (11-28 18:13), then y 58 (18:47). That is the same defect that hit the old spawn, forming again.
 - **Action:** none. The alert went to the plan session. The watcher is paused until it decides.
 
-## 2026-11-28 19:35 UTC: thirteenth logged rescue (19:34:13 UTC), run by the plan session
+## 2026-11-28 19:34 UTC: thirteenth logged rescue (19:34:13 UTC), run by the plan session
 - **Rescue:** after the STUCK alert at 19:21 UTC, the plan session teleported MindBot at dawn (daytime 485) to a checked surface spot, (-172.5, 63, 577.5). Nothing else was changed. Log: `logs/rescue-2026-11-28b.log`.
 - **Disclosure:** the trap interval, about 18:36 to 19:34:13 UTC, counts as a rescue in any evaluation.
 - **Still open:** the sinking spawn column (respawn y 64, then 63, then 58) is not fixed. Fixing it needs the user's decision, so this may happen again.
