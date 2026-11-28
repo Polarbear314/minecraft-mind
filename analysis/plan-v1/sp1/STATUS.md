@@ -82,3 +82,15 @@
 - **Projection:** about 18 encounters and about 220 rows at the 24-episode cap. The rows would clear the 80 floor; the encounters would miss the 25 floor. So the frozen rule projects **NO-GO (insufficient support)** at about 03:50Z, with no candidate trained.
 - **Exact bottleneck:** row-bearing ENCOUNTERS. Hostile-near questions are plentiful (100–180 per episode). But the rows that remain come from a few unharmed stretches: most of the body's choices at night (mostly "stay") are harmed within 10 s, and the near-duplicate filter folds repeats.
 - **No change:** collection continues unchanged to the frozen stop or cap. No rule, threshold, cap or labeller is changed. If it ends NO-GO, that is the result, and any next scope change needs an explicit, evidence-logged decision by the lead.
+
+## 2026-11-28 04:18Z: practice done (at the cap), ONE candidate trained
+- **Practice:** 24/24 episodes, 00:27–04:08Z, about 8.5 minutes each.
+  - Merged: 251 rows from 45 row-bearing encounters (frozen floor 80 / 25 cleared; 300 / 60 stop not reached), sha 412e7d1a0b69.
+  - The early 01:02Z projection of an encounter shortfall did not hold: episodes 9–24 were richer.
+- **Training:** 04:08–04:18Z (9 GPU minutes, under `write.lock` by sp1, released). `adapter_learn.py`, 300 steps, proportional sampling, gates v1; train on episodes ≤ 20, held out ≥ 21.
+  - Train labels: stay 167, look for food 10, step up 3, dig below 2, nothing 1. Held: stay 49, look for food 1, nothing 1.
+  - Chosen step 50; norm 1.278; plain KL vs parent 0.0006 (a very small behavioural change).
+  - Offline gates: A0 weights moved true; A1 held-out false (balanced 0.333 vs parent 0.306; its stay recall went 0.918 → 1.0 and the others stayed 0); A3 drift true; yields false. They govern promotion only, and SP1 never promotes.
+  - Candidate: `sandbox/sp1/adapters/survival-a1.pt`, served only as `survival-sp1-a1.pt` in the SP1 service.
+- **Disclosed property of the recipe:** keeping only unharmed own choices from a parent that mostly chooses "stay" gives mostly-"stay" rows. The candidate therefore leans further toward the parent's dominant act. This was visible before evaluation and changes nothing in it.
+- **Next:** 20 matched evaluation episodes (seeds 1128301–310, ABBA, EXPLORE 0), about 2.9 h, to about 07:15Z; then scored once; then preservation.
