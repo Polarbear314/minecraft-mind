@@ -22,3 +22,9 @@
 - **Gameplay started:** `node sp3.js` (24 jobs, seed 909).
 - **18:01–18:05Z, defect found and fixed:** the decision chain bug described in the protocol addendum. The run was stopped, and 9 episodes were voided because no policy acted in them. `decide()` was added with a regression test (failed before, 7/7 after) and a per-job provenance check. The same frozen jobs are being rerun.
 - **18:13Z, provenance check too strict:** step records lacked the `controlFreq` flag. The eval-02-ctrl data is valid (greedy null on every step, act shares match the frozen frequencies) and is kept. The check now accepts greedy null, and the flag is logged from now on. Resumed.
+- **19:03:05Z, FINAL (scored once): QWEN LEARNED A SITUATIONAL CHOICE.**
+  - **Against a0:** 3.80 vs 21.93, −18.1, p = 5e-6, PASS on all gates.
+  - **Against the frequency control:** 3.80 vs 10.09, −6.3, p = 5e-6.
+  - **Mirror:** 1/64 same. In play, 0 moves toward the zombie out of 1,275.
+  - **Limits:** the targets came from the learned SP2 critic; blocked flags were not learned (24 % of moves into flagged blocks; still share 0.287 vs the control's 0.106, all from blocked walks).
+  - Report: `mindbot-state-conditioned-learning-result-20261128.md`.
