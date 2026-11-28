@@ -65,7 +65,7 @@ Unchanged: live Survival a0, Gather v5+a0, Make a0, the holds and the promotion 
 
 (Stage 2 and Stage 3 protocols are appended and frozen before their own data. Stage 1 data never enters them.)
 
-### Stage 1 freeze record (2026-11-28 ~20:10Z, after the probes and before any model gameplay on R or O)
+### Stage 1 freeze record (2026-11-28 20:09Z, after the probes and before any model gameplay on R or O)
 - **Probes:** valid on both terrains (`sandbox/sp4/probe-report.json`).
   - N (natural): unflagged walks median 1.85 blocks per step (160 steps), flagged 0 (160 steps).
   - RB: unflagged 1.90 (14 steps), flagged 0 (146 steps).
