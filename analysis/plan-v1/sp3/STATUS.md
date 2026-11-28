@@ -20,4 +20,4 @@
   - Gates G1 (TV 0.41) and G3 PASS. Control frequencies (stay, +x, −x, +z, −z): 0, .172, .484, .052, .292.
 - **Smoke:** the sandbox service read-out matches the offline values to within 0.0004; about 190 ms per decision.
 - **Gameplay started:** `node sp3.js` (24 jobs, seed 909).
-- **18:01–18:10Z, defect found and fixed:** the decision chain bug described in the protocol addendum. The run was stopped, and 9 episodes were voided because no policy acted in them. `decide()` was added with a regression test (failed before, 7/7 after) and a per-job provenance check. The same frozen jobs are being rerun.
+- **18:01–18:05Z, defect found and fixed:** the decision chain bug described in the protocol addendum. The run was stopped, and 9 episodes were voided because no policy acted in them. `decide()` was added with a regression test (failed before, 7/7 after) and a per-job provenance check. The same frozen jobs are being rerun.

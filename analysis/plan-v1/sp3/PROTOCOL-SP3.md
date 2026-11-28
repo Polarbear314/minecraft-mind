@@ -104,7 +104,7 @@ Files: `sandbox/sp3/diag-labels.json`, `replay.json`, `fit-sanity.json`.
 - No deployment. Live Survival a0, Gather v5+a0 and Make a0 are unchanged.
 - The critic-to-policy teaching is reported as such: if the candidate passes, the policy is Qwen's own weights but the targets came from the learned critic.
 
-## Addendum 2026-11-28 18:10Z: engineering defect, voided episodes, rerun of the same frozen jobs (before any scoring)
+## Addendum 2026-11-28 18:05Z: engineering defect, voided episodes, rerun of the same frozen jobs (before any scoring)
 - **The defect:** my SP3 edit to `sp2env.js` placed the control block between `else if (qwen)` and `else c = choose(...)`. On every non-control step, the critic fallback (no weights, so all-zero costs, so "stay") overwrote Qwen's answer.
 - **What was affected:** the first job (eval-00-init, 8 episodes) and 1 episode of eval-01-trained. In these, no Qwen choice ever acted: every step was the fallback "stay".
 - **Handling:**
