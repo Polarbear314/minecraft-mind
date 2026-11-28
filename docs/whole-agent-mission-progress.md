@@ -1200,3 +1200,9 @@ Gates, applied as declared:
 - **Alert:** STALL 60 at (-171.7, 18, 625.5), 7 blocks from the new spawn. y has stayed between 17 and 33 for an hour. Health 20, food 13, empty inventory.
 - **How it got there:** it died at 19:45 UTC, eleven minutes after rescue 13, and respawned at y 58 in the sunken spawn pit (`respawn-watch-v121.log`). From there it dug or fell down to y 17.
 - **Action:** none. The alert went to the plan session. The watcher is paused until it decides. The spawn defect is still waiting on the user.
+
+## 2026-11-28 21:50 UTC: alert-only mode, rescues stopped
+- **Decision (plan session, citing the user's SP4 brief):** no more rescues or teleports. Earlier rescue decisions do not carry forward. Problems are recorded and escalated to the user, not handled with a rescue loop.
+- **Disclosure:** the trap that began at 19:45 UTC counts as unassisted live time.
+- **Watcher:** runs alert-only. After each alert it waits 30 minutes, then restarts. Alerts are logged in `stall-watch.log` and nothing else is done.
+- **Waiting on the user:** the sinking spawn column at (-172, 618) needs a terrain or spawn decision.
