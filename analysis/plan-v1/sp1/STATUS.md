@@ -58,3 +58,18 @@
   - The sky suspension was rewritten within a minute; no coordinator tick ran in between, so sky stayed `suspended`.
 - **Repair:** `git archive -o` plus Windows `tar.exe`, with no shell (smoke-tested with a PATH like the task's). Prepare retries are now 5 minutes apart. Tests: `sp1.test.js` 38/38.
 - **State:** phase reset `nogo` → `prepare`, with the fault recorded under `incidents` in `state.json`. No protocol, gate or support rule changed.
+
+## 2026-11-28 00:35Z: prepared; the pilot (practice episode 1) measured
+- **Prepare:** 00:12–00:27Z, 22 worlds. The manifest was frozen at commit 4617b593. Served in the SP1 service: survivala a0, gathera v5+a0, makea a0, on 1.5 GB of GPU.
+- **Correction to a protocol description, not a change:** PROTOCOL-SP1 says "doMobSpawning true". The agent's own world keeper (`brain/thinMobs.js`, the live "nature", the same in both arms) turns natural spawning off and tops up night hostiles to the brain-map cap. So hostile density equals the live creature's.
+- **Pilot, practice 1 (seed 1128201, parent a0, EXPLORE 0.2):**
+  - 6.9 wall minutes in total, 5.0 of them playing;
+  - 101 hostile-near questions, 7 encounters (60 s gap rule), 42 unharmed and 42 harmed own choices;
+  - 19 near-duplicates dropped; 23 rows (stay 20, look for food 2, step up 1), all from 1 encounter. "stay" was harmed 40 of 82 times (0.49).
+- **Time estimate:**
+  - about 7 minutes per episode, so 24 practice episodes ≈ 2.8 h (to about 03:15Z) if the stop rule isn't reached first;
+  - training ≤ 45 min (to about 04:00Z);
+  - 20 evaluation episodes ≈ 2.3 h (to about 06:30Z);
+  - scoring and preservation about 15 min.
+  - So about 07:00Z, inside the 14:00Z deadline, if support is reached.
+- **Risk, stated now:** at 1 encounter with rows per episode, 24 episodes give about 24 encounters, under the frozen NO-GO floor of 25. A support NO-GO is a real possibility. It will not be avoided by changing the rule.
