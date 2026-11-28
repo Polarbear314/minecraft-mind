@@ -1,0 +1,52 @@
+async function prepare() {
+  if (WORLD === 'flat') { // a COPY of the prepared SP2 arena world (A, B unchanged) plus the fresh pillar field RB and open area RA
+    if (!fs.existsSync(path.join(SERVER, 'server.jar'))) copyDir(path.join(M, 'sandbox', 'sp2', 'server'), SERVER, (n) => ['logs'].includes(n) || /\.bak$/.test(n));
+  } else {
+    if (!fs.existsSync(path.join(SERVER, 'server.jar'))) copyDir(path.join(M, 'sandbox', 'sp2', 'server'), SERVER, (n) => ['logs', 'arena', 'world'].includes(n) || /\.bak$/.test(n));
+    setProp('level-name', 'nat'); setProp('level-type', 'minecraft\\:normal'); setProp('generate-structures', 'false'); setProp('level-seed', String(CFG.NAT_SEED));
+  }
+  setProp('server-port', CFG.MC_PORT); setProp('query.port', CFG.MC_PORT); setProp('rcon.port', CFG.RCON_PORT);
+  const { java, rcon } = await startServer();
+  try {
+    for (const c of ['gamerule doDaylightCycle false', 'time set 18000', 'gamerule doMobSpawning false', 'gamerule doWeatherCycle false', 'weather clear',
+      'gamerule doImmediateRespawn true', 'gamerule keepInventory true', 'gamerule doPatrolSpawning false', 'gamerule doTraderSpawning false', 'gamerule mobGriefing false',
+      'gamerule spawnRadius 0', 'difficulty easy', 'kill @e[type=!minecraft:player]']) await rcon.command(c);
+    if (WORLD === 'flat') {
+      const Y = -60;
+      for (const L of ['RA', 'RB']) { const [cx, cz] = CFG.CENTER[L]; await rcon.command(`forceload add ${cx - 40} ${cz - 40} ${cx + 40} ${cz + 40}`); }
+      const cells = obstacleCells('RB');
+      for (const [x, z] of cells) await rcon.command(`fill ${x} ${Y} ${z} ${x} ${Y + 1} ${z} minecraft:cobblestone`);
+      fs.writeFileSync(path.join(HOME, 'arena-flat.json'), JSON.stringify({ prepared: iso(), Y, centers: CFG.CENTER, rbCells: cells.length, rbSeed: CFG.OBST.RB, density: CFG.B_DENSITY }, null, 1));
+      say(`prepared flat copy: fresh pillar field RB ${cells.length} pillars, open RA`);
+    } else {
+      const h = CFG.NAT_HALF; const [cx, cz] = CFG.CENTER.N;
+      await rcon.command(`forceload add ${cx - h - 16} ${cz - h - 16} ${cx + h + 16} ${cz + h + 16}`);
+      say(`prepared nat world (default generation, seed ${CFG.NAT_SEED})`);
+    }
+  } finally { await stopServer(java, rcon); }
+}
+
+// Natural-terrain heightmap (pre-play, no policy involved): the bot in spectator mode visits a grid and records, for each
+// column, the highest collidable block (or liquid) and its name. heightmap-nat.json is written once and kept.
+async function scan() {
+  if (WORLD !== 'nat') throw new Error('scan is for SP4_WORLD=nat');
+  const out = path.join(HOME, 'heightmap-nat.json'); if (fs.existsSync(out)) { say('heightmap exists (kept)'); return; }
+  const { java, rcon } = await startServer(); let bot;
+  try {
+    bot = await connectBot(); const V = require(path.join(AGENT_NM, 'vec3'));
+    await rcon.command(`gamemode spectator ${CFG.BOT}`);
+    const h = CFG.NAT_HALF; const [cx, cz] = CFG.CENTER.N; const cols = {};
+    for (let gx = cx - h; gx <= cx + h; gx += 32) for (let gz = cz - h; gz <= cz + h; gz += 32) {
+      await rcon.command(`tp ${CFG.BOT} ${gx} 140 ${gz}`); await sleep(3000);
+      for (let x = gx - 16; x < gx + 16; x++) for (let z = gz - 16; z < gz + 16; z++) {
+        if (Math.abs(x - cx) > h + 8 || Math.abs(z - cz) > h + 8) continue;
+        let top = null;
+        for (let y = 130; y > -40; y--) { const b = bot.blockAt(new V(x, y, z)); if (!b) continue; if (b.name === 'water' || b.name === 'lava' || b.boundingBox === 'block') { top = [y, b.name]; break; } }
+        if (top) cols[`${x},${z}`] = top;
+      }
+    }
+    await rcon.command(`gamemode survival ${CFG.BOT}`);
+    fs.writeFileSync(out, JSON.stringify({ scanned: iso(), seed: CFG.NAT_SEED, center: CFG.CENTER.N, half: h, cols }));
+    say(`heightmap: ${Object.keys(cols).length} columns`);
+  } finally { try { bot && bot.quit(); } catch (_) { /* gone */ } await stopServer(java, rcon); }
+}
