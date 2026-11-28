@@ -199,6 +199,13 @@ if (require.main === module) {
   (async () => {
     if (cmd === 'prepare') return prepare();
     if (cmd === 'run') return run(a, b);
+    if (cmd === 'check') { // what is actually in the world (block queries via RCON; no bot)
+      const { java, rcon } = await startServer();
+      try { const c = obstacleCells(); const q = [['grass at 0,-61,0', 'execute if block 0 -61 0 minecraft:grass_block'], ['air at 0,-60,0', 'execute if block 0 -60 0 minecraft:air'],
+        ['pillar1', `execute if block ${c[0][0]} -60 ${c[0][1]} minecraft:cobblestone`], ['pillar1 top', `execute if block ${c[0][0]} -59 ${c[0][1]} minecraft:cobblestone`], ['pillar500', `execute if block ${c[500][0]} -60 ${c[500][1]} minecraft:cobblestone`], ['time', 'time query daytime'], ['diff', 'difficulty']];
+        for (const [k, cmdq] of q) console.log(k, '->', String(await rcon.command(cmdq)).trim()); } finally { await stopServer(java, rcon); }
+      return null;
+    }
     console.log('usage: node sp2env.js prepare | run <job.json> <out.jsonl>');
     return null;
   })().catch((e) => { say(`failed: ${e.stack || e.message}`); process.exitCode = 1; });
