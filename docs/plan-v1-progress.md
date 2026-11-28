@@ -704,3 +704,9 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - Qwen is only tested conditionally (Stage D). SP1 stays FAILED and untouched; live weights are unchanged.
 - The sky check is suspended at the run-5 boundary (by:'sp2').
 - Protocol: `analysis/plan-v1/sp2/PROTOCOL-SP2.md`, frozen before any SP2 run.
+
+## 2026-11-28 10:25Z: SP2 FINAL
+- **A, physical controllability: VALID.** Walks move 2.1 blocks per step, verified server-side. "stay" took 22.5 damage every time and the best action 0.
+- **C, small all-outcome cost learner vs its own initial weights:** damage 1.89 vs 4.73 (−2.84, p = 0.000045), but the still guard failed (0.40 vs 0.26) → frozen verdict **FAIL**. The blocked-direction flags were not learned.
+- **D, exploratory Qwen adapter from outcome-relative own rows:** −1.19 (p = 0.24) → **FAIL**. The candidate collapsed to always +z.
+- Live weights are unchanged. Sky resumed. Report: mindbot-engineering-learning-result-20261128.md.

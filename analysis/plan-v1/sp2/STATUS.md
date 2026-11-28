@@ -47,3 +47,15 @@
   - D keeps its own frozen fresh evaluation and the same rule, including the still guard.
   - Reason: C's primary shows real, significant damage reduction learned from all outcomes. The user's open question is whether Qwen itself can learn, and enough time remains.
   - The D result will be reported as exploratory.
+
+## 2026-11-28 10:25Z: FINAL. Stage D (exploratory Qwen) scored once: FAIL; sky released
+- **Collection:** Qwen a0 own collection, 120 episodes (09:21–09:51Z; one RCON timeout at 09:34Z resumed). Mean damage 14.69 per episode, worse than random (8.89).
+- **Labels:** 593 outcome-relative rows (447 train / 146 held; 30 % explored), sha f83b6a71….
+- **ONE adapter:** 09:52–10:02Z, under `write.lock` by sp2, released.
+  - sha b0c10ebd…; norm 1.76; KL 0.0032.
+  - Offline held-out balanced 0.196 → 0.187 (A1 ✘); stay recall 0.478 → 0.
+- **Fresh evaluation:** 32 pairs (seed 707).
+  - Candidate 5.76 vs a0 6.95 mean damage. Paired −1.19 (CI −4.34 to +1.96), p = 0.238 ✘. Deaths ✔, still ✔. **FAIL.**
+  - The candidate chose +z on 100 % of decisions (a0: −x 81 %). It replaced one fixed habit with another, with no situation dependence.
+- **Sky:** suspension released at 10:25:20Z (kept as `sky-suspend-released-*`); resumes at run 6.
+- **Report:** `C:/Users/hrisch/Documents/mindbot-engineering-learning-result-20261128.md`.
