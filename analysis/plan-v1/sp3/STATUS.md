@@ -1,0 +1,22 @@
+# SP3 status (state-conditioned Qwen follow-up)
+
+- **2026-11-28 17:22Z:** brief read (`mindbot-state-conditioned-learning-execution-20261128.md`). Scope accepted. The SP2 verdicts (C FAIL on the still guard, D FAIL) and the morning report are kept unchanged.
+- **17:25Z, diagnostic A1 (labels, CPU):** `diag_labels.py`.
+  - The most common SP2D kept label is −x in all 8 layout × bearing families.
+  - The measured outcomes do differ by state: the "away" act has the lowest cost in 3 of the 4 bearings.
+- **17:30Z, diagnostic A2 (GPU replay, write.lock by sp3):** `replay.py`.
+  - a0's letter prior is .10/.08/**.61**/.17/.03, so letter C ("−x" in the served menu) dominates.
+  - a1 serves +z (letter D) in 128/128. With letters averaged out it prefers −x in 121/128, with mirror results 0 mirrored / 57 same.
+  - The traced transition reproduces the logged probabilities exactly.
+- **17:35Z, A3 (one bounded diagnostic fit):** `fit_sanity.py`.
+  - With letters averaged out: 1/24 → 17/24. Through the served fixed menu: 12/24 → 13/24.
+  - The model can represent situational choices; the binary targets and the fixed menu hide them.
+- **17:41Z:** protocol frozen (`PROTOCOL-SP3.md`, commit 95c14b4) before any candidate training.
+- **17:43Z:** `train_sp3.py` started: one candidate, critic soft targets, 300 steps, under write.lock.
+- **~17:58Z, candidate trained** (876 s), adapter sha in `sandbox/sp3/train-report.json`.
+  - States: 921 train / 308 val eligible; 1,156 skipped for low critic support (disclosed).
+  - Validation cross-entropy to the targets: a0 1.876 → candidate 1.509. Argmax agreement with the target: 0.006 → 0.461.
+  - Mirror test: a0 33/64 same → candidate 1/64 same (21 mirrored, 42 other).
+  - Gates G1 (TV 0.41) and G3 PASS. Control frequencies (stay, +x, −x, +z, −z): 0, .172, .484, .052, .292.
+- **Smoke:** the sandbox service read-out matches the offline values to within 0.0004; about 190 ms per decision.
+- **Gameplay started:** `node sp3.js` (24 jobs, seed 909).
