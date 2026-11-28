@@ -13,3 +13,12 @@
 - **20:09Z:** Stage 1 protocol frozen (commit a69ce9a). Eligibility for O: 64 scenarios kept from 395 draws.
 - **20:09Z → now:** `node sp4.js`, Stage 1, 42 jobs (R: 18 flat jobs, O: 24 natural jobs); about 140 s per job.
 - **Stage 2 code is prepared but not run.** It starts only through `STAGE2-AUTHORIZED.json` after the Stage 1 branch rule, plus its own protocol freeze.
+- **21:46:51Z, Stage 1 scored: R REPLICATED, O REPLICATED.**
+  - Against a0: −16.4 / −18.6. Against the control: −8.6 / −6.6.
+  - The control comparisons fail the still guard (blocked moves); on O, S1 had 2 deaths vs the control's 0.
+- **21:48Z:** Stage 2 authorised by the branch rule; protocol frozen; layouts prepared.
+- **21:54Z:** TC probe valid. **22:05–22:37Z:** collection, 160 episodes. Obstruction matters (+0.76, CI 0.37–1.15).
+- **22:37Z:** C2 fitted (sha 891502b6…).
+- **22:55Z, S2 trained (sha 424e332d…): NO-GO at G3.** Cross-entropy on new validation 1.524 → 1.514 (gate needed −10 %).
+  - Diagnosis: the target entropy is ≈ 1.52, so the gate was unreachable for a continued parent. This is a gate-specification error, disclosed and not relaxed.
+  - Stage 2 evaluation and Stage 3 were not run. Report: `mindbot-transfer-retention-integration-result-20261128.md`.

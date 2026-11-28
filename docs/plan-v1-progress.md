@@ -734,3 +734,9 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - **Frozen:** S1 = SP3 adapter sha 3706c477…, C1 = SP2 critic sha 3150ffff…, in `sandbox/sp4/frozen/` (read-only, `MANIFEST.sha256`).
 - **Live weights and holds are unchanged.** No new live rescue authority comes from this brief: earlier rescue decisions do not carry forward.
 - **Disclosed:** at 19:57Z one probe job ran on the wrong server (a shell-loop error). It was voided, and a world guard was added.
+
+## 2026-11-28 23:00Z: SP4 sequence terminated at the Stage 2 offline gate
+- **Stage 1 (frozen S1, no training): REPLICATED** on the fresh flat reference (vs a0 −16.4, vs control −8.6) and on ordinary natural terrain (vs a0 −18.6, vs control −6.6). The control comparisons fail the still guard (blocked moves 25–34 %).
+- **Stage 2: NO-GO at offline gate G3.** S2, continued from S1 with targets from C2 (continued from C1), improved cross-entropy only −0.7 % where −10 % was required; the gate was unreachable because the target entropy is ≈ S1's cross-entropy.
+- Stage 2 gameplay and Stage 3 were not run. Live weights are unchanged; no live rescues under this brief. Sinking spawn pit escalated.
+- Report: `mindbot-transfer-retention-integration-result-20261128.md`.
