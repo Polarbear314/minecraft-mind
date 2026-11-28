@@ -1172,3 +1172,8 @@ Gates, applied as declared:
 - **Why:** it died at 09:46 UTC, six minutes after rescue 11. It respawned at (-191.5, 50, 608.5), inside the dug spawn column, and walked back down.
 - **Decision: no rescue for now.** While the spawn column stays a shaft, each death undoes the rescue within minutes. Rescuing again would amount to an hourly teleport loop, which the rescue policy forbids.
 - **What happens next:** the spawn or world fix (T2) is waiting on the plan session or the user. The watcher is paused until then, because it would only keep raising the same alert.
+
+## 2026-11-28 11:34 UTC: STALL alert at 11:32 UTC after the spawn repair (alert only, no rescue)
+- **Spawn repair:** done by the plan session at 16:30 UTC on 11-27 (v1.21): new spawn (-172, 67, 618), one teleport, logged in `logs/rescue-2026-11-27d.log`. Since then, respawns land at (-171.5, 64, 618.5) under open sky (`logs/respawn-watch-v121.log`).
+- **New alert:** STALL at 11:32 UTC at (-215.5, 2, 636.5), next to the known (-211, 635) shaft. y has stayed between 1 and 18 for the last hour. Health 2, food 0, empty inventory. The last action was dig, chosen by Gather.
+- **Action:** none. The watcher is alert-only, so I made no teleport. Any rescue needs a decision from the plan session or the user. The watcher is paused until then.
