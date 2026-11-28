@@ -159,6 +159,20 @@ async function restoreB(rcon, ep, Y, cellSet) { // put back any pillar the reset
   for (const [x, z] of cells) if (cellSet.has(`${x},${z}`)) await rcon.command(`fill ${x} ${Y} ${z} ${x} ${Y + 1} ${z} minecraft:cobblestone`);
 }
 
+// One decision. forced (probe) > Qwen (with the SP3 frequency control drawn AFTER the latency-matching Qwen call) > critic.
+// (SP3 18:01Z defect: an if/else chain once let the critic fallback overwrite Qwen's answer; decide.test.js guards it.)
+async function decide(job, ep, o, W, r) {
+  if (job.forced) return { a: CFG.ACTIONS.indexOf(job.forced), greedy: null, explored: false, prob: 1, costs: null };
+  if (job.policy.qwen) {
+    const c = await qwenChoose(job.policy.qwen, o.raw, job.policy.eps, r);
+    if (!job.policy.freq) return c;
+    if (!ep._fr) { let h = 2166136261; for (const ch of ep.id.replace(/-(ctrl|init|trained)$/, '')) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; ep._fr = rng(h ^ (job.policy.freqSeed || 0)); }
+    const q = job.policy.freq; let u = ep._fr(); let a = 0; while (a < q.length - 1 && u > q[a]) { u -= q[a]; a += 1; }
+    return { ...c, a, greedy: null, explored: false, prob: q[a], controlFreq: true };
+  }
+  return choose(W, o.obs, job.policy.eps, r);
+}
+
 async function runEpisode(bot, rcon, job, ep, W, r, Y, cellSet) {
   const rec = { id: ep.id, kind: job.kind, arm: job.arm || null, layout: ep.layout, start: ep.start, bearing: ep.bearing, dist: ep.dist, forced: job.forced || null, eps: job.policy ? job.policy.eps : null, steps: [], deaths: 0, start_ts: iso() };
   rec.reset = await resetTo(bot, rcon, ep, Y);
@@ -172,14 +186,7 @@ async function runEpisode(bot, rcon, job, ep, W, r, Y, cellSet) {
       const o = observe(bot);
       const sp0 = job.verifyServerPos ? await serverPos(rcon) : null;
       let c;
-      if (job.forced) c = { a: CFG.ACTIONS.indexOf(job.forced), greedy: null, explored: false, prob: 1, costs: null };
-      else if (job.policy.qwen) c = await qwenChoose(job.policy.qwen, o.raw, job.policy.eps, r);
-      if (job.policy.freq) { // SP3 control: state-independent draw from a fixed act distribution; the Qwen call above only matches decision latency
-        if (!ep._fr) { let h = 2166136261; for (const ch of ep.id.replace(/-(ctrl|init|trained)$/, '')) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; ep._fr = rng(h ^ (job.policy.freqSeed || 0)); }
-        const q = job.policy.freq; let u = ep._fr(); let a = 0; while (a < q.length - 1 && u > q[a]) { u -= q[a]; a += 1; }
-        c = { ...c, a, greedy: null, explored: false, prob: q[a], controlFreq: true };
-      }
-      else c = choose(W, o.obs, job.policy.eps, r);
+      c = await decide(job, ep, o, W, r);
       const act = CFG.ACTIONS[c.a];
       const d0 = dmg;
       bot.clearControlStates();
@@ -240,4 +247,4 @@ if (require.main === module) {
     return null;
   })().catch((e) => { say(`failed: ${e.stack || e.message}`); process.exitCode = 1; });
 }
-module.exports = { situationText, QJOB, QACTS, CFG, rng, obstacleCells, mlpCost, choose, YAW, DIRV };
+module.exports = { decide, situationText, QJOB, QACTS, CFG, rng, obstacleCells, mlpCost, choose, YAW, DIRV };
