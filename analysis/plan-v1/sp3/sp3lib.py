@@ -100,3 +100,45 @@ def letter_logprobs(st, situation, order, grad=False):
     for j, i in enumerate(order):
         out[i] = lp[j]
     return torch.stack(out)
+
+
+def rot_probs(st, situation):
+    """The SP3 served read-out (layer_service choose_by_rot): mean over the 5 cyclic menu rotations, canonical order."""
+    import torch
+    orders = [[(i + r) % 5 for i in range(5)] for r in range(5)]
+    case = {"job": JOB, "situation": situation, "memories": []}
+    enc = [st.tok(st.prompt(case, [ACTS[i] for i in o]), return_tensors="pt")["input_ids"][0] for o in orders]
+    with torch.no_grad():
+        if len({len(e) for e in enc}) == 1:
+            logits = st.model(input_ids=torch.stack(enc).to("cuda")).logits[:, -1].float()
+        else:
+            logits = torch.stack([st.model(input_ids=e.unsqueeze(0).to("cuda")).logits[0, -1].float() for e in enc])
+    p = torch.softmax(logits[:, torch.tensor(st.letter_ids[:5], device=logits.device)], -1).tolist()
+    return [sum(p[r][orders[r].index(i)] for r in range(5)) / 5 for i in range(5)]
+
+
+# ------------------------------------------------------------------ the frozen SP2 critic (trained.json, sha 3150ffff...)
+CRITIC = os.path.join(M, "sandbox", "sp2", "weights", "trained.json")
+
+
+def load_critic(path=CRITIC):
+    return json.load(open(path))
+
+
+def critic_costs(W, obs):
+    """Predicted 4-step damage for each of the 5 acts (network output x cost_scale 10), as sp2env.js mlpCost."""
+    out = []
+    for a in range(5):
+        h = list(obs) + [1.0 if k == a else 0.0 for k in range(5)]
+        for i, Lr in enumerate(W["layers"]):
+            o = [Lr["b"][j] + sum(Lr["W"][j][k] * h[k] for k in range(len(h))) for j in range(len(Lr["b"]))]
+            h = [max(0.0, v) for v in o] if i < len(W["layers"]) - 1 else o
+        out.append(h[0] * 10.0)
+    return out
+
+
+def soft_target(costs, beta=1.0):
+    m = min(costs)
+    w = [math.exp(-(c - m) / beta) for c in costs]
+    s = sum(w)
+    return [x / s for x in w]

@@ -107,7 +107,7 @@ function situationText(raw) {
   return `It is night on flat ground. ${z} My health is ${Math.round(raw.health)}/20. ${bl.length ? `A block is in the way next to me to the ${bl.join(', ')}.` : 'Nothing blocks me in any direction.'}`;
 }
 async function qwenChoose(pol, raw, eps, r) {
-  const res = await fetch(`http://127.0.0.1:${pol.port}/choose`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ layer: 'gather', view: pol.view || 'survivala', job: QJOB, situation: situationText(raw), memories: [], acts: QACTS }) });
+  const res = await fetch(`http://127.0.0.1:${pol.port}/choose`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ layer: 'gather', view: pol.view || 'survivala', job: QJOB, situation: situationText(raw), memories: [], acts: QACTS, scoring: pol.scoring }) });
   const j = await res.json(); const q = j.probs; const n = q.length;
   let a; let explored = false;
   if (r() < eps) { a = Math.floor(r() * n); explored = true; } else if (pol.sample) { let u = r(); a = 0; while (a < n - 1 && u > q[a]) { u -= q[a]; a += 1; } } else { a = 0; for (let k = 1; k < n; k++) if (q[k] > q[a]) a = k; }
@@ -174,6 +174,11 @@ async function runEpisode(bot, rcon, job, ep, W, r, Y, cellSet) {
       let c;
       if (job.forced) c = { a: CFG.ACTIONS.indexOf(job.forced), greedy: null, explored: false, prob: 1, costs: null };
       else if (job.policy.qwen) c = await qwenChoose(job.policy.qwen, o.raw, job.policy.eps, r);
+      if (job.policy.freq) { // SP3 control: state-independent draw from a fixed act distribution; the Qwen call above only matches decision latency
+        if (!ep._fr) { let h = 2166136261; for (const ch of ep.id.replace(/-(ctrl|init|trained)$/, '')) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; ep._fr = rng(h ^ (job.policy.freqSeed || 0)); }
+        const q = job.policy.freq; let u = ep._fr(); let a = 0; while (a < q.length - 1 && u > q[a]) { u -= q[a]; a += 1; }
+        c = { ...c, a, greedy: null, explored: false, prob: q[a], controlFreq: true };
+      }
       else c = choose(W, o.obs, job.policy.eps, r);
       const act = CFG.ACTIONS[c.a];
       const d0 = dmg;

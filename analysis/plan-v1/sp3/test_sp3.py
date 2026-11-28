@@ -46,5 +46,19 @@ def fake(order):
 rots = [[(i + r) % 5 for i in range(5)] for r in range(5)]
 avg = [sum(math.exp(fake(o)[i]) for o in rots) / 5 for i in range(5)]
 check("rotation averaging removes a pure letter prior", max(avg) - min(avg) < 1e-9)
+# 6. critic port matches the JS policy's choices logged in SP2 C eval (costs field) on a sample of steps
+import glob
+W = L.load_critic(); n = bad = 0
+for f in sorted(glob.glob(os.path.join(L.M, "sandbox", "sp2", "eval", "*trained*.jsonl")))[:2]:
+    for l in open(f):
+        e = json.loads(l)
+        for s_ in e["steps"][:5]:
+            if s_.get("costs"):
+                c = [x / 1 for x in L.critic_costs(W, s_["obs"])]
+                n += 1; bad += max(abs(a / 10 - b) for a, b in zip(c, s_["costs"])) > 1e-3
+check("critic port reproduces logged SP2 C costs", n > 0 and bad == 0, f"{bad}/{n} differ")
+# 7. soft target: lower cost -> higher probability, sums to 1
+t = L.soft_target([0.0, 1.0, 5.0, 0.0, 2.0])
+check("soft target ordering", abs(sum(t) - 1) < 1e-9 and t[0] == t[3] > t[1] > t[4] > t[2])
 print(f"{fails} failed")
 sys.exit(1 if fails else 0)
