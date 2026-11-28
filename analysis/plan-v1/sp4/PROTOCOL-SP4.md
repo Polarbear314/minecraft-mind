@@ -64,3 +64,12 @@ Unchanged: live Survival a0, Gather v5+a0, Make a0, the holds and the promotion 
 - No generalisation claim from a failed transfer.
 
 (Stage 2 and Stage 3 protocols are appended and frozen before their own data. Stage 1 data never enters them.)
+
+### Stage 1 freeze record (2026-11-28 ~20:10Z, after the probes and before any model gameplay on R or O)
+- **Probes:** valid on both terrains (`sandbox/sp4/probe-report.json`).
+  - N (natural): unflagged walks median 1.85 blocks per step (160 steps), flagged 0 (160 steps).
+  - RB: unflagged 1.90 (14 steps), flagged 0 (146 steps).
+  - Half of the natural walk steps were flagged blocked (mostly 1-block rises the body cannot climb without jumping). The observation is faithful to the body.
+- **Measured timing:** about 70 s per 4-episode job (≈ 25 s server start/stop plus ≈ 11–12 s per episode). So ≈ 125–140 s per 8-episode job and ≈ 90–100 min for the 42 scored jobs.
+- **Measured estimate for the whole sequence:** Stage 1 ≈ 1.7 h. Stage 2, if reached, ≈ 4 h (collection ≈ 1 h, critic fit and Qwen update ≈ 0.5 h, evaluation ≤ 2.5 h). Stage 3, if reached, ≈ 3–3.5 h.
+- **Voided before this record:** one probe job run on the wrong server (19:57Z, `probe-void-wrong-world/`).
