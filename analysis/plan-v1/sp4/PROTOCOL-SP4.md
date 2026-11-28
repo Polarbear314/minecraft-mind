@@ -83,7 +83,7 @@ Unchanged: live Survival a0, Gather v5+a0, Make a0, the holds and the promotion 
   - S1 vs ctrl: −6.6, p = 1.2e-4. The control comparison's deaths (2 vs 0) and still (0.343 vs 0.169) guards fail.
 - **The exposed gap is the predeclared one:** S1's blocked-move share is 0.246 (R) and 0.343 (O). Under the branch rule, transfer passed, so Stage 2 proceeds.
 
-## Stage 2: ONE obstacle-skill descendant with a real retention test (frozen 2026-11-28 ~21:50Z, before any Stage 2 data)
+## Stage 2: ONE obstacle-skill descendant with a real retention test (frozen 2026-11-28 21:48Z, before any Stage 2 data)
 - **Skill:** handling blocked movement while avoiding a zombie. This is not a navigation system.
 - **Training layouts** (fresh, flat world; `make_sp4env_s2.py`, B/RB checked byte-identical):
   - TB pillars (density .30, seed 31);
