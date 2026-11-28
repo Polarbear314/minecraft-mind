@@ -693,3 +693,14 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - The candidate is stay-dominant (0.995). In the sandbox no act was safer (84–93 % harmed).
 - Preservation: Gather and Make exact zero; Survival non-hostile agreement 0.64. Sky resumed. Recipe stopped.
 - Report: mindbot-first-learning-deadline-result-20261128.md.
+
+## 2026-11-28 08:15Z: SP2 amendment (current scope): overnight engineering experiment, user delegation
+- The user is asleep and delegated the lead ("I want to see if it has learned or not, and if this engineering solution works"). Brief: `mindbot-overnight-engineering-learning-execution-20261128.md`. Checkpoint 14:00Z.
+- Accepted change:
+  - neutral movement primitives plus a factual observation, in an isolated arena;
+  - forced-action controllability probes;
+  - a small state-action cost learner fitted on ALL real outcomes, replacing positive-only cloning;
+  - matched gameplay of the trained network against its own initial weights.
+- Qwen is only tested conditionally (Stage D). SP1 stays FAILED and untouched; live weights are unchanged.
+- The sky check is suspended at the run-5 boundary (by:'sp2').
+- Protocol: `analysis/plan-v1/sp2/PROTOCOL-SP2.md`, frozen before any SP2 run.

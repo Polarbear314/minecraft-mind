@@ -1,0 +1,206 @@
+// SP2 (overnight engineering experiment, brief mindbot-overnight-engineering-learning-execution-20261128.md):
+// a minimal, isolated Minecraft task where the body has NEUTRAL movement primitives and a small state-action
+// cost learner is trained on ALL observed outcomes. Sandbox only: own server dir (sandbox/sp2/server, ports
+// 25568/25578 - SP1's, idle since SP1 finished), own bot connection; never the live world, logs, vault or weights.
+//
+//   node sp2env.js prepare                      server dir + superflat night arena + obstacle layout B (once)
+//   node sp2env.js run <job.json> <out.jsonl>   start server, run the job's episodes, append one line per episode
+//
+// Job: { kind: 'probe'|'collect'|'eval', policy: {weights: path|null, eps: 0..1, seed}, forced: action|null,
+//        verifyServerPos: bool, episodes: [{id, layout:'A'|'B', start:[x,z], bearing, dist}] }
+// Actions (neutral; none looks at the zombie): stay, or walk 0.5 s toward a FIXED world direction.
+// Observation (facts only): zombie offset dx,dz and distance, own health, whether each direction is blocked.
+const fs = require('fs');
+const path = require('path');
+const net = require('net');
+const { spawn, execSync } = require('child_process');
+
+const M = 'C:/Users/hrisch/Documents/minecraft-mind';
+const HOME = path.join(M, 'sandbox', 'sp2');
+const SERVER = path.join(HOME, 'server');
+const AGENT_NM = path.join(M, 'agent', 'node_modules');
+const CFG = {
+  MC_PORT: 25568, RCON_PORT: 25578, VERSION: '1.21.4', BOT: 'MindBot',
+  STEP_MS: 500, STEPS: 20, // fixed exposure: 20 decisions x 0.5 s = 10 s per episode
+  ACTIONS: ['stay', '+x', '-x', '+z', '-z'],
+  CENTER: { A: [0, 0], B: [300, 0] }, B_HALF: 30, B_DENSITY: 0.22, B_SEED: 20261128,
+};
+// mineflayer yaw: 0 faces -z, pi/2 faces -x, pi faces +z, -pi/2 faces +x (verified by the server-position probe)
+const YAW = { '+x': -Math.PI / 2, '-x': Math.PI / 2, '+z': Math.PI, '-z': 0 };
+const DIRV = { '+x': [1, 0], '-x': [-1, 0], '+z': [0, 1], '-z': [0, -1] };
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const iso = () => new Date().toISOString();
+const say = (s) => { const l = `[sp2] ${iso()} ${s}`; console.log(l); fs.mkdirSync(HOME, { recursive: true }); fs.appendFileSync(path.join(HOME, 'sp2.log'), l + '\n'); };
+function copyDir(src, dst, skip = () => false) { fs.mkdirSync(dst, { recursive: true }); for (const e of fs.readdirSync(src, { withFileTypes: true })) { if (skip(e.name)) continue; const s = path.join(src, e.name); const d = path.join(dst, e.name); if (e.isDirectory()) copyDir(s, d, skip); else fs.copyFileSync(s, d); } }
+function setProp(k, v) { const f = path.join(SERVER, 'server.properties'); const s = fs.readFileSync(f, 'utf8'); const re = new RegExp(`^${k}=.*$`, 'm'); fs.writeFileSync(f, re.test(s) ? s.replace(re, `${k}=${v}`) : `${s.trimEnd()}\n${k}=${v}\n`); }
+function rconPassword() { const p = fs.readFileSync(path.join(SERVER, 'server.properties'), 'utf8').match(/^rcon\.password=(.*)$/m); return p ? p[1].trim() : null; }
+const portOpen = (port) => new Promise((res) => { const c = net.connect(port, '127.0.0.1'); c.on('connect', () => { c.destroy(); res(true); }); c.on('error', () => res(false)); });
+async function waitFor(fn, ms, every = 1000) { const end = Date.now() + ms; while (Date.now() < end) { if (await fn()) return true; await sleep(every); } return false; }
+function killTree(pid) { try { execSync(`taskkill /PID ${pid} /T /F`, { stdio: 'ignore' }); } catch (_) { /* gone */ } }
+
+// Seeded RNG (mulberry32) so layouts and scenario lists are reproducible.
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+// Layout B obstacle cells (2-high pillars), deterministic.
+function obstacleCells() { const r = rng(CFG.B_SEED); const out = []; const [cx, cz] = CFG.CENTER.B; for (let x = -CFG.B_HALF; x <= CFG.B_HALF; x++) for (let z = -CFG.B_HALF; z <= CFG.B_HALF; z++) if (r() < CFG.B_DENSITY) out.push([cx + x, cz + z]); return out; }
+
+async function startServer() {
+  const { createRcon } = require(path.join(M, 'agent', 'src', 'brain', 'rcon'));
+  if (await portOpen(CFG.MC_PORT)) throw new Error(`port ${CFG.MC_PORT} is busy (another server?)`);
+  const logFile = path.join(HOME, 'server-run.log');
+  fs.writeFileSync(logFile, '');
+  const out = fs.openSync(logFile, 'a');
+  const java = spawn('java', ['-Xms1G', '-Xmx2G', '-jar', 'server.jar', 'nogui'], { cwd: SERVER, stdio: ['pipe', out, out], windowsHide: true });
+  const up = await waitFor(async () => /Done \(/.test(fs.readFileSync(logFile, 'utf8')) && portOpen(CFG.RCON_PORT), 300000);
+  if (!up) { killTree(java.pid); throw new Error('server did not start in 5 minutes'); }
+  return { java, rcon: createRcon({ port: CFG.RCON_PORT, password: rconPassword() }) };
+}
+async function stopServer(java, rcon) {
+  if (rcon) { await rcon.command('save-all flush').catch(() => {}); await rcon.command('stop').catch(() => {}); }
+  try { java.stdin.write('stop\n'); } catch (_) { /* closed */ }
+  if (!(await waitFor(async () => java.exitCode !== null, 60000))) killTree(java.pid);
+}
+
+async function prepare() {
+  if (!fs.existsSync(path.join(SERVER, 'server.jar'))) copyDir(path.join(M, 'sandbox', 'sp1', 'server'), SERVER, (n) => ['terrarium', 'logs', 'world', 'arena'].includes(n) || /\.bak$/.test(n));
+  setProp('level-name', 'arena'); setProp('level-type', 'minecraft\\:flat'); setProp('generate-structures', 'false'); setProp('level-seed', '20261128');
+  setProp('difficulty', 'easy'); setProp('spawn-monsters', 'true'); setProp('spawn-animals', 'false'); setProp('spawn-protection', '0');
+  setProp('server-port', CFG.MC_PORT); setProp('query.port', CFG.MC_PORT); setProp('rcon.port', CFG.RCON_PORT); setProp('view-distance', '6'); setProp('simulation-distance', '6');
+  const { java, rcon } = await startServer();
+  try {
+    for (const c of ['gamerule doDaylightCycle false', 'time set 18000', 'gamerule doMobSpawning false', 'gamerule doWeatherCycle false', 'weather clear',
+      'gamerule doImmediateRespawn true', 'gamerule keepInventory true', 'gamerule doPatrolSpawning false', 'gamerule doTraderSpawning false', 'gamerule mobGriefing false',
+      'gamerule spawnRadius 0', 'difficulty easy']) await rcon.command(c);
+    // Superflat (default preset): surface block at y=-61, the body stands at y=-60.
+    const Y = -60;
+    for (const L of ['A', 'B']) { const [cx, cz] = CFG.CENTER[L]; await rcon.command(`forceload add ${cx - 40} ${cz - 40} ${cx + 40} ${cz + 40}`); }
+    const cells = obstacleCells();
+    for (const [x, z] of cells) await rcon.command(`fill ${x} ${Y} ${z} ${x} ${Y + 1} ${z} minecraft:cobblestone`);
+    await rcon.command(`setworldspawn ${CFG.CENTER.A[0]} ${Y} ${CFG.CENTER.A[1]}`);
+    fs.writeFileSync(path.join(HOME, 'arena.json'), JSON.stringify({ prepared: iso(), Y, centers: CFG.CENTER, obstacleCells: cells.length, bSeed: CFG.B_SEED, bDensity: CFG.B_DENSITY }, null, 1));
+    say(`prepared: superflat night arena, layout B ${cells.length} pillars`);
+  } finally { await stopServer(java, rcon); }
+}
+
+// ---------------------------------------------------------------- the small policy (forward pass only; trained in train.py)
+function mlpCost(W, x) { let h = x; W.layers.forEach((L, i) => { const o = L.b.slice(); for (let j = 0; j < o.length; j++) for (let k = 0; k < h.length; k++) o[j] += L.W[j][k] * h[k]; h = i < W.layers.length - 1 ? o.map((v) => Math.max(0, v)) : o; }); return h[0]; }
+function choose(W, obs, eps, r) {
+  const costs = CFG.ACTIONS.map((_, a) => (W ? mlpCost(W, [...obs, ...CFG.ACTIONS.map((__, k) => (k === a ? 1 : 0))]) : 0));
+  let g = 0; for (let a = 1; a < costs.length; a++) if (costs[a] < costs[g]) g = a;
+  const n = CFG.ACTIONS.length; const explore = r() < eps; const a = explore ? Math.floor(r() * n) : g;
+  const prob = eps / n + (a === g ? 1 - eps : 0); // behaviour probability of the taken action
+  return { a, greedy: g, explored: explore, prob, costs: costs.map((c) => Math.round(c * 1e4) / 1e4) };
+}
+
+// ---------------------------------------------------------------- episodes
+async function connectBot() {
+  const mineflayer = require(path.join(AGENT_NM, 'mineflayer'));
+  const bot = mineflayer.createBot({ host: '127.0.0.1', port: CFG.MC_PORT, username: CFG.BOT, auth: 'offline', version: CFG.VERSION });
+  await new Promise((res, rej) => { bot.once('spawn', res); bot.once('error', rej); bot.once('kicked', (r) => rej(new Error(`kicked ${r}`))); setTimeout(() => rej(new Error('spawn timeout')), 60000); });
+  await sleep(1500);
+  return bot;
+}
+function solidAt(bot, x, y, z) { const b = bot.blockAt(new (require(path.join(AGENT_NM, 'vec3')))(x, y, z)); return !!(b && b.boundingBox === 'block'); }
+function observe(bot) {
+  const p = bot.entity.position;
+  const zs = Object.values(bot.entities).filter((e) => e.name === 'zombie' && e.position);
+  zs.sort((a, b) => a.position.distanceTo(p) - b.position.distanceTo(p));
+  const z = zs[0];
+  const fx = Math.floor(p.x); const fy = Math.floor(p.y + 0.01); const fz = Math.floor(p.z);
+  const blocked = ['+x', '-x', '+z', '-z'].map((d) => { const [vx, vz] = DIRV[d]; return solidAt(bot, fx + vx, fy, fz + vz) || solidAt(bot, fx + vx, fy + 1, fz + vz) ? 1 : 0; });
+  const dx = z ? z.position.x - p.x : 0; const dz = z ? z.position.z - p.z : 0; const dist = z ? Math.hypot(dx, dz) : 16;
+  const obs = [Math.max(-2, Math.min(2, dx / 8)), Math.max(-2, Math.min(2, dz / 8)), Math.min(2, dist / 8), bot.health / 20, ...blocked];
+  return { obs, raw: { pos: [p.x, p.y, p.z], zombie: z ? [z.position.x, z.position.y, z.position.z] : null, dist, health: bot.health, blocked } };
+}
+async function serverPos(rcon) { const out = String(await rcon.command(`data get entity ${CFG.BOT} Pos`)); const m = out.match(/\[(-?[\d.]+)d, (-?[\d.]+)d, (-?[\d.]+)d\]/); return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null; }
+
+async function resetTo(bot, rcon, ep, Y) {
+  await rcon.command('kill @e[type=minecraft:zombie]'); await rcon.command('kill @e[type=minecraft:item]');
+  const [sx, sz] = ep.start; const th = (ep.bearing * Math.PI) / 180;
+  const zx = Math.round((sx + 0.5 + ep.dist * Math.cos(th)) * 10) / 10; const zz = Math.round((sz + 0.5 + ep.dist * Math.sin(th)) * 10) / 10;
+  if (ep.layout === 'B') { // the start cell and the zombie cell are kept free (same in every arm)
+    await rcon.command(`fill ${sx} ${Y} ${sz} ${sx} ${Y + 1} ${sz} minecraft:air`); await rcon.command(`fill ${Math.floor(zx)} ${Y} ${Math.floor(zz)} ${Math.floor(zx)} ${Y + 1} ${Math.floor(zz)} minecraft:air`);
+  }
+  await rcon.command(`tp ${CFG.BOT} ${sx + 0.5} ${Y} ${sz + 0.5} 0 0`);
+  await rcon.command(`effect give ${CFG.BOT} minecraft:instant_health 1 10 true`); await rcon.command(`effect give ${CFG.BOT} minecraft:saturation 1 10 true`);
+  await sleep(1200);
+  await rcon.command(`summon minecraft:zombie ${zx} ${Y} ${zz} {IsBaby:0b,CanPickUpLoot:0b,PersistenceRequired:1b,CanBreakDoors:0b}`);
+  await sleep(400);
+  return { zSummon: [zx, Y, zz] };
+}
+async function restoreB(rcon, ep, Y, cellSet) { // put back any pillar the reset cleared
+  if (ep.layout !== 'B') return;
+  const [sx, sz] = ep.start; const th = (ep.bearing * Math.PI) / 180;
+  const cells = [[sx, sz], [Math.floor(sx + 0.5 + ep.dist * Math.cos(th)), Math.floor(sz + 0.5 + ep.dist * Math.sin(th))]];
+  for (const [x, z] of cells) if (cellSet.has(`${x},${z}`)) await rcon.command(`fill ${x} ${Y} ${z} ${x} ${Y + 1} ${z} minecraft:cobblestone`);
+}
+
+async function runEpisode(bot, rcon, job, ep, W, r, Y, cellSet) {
+  const rec = { id: ep.id, kind: job.kind, arm: job.arm || null, layout: ep.layout, start: ep.start, bearing: ep.bearing, dist: ep.dist, forced: job.forced || null, eps: job.policy ? job.policy.eps : null, steps: [], deaths: 0, start_ts: iso() };
+  rec.reset = await resetTo(bot, rcon, ep, Y);
+  let dmg = 0; let died = false;
+  const onHealth = () => { if (bot.health < lastH) dmg += lastH - bot.health; lastH = bot.health; };
+  let lastH = bot.health; bot.on('health', onHealth);
+  const onDeath = () => { died = true; };
+  bot.once('death', onDeath);
+  try {
+    for (let t = 0; t < CFG.STEPS && !died; t++) {
+      const o = observe(bot);
+      const sp0 = job.verifyServerPos ? await serverPos(rcon) : null;
+      let c;
+      if (job.forced) c = { a: CFG.ACTIONS.indexOf(job.forced), greedy: null, explored: false, prob: 1, costs: null };
+      else c = choose(W, o.obs, job.policy.eps, r);
+      const act = CFG.ACTIONS[c.a];
+      const d0 = dmg;
+      bot.clearControlStates();
+      if (act !== 'stay') { await bot.look(YAW[act], 0, true); bot.setControlState('forward', true); }
+      await sleep(CFG.STEP_MS);
+      bot.clearControlStates();
+      const p1 = bot.entity.position;
+      const sp1 = job.verifyServerPos ? await serverPos(rcon) : null;
+      rec.steps.push({ t, obs: o.obs.map((v) => Math.round(v * 1e4) / 1e4), raw: o.raw, a: c.a, act, greedy: c.greedy, explored: c.explored, prob: c.prob, costs: c.costs,
+        dmg: Math.round((dmg - d0) * 100) / 100, moved: Math.round(Math.hypot(p1.x - o.raw.pos[0], p1.z - o.raw.pos[2]) * 1000) / 1000,
+        serverMoved: sp0 && sp1 ? Math.round(Math.hypot(sp1[0] - sp0[0], sp1[2] - sp0[2]) * 1000) / 1000 : null, serverDelta: sp0 && sp1 ? [sp1[0] - sp0[0], sp1[2] - sp0[2]].map((v) => Math.round(v * 1000) / 1000) : null, died });
+    }
+  } finally { bot.removeListener('health', onHealth); bot.removeListener('death', onDeath); bot.clearControlStates(); }
+  if (died) { rec.deaths = 1; await sleep(1500); }
+  rec.damage = Math.round(dmg * 100) / 100; rec.died = died; rec.end_ts = iso();
+  rec.moved = Math.round(rec.steps.reduce((s, x) => s + x.moved, 0) * 100) / 100;
+  rec.stillSteps = rec.steps.filter((x) => x.moved < 0.2).length;
+  await rcon.command('kill @e[type=minecraft:zombie]');
+  await restoreB(rcon, ep, Y, cellSet);
+  return rec;
+}
+
+async function run(jobFile, outFile) {
+  const job = JSON.parse(fs.readFileSync(jobFile, 'utf8'));
+  const arena = JSON.parse(fs.readFileSync(path.join(HOME, 'arena.json'), 'utf8'));
+  const done = new Set(fs.existsSync(outFile) ? fs.readFileSync(outFile, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l).id) : []);
+  const todo = job.episodes.filter((e) => !done.has(e.id));
+  if (!todo.length) { say(`${path.basename(jobFile)}: nothing to do`); return; }
+  const W = job.policy && job.policy.weights ? JSON.parse(fs.readFileSync(job.policy.weights, 'utf8')) : null;
+  const r = rng((job.policy && job.policy.seed) || 1);
+  const cellSet = new Set(obstacleCells().map(([x, z]) => `${x},${z}`));
+  const { java, rcon } = await startServer();
+  let bot;
+  try {
+    bot = await connectBot();
+    say(`${path.basename(jobFile)}: ${todo.length} episodes (${job.kind}${job.arm ? ' ' + job.arm : ''})`);
+    for (const ep of todo) {
+      const rec = await runEpisode(bot, rcon, job, ep, W, r, arena.Y, cellSet);
+      fs.appendFileSync(outFile, JSON.stringify(rec) + '\n');
+    }
+    say(`${path.basename(jobFile)}: done`);
+  } finally { try { bot && bot.quit(); } catch (_) { /* gone */ } await stopServer(java, rcon); }
+}
+
+if (require.main === module) {
+  const [cmd, a, b] = process.argv.slice(2);
+  (async () => {
+    if (cmd === 'prepare') return prepare();
+    if (cmd === 'run') return run(a, b);
+    console.log('usage: node sp2env.js prepare | run <job.json> <out.jsonl>');
+    return null;
+  })().catch((e) => { say(`failed: ${e.stack || e.message}`); process.exitCode = 1; });
+}
+module.exports = { CFG, rng, obstacleCells, mlpCost, choose, YAW, DIRV };
