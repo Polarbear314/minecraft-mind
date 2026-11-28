@@ -73,3 +73,12 @@
   - scoring and preservation about 15 min.
   - So about 07:00Z, inside the 14:00Z deadline, if support is reached.
 - **Risk, stated now:** at 1 encounter with rows per episode, 24 episodes give about 24 encounters, under the frozen NO-GO floor of 25. A support NO-GO is a real possibility. It will not be avoided by changing the rule.
+
+## 2026-11-28 01:02Z: projected support shortfall, recorded early (deadline brief item 6)
+- **After 4 of the 24 practice episodes:**
+  - 37 rows from 3 row-bearing encounters, 0.75 per episode;
+  - episode 3 was a 23-death night in which 158 of 162 labelled choices were harmed, so it gave 0 rows;
+  - about 8.5 minutes per episode.
+- **Projection:** about 18 encounters and about 220 rows at the 24-episode cap. The rows would clear the 80 floor; the encounters would miss the 25 floor. So the frozen rule projects **NO-GO (insufficient support)** at about 03:50Z, with no candidate trained.
+- **Exact bottleneck:** row-bearing ENCOUNTERS. Hostile-near questions are plentiful (100–180 per episode). But the rows that remain come from a few unharmed stretches: most of the body's choices at night (mostly "stay") are harmed within 10 s, and the near-duplicate filter folds repeats.
+- **No change:** collection continues unchanged to the frozen stop or cap. No rule, threshold, cap or labeller is changed. If it ends NO-GO, that is the result, and any next scope change needs an explicit, evidence-logged decision by the lead.
