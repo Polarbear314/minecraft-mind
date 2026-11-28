@@ -42,7 +42,7 @@
   - 210 of the trained arm's 232 "stay" steps came with the zombie ≥ 6 blocks away, and took 1.5 damage in total. This is low-cost waiting at a distance, not hidden harm.
   - It also kept walking into pillars: 172 blocked moves, 168 of them with the blocked flag set, against 205 / 200 for the initial network. **It did not learn to use the blocked flags.**
   - 302 of its 322 still steps were in layout B.
-- **Lead decision, evidence-logged at 09:22Z:** run Stage D as an **exploratory test after a C FAIL**, not as the confirmation its protocol foresaw.
+- **Lead decision, evidence-logged at 09:20Z:** run Stage D as an **exploratory test after a C FAIL**, not as the confirmation its protocol foresaw.
   - C's verdict stays FAIL.
   - D keeps its own frozen fresh evaluation and the same rule, including the still guard.
   - Reason: C's primary shows real, significant damage reduction learned from all outcomes. The user's open question is whether Qwen itself can learn, and enough time remains.
