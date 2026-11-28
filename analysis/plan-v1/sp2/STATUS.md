@@ -22,3 +22,28 @@
   - Greedy choice on validation states: stay 75, +x 157, −x 111, +z 226, −z 231.
 - **Evaluation:** 8 ABBA blocks, 80 episodes, from 09:01Z.
 - **Stage D:** protocol and runner committed at 08:33Z, before any D data. It runs only on a C PASS.
+
+## 2026-11-28 09:19Z: Stage C scored once: FAIL (still-share guard); primary strongly significant
+- **40 valid pairs, frozen rule:**
+  - Primary: mean paired damage trained − initial = **−2.84** (sd 4.32, approx. 95 % CI −4.18 to −1.50), sign-flip **p = 0.000045** ✔. 19 better, 1 worse, 20 tied.
+  - Deaths 0 vs 0 ✔.
+  - **Still share 0.403 vs 0.258 + 0.05 ✘**. **Verdict FAIL.**
+- **Arms:**
+
+  | | Trained | Initial |
+  |---|---|---|
+  | mean damage per 10 s | 1.89 | 4.73 |
+  | zero-damage episodes | 33/40 | 19/40 |
+  | distance moved per episode | 20.1 | 27.1 |
+  | stay share | 0.29 | 0.001 |
+
+- **By layout:** A −2.13 (9 better / 0 worse); B −3.56 (10 / 1). Base scenarios −3.32, rotated twins −2.37 (not memorising one direction).
+- **Why the guard failed (diagnostic, not a re-score):**
+  - 210 of the trained arm's 232 "stay" steps came with the zombie ≥ 6 blocks away, and took 1.5 damage in total. This is low-cost waiting at a distance, not hidden harm.
+  - It also kept walking into pillars: 172 blocked moves, 168 of them with the blocked flag set, against 205 / 200 for the initial network. **It did not learn to use the blocked flags.**
+  - 302 of its 322 still steps were in layout B.
+- **Lead decision, evidence-logged at 09:22Z:** run Stage D as an **exploratory test after a C FAIL**, not as the confirmation its protocol foresaw.
+  - C's verdict stays FAIL.
+  - D keeps its own frozen fresh evaluation and the same rule, including the still guard.
+  - Reason: C's primary shows real, significant damage reduction learned from all outcomes. The user's open question is whether Qwen itself can learn, and enough time remains.
+  - The D result will be reported as exploratory.

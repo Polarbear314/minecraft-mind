@@ -34,3 +34,7 @@
 - A D PASS would be the first evidence in this project that **Qwen's own adapter weights** learned an avoidance choice from its own outcome contrasts. It would hold in one isolated neutral task, not the live creature.
 - It says nothing about retention or transfer, which are not tested.
 - No live deployment.
+
+## Addendum 2026-11-28 09:22Z (lead decision, before any D data)
+- C scored FAIL: the primary was significant (p = 0.000045) but the still-share guard failed.
+- D runs anyway as an EXPLORATORY test, as logged in STATUS.md. Its frozen design and one-score rule are unchanged.
