@@ -94,3 +94,13 @@
   - Candidate: `sandbox/sp1/adapters/survival-a1.pt`, served only as `survival-sp1-a1.pt` in the SP1 service.
 - **Disclosed property of the recipe:** keeping only unharmed own choices from a parent that mostly chooses "stay" gives mostly-"stay" rows. The candidate therefore leans further toward the parent's dominant act. This was visible before evaluation and changes nothing in it.
 - **Next:** 20 matched evaluation episodes (seeds 1128301–310, ABBA, EXPLORE 0), about 2.9 h, to about 07:15Z; then scored once; then preservation.
+
+## 2026-11-28 07:30Z: FINAL. FAIL (scored once), preservation done, sky released
+- **Evaluation:** 20/20 episodes ok, 04:19–07:25Z, 0 interventions.
+- **Primary:** mean paired harm difference −0.033, sign-flip p = 0.38 ✘.
+- **Guards:** deaths 132 vs a limit of 147 ✔; traps 0 / 0 ✔; stuck 0.509 vs 0.348 + 0.05 ✘; authority 1.0 ✔. **Verdict FAIL.**
+- **Mechanism:** the candidate chose "stay" 0.995 of the time, against 0.921 for the parent. In the sandbox, every act was harmed 84–93 % of the time, so there was no safer act to learn.
+- **Preservation:** gathera and makea exact zero; survivala non-hostile agreement 0.64.
+- The sky suspension was released at 07:30:02Z; the sky check resumes at run 5.
+- Report: `C:/Users/hrisch/Documents/mindbot-first-learning-deadline-result-20261128.md`.
+- This recipe is stopped (FAIL branch). No retraining.

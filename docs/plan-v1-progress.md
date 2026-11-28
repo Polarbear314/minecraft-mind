@@ -686,3 +686,10 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - User deadline: one completed learning cycle by 2026-11-28 14:00Z (brief `mindbot-first-learning-morning-deadline-20261127.md`).
 - The sky check is suspended at the run-4 boundary (status `suspended`, not a verdict; window extended by the suspended time; resumes at run 5 when SP1 ends). SP1's blackout is removed and its cadence is 5 minutes. Scientific rules are unchanged.
 - Tests: sp1 36/36, coordinator 43/43.
+
+## 2026-11-28 07:30Z: SP1 FINAL: FAIL (one complete own-experience cycle, scored once)
+- Practice: 24 episodes, 251 rows / 45 encounters. One candidate trained in 9 GPU minutes.
+- Matched test, 10 pairs: harm −0.033 (p = 0.38) ✘; stuck 0.51 vs 0.35 ✘; deaths and traps ✔.
+- The candidate is stay-dominant (0.995). In the sandbox no act was safer (84–93 % harmed).
+- Preservation: Gather and Make exact zero; Survival non-hostile agreement 0.64. Sky resumed. Recipe stopped.
+- Report: mindbot-first-learning-deadline-result-20261128.md.
