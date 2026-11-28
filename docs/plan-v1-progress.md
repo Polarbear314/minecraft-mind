@@ -727,3 +727,10 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
   - One isolated arena; nothing deployed. Live weights are unchanged.
 - **Disclosed:** a decision-chain bug, caught and fixed before scoring (9 episodes voided), and one over-strict provenance check, corrected.
 - Report: `mindbot-state-conditioned-learning-result-20261128.md`.
+
+## 2026-11-28 19:47Z: SP4 is the current authoritative scope (brief `mindbot-transfer-retention-integration-execution-20261128.md`)
+- **Sequence:** Stage 1 frozen-checkpoint transfer (no training) → Stage 2, conditional: ONE obstacle-skill descendant S2/C2 from S1/C1 with a retention test → Stage 3, conditional: matched full-creature sandbox integration.
+- Earlier scopes (SP1–SP3, v1.15–v1.21 queues) are historical. There is no automatic training path for SP4 other than its own runner.
+- **Frozen:** S1 = SP3 adapter sha 3706c477…, C1 = SP2 critic sha 3150ffff…, in `sandbox/sp4/frozen/` (read-only, `MANIFEST.sha256`).
+- **Live weights and holds are unchanged.** No new live rescue authority comes from this brief: earlier rescue decisions do not carry forward.
+- **Disclosed:** at 19:57Z one probe job ran on the wrong server (a shell-loop error). It was voided, and a world guard was added.

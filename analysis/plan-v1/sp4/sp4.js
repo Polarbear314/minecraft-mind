@@ -42,7 +42,7 @@ async function point(arm) { // init = a0; trained and ctrl's latency call = S1
   if (!h.patches || h.patches.survivala !== version) throw new Error(`patch not verified for ${arm}: ${JSON.stringify(h.patches)}`);
   return version;
 }
-const envRun = (job, out, world) => execFileSync(process.execPath, [path.join(__dirname, 'sp4env.js'), 'run', job, out], { cwd: __dirname, stdio: ['ignore', 'pipe', 'pipe'], timeout: 3 * 3600e3, env: { ...process.env, SP4_WORLD: world } }).toString();
+const envRun = (job, out, world) => { if (world !== 'flat' && world !== 'nat') throw new Error(`job world must be flat|nat, got ${world}`); return execFileSync(process.execPath, [path.join(__dirname, 'sp4env.js'), 'run', job, out], { cwd: __dirname, stdio: ['ignore', 'pipe', 'pipe'], timeout: 3 * 3600e3, env: { ...process.env, SP4_WORLD: world } }).toString(); };
 
 function probeReport() {
   const out = {}; const dir = path.join(HOME, 'probe');
@@ -62,6 +62,11 @@ function probeReport() {
 
 async function step(st) {
   if (!st.probe) {
+    const pj = fs.readdirSync(path.join(HOME, 'jobs')).filter((f) => f.startsWith('probe-')).sort();
+    const pnext = pj.find((f) => lines(path.join(HOME, 'probe', f.replace('.json', '.jsonl'))).length < readJson(path.join(HOME, 'jobs', f)).episodes.length);
+    if (pnext) { const job = readJson(path.join(HOME, 'jobs', pnext)); fs.mkdirSync(path.join(HOME, 'probe'), { recursive: true }); const t0 = Date.now();
+      envRun(path.join(HOME, 'jobs', pnext), path.join(HOME, 'probe', pnext.replace('.json', '.jsonl')), job.world);
+      return `probe ${pnext} (${job.world}) done in ${Math.round((Date.now() - t0) / 1000)}s`; }
     const pr = probeReport(); writeJson(path.join(HOME, 'probe-report.json'), pr); st.probe = { ...pr, at: iso() };
     return `probe validity: N ${JSON.stringify(pr.N)} | RB ${JSON.stringify(pr.RB)}`;
   }

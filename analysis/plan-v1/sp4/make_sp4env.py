@@ -47,6 +47,8 @@ rep("  const cellSet = new Set(obstacleCells().map(([x, z]) => `${x},${z}`));",
 rep("  const arena = JSON.parse(fs.readFileSync(path.join(HOME, 'arena.json'), 'utf8'));",
     "  const arena = { Y: -60 }; // flat surface; nat episodes carry their own y / zy")
 rep("    if (cmd === 'prepare') return prepare();", "    if (cmd === 'prepare') return prepare();\n    if (cmd === 'scan') return scan();")
+rep("  const job = JSON.parse(fs.readFileSync(jobFile, 'utf8'));",
+    "  const job = JSON.parse(fs.readFileSync(jobFile, 'utf8'));\n  if (job.world !== WORLD) throw new Error(`job world ${job.world} != server world ${WORLD} (refusing)`); // after the 19:57Z wrong-world probe")
 rep("module.exports = { decide,", "module.exports = { WORLD, decide,")
 open(os.path.join(HERE, "sp4env.js"), "w", encoding="utf8").write(s)
 print("wrote sp4env.js")

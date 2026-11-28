@@ -20,6 +20,7 @@ global.fetch = async (url, opt) => { lastBody = JSON.parse(opt.body); return { j
   const src = fs.readFileSync(path.join(__dirname, 'sp4env.js'), 'utf8');
   check('reset uses per-episode y/zy', /const Y = ep\.y != null \? ep\.y : Y0; const ZY = ep\.zy != null \? ep\.zy : Y;/.test(src) && /summon minecraft:zombie \$\{zx\} \$\{ZY\}/.test(src));
   check('obstacle clearing only on obstacle layouts', /if \(CFG\.OBST\[ep\.layout\]\)/.test(src));
+  check('sp4env refuses a job for the other world', /if \(job\.world !== WORLD\) throw/.test(src));
   // cluster scoring
   check('cluster id strips arm and twin suffix', cluster('oN12r-ctrl') === 'oN12' && cluster('rRB3-trained') === 'rRB3');
   const ep = (id, arm, layout, dmg) => ({ id: `${id}-${arm}`, arm, layout, damage: dmg, died: false, steps: Array.from({ length: 20 }, () => ({ act: '+x', moved: 2, raw: { zombie: [1, 0, 1] } })) });

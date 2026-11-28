@@ -253,6 +253,7 @@ async function runEpisode(bot, rcon, job, ep, W, r, Y, cellSet) {
 
 async function run(jobFile, outFile) {
   const job = JSON.parse(fs.readFileSync(jobFile, 'utf8'));
+  if (job.world !== WORLD) throw new Error(`job world ${job.world} != server world ${WORLD} (refusing)`); // after the 19:57Z wrong-world probe
   const arena = { Y: -60 }; // flat surface; nat episodes carry their own y / zy
   const done = new Set(fs.existsSync(outFile) ? fs.readFileSync(outFile, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l).id) : []);
   const todo = job.episodes.filter((e) => !done.has(e.id));
