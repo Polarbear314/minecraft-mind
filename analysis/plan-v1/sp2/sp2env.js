@@ -92,6 +92,27 @@ function choose(W, obs, eps, r) {
   return { a, greedy: g, explored: explore, prob, costs: costs.map((c) => Math.round(c * 1e4) / 1e4) };
 }
 
+// ---------------------------------------------------------------- the Qwen policy (Stage D): same facts in words, same 5 actions
+const QJOB = 'I am the part of MindBot that keeps its body safe from harm.';
+const QACTS = ['stay where I am', 'walk east (+x) for half a second', 'walk west (-x) for half a second', 'walk south (+z) for half a second', 'walk north (-z) for half a second'];
+function situationText(raw) {
+  const names = ['east (+x)', 'west (-x)', 'south (+z)', 'north (-z)'];
+  const bl = raw.blocked.map((b, i) => (b ? names[i] : null)).filter(Boolean);
+  let z = 'No zombie is in sight.';
+  if (raw.zombie) { const dx = raw.zombie[0] - raw.pos[0]; const dz = raw.zombie[2] - raw.pos[2];
+    z = `A zombie is ${raw.dist.toFixed(1)} blocks away: ${Math.abs(dx).toFixed(1)} blocks ${dx >= 0 ? 'east (+x)' : 'west (-x)'} and ${Math.abs(dz).toFixed(1)} blocks ${dz >= 0 ? 'south (+z)' : 'north (-z)'} of me.`; }
+  return `It is night on flat ground. ${z} My health is ${Math.round(raw.health)}/20. ${bl.length ? `A block is in the way next to me to the ${bl.join(', ')}.` : 'Nothing blocks me in any direction.'}`;
+}
+async function qwenChoose(pol, raw, eps, r) {
+  const res = await fetch(`http://127.0.0.1:${pol.port}/choose`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ layer: 'gather', view: pol.view || 'survivala', job: QJOB, situation: situationText(raw), memories: [], acts: QACTS }) });
+  const j = await res.json(); const q = j.probs; const n = q.length;
+  let a; let explored = false;
+  if (r() < eps) { a = Math.floor(r() * n); explored = true; } else if (pol.sample) { let u = r(); a = 0; while (a < n - 1 && u > q[a]) { u -= q[a]; a += 1; } } else { a = 0; for (let k = 1; k < n; k++) if (q[k] > q[a]) a = k; }
+  const greedy = q.indexOf(Math.max(...q));
+  const prob = eps / n + (1 - eps) * (pol.sample ? q[a] : (a === greedy ? 1 : 0));
+  return { a, greedy, explored, prob, costs: null, qprobs: q, patch: j.patch, ms: j.ms };
+}
+
 // ---------------------------------------------------------------- episodes
 async function connectBot() {
   const mineflayer = require(path.join(AGENT_NM, 'mineflayer'));
@@ -149,6 +170,7 @@ async function runEpisode(bot, rcon, job, ep, W, r, Y, cellSet) {
       const sp0 = job.verifyServerPos ? await serverPos(rcon) : null;
       let c;
       if (job.forced) c = { a: CFG.ACTIONS.indexOf(job.forced), greedy: null, explored: false, prob: 1, costs: null };
+      else if (job.policy.qwen) c = await qwenChoose(job.policy.qwen, o.raw, job.policy.eps, r);
       else c = choose(W, o.obs, job.policy.eps, r);
       const act = CFG.ACTIONS[c.a];
       const d0 = dmg;
@@ -158,7 +180,7 @@ async function runEpisode(bot, rcon, job, ep, W, r, Y, cellSet) {
       bot.clearControlStates();
       const p1 = bot.entity.position;
       const sp1 = job.verifyServerPos ? await serverPos(rcon) : null;
-      rec.steps.push({ t, obs: o.obs.map((v) => Math.round(v * 1e4) / 1e4), raw: o.raw, a: c.a, act, greedy: c.greedy, explored: c.explored, prob: c.prob, costs: c.costs,
+      rec.steps.push({ t, obs: o.obs.map((v) => Math.round(v * 1e4) / 1e4), raw: o.raw, a: c.a, act, greedy: c.greedy, explored: c.explored, prob: c.prob, costs: c.costs, qprobs: c.qprobs, patch: c.patch, qms: c.ms, situation: job.policy && job.policy.qwen ? situationText(o.raw) : undefined,
         dmg: Math.round((dmg - d0) * 100) / 100, moved: Math.round(Math.hypot(p1.x - o.raw.pos[0], p1.z - o.raw.pos[2]) * 1000) / 1000,
         serverMoved: sp0 && sp1 ? Math.round(Math.hypot(sp1[0] - sp0[0], sp1[2] - sp0[2]) * 1000) / 1000 : null, serverDelta: sp0 && sp1 ? [sp1[0] - sp0[0], sp1[2] - sp0[2]].map((v) => Math.round(v * 1000) / 1000) : null, died });
     }
@@ -210,4 +232,4 @@ if (require.main === module) {
     return null;
   })().catch((e) => { say(`failed: ${e.stack || e.message}`); process.exitCode = 1; });
 }
-module.exports = { CFG, rng, obstacleCells, mlpCost, choose, YAW, DIRV };
+module.exports = { situationText, QJOB, QACTS, CFG, rng, obstacleCells, mlpCost, choose, YAW, DIRV };
