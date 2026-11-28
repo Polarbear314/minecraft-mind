@@ -1183,3 +1183,9 @@ Gates, applied as declared:
 - **Rescue:** the plan session teleported it to a checked surface spot, (-172.5, 63, 577.5), at 11:34:52 UTC in daylight. Nothing else was changed. Script and log: `logs/rescue-2026-11-28.js` and `.log`.
 - **Disclosure:** the trap interval, about 10:30 to 11:34:52 UTC, counts as a rescue in any evaluation. MindBot may still starve, since food is 0.
 - **Watcher:** restarted as alert-only. Any further rescue needs a decision from the plan session or the user.
+
+## 2026-11-28 19:23 UTC: STUCK alert at 19:21 UTC in the new spawn column (alert only, no rescue)
+- **Alert:** STUCK 45 at (-170.5, 58, 618.5), one block from the new spawn (-172, 67, 618). y has stayed between 55 and 59 for 45 minutes. Health 20, food 20.
+- **What it was doing:** in the last 45 minutes the emergency floor chose flee 1,389 times. One to three zombies were nearby almost the whole time, the nearest 2.4 blocks away. Survival chose stepUp only 8 times.
+- **The new spawn column is being dug down too:** `respawn-watch-v121.log` shows respawns at y 64 (11-27 23:07), then y 63 (11-28 18:13), then y 58 (18:47). That is the same defect that hit the old spawn, forming again.
+- **Action:** none. The alert went to the plan session. The watcher is paused until it decides.
