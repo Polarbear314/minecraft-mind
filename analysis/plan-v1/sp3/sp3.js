@@ -77,9 +77,9 @@ async function step(st) {
     const outF = path.join(HOME, 'eval', next.replace('.json', '.jsonl'));
     const t0 = Date.now(); envRun(path.join(HOME, 'jobs', next), outF);
     // provenance check (after the 18:01Z defect): every step of a Qwen arm carries Qwen's probabilities and no critic
-    // costs; every control step is a frequency draw. Otherwise stop: no scoring on mis-sourced actions.
+    // costs; every control step is a frequency draw (controlFreq flag, or greedy null: only the freq branch of a Qwen job sets it). Otherwise stop: no scoring on mis-sourced actions.
     const bad = fs.readFileSync(outF, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)).flatMap((e) => e.steps)
-      .filter((s) => !Array.isArray(s.qprobs) || s.costs || (arm === 'ctrl') !== (s.controlFreq === true));
+      .filter((s) => !Array.isArray(s.qprobs) || s.costs || (arm === 'ctrl') !== (s.controlFreq === true || s.greedy === null));
     if (bad.length) { st.failed = `provenance check failed in ${next}: ${bad.length} steps not sourced as the ${arm} arm`; return st.failed; }
     st.evalDone[next] = { at: iso(), patch: v, secs: Math.round((Date.now() - t0) / 1000) }; return `eval ${next} (${v}) done in ${st.evalDone[next].secs}s`;
   }

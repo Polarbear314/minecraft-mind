@@ -195,7 +195,7 @@ async function runEpisode(bot, rcon, job, ep, W, r, Y, cellSet) {
       bot.clearControlStates();
       const p1 = bot.entity.position;
       const sp1 = job.verifyServerPos ? await serverPos(rcon) : null;
-      rec.steps.push({ t, obs: o.obs.map((v) => Math.round(v * 1e4) / 1e4), raw: o.raw, a: c.a, act, greedy: c.greedy, explored: c.explored, prob: c.prob, costs: c.costs, qprobs: c.qprobs, patch: c.patch, qms: c.ms, situation: job.policy && job.policy.qwen ? situationText(o.raw) : undefined,
+      rec.steps.push({ t, obs: o.obs.map((v) => Math.round(v * 1e4) / 1e4), raw: o.raw, a: c.a, act, greedy: c.greedy, explored: c.explored, prob: c.prob, costs: c.costs, qprobs: c.qprobs, controlFreq: c.controlFreq || undefined, patch: c.patch, qms: c.ms, situation: job.policy && job.policy.qwen ? situationText(o.raw) : undefined,
         dmg: Math.round((dmg - d0) * 100) / 100, moved: Math.round(Math.hypot(p1.x - o.raw.pos[0], p1.z - o.raw.pos[2]) * 1000) / 1000,
         serverMoved: sp0 && sp1 ? Math.round(Math.hypot(sp1[0] - sp0[0], sp1[2] - sp0[2]) * 1000) / 1000 : null, serverDelta: sp0 && sp1 ? [sp1[0] - sp0[0], sp1[2] - sp0[2]].map((v) => Math.round(v * 1000) / 1000) : null, died });
     }

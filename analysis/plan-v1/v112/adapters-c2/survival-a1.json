@@ -1,0 +1,272 @@
+{
+ "layer": "survival",
+ "version": 1,
+ "base": "Qwen/Qwen3-1.7B",
+ "baseLicence": "apache-2.0 (Hugging Face card, read 2026-11-24)",
+ "parent": "survival-a0-empty.pt",
+ "trainTo": 488,
+ "heldFrom": 489,
+ "heldTo": null,
+ "replay": 0.5,
+ "harmWeight": 1.0,
+ "stackPatch": null,
+ "steps": 300,
+ "batch": 8,
+ "lr": 0.0002,
+ "adapter": {
+  "r": 16,
+  "alpha": 32,
+  "blocks": [
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27
+  ]
+ },
+ "counts": {
+  "train": {
+   "nothing": 1360,
+   "hunt": 1368,
+   "eat": 320,
+   "dig below": 149,
+   "place above": 51,
+   "stay": 472,
+   "pickup": 37,
+   "look for food": 232,
+   "place ahead": 5,
+   "place behind": 4,
+   "place left": 2
+  },
+  "new": {
+   "nothing": 1360,
+   "hunt": 1368,
+   "eat": 320,
+   "dig below": 149,
+   "place above": 51,
+   "stay": 472,
+   "pickup": 37,
+   "look for food": 232,
+   "place ahead": 5,
+   "place behind": 4,
+   "place left": 2
+  },
+  "replayPool": {},
+  "val": 249,
+  "held": {
+   "dig below": 46,
+   "look for food": 36,
+   "nothing": 37,
+   "place above": 2,
+   "place ahead": 1
+  },
+  "retention": 0,
+  "water": 0,
+  "preDeath": {
+   "train": 111,
+   "fromOlderDays": 0,
+   "held": 0,
+   "deathsKnown": 483,
+   "secs": 120.0
+  }
+ },
+ "unedited": {
+  "held": {
+   "balanced": 0.304,
+   "byClass": {
+    "dig below": 0.5,
+    "look for food": 0.306,
+    "nothing": 0.216,
+    "place above": 0.5,
+    "place ahead": 0.0
+   },
+   "n": 122
+  }
+ },
+ "parentScores": {
+  "held": {
+   "balanced": 0.304,
+   "byClass": {
+    "dig below": 0.5,
+    "look for food": 0.306,
+    "nothing": 0.216,
+    "place above": 0.5,
+    "place ahead": 0.0
+   },
+   "n": 122
+  }
+ },
+ "valStart": {
+  "balanced": 0.26,
+  "byClass": {
+   "dig below": 0.091,
+   "eat": 0.308,
+   "hunt": 0.133,
+   "look for food": 0.48,
+   "nothing": 0.117,
+   "pickup": 0.25,
+   "place above": 0.0,
+   "place ahead": 0.0,
+   "stay": 0.958
+  },
+  "n": 249
+ },
+ "curve": [
+  {
+   "step": 50,
+   "loss": 1.6875,
+   "val": {
+    "balanced": 0.183,
+    "byClass": {
+     "dig below": 0.182,
+     "eat": 0.192,
+     "hunt": 0.117,
+     "look for food": 0.28,
+     "nothing": 0.333,
+     "pickup": 0.0,
+     "place above": 0.0,
+     "place ahead": 0.0,
+     "stay": 0.542
+    },
+    "n": 249
+   },
+   "norm": 1.364,
+   "secs": 335
+  },
+  {
+   "step": 100,
+   "loss": 1.6118,
+   "val": {
+    "balanced": 0.209,
+    "byClass": {
+     "dig below": 0.091,
+     "eat": 0.115,
+     "hunt": 0.333,
+     "look for food": 0.2,
+     "nothing": 0.6,
+     "pickup": 0.0,
+     "place above": 0.0,
+     "place ahead": 0.0,
+     "stay": 0.542
+    },
+    "n": 249
+   },
+   "norm": 1.685,
+   "secs": 499
+  },
+  {
+   "step": 150,
+   "loss": 1.5741,
+   "val": {
+    "balanced": 0.258,
+    "byClass": {
+     "dig below": 0.0,
+     "eat": 0.115,
+     "hunt": 0.883,
+     "look for food": 0.0,
+     "nothing": 0.55,
+     "pickup": 0.0,
+     "place above": 0.0,
+     "place ahead": 0.0,
+     "stay": 0.771
+    },
+    "n": 249
+   },
+   "norm": 1.945,
+   "secs": 671
+  },
+  {
+   "step": 200,
+   "loss": 1.1358,
+   "val": {
+    "balanced": 0.291,
+    "byClass": {
+     "dig below": 0.0,
+     "eat": 0.308,
+     "hunt": 0.867,
+     "look for food": 0.0,
+     "nothing": 0.4,
+     "pickup": 0.25,
+     "place above": 0.0,
+     "place ahead": 0.0,
+     "stay": 0.792
+    },
+    "n": 249
+   },
+   "norm": 2.126,
+   "secs": 849
+  },
+  {
+   "step": 250,
+   "loss": 1.0027,
+   "val": {
+    "balanced": 0.287,
+    "byClass": {
+     "dig below": 0.0,
+     "eat": 0.308,
+     "hunt": 0.883,
+     "look for food": 0.0,
+     "nothing": 0.583,
+     "pickup": 0.0,
+     "place above": 0.0,
+     "place ahead": 0.0,
+     "stay": 0.812
+    },
+    "n": 249
+   },
+   "norm": 2.285,
+   "secs": 1025
+  },
+  {
+   "step": 300,
+   "loss": 0.9588,
+   "val": {
+    "balanced": 0.322,
+    "byClass": {
+     "dig below": 0.0,
+     "eat": 0.385,
+     "hunt": 0.867,
+     "look for food": 0.08,
+     "nothing": 0.5,
+     "pickup": 0.25,
+     "place above": 0.0,
+     "place ahead": 0.0,
+     "stay": 0.812
+    },
+    "n": 249
+   },
+   "norm": 2.545,
+   "secs": 1203
+  }
+ ],
+ "chosenStep": 300,
+ "norm": 2.5451,
+ "new": {
+  "held": {
+   "balanced": 0.234,
+   "byClass": {
+    "dig below": 0.0,
+    "look for food": 0.25,
+    "nothing": 0.919,
+    "place above": 0.0,
+    "place ahead": 0.0
+   },
+   "n": 122
+  }
+ },
+ "gainOverLiveBy0.03": false,
+ "plainKL": 0.0042,
+ "gateSet": "v1",
+ "gates": {
+  "A0_weightsMoved": true,
+  "A1_heldOut": false,
+  "A3_drift": true,
+  "yields": true
+ },
+ "passed": false,
+ "minutes": 20.7,
+ "file": "survival-a1.pt"
+}

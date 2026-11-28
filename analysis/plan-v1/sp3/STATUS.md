@@ -21,3 +21,4 @@
 - **Smoke:** the sandbox service read-out matches the offline values to within 0.0004; about 190 ms per decision.
 - **Gameplay started:** `node sp3.js` (24 jobs, seed 909).
 - **18:01–18:05Z, defect found and fixed:** the decision chain bug described in the protocol addendum. The run was stopped, and 9 episodes were voided because no policy acted in them. `decide()` was added with a regression test (failed before, 7/7 after) and a per-job provenance check. The same frozen jobs are being rerun.
+- **18:13Z, provenance check too strict:** step records lacked the `controlFreq` flag. The eval-02-ctrl data is valid (greedy null on every step, act shares match the frozen frequencies) and is kept. The check now accepts greedy null, and the flag is logged from now on. Resumed.
