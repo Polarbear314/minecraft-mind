@@ -9,3 +9,16 @@
   - **Layout B:** pillars block most directions (10–19 still steps of 20). Damage 0–22.5 depending on the direction.
   - **Criteria:** c1 motor ✔, c2 best action depends on the situation ✔, c3 something beats stay at every bearing ✔.
 - **Honest qualification:** in open ground the decisive choice is mostly "move, and not toward the zombie". Layout B adds blocked directions that must be avoided.
+
+## 2026-11-28 09:02Z: Stage B done (collection + ONE training); Stage C evaluation running
+- **Sky:** suspended at the run-5 boundary (run 5 recorded at 08:40:19Z; 5/8 runs; status `suspended`, no verdict).
+- **Collection:** `collect-1`, 08:29–09:01Z under the "MindBot SP2" task.
+  - 160 episodes, uniform-random behaviour (probability 0.2 logged each step), 3,200 transitions.
+  - Mean damage 8.89 per 10 s episode; 0 deaths; a zombie present in every episode.
+  - Data sha256 5df3dc33c026….
+- **Training:** `train.py`, seed 0, 09:01Z, a few seconds on CPU.
+  - Rows: 2,400 train / 800 validation (by episode). Validation MSE 0.0789 → 0.0253 after 96 epochs (early stop).
+  - Weight change |ΔW| = 215. init sha f8d5e99a… (as frozen); trained 3150ffff….
+  - Greedy choice on validation states: stay 75, +x 157, −x 111, +z 226, −z 231.
+- **Evaluation:** 8 ABBA blocks, 80 episodes, from 09:01Z.
+- **Stage D:** protocol and runner committed at 08:33Z, before any D data. It runs only on a C PASS.
