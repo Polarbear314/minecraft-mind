@@ -19,7 +19,8 @@ global.fetch = async (url, opt) => { lastBody = JSON.parse(opt.body); return { j
   const cmds = []; const rcon = { command: async (x) => { cmds.push(x); return ''; } };
   const src = fs.readFileSync(path.join(__dirname, 'sp4env.js'), 'utf8');
   check('reset uses per-episode y/zy', /const Y = ep\.y != null \? ep\.y : Y0; const ZY = ep\.zy != null \? ep\.zy : Y;/.test(src) && /summon minecraft:zombie \$\{zx\} \$\{ZY\}/.test(src));
-  check('obstacle clearing only on obstacle layouts', /if \(CFG\.OBST\[ep\.layout\]\)/.test(src));
+  check('obstacle clearing only on obstacle layouts', /if \(CFG\.OBST\[ep\.layout\]\)/.test(src) || (/if \(OB\(ep\.layout\)\)/.test(src) && /const OB = \(L\) => !!\(CFG\.OBST\[L\] \|\| CFG\.WALLS\[L\]\)/.test(src)));
+  check('stage-1 layouts unchanged by stage-2 additions (B+RB cells md5)', require('crypto').createHash('md5').update(JSON.stringify(env.obstacleCells('RB'))+JSON.stringify(env.obstacleCells('B'))).digest('hex') === 'cd6e6022eaad52874877f84ef8e6bd52');
   check('sp4env refuses a job for the other world', /if \(job\.world !== WORLD\) throw/.test(src));
   // cluster scoring
   check('cluster id strips arm and twin suffix', cluster('oN12r-ctrl') === 'oN12' && cluster('rRB3-trained') === 'rRB3');

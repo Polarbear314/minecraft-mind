@@ -30,8 +30,9 @@ const CFG = {
   MC_PORT: WORLD === 'nat' ? 25571 : 25570, RCON_PORT: WORLD === 'nat' ? 25581 : 25580, VERSION: '1.21.4', BOT: 'MindBot',
   STEP_MS: 500, STEPS: 20, // fixed exposure: 20 decisions x 0.5 s = 10 s per episode
   ACTIONS: ['stay', '+x', '-x', '+z', '-z'],
-  CENTER: { A: [0, 0], B: [300, 0], RA: [0, 600], RB: [600, 600], N: [0, 0] }, B_HALF: 30, B_DENSITY: 0.22, B_SEED: 20261128,
-  OBST: { B: 20261128, RB: 20261201 }, NAT_SEED: 4404, NAT_HALF: 96,
+  CENTER: { A: [0, 0], B: [300, 0], RA: [0, 600], RB: [600, 600], N: [0, 0], TB: [-600, 600], TC: [-600, -600], TD: [1200, 600], TE: [1200, -600], QA: [0, -600], QB: [600, -600] }, B_HALF: 30, B_DENSITY: 0.22, B_SEED: 20261128,
+  OBST: { B: 20261128, RB: 20261201, TB: 31, TD: 33, QB: 35 }, NAT_SEED: 4404, NAT_HALF: 96,
+  DENS: { B: 0.22, RB: 0.22, TB: 0.30, TD: 0.30, QB: 0.22 }, WALLS: { TC: 32, TE: 34 }, WALL_SEGMENTS: 110,
 };
 // mineflayer yaw: 0 faces -z, pi/2 faces -x, pi faces +z, -pi/2 faces +x (verified by the server-position probe)
 const YAW = { '+x': -Math.PI / 2, '-x': Math.PI / 2, '+z': Math.PI, '-z': 0 };
@@ -50,7 +51,9 @@ function killTree(pid) { try { execSync(`taskkill /PID ${pid} /T /F`, { stdio: '
 // Seeded RNG (mulberry32) so layouts and scenario lists are reproducible.
 function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 // Layout B obstacle cells (2-high pillars), deterministic.
-function obstacleCells(L = 'B') { const r = rng(CFG.OBST[L]); const out = []; const [cx, cz] = CFG.CENTER[L]; for (let x = -CFG.B_HALF; x <= CFG.B_HALF; x++) for (let z = -CFG.B_HALF; z <= CFG.B_HALF; z++) if (r() < CFG.B_DENSITY) out.push([cx + x, cz + z]); return out; }
+const OB = (L) => !!(CFG.OBST[L] || CFG.WALLS[L]);
+function wallCells(L) { const r = rng(CFG.WALLS[L]); const [cx, cz] = CFG.CENTER[L]; const set = new Set(); for (let k = 0; k < CFG.WALL_SEGMENTS; k++) { const x0 = Math.floor((r() * 2 - 1) * 28); const z0 = Math.floor((r() * 2 - 1) * 28); const alongX = r() < 0.5; const len = 3 + Math.floor(r() * 4); for (let i = 0; i < len; i++) set.add(`${cx + x0 + (alongX ? i : 0)},${cz + z0 + (alongX ? 0 : i)}`); } return [...set].map((c) => c.split(',').map(Number)); }
+function obstacleCells(L = 'B') { if (CFG.WALLS[L]) return wallCells(L); const dens = CFG.DENS[L] != null ? CFG.DENS[L] : CFG.B_DENSITY; const r = rng(CFG.OBST[L]); const out = []; const [cx, cz] = CFG.CENTER[L]; for (let x = -CFG.B_HALF; x <= CFG.B_HALF; x++) for (let z = -CFG.B_HALF; z <= CFG.B_HALF; z++) if (r() < dens) out.push([cx + x, cz + z]); return out; }
 
 async function startServer() {
   const { createRcon } = require(path.join(M, 'agent', 'src', 'brain', 'rcon'));
@@ -97,6 +100,22 @@ async function prepare() {
       await rcon.command(`forceload add ${cx - h - 16} ${cz - h - 16} ${cx + h + 16} ${cz + h + 16}`);
       say(`prepared nat world (default generation, seed ${CFG.NAT_SEED})`);
     }
+  } finally { await stopServer(java, rcon); }
+}
+
+async function prepare2() {
+  if (WORLD !== 'flat') throw new Error('prepare2 is for SP4_WORLD=flat');
+  const out = path.join(HOME, 'arena-flat-s2.json'); if (fs.existsSync(out)) { say('stage-2 layouts exist (kept)'); return; }
+  const { java, rcon } = await startServer();
+  try {
+    const Y = -60; const made = {};
+    for (const L of ['TB', 'TC', 'TD', 'TE', 'QA', 'QB']) {
+      const [cx, cz] = CFG.CENTER[L]; await rcon.command(`forceload add ${cx - 40} ${cz - 40} ${cx + 40} ${cz + 40}`);
+      const cells = OB(L) ? obstacleCells(L) : []; for (const [x, z] of cells) await rcon.command(`fill ${x} ${Y} ${z} ${x} ${Y + 1} ${z} minecraft:cobblestone`);
+      made[L] = cells.length;
+    }
+    await rcon.command('kill @e[type=!minecraft:player]');
+    fs.writeFileSync(out, JSON.stringify({ prepared: iso(), Y, centers: CFG.CENTER, cells: made, dens: CFG.DENS, walls: CFG.WALLS }, null, 1)); say(`stage-2 layouts ${JSON.stringify(made)}`);
   } finally { await stopServer(java, rcon); }
 }
 
@@ -183,7 +202,7 @@ async function resetTo(bot, rcon, ep, Y0) {
   await rcon.command('kill @e[type=minecraft:zombie]'); await rcon.command('kill @e[type=minecraft:item]');
   const [sx, sz] = ep.start; const th = (ep.bearing * Math.PI) / 180;
   const zx = Math.round((sx + 0.5 + ep.dist * Math.cos(th)) * 10) / 10; const zz = Math.round((sz + 0.5 + ep.dist * Math.sin(th)) * 10) / 10;
-  if (CFG.OBST[ep.layout]) { // the start cell and the zombie cell are kept free (same in every arm)
+  if (OB(ep.layout)) { // the start cell and the zombie cell are kept free (same in every arm)
     await rcon.command(`fill ${sx} ${Y} ${sz} ${sx} ${Y + 1} ${sz} minecraft:air`); await rcon.command(`fill ${Math.floor(zx)} ${Y} ${Math.floor(zz)} ${Math.floor(zx)} ${Y + 1} ${Math.floor(zz)} minecraft:air`);
   }
   await rcon.command(`tp ${CFG.BOT} ${sx + 0.5} ${Y} ${sz + 0.5} 0 0`);
@@ -195,7 +214,7 @@ async function resetTo(bot, rcon, ep, Y0) {
 }
 async function restoreB(rcon, ep, Y0, cellSet) {
   const Y = ep.y != null ? ep.y : Y0; // put back any pillar the reset cleared
-  if (!CFG.OBST[ep.layout]) return;
+  if (!OB(ep.layout)) return;
   const [sx, sz] = ep.start; const th = (ep.bearing * Math.PI) / 180;
   const cells = [[sx, sz], [Math.floor(sx + 0.5 + ep.dist * Math.cos(th)), Math.floor(sz + 0.5 + ep.dist * Math.sin(th))]];
   for (const [x, z] of cells) if (cellSet.has(`${x},${z}`)) await rcon.command(`fill ${x} ${Y} ${z} ${x} ${Y + 1} ${z} minecraft:cobblestone`);
@@ -260,7 +279,7 @@ async function run(jobFile, outFile) {
   if (!todo.length) { say(`${path.basename(jobFile)}: nothing to do`); return; }
   const W = job.policy && job.policy.weights ? JSON.parse(fs.readFileSync(job.policy.weights, 'utf8')) : null;
   const r = rng((job.policy && job.policy.seed) || 1);
-  const cellSet = new Set(Object.keys(CFG.OBST).flatMap((L) => obstacleCells(L).map(([x, z]) => `${x},${z}`)));
+  const cellSet = new Set([...Object.keys(CFG.OBST), ...Object.keys(CFG.WALLS)].flatMap((L) => obstacleCells(L).map(([x, z]) => `${x},${z}`)));
   const { java, rcon } = await startServer();
   let bot;
   try {
@@ -279,6 +298,7 @@ if (require.main === module) {
   (async () => {
     if (cmd === 'prepare') return prepare();
     if (cmd === 'scan') return scan();
+    if (cmd === 'prepare2') return prepare2();
     if (cmd === 'run') return run(a, b);
     if (cmd === 'check') { // what is actually in the world (block queries via RCON; no bot)
       const { java, rcon } = await startServer();
@@ -291,4 +311,4 @@ if (require.main === module) {
     return null;
   })().catch((e) => { say(`failed: ${e.stack || e.message}`); process.exitCode = 1; });
 }
-module.exports = { WORLD, decide, situationText, QJOB, QACTS, CFG, rng, obstacleCells, mlpCost, choose, YAW, DIRV };
+module.exports = { OB, wallCells, WORLD, decide, situationText, QJOB, QACTS, CFG, rng, obstacleCells, mlpCost, choose, YAW, DIRV };

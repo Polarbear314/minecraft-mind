@@ -73,3 +73,50 @@ Unchanged: live Survival a0, Gather v5+a0, Make a0, the holds and the promotion 
 - **Measured timing:** about 70 s per 4-episode job (≈ 25 s server start/stop plus ≈ 11–12 s per episode). So ≈ 125–140 s per 8-episode job and ≈ 90–100 min for the 42 scored jobs.
 - **Measured estimate for the whole sequence:** Stage 1 ≈ 1.7 h. Stage 2, if reached, ≈ 4 h (collection ≈ 1 h, critic fit and Qwen update ≈ 0.5 h, evaluation ≤ 2.5 h). Stage 3, if reached, ≈ 3–3.5 h.
 - **Voided before this record:** one probe job run on the wrong server (19:57Z, `probe-void-wrong-world/`).
+
+## Stage 1 result (scored once, 21:46:51Z, `sandbox/sp4/verdict-stage1.json`): R REPLICATED, O REPLICATED
+- **R:**
+  - S1 vs a0: −16.4 (cluster CI −22.5 to −10.3), p = 4.5e-5, guards pass.
+  - S1 vs ctrl: −8.6, p = 1.5e-5. The still guard against the control fails (0.246 vs 0.111).
+- **O:**
+  - S1 vs a0: −18.6, p = 5e-6, 32/32 clusters better, guards pass.
+  - S1 vs ctrl: −6.6, p = 1.2e-4. The control comparison's deaths (2 vs 0) and still (0.343 vs 0.169) guards fail.
+- **The exposed gap is the predeclared one:** S1's blocked-move share is 0.246 (R) and 0.343 (O). Under the branch rule, transfer passed, so Stage 2 proceeds.
+
+## Stage 2: ONE obstacle-skill descendant with a real retention test (frozen 2026-11-28 ~21:50Z, before any Stage 2 data)
+- **Skill:** handling blocked movement while avoiding a zombie. This is not a navigation system.
+- **Training layouts** (fresh, flat world; `make_sp4env_s2.py`, B/RB checked byte-identical):
+  - TB pillars (density .30, seed 31);
+  - TC walls (110 segments of length 3–6, seed 32).
+  - Geometry, threatened direction and free paths vary, so no fixed turn solves every case.
+- **Physical check first:** forced-action probes in TC (2 starts × 5 acts, server positions); the same validity rule as Stage 1. Engineering controls only.
+- **New experience:**
+  - 160 episodes (seed 5151, TB/TC alternating, 4 jobs of 40). S1 acts by sampling its own rot read-out probabilities, plus 30 % logged uniform exploration.
+  - Every step logs the behaviour probability, the explored flag and Qwen's probabilities. No teacher, no safe-direction labels, no detour policy. The arranged starts are a disclosed curriculum.
+- **Stop check:** `blockcheck.py` on this collection only. Among moves with the zombie within 5 blocks, the real 4-step damage of moves into flagged directions minus moves into unflagged directions must be ≥ 0.5, with an episode-bootstrap 95 % lower bound > 0. Otherwise STOP: no bonus or controller is added.
+- **C2 (CPU):**
+  - Parent: exact C1 weights.
+  - Data: the new collection plus replay of ALL of C1's old training rows (SP2 collect-1).
+  - The same HP and early stopping as SP2; validation split 25 % by episode within each source.
+  - Reported: predicted vs observed cost for flagged and free moves on new validation data.
+  - C2 is an internally learned teacher. Its values for acts not taken are predictions.
+- **S2 (GPU, ≤ 45 min, write.lock by sp4):**
+  - Parent: exact S1 weights, loaded trainable (sha checked).
+  - Targets: C2 soft targets over all 5 acts (β = 1).
+  - Batches: 50 % S1's new collection states (training episodes), 50 % replay of S1's own SP3 training states (q000–q089).
+  - Same loss, read-out and configuration as SP3 (r16 / α32 / 8 blocks, lr 2e-4, batch 8, 300 steps, seed 0, final step kept).
+  - Support rule: ≥ 20 C2-training neighbours.
+  - Held-out SP3, Stage 1 and Stage 2 evaluation states are never used.
+  - **Offline gates:** G1 = S2 differs from S1 (sha differs, mean TV on new validation > 0.01); G3 = cross-entropy to C2 targets on new validation ≤ 0.9 × S1's. Otherwise NO-GO.
+- **Evaluation (fresh, never used; S2 = trained vs its direct parent S1 = init; same body and interface; ABBA blocks of 8):**
+  - **New-skill test:** TD pillars (.30, seed 33) and TE walls (seed 34). 32 base clusters plus twins (seed 6161).
+    - LEARNED = ≥ 26 clusters, cluster sign-flip mean < 0 with p < 0.05, deaths not worse, still share ≤ S1 + 0.05. Blocked-move share reported.
+  - **Original-skill retention test:** QA open and QB pillars (.22, seed 35). 48 base clusters plus twins (seed 6262).
+    - Noninferiority margin δ = 1.5 damage per 10 s (about 25 % of S1's SP3 gain over the frequency control).
+    - RETAINED = ≥ 38 clusters, upper one-sided 95 % bound of S2 − S1 < δ, deaths not worse. NOT RETAINED = lower bound > δ. Otherwise INCONCLUSIVE.
+  - **Stage 2 PASS** = LEARNED and RETAINED. Scored once (`score_s2.js`, fixtures 5/5). The S1/S2 × old/new matrix is reported.
+- **Support and budget:**
+  - 160 scenarios × 2 arms = 320 episodes, about 40 jobs × 140 s ≈ 95 min, within the 2.5-hour cap. Collection ≈ 35 min.
+  - Power: with a cluster SD of the S2 − S1 difference around 4, retention SE ≈ 0.58, so the bound passes when the true difference is ≤ ~0.5. With SD ≥ 6, INCONCLUSIVE becomes likely.
+  - New skill: with SD 5, SE ≈ 0.9, so about 2.3 damage is detectable.
+  - No extension or retraining after viewing.
