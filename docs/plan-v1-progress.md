@@ -710,3 +710,20 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - **C, small all-outcome cost learner vs its own initial weights:** damage 1.89 vs 4.73 (−2.84, p = 0.000045), but the still guard failed (0.40 vs 0.26) → frozen verdict **FAIL**. The blocked-direction flags were not learned.
 - **D, exploratory Qwen adapter from outcome-relative own rows:** −1.19 (p = 0.24) → **FAIL**. The candidate collapsed to always +z.
 - Live weights are unchanged. Sky resumed. Report: mindbot-engineering-learning-result-20261128.md.
+
+## 2026-11-28 19:05Z: SP3 state-conditioned Qwen follow-up, FINAL
+- **Diagnosis:**
+  - The served answer was driven by letter position (a0 put .61 on letter C).
+  - The SP2D binary rows carried no state information (their most common label was −x in all 8 families).
+  - The one sanity fit showed situational choices are representable.
+- **One correction:** soft targets from the frozen SP2 critic over all 5 acts, plus a letter-invariant read-out for all Qwen arms. Protocol frozen before training.
+- **Fresh play** (seed 909, 64 × 3 arms), scored once: **QWEN LEARNED A SITUATIONAL CHOICE**.
+  - Against a0: 3.80 vs 21.93, p = 5e-6, PASS on all gates.
+  - Against the frequency-matched control: 3.80 vs 10.09, p = 5e-6.
+  - 0 moves toward the zombie out of 1,275; mirror 1/64 same.
+- **Limits:**
+  - The targets came from a learned critic.
+  - The blocked flags were not learned.
+  - One isolated arena; nothing deployed. Live weights are unchanged.
+- **Disclosed:** a decision-chain bug, caught and fixed before scoring (9 episodes voided), and one over-strict provenance check, corrected.
+- Report: `mindbot-state-conditioned-learning-result-20261128.md`.
