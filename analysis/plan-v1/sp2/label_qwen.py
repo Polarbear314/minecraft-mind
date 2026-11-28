@@ -51,7 +51,7 @@ for x, vv in zip(steps, v):
     if adv >= ADV_MIN:
         s, e = x["s"], x["e"]
         ts = e["start_ts"]
-        rows.append({"id": f"sp2d-{e['id']}-{s['t']}", "ts": ts, "day": ts[:10], "mcDay": x["ep"] + 1, "job": JOB, "situation": s["situation"], "memories": [],
+        rows.append({"id": f"sp2d-{e['id']}-{s['t']}", "ts": ts, "day": ts[:10], "mcDay": x["ep"] + 1, "job": JOB, "situation": s.get("situation", ""), "memories": [],
                      "keys": KEYS, "acts": ACTS, "label": k, "why": f"own act did better than this state's usual outcome: cost {x['c']:.1f} vs baseline {vv:.1f} (A={adv:.1f})",
                      "source": "qwen-a0 explored" if s.get("explored") else "qwen-a0 sampled", "explored": bool(s.get("explored")), "behaviourProb": s.get("prob"), "split": x["split"]})
         stats["kept"] += 1; stats["keptByAct"][k] += 1
