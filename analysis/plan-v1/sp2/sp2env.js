@@ -53,7 +53,10 @@ async function startServer() {
   const java = spawn('java', ['-Xms1G', '-Xmx2G', '-jar', 'server.jar', 'nogui'], { cwd: SERVER, stdio: ['pipe', out, out], windowsHide: true });
   const up = await waitFor(async () => /Done \(/.test(fs.readFileSync(logFile, 'utf8')) && portOpen(CFG.RCON_PORT), 300000);
   if (!up) { killTree(java.pid); throw new Error('server did not start in 5 minutes'); }
-  return { java, rcon: createRcon({ port: CFG.RCON_PORT, password: rconPassword() }) };
+  const raw = createRcon({ port: CFG.RCON_PORT, password: rconPassword() });
+  // plumbing only (09:35Z, one RCON timeout ended a Qwen collection job): each command is retried up to 3 times
+  const rcon = { command: async (c) => { let err; for (let k = 0; k < 3; k++) { try { return await raw.command(c); } catch (e) { err = e; await sleep(500 * (k + 1)); } } throw err; } };
+  return { java, rcon };
 }
 async function stopServer(java, rcon) {
   if (rcon) { await rcon.command('save-all flush').catch(() => {}); await rcon.command('stop').catch(() => {}); }
