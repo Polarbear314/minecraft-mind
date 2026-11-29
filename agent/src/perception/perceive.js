@@ -7,6 +7,19 @@ const { senseAffordances } = require('./affordances');
 
 const PERCEPTION_RADIUS = 16;
 
+/** B1: nearest 'zombie' (by 3-D distance, as the arena), horizontal offset, health, collision flags +x,-x,+z,-z. */
+function avoidFacts(bot, p, ents) {
+  try {
+    const { Vec3 } = require('vec3');
+    const z = ents.find((e) => e.name === 'zombie' && e.position);
+    const solid = (x, y, zz) => { const b = bot.blockAt(new Vec3(x, y, zz)); return !!(b && b.boundingBox === 'block'); };
+    const fx = Math.floor(p.x); const fy = Math.floor(p.y + 0.01); const fz = Math.floor(p.z);
+    const blocked = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([vx, vz]) => (solid(fx + vx, fy, fz + vz) || solid(fx + vx, fy + 1, fz + vz) ? 1 : 0));
+    const dx = z ? z.position.x - p.x : 0; const dz = z ? z.position.z - p.z : 0;
+    return { pos: [p.x, p.y, p.z], zombie: z ? [z.position.x, z.position.y, z.position.z] : null, dist: z ? Math.hypot(dx, dz) : 16, health: bot.health, blocked };
+  } catch (_) { return null; }
+}
+
 function perceive(bot) {
   const me = bot.entity;
   const myPos = me && me.position;
@@ -48,6 +61,8 @@ function perceive(bot) {
   nearbyItems.sort((a, b) => a.distance - b.distance);
 
   const hostiles = nearbyEntities.filter((e) => e.hostile);
+  // Learned-avoidance bridge B1 (MINDBOT_AVOID_BRIDGE=s1, sandbox only): the raw facts the SP2-SP4 arena gave S1. Unset: absent.
+  const avoidRaw = (process.env.MINDBOT_AVOID_BRIDGE || '').trim().toLowerCase() === 's1' && myPos ? avoidFacts(bot, myPos, nearbyEntities) : null;
   const items = bot.inventory && typeof bot.inventory.items === 'function' ? bot.inventory.items() : [];
   const inventoryFood = items.filter((i) => FOOD_ITEMS.has(i.name));
 
@@ -62,6 +77,7 @@ function perceive(bot) {
     nearbyItems,
     nearestHostile: hostiles[0] || null,
     hostileCount: hostiles.length,
+    ...(avoidRaw ? { avoidRaw } : {}),
     inventory: items.map((i) => ({ name: i.name, count: i.count })),
     inventoryFood,
     heldItem: bot.heldItem ? bot.heldItem.name : null,

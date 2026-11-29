@@ -403,6 +403,7 @@ function createLayerStack({
       if (!ans) { learnedOut.roles[name] = { status: modelLayers.statusOf ? modelLayers.statusOf(name) : 'none' }; return; }
       const r = { status: 'answered', key: ans.key, p: ans.p, q: ans.q || null, ageMs: ans.at != null ? now() - ans.at : null, uses: ans.uses || 0 };
       if (ans.pickInfo) Object.assign(r, { acts: true, how: ans.pickInfo.how, pick: ans.pickInfo.key, tie: ans.pickInfo.tie }); else r.yieldWhy = ans.yieldWhy || null;
+      if (ans.kind) { r.kind = ans.kind; if (ans.view) r.view = ans.view; } // learned-avoidance bridge B1 (MINDBOT_AVOID_BRIDGE): which question
       learnedOut.roles[name] = r;
       if (ans.pickInfo) learnedOut.info[name] = { ...ans.pickInfo, q: r.q, ageMs: r.ageMs, uses: r.uses };
     };

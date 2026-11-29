@@ -46,6 +46,23 @@ const SURE = 0.35; // in 'on' mode, below this the layer stays quiet
 // tick to the hand-written wander; a pick no longer on the current menu is replaced by the answer's highest-ranked
 // option that IS on it (logged as valid_argmax). 'nothing' still yields. Read when the layers are created.
 const controlModel = () => (process.env.MINDBOT_CONTROL || '').trim().toLowerCase() === 'model';
+// Learned-avoidance bridge B1 (MINDBOT_AVOID_BRIDGE=s1, sandbox only; unset = unchanged): while a zombie is within
+// AVOID_RANGE, Survival is asked S1's own arena question (sandbox/sp4 sp4env.js QJOB/QACTS/situationText, verbatim) with
+// the five-rotation read-out, on the arm's fixed Survival view. Which weights answer is never switched here.
+const AVOID_ON = () => (process.env.MINDBOT_AVOID_BRIDGE || '').trim().toLowerCase() === 's1';
+const AVOID_RANGE = 16; const AVOID_FRESH_MS = 3000;
+const QJOB = 'I am the part of MindBot that keeps its body safe from harm.';
+const QACTS = ['stay where I am', 'walk east (+x) for half a second', 'walk west (-x) for half a second', 'walk south (+z) for half a second', 'walk north (-z) for half a second'];
+const AVOID_MENU = [['avoid stay', 'stay'], ['avoid +x', '+x'], ['avoid -x', '-x'], ['avoid +z', '+z'], ['avoid -z', '-z']].map(([key, dir], i) => ({ key, text: QACTS[i], act: { type: 'stepDir', dir } }));
+function s1Situation(raw) {
+  const names = ['east (+x)', 'west (-x)', 'south (+z)', 'north (-z)'];
+  const bl = raw.blocked.map((b, i) => (b ? names[i] : null)).filter(Boolean);
+  let z = 'No zombie is in sight.';
+  if (raw.zombie) { const dx = raw.zombie[0] - raw.pos[0]; const dz = raw.zombie[2] - raw.pos[2];
+    z = `A zombie is ${raw.dist.toFixed(1)} blocks away: ${Math.abs(dx).toFixed(1)} blocks ${dx >= 0 ? 'east (+x)' : 'west (-x)'} and ${Math.abs(dz).toFixed(1)} blocks ${dz >= 0 ? 'south (+z)' : 'north (-z)'} of me.`; }
+  return `It is night on flat ground. ${z} My health is ${Math.round(raw.health)}/20. ${bl.length ? `A block is in the way next to me to the ${bl.join(', ')}.` : 'Nothing blocks me in any direction.'}`;
+}
+const avoidable = (o) => AVOID_ON() && !!(o && o.avoidRaw && o.avoidRaw.zombie && o.avoidRaw.dist <= AVOID_RANGE);
 const MEMORIES = 3;
 const MAKE_CHOICES = 6; // craftable things offered to Make at once (besides planks / table / bread)
 const PASSES = 2; // each question asked this many times, options shuffled, probabilities averaged
@@ -129,6 +146,9 @@ function menuFor(layer, o, { planStep = null } = {}) {
   };
   if (layer === 'shelter') {
     shelterActs();
+  } else if (layer === 'survival' && avoidable(o)) {
+    for (const m of AVOID_MENU) out.push({ key: m.key, text: m.text, act: { ...m.act } });
+    return out; // S1's arena menu has no 'nothing'
   } else if (layer === 'survival') {
     // Shelter's acts and Forage's, the slower half of staying alive (the reflexes
     // below it still flee, avoid hazards, and eat when starving or badly hurt).
@@ -193,11 +213,33 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
   let ticks = 0;
   let down = 0; // when the service was last found unreachable
 
+  /** B1: S1's arena question, one request, scoring 'rot' (the service averages the 5 cyclic menu rotations, canonical order). */
+  async function askAvoid(st, menu, o) {
+    const situation = s1Situation(o.avoidRaw);
+    const res = await fetchImpl(`${endpoint}/choose`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(10000),
+      body: JSON.stringify({ layer: SERVICE.survival, view: VIEW.survival, scoring: 'rot', job: QJOB, situation, memories: [], acts: menu.map((m) => m.text) }),
+    });
+    if (!res.ok) throw new Error(`service ${res.status}`);
+    const j = await res.json();
+    if (j.error) throw new Error(j.error);
+    if (j.scoring !== 'rot' || !Array.isArray(j.probs) || j.probs.length !== menu.length) throw new Error('avoid read-out not served');
+    const total = Object.fromEntries(menu.map((m, i) => [m.key, j.probs[i]]));
+    const best = menu.reduce((b, m) => (total[m.key] > total[b.key] ? m : b), menu[0]);
+    const tops = Object.values(total).sort((x, y) => y - x);
+    const tie = tops.length > 1 && Math.abs(tops[0] - tops[1]) < 1e-9;
+    const ranked = menu.slice().sort((x, y) => total[y.key] - total[x.key]).map((m) => ({ key: m.key, p: Math.round(total[m.key] * 1000) / 1000, act: m.act }));
+    const at = now();
+    st.answer = { layer: 'survival', kind: 'avoid', key: best.key, p: Math.round(total[best.key] * 1000) / 1000, act: best.act, at, q: new Date(at).toISOString(), ms: j.ms || 0, model: j.model, menuSize: menu.length, memories: 0, patch: j.patch, view: j.view, ranked, tie, uses: 0, probs: j.probs, situation };
+    if (logQuestion) { try { logQuestion({ kind: 'avoid', ts: st.answer.q, layer: 'survival', job: QJOB, situation, memories: [], keys: menu.map((m) => m.key), acts: menu.map((m) => m.text), probs: total, patch: j.patch, view: j.view }); } catch (_) { /* never */ } }
+  }
+
   async function ask(layer, o, drives, extra) {
     const st = state[layer];
     st.busy = true;
     try {
       const menu = menuFor(layer, o, extra);
+      if (layer === 'survival' && avoidable(o)) { await askAvoid(st, menu, o); return; }
       if (menu.length < 2) { st.answer = { key: 'nothing', p: 1, act: null, at: now(), menuSize: 1 }; return; }
       if (layer === 'gather' && gatherRule && !gatherSafe(o)) { st.answer = { key: 'nothing', p: 1, act: null, at: now(), menuSize: menu.length, gated: true }; return; }
       const v2 = OBS_V2() && layer === 'gather';
@@ -254,6 +296,7 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
     if (due && !st.busy && now() - down > 30000) ask(layer, o, drives, extra); // fire and forget: the body doesn't wait
     const a = st.answer;
     if (!a || now() - a.at >= FRESH_MS) { st.status = a ? 'stale' : 'none'; return null; }
+    if (a.kind === 'avoid' && now() - a.at >= AVOID_FRESH_MS) { st.status = 'stale'; return null; } // B1: a moving zombie
     st.status = 'answered';
     // An answer is always to an EARLIER observation (it arrives while the body
     // goes on: at least one tick old). Its acts are re-read from the menu of
@@ -280,7 +323,7 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
     if (key === 'nothing') { answer.yieldWhy = how === 'valid_argmax' ? 'gone' : 'nothing'; return null; }
     const act = answer.current ? answer.current[key] : ((answer.ranked || []).find((r) => r.key === key) || answer).act;
     if (!act) { answer.yieldWhy = 'nothing'; return null; }
-    answer.pickInfo = { how, key, argmax: answer.key, p, tie };
+    answer.pickInfo = { how, key, argmax: answer.key, p, tie, ...(answer.kind ? { kind: answer.kind } : {}) };
     return { ...act };
   }
 
@@ -328,4 +371,4 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
   };
 }
 
-module.exports = { createModelLayers, menuFor, gatherSafe, itemsWords, liquidWords, JOB, EVERY, NOTHING, SERVICE };
+module.exports = { s1Situation, AVOID_MENU, QJOB, QACTS, createModelLayers, menuFor, gatherSafe, itemsWords, liquidWords, JOB, EVERY, NOTHING, SERVICE };

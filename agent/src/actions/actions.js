@@ -444,6 +444,17 @@ async function execute(bot, action) {
   const pos = bot.entity && bot.entity.position;
 
   switch (action.type) {
+    case 'stepDir': { // learned-avoidance bridge B1 (MINDBOT_AVOID_BRIDGE=s1 only): the SP2-SP4 arena motor, 0.5 s look-and-walk
+      const YAW = { '+x': -Math.PI / 2, '-x': Math.PI / 2, '+z': Math.PI, '-z': 0 };
+      if (action.dir !== 'stay' && !(action.dir in YAW)) return fail('no such direction');
+      if (bot.pathfinder && typeof bot.pathfinder.setGoal === 'function') bot.pathfinder.setGoal(null);
+      bot.clearControlStates();
+      if (action.dir !== 'stay') { await bot.look(YAW[action.dir], 0, true); bot.setControlState('forward', true); }
+      await new Promise((r) => setTimeout(r, 500));
+      bot.clearControlStates();
+      return done(action.dir === 'stay' ? 'stood still for half a second' : `walked ${action.dir} for half a second`);
+    }
+
     case 'flee':
     case 'avoid': {
       // Path directly away from the target: a hostile entity (flee) or a
