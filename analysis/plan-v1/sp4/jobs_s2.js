@@ -7,7 +7,7 @@ const path = require('path');
 const { CFG, rng, obstacleCells } = require('./sp4env');
 
 const HOME = 'C:/Users/hrisch/Documents/minecraft-mind/sandbox/sp4';
-const JOBS = path.join(HOME, 'jobs2'); const PORT = 3014;
+const JOBS = process.env.SP4_JOBS2 || path.join(HOME, 'jobs2'); const PORT = 3014; // SP4E amendment: output dir override only
 const write = (name, job) => { fs.mkdirSync(JOBS, { recursive: true }); const f = path.join(JOBS, `${name}.json`); if (fs.existsSync(f)) { console.log(`exists (kept): ${name}`); return; } fs.writeFileSync(f, JSON.stringify(job, null, 1)); console.log(`wrote ${name} (${job.episodes.length})`); };
 function sc(r, id, L, cells) {
   const [cx, cz] = CFG.CENTER[L]; const half = 18; let sx; let sz; let k = 0;
