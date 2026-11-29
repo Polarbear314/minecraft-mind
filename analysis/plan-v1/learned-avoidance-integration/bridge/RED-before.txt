@@ -1,0 +1,20 @@
+FAIL s1Situation reproduces a logged S1 training situation exactly: "It is night on flat ground. A zombie is 3.9 blocks away: 3.9 blocks west (-x) and 0.0 blocks south (+z) of me. My health is 20/20. Nothing blocks me in any direction."
+FAIL the 5 canonical act texts and job are S1's: undefined
+FAIL zombie at 5 blocks -> menu is exactly the 5 arena acts: ["dig below","look for food","nothing"]
+PASS zombie at 17 blocks -> normal Survival menu (ends with nothing)
+PASS Gather's menu is unchanged by the bridge
+PASS flag unset -> normal Survival menu even with avoidRaw present
+FAIL survivala: avoid request = layer gather, scoring rot, S1 job, canonical acts, no memories: undefined
+FAIL survivala: executed act = stepDir -x (the argmax) from Survival, model_argmax, kind avoid: {"type":"explore","layer":"wander","prov":{"control":"model","proposed":{"wander":"explore"},"preempted":[],"roles":{"survival":{"status":"answered","key":"nothing","p":0.9,"q":"1970-01-01T00:01:40.000Z","ageMs":0,"uses":1,"yieldWhy":"nothing"},"make":{"status":"answered","key":"nothing","p":1,"q":null,"ageMs":0,"uses":1,"yieldWhy":"nothing"},"gather":{"status":"answered","key":"nothing","p":1,"q":null,"ageMs":0,"uses":1,"yieldWhy":"nothing"}},"cat":"hand_wander_fallback","reason":"all_nothing"}}
+FAIL survivals1: avoid request = layer gather, scoring rot, S1 job, canonical acts, no memories: undefined
+FAIL survivals1: executed act = stepDir -x (the argmax) from Survival, model_argmax, kind avoid: {"type":"explore","layer":"wander","prov":{"control":"model","proposed":{"wander":"explore"},"preempted":[],"roles":{"survival":{"status":"answered","key":"nothing","p":0.9,"q":"1970-01-01T00:01:40.000Z","ageMs":0,"uses":1,"yieldWhy":"nothing"},"make":{"status":"answered","key":"nothing","p":1,"q":null,"ageMs":0,"uses":1,"yieldWhy":"nothing"},"gather":{"status":"answered","key":"nothing","p":1,"q":null,"ageMs":0,"uses":1,"yieldWhy":"nothing"}},"cat":"hand_wander_fallback","reason":"all_nothing"}}
+FAIL avoid requests of the two weight arms are identical except the view: [null,null]
+FAIL avoid answer 3.5 s old -> Survival yields (stale), no stepDir: {"type":"explore","roles":{"status":"answered","key":"nothing","p":0.9,"q":"1970-01-01T00:01:40.000Z","ageMs":3500,"uses":1,"yieldWhy":"nothing"}}
+FAIL avoid answer 2 s old -> acts: "explore"
+PASS avoid answer after the zombie left -> not executed (gone)
+FAIL fear high + zombie at 5 -> hand flee pre-empts the avoid answer (hand_emergency; preempted survival): {"type":"flee","prov":{"control":"model","proposed":{"survive":"flee","wander":"explore"},"preempted":["wander"],"roles":{"survival":{"status":"answered","key":"nothing","p":0.9,"q":"1970-01-01T00:01:40.000Z","ageMs":0,"uses":1,"yieldWhy":"nothing"},"make":{"status":"answered","key":"nothing","p":1,"q":null,"ageMs":0,"uses":1,"yieldWhy":"nothing"},"gather":{"status":"answered","key":"nothing","p":1,"q":null,"ageMs":0,"uses":1,"yieldWhy":"nothing"}},"cat":"hand_emergency"}}
+FAIL avoidRaw: nearest zombie (not the closer skeleton), horizontal dist 5.0, blocked [+x,-x,+z,-z] = [1,0,0,1]: undefined
+PASS flag unset -> no avoidRaw key in the observation
+FAIL stepDir -x: pathfinder goal cleared, look yaw +pi/2 pitch 0, forward on, cleared after ~0.5 s, ok: []
+FAIL stepDir stay: no look, no walking, ok: []
+14 FAILED

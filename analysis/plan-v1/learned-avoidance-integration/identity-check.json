@@ -1,0 +1,600 @@
+{
+ "at": "2026-11-29T23:31:56.348Z",
+ "live0": {
+  "loaded": {
+   "gather": "Qwen/Qwen3-1.7B"
+  },
+  "patches": {
+   "gather": 5,
+   "gatheru": null,
+   "gatherl": "v5",
+   "gathera": "v5+a0",
+   "survivala": "a0",
+   "makea": "a0"
+  },
+  "gpuGB": 1.54
+ },
+ "sandbox0": {
+  "loaded": {
+   "gather": "Qwen/Qwen3-1.7B"
+  },
+  "patches": {
+   "gather": null,
+   "gatheru": null,
+   "gatherl": null,
+   "gathera": "v5+a0",
+   "survivala": "a0",
+   "makea": "a0",
+   "survivals1": "S1"
+  },
+  "gpuGB": 1.51
+ },
+ "servedOk": true,
+ "replay": [
+  {
+   "file": "evalO-01-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN0-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-01-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN4-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-01-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN8-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-01-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN12-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-01-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN16-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-01-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN20-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-01-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN24-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-01-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN28-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-10-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN0r-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-10-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN4r-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-10-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN8r-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-10-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN12r-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-10-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN16r-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-10-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN20r-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-10-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN24r-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-10-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN28r-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-22-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN1-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-22-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN5-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-22-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN9-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-22-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN13-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-22-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN17-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-22-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN21-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-22-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN25-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-22-trained.jsonl",
+   "view": "survivals1",
+   "ep": "oN29-trained",
+   "t": 0,
+   "loggedPatch": "S1",
+   "servedPatch": "S1",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "S1"
+  },
+  {
+   "file": "evalO-00-init.jsonl",
+   "view": "survivala",
+   "ep": "oN0-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-00-init.jsonl",
+   "view": "survivala",
+   "ep": "oN4-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-00-init.jsonl",
+   "view": "survivala",
+   "ep": "oN8-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-00-init.jsonl",
+   "view": "survivala",
+   "ep": "oN12-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-00-init.jsonl",
+   "view": "survivala",
+   "ep": "oN16-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-00-init.jsonl",
+   "view": "survivala",
+   "ep": "oN20-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-00-init.jsonl",
+   "view": "survivala",
+   "ep": "oN24-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-00-init.jsonl",
+   "view": "survivala",
+   "ep": "oN28-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-12-init.jsonl",
+   "view": "survivala",
+   "ep": "oN0r-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-12-init.jsonl",
+   "view": "survivala",
+   "ep": "oN4r-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-12-init.jsonl",
+   "view": "survivala",
+   "ep": "oN8r-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-12-init.jsonl",
+   "view": "survivala",
+   "ep": "oN12r-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-12-init.jsonl",
+   "view": "survivala",
+   "ep": "oN16r-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-12-init.jsonl",
+   "view": "survivala",
+   "ep": "oN20r-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-12-init.jsonl",
+   "view": "survivala",
+   "ep": "oN24r-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-12-init.jsonl",
+   "view": "survivala",
+   "ep": "oN28r-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-21-init.jsonl",
+   "view": "survivala",
+   "ep": "oN1-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-21-init.jsonl",
+   "view": "survivala",
+   "ep": "oN5-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-21-init.jsonl",
+   "view": "survivala",
+   "ep": "oN9-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-21-init.jsonl",
+   "view": "survivala",
+   "ep": "oN13-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-21-init.jsonl",
+   "view": "survivala",
+   "ep": "oN17-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-21-init.jsonl",
+   "view": "survivala",
+   "ep": "oN21-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-21-init.jsonl",
+   "view": "survivala",
+   "ep": "oN25-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  },
+  {
+   "file": "evalO-21-init.jsonl",
+   "view": "survivala",
+   "ep": "oN29-init",
+   "t": 0,
+   "loggedPatch": "a0",
+   "servedPatch": "a0",
+   "maxDiff": 0,
+   "argmaxSame": true,
+   "want": "a0"
+  }
+ ],
+ "replayOk": true,
+ "meanTV_S1_vs_a0": 0.4336,
+ "argmaxDiffers": 8,
+ "isolationMaxDiff": 0,
+ "influenceOk": true,
+ "isolationOk": true,
+ "live1": {
+  "loaded": {
+   "gather": "Qwen/Qwen3-1.7B"
+  },
+  "patches": {
+   "gather": 5,
+   "gatheru": null,
+   "gatherl": "v5",
+   "gathera": "v5+a0",
+   "survivala": "a0",
+   "makea": "a0"
+  },
+  "gpuGB": 1.58
+ },
+ "sandbox1": {
+  "loaded": {
+   "gather": "Qwen/Qwen3-1.7B"
+  },
+  "patches": {
+   "gather": null,
+   "gatheru": null,
+   "gatherl": null,
+   "gathera": "v5+a0",
+   "survivala": "a0",
+   "makea": "a0",
+   "survivals1": "S1"
+  },
+  "gpuGB": 1.51
+ },
+ "liveUnchanged": true,
+ "PASS": true
+}

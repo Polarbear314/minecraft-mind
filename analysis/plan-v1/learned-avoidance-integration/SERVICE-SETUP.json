@@ -1,0 +1,16 @@
+{
+ "service_file_sha": "f813d6cef72ec20f01c7b257598415bd41b2b368d1615f6a6e95abda297da7e1",
+ "patches": {
+  "S1-survival-sp3-a1.pt": "3706c477aebb98cdda4fc6c23563216c0e7ae6e4b98993eddb9982d742f2973c",
+  "gather-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a",
+  "gather-v5.pt": "e04be66a4f263b6fa478cd49c366680ad0c20e7ee69c011d6a9ffb33191e3fd4",
+  "gathera-current.json": "ea520faf7252c739c77877d2e9b657b0db0015514533c24b5b5cfa1aae20aa70",
+  "make-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a",
+  "makea-current.json": "9d749c4f3832cc14c0d4d3609e9df776987ce5568e7c713681a69de7eff696a2",
+  "survival-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a",
+  "survivala-current.json": "ac0b174e3186e9888f65d96fa085370f9808c11eba4f24836d194b7ee212de50",
+  "survivals1-current.json": "17e02015edee4bb0314b6730b87a1671d8d1ed12e707222c16239c3432b00953"
+ },
+ "frozen_manifest_ok": true,
+ "port": 3015
+}
