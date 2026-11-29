@@ -1,0 +1,11 @@
+[17:56:49] [Server thread/INFO]: MindBot drowned
+[18:01:01] [Server thread/INFO]: MindBot was slain by Zombie
+[18:01:14] [Server thread/INFO]: MindBot was slain by Zombie
+[18:01:27] [Server thread/INFO]: MindBot was slain by Zombie
+[18:01:41] [Server thread/INFO]: MindBot was slain by Zombie
+[18:01:54] [Server thread/INFO]: MindBot was slain by Zombie
+[18:02:07] [Server thread/INFO]: MindBot was slain by Zombie
+[18:02:21] [Server thread/INFO]: MindBot was slain by Zombie
+[18:02:34] [Server thread/INFO]: MindBot was slain by Zombie
+[18:02:47] [Server thread/INFO]: MindBot was slain by Zombie
+[18:02:59] [Server thread/INFO]: MindBot was slain by Zombie

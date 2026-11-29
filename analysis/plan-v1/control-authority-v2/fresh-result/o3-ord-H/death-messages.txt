@@ -1,0 +1,2 @@
+[16:36:25] [Server thread/INFO]: MindBot was slain by Skeleton
+[16:47:59] [Server thread/INFO]: MindBot suffocated in a wall

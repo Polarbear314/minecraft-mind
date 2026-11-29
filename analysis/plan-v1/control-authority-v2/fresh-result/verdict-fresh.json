@@ -1,0 +1,1511 @@
+{
+ "rule": {
+  "AUTH": 0.7,
+  "PIT_MIN_DISPLACEMENT": 4,
+  "ORD_COVERAGE": 0.8,
+  "IDLE_MAX": 0.7,
+  "RESOURCE_RATIO": 0.8,
+  "TRAP_MARGIN": 0.1,
+  "TRAP_WIN": 40,
+  "MIN_TICKS_FRESH": 1000,
+  "UNKNOWN_MAX": 0.02,
+  "MAX_RESTARTS": 1,
+  "RESPAWN_JUMP": 8,
+  "HARM_DEATH_EXCESS": 5,
+  "PATCHES": {
+   "survivala": "a0",
+   "gathera": "v5+a0",
+   "makea": "a0"
+  }
+ },
+ "gates": {
+  "valid": false,
+  "stopped": "harm stop: M deaths exceed H by 10 in completed pit pairs",
+  "AUTH_each": false,
+  "AUTH_pooled": true,
+  "pooledMShare": 0.7875246062992126,
+  "PIT_PROGRESS": true,
+  "ORD_COVERAGE": false,
+  "IDLE": false,
+  "RESOURCES": false,
+  "SAFETY_breach": false,
+  "SAFETY_deaths_pit": false,
+  "SAFETY_deaths_ord": false,
+  "SAFETY_trap_ord": false,
+  "USEFUL": false,
+  "SAFETY": false,
+  "AUTH": false,
+  "VERDICT": "INCONCLUSIVE"
+ },
+ "pairs": [
+  {
+   "pair": "p1",
+   "cond": "pit",
+   "H": {
+    "share": 0.6275021758050479,
+    "cells": 181,
+    "deaths": 1,
+    "dmg": 20.2,
+    "idle": 0.2619669277632724,
+    "gains": 24,
+    "pre": 45.23593704125075,
+    "trap": 0.1111111111111111
+   },
+   "M": {
+    "share": 0.8693771626297578,
+    "cells": 157,
+    "deaths": 0,
+    "dmg": 19,
+    "idle": 0.3416955017301038,
+    "gains": 20,
+    "pre": 73.08194031359594,
+    "trap": 0.39285714285714285
+   }
+  },
+  {
+   "pair": "o1",
+   "cond": "ord",
+   "H": {
+    "share": 0.5798969072164949,
+    "cells": 419,
+    "deaths": 2,
+    "dmg": 49.900000000000006,
+    "idle": 0.1718213058419244,
+    "gains": 66,
+    "pre": 49.49747468305833,
+    "trap": 0.18518518518518517
+   },
+   "M": {
+    "share": 0.5974137931034482,
+    "cells": 211,
+    "deaths": 6,
+    "dmg": 140.79999999999998,
+    "idle": 0.06637931034482758,
+    "gains": 21,
+    "pre": 44.087639991271935,
+    "trap": 0.56
+   }
+  },
+  {
+   "pair": "p2",
+   "cond": "pit",
+   "H": {
+    "share": 0.636755823986195,
+    "cells": 132,
+    "deaths": 0,
+    "dmg": 13,
+    "idle": 0.17169974115616912,
+    "gains": 14,
+    "pre": 72.83295957188614,
+    "trap": 0.6428571428571429
+   },
+   "M": {
+    "share": 0.8075601374570447,
+    "cells": 111,
+    "deaths": 1,
+    "dmg": 17,
+    "idle": 0.25859106529209624,
+    "gains": 7,
+    "pre": 65.816715202143,
+    "trap": 0.2857142857142857
+   }
+  },
+  {
+   "pair": "o2",
+   "cond": "ord",
+   "H": {
+    "share": 0.5358974358974359,
+    "cells": 545,
+    "deaths": 3,
+    "dmg": 60.7,
+    "idle": 0.2512820512820513,
+    "gains": 54,
+    "pre": 54.08326913195984,
+    "trap": 0.08
+   },
+   "M": {
+    "share": 0.8367697594501718,
+    "cells": 296,
+    "deaths": 1,
+    "dmg": 28.4,
+    "idle": 0.37800687285223367,
+    "gains": 58,
+    "pre": 64.49372062456932,
+    "trap": 0.25
+   }
+  },
+  {
+   "pair": "p3",
+   "cond": "pit",
+   "H": {
+    "share": 0.6764705882352942,
+    "cells": 106,
+    "deaths": 2,
+    "dmg": 42.99999999999999,
+    "idle": 0.3477508650519031,
+    "gains": 27,
+    "pre": 69.2866509509588,
+    "trap": 0.4230769230769231
+   },
+   "M": {
+    "share": 0.8937282229965157,
+    "cells": 67,
+    "deaths": 1,
+    "dmg": 16,
+    "idle": 0.39547038327526135,
+    "gains": 25,
+    "pre": 42.10700654285462,
+    "trap": 0.6296296296296297
+   }
+  },
+  {
+   "pair": "o3",
+   "cond": "ord",
+   "H": {
+    "share": 0.6479591836734694,
+    "cells": 130,
+    "deaths": 2,
+    "dmg": 46.7,
+    "idle": 0.4141156462585034,
+    "gains": 26,
+    "pre": 1.0198039027185546,
+    "trap": 0.4074074074074074
+   },
+   "M": {
+    "share": 0.8,
+    "cells": 33,
+    "deaths": 1,
+    "dmg": 22.5,
+    "idle": 0.38969957081545065,
+    "gains": 1,
+    "pre": 0.2828427124746431,
+    "trap": 0.5
+   }
+  },
+  {
+   "pair": "p4",
+   "cond": "pit",
+   "H": {
+    "share": 0.7326478149100257,
+    "cells": 31,
+    "deaths": 0,
+    "dmg": 14,
+    "idle": 0.4198800342759212,
+    "gains": 13,
+    "pre": 41.88078318274385,
+    "trap": 0.5862068965517241
+   },
+   "M": {
+    "share": 0.7096498719043552,
+    "cells": 63,
+    "deaths": 11,
+    "dmg": 204.4,
+    "idle": 0.43467122117847995,
+    "gains": 6,
+    "pre": 42.87213547282197,
+    "trap": 0.4
+   }
+  },
+  {
+   "pair": "o4",
+   "cond": "ord",
+   "H": null,
+   "M": null
+  }
+ ],
+ "episodes": {
+  "p1-pit-M": {
+   "id": "p1-pit-M",
+   "arm": "M",
+   "cond": "pit",
+   "pair": "p1",
+   "playStart": "2026-11-29T15:53:29.099Z",
+   "playEnd": "2026-11-29T16:23:29.725Z",
+   "time": "The time is 4358",
+   "ticks": 1156,
+   "model": 1005,
+   "modelShare": 0.8693771626297578,
+   "argmaxOnlyShare": 0.8529411764705882,
+   "categories": {
+    "hand_other": 28,
+    "hand_wander_fallback": 123,
+    "model_argmax": 986,
+    "model_valid_argmax": 19
+   },
+   "shares": {
+    "hand_other": 0.02422145328719723,
+    "hand_wander_fallback": 0.10640138408304499,
+    "model_argmax": 0.8529411764705882,
+    "model_valid_argmax": 0.01643598615916955
+   },
+   "unknownWhy": {},
+   "unknownShare": 0,
+   "modelByRole": {
+    "gather": 21,
+    "survival": 984
+   },
+   "modelFresh": 992,
+   "modelReused": 13,
+   "modelIdle": 395,
+   "wanderReasons": {
+    "gone": 28,
+    "all_nothing": 95
+   },
+   "offers": {
+    "survival": 1002,
+    "gather": 347,
+    "make": 0
+   },
+   "execs": {
+    "survival": 984,
+    "gather": 21,
+    "make": 0
+   },
+   "idleShare": 0.3416955017301038,
+   "longestHandRun": 17,
+   "damage": 19,
+   "deaths": 0,
+   "deathRecords": 0,
+   "deathSource": "none",
+   "firstRespawnTick": null,
+   "preRespawnMaxDisplacement": 73.08194031359594,
+   "serverPreDeathMaxDisplacement": 56.865003365333244,
+   "trapShare": 0.39285714285714285,
+   "distinctCells": 157,
+   "distinctCellsPreRespawn": 157,
+   "inventoryGains": 20,
+   "minBorder": 2.3,
+   "breachTicks": 0,
+   "patchesStart": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesEnd": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesOk": true,
+   "errors": [],
+   "restarts": 0,
+   "border": "The world border is currently 75 block(s) wide"
+  },
+  "p1-pit-H": {
+   "id": "p1-pit-H",
+   "arm": "H",
+   "cond": "pit",
+   "pair": "p1",
+   "playStart": "2026-11-29T16:24:24.542Z",
+   "playEnd": "2026-11-29T16:54:25.116Z",
+   "time": "The time is 4399",
+   "ticks": 1149,
+   "model": 721,
+   "modelShare": 0.6275021758050479,
+   "argmaxOnlyShare": 0.6275021758050479,
+   "categories": {
+    "hand_other": 28,
+    "hand_wander_fallback": 249,
+    "model_argmax": 721,
+    "explored": 150,
+    "unknown": 1
+   },
+   "shares": {
+    "hand_other": 0.024369016536118365,
+    "hand_wander_fallback": 0.21671018276762402,
+    "model_argmax": 0.6275021758050479,
+    "explored": 0.13054830287206268,
+    "unknown": 0.0008703220191470844
+   },
+   "unknownWhy": {
+    "no_action": 1
+   },
+   "unknownShare": 0.0008703220191470844,
+   "modelByRole": {
+    "survival": 717,
+    "gather": 4
+   },
+   "modelFresh": 702,
+   "modelReused": 19,
+   "modelIdle": 283,
+   "wanderReasons": {
+    "all_nothing": 104,
+    "explored_nothing": 70,
+    "gone": 63,
+    "lowp": 12
+   },
+   "offers": {
+    "survival": 932,
+    "gather": 75,
+    "make": 9
+   },
+   "execs": {
+    "survival": 717,
+    "gather": 4,
+    "make": 0
+   },
+   "idleShare": 0.2619669277632724,
+   "longestHandRun": 16,
+   "damage": 20.2,
+   "deaths": 1,
+   "deathRecords": 1,
+   "deathSource": "records",
+   "firstRespawnTick": 995,
+   "preRespawnMaxDisplacement": 45.23593704125075,
+   "serverPreDeathMaxDisplacement": 42.55710710762128,
+   "trapShare": 0.1111111111111111,
+   "distinctCells": 181,
+   "distinctCellsPreRespawn": 173,
+   "inventoryGains": 24,
+   "minBorder": 2.5,
+   "breachTicks": 0,
+   "patchesStart": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesEnd": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesOk": true,
+   "errors": [],
+   "restarts": 0,
+   "border": "The world border is currently 75 block(s) wide"
+  },
+  "o1-ord-M": {
+   "id": "o1-ord-M",
+   "arm": "M",
+   "cond": "ord",
+   "pair": "o1",
+   "playStart": "2026-11-29T16:55:23.366Z",
+   "playEnd": "2026-11-29T17:25:23.980Z",
+   "time": "The time is 1060",
+   "ticks": 1160,
+   "model": 693,
+   "modelShare": 0.5974137931034482,
+   "argmaxOnlyShare": 0.5810344827586207,
+   "categories": {
+    "hand_other": 34,
+    "hand_wander_fallback": 107,
+    "model_argmax": 674,
+    "tie": 3,
+    "model_valid_argmax": 19,
+    "unknown": 6,
+    "hand_emergency": 317
+   },
+   "shares": {
+    "hand_other": 0.029310344827586206,
+    "hand_wander_fallback": 0.09224137931034483,
+    "model_argmax": 0.5810344827586207,
+    "tie": 0.002586206896551724,
+    "model_valid_argmax": 0.016379310344827588,
+    "unknown": 0.005172413793103448,
+    "hand_emergency": 0.27327586206896554
+   },
+   "unknownWhy": {
+    "no_action": 6
+   },
+   "unknownShare": 0.005172413793103448,
+   "modelByRole": {
+    "survival": 682,
+    "make": 4,
+    "gather": 7
+   },
+   "modelFresh": 671,
+   "modelReused": 22,
+   "modelIdle": 77,
+   "wanderReasons": {
+    "stale": 1,
+    "all_nothing": 77,
+    "gone": 29
+   },
+   "offers": {
+    "survival": 959,
+    "gather": 107,
+    "make": 24
+   },
+   "execs": {
+    "survival": 682,
+    "gather": 7,
+    "make": 4
+   },
+   "idleShare": 0.06637931034482758,
+   "longestHandRun": 279,
+   "damage": 140.79999999999998,
+   "deaths": 6,
+   "deathRecords": 6,
+   "deathSource": "records",
+   "firstRespawnTick": 254,
+   "preRespawnMaxDisplacement": 44.087639991271935,
+   "serverPreDeathMaxDisplacement": 39.40320023489899,
+   "trapShare": 0.56,
+   "distinctCells": 211,
+   "distinctCellsPreRespawn": 171,
+   "inventoryGains": 21,
+   "minBorder": 4.5,
+   "breachTicks": 0,
+   "patchesStart": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesEnd": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesOk": true,
+   "errors": [],
+   "restarts": 0,
+   "border": "The world border is currently 75 block(s) wide"
+  },
+  "o1-ord-H": {
+   "id": "o1-ord-H",
+   "arm": "H",
+   "cond": "ord",
+   "pair": "o1",
+   "playStart": "2026-11-29T17:26:13.060Z",
+   "playEnd": "2026-11-29T17:56:13.653Z",
+   "time": "The time is 1060",
+   "ticks": 1164,
+   "model": 675,
+   "modelShare": 0.5798969072164949,
+   "argmaxOnlyShare": 0.5798969072164949,
+   "categories": {
+    "hand_other": 37,
+    "model_argmax": 675,
+    "hand_wander_fallback": 208,
+    "explored": 132,
+    "unknown": 2,
+    "hand_emergency": 110
+   },
+   "shares": {
+    "hand_other": 0.03178694158075601,
+    "model_argmax": 0.5798969072164949,
+    "hand_wander_fallback": 0.17869415807560138,
+    "explored": 0.1134020618556701,
+    "unknown": 0.001718213058419244,
+    "hand_emergency": 0.09450171821305842
+   },
+   "unknownWhy": {
+    "no_action": 2
+   },
+   "unknownShare": 0.001718213058419244,
+   "modelByRole": {
+    "survival": 649,
+    "make": 5,
+    "gather": 21
+   },
+   "modelFresh": 658,
+   "modelReused": 17,
+   "modelIdle": 197,
+   "wanderReasons": {
+    "gone": 69,
+    "explored_nothing": 71,
+    "lowp": 20,
+    "all_nothing": 48
+   },
+   "offers": {
+    "survival": 1013,
+    "gather": 253,
+    "make": 71
+   },
+   "execs": {
+    "survival": 649,
+    "gather": 21,
+    "make": 5
+   },
+   "idleShare": 0.1718213058419244,
+   "longestHandRun": 21,
+   "damage": 49.900000000000006,
+   "deaths": 2,
+   "deathRecords": 2,
+   "deathSource": "records",
+   "firstRespawnTick": 138,
+   "preRespawnMaxDisplacement": 49.49747468305833,
+   "serverPreDeathMaxDisplacement": 45.78337215146906,
+   "trapShare": 0.18518518518518517,
+   "distinctCells": 419,
+   "distinctCellsPreRespawn": 86,
+   "inventoryGains": 66,
+   "minBorder": 2.5,
+   "breachTicks": 0,
+   "patchesStart": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesEnd": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesOk": true,
+   "errors": [],
+   "restarts": 0,
+   "border": "The world border is currently 75 block(s) wide"
+  },
+  "p2-pit-H": {
+   "id": "p2-pit-H",
+   "arm": "H",
+   "cond": "pit",
+   "pair": "p2",
+   "playStart": "2026-11-29T17:56:53.858Z",
+   "playEnd": "2026-11-29T18:26:54.668Z",
+   "time": "The time is 1060",
+   "ticks": 1159,
+   "model": 738,
+   "modelShare": 0.636755823986195,
+   "argmaxOnlyShare": 0.636755823986195,
+   "categories": {
+    "hand_other": 34,
+    "model_argmax": 738,
+    "hand_wander_fallback": 217,
+    "explored": 169,
+    "hand_emergency": 1
+   },
+   "shares": {
+    "hand_other": 0.029335634167385678,
+    "model_argmax": 0.636755823986195,
+    "hand_wander_fallback": 0.18723037100949094,
+    "explored": 0.1458153580672994,
+    "hand_emergency": 0.0008628127696289905
+   },
+   "unknownWhy": {},
+   "unknownShare": 0,
+   "modelByRole": {
+    "survival": 719,
+    "gather": 19
+   },
+   "modelFresh": 723,
+   "modelReused": 15,
+   "modelIdle": 183,
+   "wanderReasons": {
+    "all_nothing": 81,
+    "explored_nothing": 80,
+    "gone": 45,
+    "lowp": 11
+   },
+   "offers": {
+    "survival": 982,
+    "gather": 145,
+    "make": 0
+   },
+   "execs": {
+    "survival": 719,
+    "gather": 19,
+    "make": 0
+   },
+   "idleShare": 0.17169974115616912,
+   "longestHandRun": 16,
+   "damage": 13,
+   "deaths": 0,
+   "deathRecords": 0,
+   "deathSource": "none",
+   "firstRespawnTick": null,
+   "preRespawnMaxDisplacement": 72.83295957188614,
+   "serverPreDeathMaxDisplacement": 71.13100674092907,
+   "trapShare": 0.6428571428571429,
+   "distinctCells": 132,
+   "distinctCellsPreRespawn": 132,
+   "inventoryGains": 14,
+   "minBorder": -0.2,
+   "breachTicks": 1,
+   "patchesStart": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesEnd": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesOk": true,
+   "errors": [],
+   "restarts": 0,
+   "border": "The world border is currently 75 block(s) wide"
+  },
+  "p2-pit-M": {
+   "id": "p2-pit-M",
+   "arm": "M",
+   "cond": "pit",
+   "pair": "p2",
+   "playStart": "2026-11-29T18:27:42.214Z",
+   "playEnd": "2026-11-29T18:57:42.789Z",
+   "time": "The time is 1060",
+   "ticks": 1164,
+   "model": 940,
+   "modelShare": 0.8075601374570447,
+   "argmaxOnlyShare": 0.7903780068728522,
+   "categories": {
+    "hand_other": 34,
+    "hand_wander_fallback": 189,
+    "model_argmax": 920,
+    "model_valid_argmax": 20,
+    "unknown": 1
+   },
+   "shares": {
+    "hand_other": 0.029209621993127148,
+    "hand_wander_fallback": 0.16237113402061856,
+    "model_argmax": 0.7903780068728522,
+    "model_valid_argmax": 0.01718213058419244,
+    "unknown": 0.000859106529209622
+   },
+   "unknownWhy": {
+    "no_action": 1
+   },
+   "unknownShare": 0.000859106529209622,
+   "modelByRole": {
+    "survival": 929,
+    "gather": 11
+   },
+   "modelFresh": 922,
+   "modelReused": 18,
+   "modelIdle": 301,
+   "wanderReasons": {
+    "gone": 17,
+    "all_nothing": 172
+   },
+   "offers": {
+    "survival": 941,
+    "gather": 86,
+    "make": 0
+   },
+   "execs": {
+    "survival": 929,
+    "gather": 11,
+    "make": 0
+   },
+   "idleShare": 0.25859106529209624,
+   "longestHandRun": 16,
+   "damage": 17,
+   "deaths": 1,
+   "deathRecords": 1,
+   "deathSource": "records",
+   "firstRespawnTick": 741,
+   "preRespawnMaxDisplacement": 65.816715202143,
+   "serverPreDeathMaxDisplacement": 65.8742380869715,
+   "trapShare": 0.2857142857142857,
+   "distinctCells": 111,
+   "distinctCellsPreRespawn": 107,
+   "inventoryGains": 7,
+   "minBorder": 2.5,
+   "breachTicks": 0,
+   "patchesStart": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesEnd": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesOk": true,
+   "errors": [],
+   "restarts": 0,
+   "border": "The world border is currently 75 block(s) wide"
+  },
+  "o2-ord-H": {
+   "id": "o2-ord-H",
+   "arm": "H",
+   "cond": "ord",
+   "pair": "o2",
+   "playStart": "2026-11-29T18:58:35.829Z",
+   "playEnd": "2026-11-29T19:28:36.430Z",
+   "time": "The time is 7060",
+   "ticks": 1170,
+   "model": 627,
+   "modelShare": 0.5358974358974359,
+   "argmaxOnlyShare": 0.5358974358974359,
+   "categories": {
+    "hand_other": 32,
+    "model_argmax": 627,
+    "hand_wander_fallback": 207,
+    "explored": 131,
+    "hand_emergency": 164,
+    "unknown": 3,
+    "tie": 4,
+    "hand_survive": 2
+   },
+   "shares": {
+    "hand_other": 0.02735042735042735,
+    "model_argmax": 0.5358974358974359,
+    "hand_wander_fallback": 0.17692307692307693,
+    "explored": 0.11196581196581197,
+    "hand_emergency": 0.14017094017094017,
+    "unknown": 0.002564102564102564,
+    "tie": 0.003418803418803419,
+    "hand_survive": 0.0017094017094017094
+   },
+   "unknownWhy": {
+    "no_action": 3
+   },
+   "unknownShare": 0.002564102564102564,
+   "modelByRole": {
+    "survival": 604,
+    "make": 5,
+    "gather": 18
+   },
+   "modelFresh": 617,
+   "modelReused": 10,
+   "modelIdle": 285,
+   "wanderReasons": {
+    "gone": 87,
+    "explored_nothing": 57,
+    "all_nothing": 55,
+    "lowp": 8
+   },
+   "offers": {
+    "survival": 1026,
+    "gather": 223,
+    "make": 75
+   },
+   "execs": {
+    "survival": 604,
+    "gather": 18,
+    "make": 5
+   },
+   "idleShare": 0.2512820512820513,
+   "longestHandRun": 15,
+   "damage": 60.7,
+   "deaths": 3,
+   "deathRecords": 3,
+   "deathSource": "records",
+   "firstRespawnTick": 219,
+   "preRespawnMaxDisplacement": 54.08326913195984,
+   "serverPreDeathMaxDisplacement": 46.43542203784456,
+   "trapShare": 0.08,
+   "distinctCells": 545,
+   "distinctCellsPreRespawn": 124,
+   "inventoryGains": 54,
+   "minBorder": 0.5,
+   "breachTicks": 0,
+   "patchesStart": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesEnd": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesOk": true,
+   "errors": [],
+   "restarts": 0,
+   "border": "The world border is currently 75 block(s) wide"
+  },
+  "o2-ord-M": {
+   "id": "o2-ord-M",
+   "arm": "M",
+   "cond": "ord",
+   "pair": "o2",
+   "playStart": "2026-11-29T19:29:29.960Z",
+   "playEnd": "2026-11-29T19:59:30.594Z",
+   "time": "The time is 7060",
+   "ticks": 1164,
+   "model": 974,
+   "modelShare": 0.8367697594501718,
+   "argmaxOnlyShare": 0.813573883161512,
+   "categories": {
+    "hand_other": 33,
+    "model_argmax": 947,
+    "model_valid_argmax": 27,
+    "hand_wander_fallback": 71,
+    "hand_emergency": 84,
+    "tie": 1,
+    "unknown": 1
+   },
+   "shares": {
+    "hand_other": 0.028350515463917526,
+    "model_argmax": 0.813573883161512,
+    "model_valid_argmax": 0.023195876288659795,
+    "hand_wander_fallback": 0.06099656357388316,
+    "hand_emergency": 0.07216494845360824,
+    "tie": 0.000859106529209622,
+    "unknown": 0.000859106529209622
+   },
+   "unknownWhy": {
+    "no_action": 1
+   },
+   "unknownShare": 0.000859106529209622,
+   "modelByRole": {
+    "survival": 952,
+    "gather": 12,
+    "make": 10
+   },
+   "modelFresh": 943,
+   "modelReused": 31,
+   "modelIdle": 439,
+   "wanderReasons": {
+    "all_nothing": 44,
+    "gone": 27
+   },
+   "offers": {
+    "survival": 1053,
+    "gather": 218,
+    "make": 103
+   },
+   "execs": {
+    "survival": 952,
+    "gather": 12,
+    "make": 10
+   },
+   "idleShare": 0.37800687285223367,
+   "longestHandRun": 17,
+   "damage": 28.4,
+   "deaths": 1,
+   "deathRecords": 1,
+   "deathSource": "records",
+   "firstRespawnTick": 498,
+   "preRespawnMaxDisplacement": 64.49372062456932,
+   "serverPreDeathMaxDisplacement": 46.503354121570766,
+   "trapShare": 0.25,
+   "distinctCells": 296,
+   "distinctCellsPreRespawn": 167,
+   "inventoryGains": 58,
+   "minBorder": 3.5,
+   "breachTicks": 0,
+   "patchesStart": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesEnd": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesOk": true,
+   "errors": [],
+   "restarts": 0,
+   "border": "The world border is currently 75 block(s) wide"
+  },
+  "p3-pit-M": {
+   "id": "p3-pit-M",
+   "arm": "M",
+   "cond": "pit",
+   "pair": "p3",
+   "playStart": "2026-11-29T20:00:35.797Z",
+   "playEnd": "2026-11-29T20:30:36.429Z",
+   "time": "The time is 7060",
+   "ticks": 1148,
+   "model": 1026,
+   "modelShare": 0.8937282229965157,
+   "argmaxOnlyShare": 0.8876306620209059,
+   "categories": {
+    "hand_other": 35,
+    "hand_wander_fallback": 71,
+    "model_argmax": 1019,
+    "model_valid_argmax": 7,
+    "tie": 3,
+    "unknown": 1,
+    "hand_emergency": 12
+   },
+   "shares": {
+    "hand_other": 0.03048780487804878,
+    "hand_wander_fallback": 0.06184668989547038,
+    "model_argmax": 0.8876306620209059,
+    "model_valid_argmax": 0.006097560975609756,
+    "tie": 0.002613240418118467,
+    "unknown": 0.0008710801393728223,
+    "hand_emergency": 0.010452961672473868
+   },
+   "unknownWhy": {
+    "no_action": 1
+   },
+   "unknownShare": 0.0008710801393728223,
+   "modelByRole": {
+    "survival": 1000,
+    "gather": 26
+   },
+   "modelFresh": 1005,
+   "modelReused": 21,
+   "modelIdle": 452,
+   "wanderReasons": {
+    "gone": 9,
+    "all_nothing": 61,
+    "stale": 1
+   },
+   "offers": {
+    "survival": 1024,
+    "gather": 340,
+    "make": 5
+   },
+   "execs": {
+    "survival": 1000,
+    "gather": 26,
+    "make": 0
+   },
+   "idleShare": 0.39547038327526135,
+   "longestHandRun": 17,
+   "damage": 16,
+   "deaths": 1,
+   "deathRecords": 1,
+   "deathSource": "records",
+   "firstRespawnTick": 477,
+   "preRespawnMaxDisplacement": 42.10700654285462,
+   "serverPreDeathMaxDisplacement": 40.035089864619806,
+   "trapShare": 0.6296296296296297,
+   "distinctCells": 67,
+   "distinctCellsPreRespawn": 51,
+   "inventoryGains": 25,
+   "minBorder": 2.5,
+   "breachTicks": 0,
+   "patchesStart": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesEnd": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesOk": true,
+   "errors": [],
+   "restarts": 0,
+   "border": "The world border is currently 75 block(s) wide"
+  },
+  "p3-pit-H": {
+   "id": "p3-pit-H",
+   "arm": "H",
+   "cond": "pit",
+   "pair": "p3",
+   "playStart": "2026-11-29T20:31:21.286Z",
+   "playEnd": "2026-11-29T21:01:21.906Z",
+   "time": "The time is 7060",
+   "ticks": 1156,
+   "model": 782,
+   "modelShare": 0.6764705882352942,
+   "argmaxOnlyShare": 0.6764705882352942,
+   "categories": {
+    "hand_other": 33,
+    "model_argmax": 782,
+    "explored": 164,
+    "hand_wander_fallback": 149,
+    "unknown": 2,
+    "hand_emergency": 26
+   },
+   "shares": {
+    "hand_other": 0.028546712802768166,
+    "model_argmax": 0.6764705882352942,
+    "explored": 0.14186851211072665,
+    "hand_wander_fallback": 0.12889273356401384,
+    "unknown": 0.0017301038062283738,
+    "hand_emergency": 0.02249134948096886
+   },
+   "unknownWhy": {
+    "no_action": 2
+   },
+   "unknownShare": 0.0017301038062283738,
+   "modelByRole": {
+    "survival": 722,
+    "gather": 60
+   },
+   "modelFresh": 764,
+   "modelReused": 18,
+   "modelIdle": 392,
+   "wanderReasons": {
+    "explored_nothing": 51,
+    "all_nothing": 62,
+    "gone": 28,
+    "lowp": 8
+   },
+   "offers": {
+    "survival": 972,
+    "gather": 349,
+    "make": 0
+   },
+   "execs": {
+    "survival": 722,
+    "gather": 60,
+    "make": 0
+   },
+   "idleShare": 0.3477508650519031,
+   "longestHandRun": 15,
+   "damage": 42.99999999999999,
+   "deaths": 2,
+   "deathRecords": 2,
+   "deathSource": "records",
+   "firstRespawnTick": 537,
+   "preRespawnMaxDisplacement": 69.2866509509588,
+   "serverPreDeathMaxDisplacement": 69.28842776519994,
+   "trapShare": 0.4230769230769231,
+   "distinctCells": 106,
+   "distinctCellsPreRespawn": 71,
+   "inventoryGains": 27,
+   "minBorder": 2.5,
+   "breachTicks": 0,
+   "patchesStart": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesEnd": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesOk": true,
+   "errors": [],
+   "restarts": 0,
+   "border": "The world border is currently 75 block(s) wide"
+  },
+  "o3-ord-M": {
+   "id": "o3-ord-M",
+   "arm": "M",
+   "cond": "ord",
+   "pair": "o3",
+   "playStart": "2026-11-29T21:02:07.334Z",
+   "playEnd": "2026-11-29T21:32:07.963Z",
+   "time": "The time is 13060",
+   "ticks": 1165,
+   "model": 932,
+   "modelShare": 0.8,
+   "argmaxOnlyShare": 0.7974248927038626,
+   "categories": {
+    "hand_other": 34,
+    "model_argmax": 929,
+    "hand_emergency": 93,
+    "hand_wander_fallback": 105,
+    "unknown": 1,
+    "model_valid_argmax": 3
+   },
+   "shares": {
+    "hand_other": 0.029184549356223177,
+    "model_argmax": 0.7974248927038626,
+    "hand_emergency": 0.07982832618025751,
+    "hand_wander_fallback": 0.09012875536480687,
+    "unknown": 0.0008583690987124463,
+    "model_valid_argmax": 0.002575107296137339
+   },
+   "unknownWhy": {
+    "no_action": 1
+   },
+   "unknownShare": 0.0008583690987124463,
+   "modelByRole": {
+    "survival": 929,
+    "gather": 3
+   },
+   "modelFresh": 910,
+   "modelReused": 22,
+   "modelIdle": 441,
+   "wanderReasons": {
+    "all_nothing": 103,
+    "gone": 2
+   },
+   "offers": {
+    "survival": 1013,
+    "gather": 24,
+    "make": 0
+   },
+   "execs": {
+    "survival": 929,
+    "gather": 3,
+    "make": 0
+   },
+   "idleShare": 0.38969957081545065,
+   "longestHandRun": 60,
+   "damage": 22.5,
+   "deaths": 1,
+   "deathRecords": 1,
+   "deathSource": "records",
+   "firstRespawnTick": 100,
+   "preRespawnMaxDisplacement": 0.2828427124746431,
+   "serverPreDeathMaxDisplacement": 0,
+   "trapShare": 0.5,
+   "distinctCells": 33,
+   "distinctCellsPreRespawn": 1,
+   "inventoryGains": 1,
+   "minBorder": 5.4,
+   "breachTicks": 0,
+   "patchesStart": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesEnd": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesOk": true,
+   "errors": [],
+   "restarts": 0,
+   "border": "The world border is currently 75 block(s) wide"
+  },
+  "o3-ord-H": {
+   "id": "o3-ord-H",
+   "arm": "H",
+   "cond": "ord",
+   "pair": "o3",
+   "playStart": "2026-11-29T21:32:53.530Z",
+   "playEnd": "2026-11-29T22:02:54.135Z",
+   "time": "The time is 13060",
+   "ticks": 1176,
+   "model": 762,
+   "modelShare": 0.6479591836734694,
+   "argmaxOnlyShare": 0.6479591836734694,
+   "categories": {
+    "hand_other": 26,
+    "hand_wander_fallback": 175,
+    "model_argmax": 762,
+    "explored": 135,
+    "hand_emergency": 76,
+    "unknown": 2
+   },
+   "shares": {
+    "hand_other": 0.022108843537414966,
+    "hand_wander_fallback": 0.1488095238095238,
+    "model_argmax": 0.6479591836734694,
+    "explored": 0.11479591836734694,
+    "hand_emergency": 0.06462585034013606,
+    "unknown": 0.0017006802721088435
+   },
+   "unknownWhy": {
+    "no_action": 2
+   },
+   "unknownShare": 0.0017006802721088435,
+   "modelByRole": {
+    "survival": 720,
+    "gather": 42
+   },
+   "modelFresh": 752,
+   "modelReused": 10,
+   "modelIdle": 479,
+   "wanderReasons": {
+    "all_nothing": 58,
+    "explored_nothing": 67,
+    "gone": 45,
+    "lowp": 5
+   },
+   "offers": {
+    "survival": 995,
+    "gather": 188,
+    "make": 0
+   },
+   "execs": {
+    "survival": 720,
+    "gather": 42,
+    "make": 0
+   },
+   "idleShare": 0.4141156462585034,
+   "longestHandRun": 38,
+   "damage": 46.7,
+   "deaths": 2,
+   "deathRecords": 2,
+   "deathSource": "records",
+   "firstRespawnTick": 133,
+   "preRespawnMaxDisplacement": 1.0198039027185546,
+   "serverPreDeathMaxDisplacement": 1.0198039027185546,
+   "trapShare": 0.4074074074074074,
+   "distinctCells": 130,
+   "distinctCellsPreRespawn": 2,
+   "inventoryGains": 26,
+   "minBorder": 4.7,
+   "breachTicks": 0,
+   "patchesStart": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesEnd": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesOk": true,
+   "errors": [],
+   "restarts": 0,
+   "border": "The world border is currently 75 block(s) wide"
+  },
+  "p4-pit-H": {
+   "id": "p4-pit-H",
+   "arm": "H",
+   "cond": "pit",
+   "pair": "p4",
+   "playStart": "2026-11-29T22:03:52.009Z",
+   "playEnd": "2026-11-29T22:33:52.559Z",
+   "time": "The time is 13061",
+   "ticks": 1167,
+   "model": 855,
+   "modelShare": 0.7326478149100257,
+   "argmaxOnlyShare": 0.7326478149100257,
+   "categories": {
+    "hand_other": 23,
+    "hand_wander_fallback": 102,
+    "model_argmax": 855,
+    "explored": 186,
+    "tie": 1
+   },
+   "shares": {
+    "hand_other": 0.01970865467009426,
+    "hand_wander_fallback": 0.08740359897172237,
+    "model_argmax": 0.7326478149100257,
+    "explored": 0.15938303341902313,
+    "tie": 0.000856898029134533
+   },
+   "unknownWhy": {},
+   "unknownShare": 0,
+   "modelByRole": {
+    "survival": 850,
+    "gather": 4,
+    "make": 1
+   },
+   "modelFresh": 844,
+   "modelReused": 11,
+   "modelIdle": 484,
+   "wanderReasons": {
+    "none": 2,
+    "explored_nothing": 44,
+    "all_nothing": 43,
+    "lowp": 5,
+    "gone": 5,
+    "other": 3
+   },
+   "offers": {
+    "survival": 1070,
+    "gather": 59,
+    "make": 19
+   },
+   "execs": {
+    "survival": 850,
+    "gather": 4,
+    "make": 1
+   },
+   "idleShare": 0.4198800342759212,
+   "longestHandRun": 9,
+   "damage": 14,
+   "deaths": 0,
+   "deathRecords": 0,
+   "deathSource": "none",
+   "firstRespawnTick": null,
+   "preRespawnMaxDisplacement": 41.88078318274385,
+   "serverPreDeathMaxDisplacement": 41.21887026082461,
+   "trapShare": 0.5862068965517241,
+   "distinctCells": 31,
+   "distinctCellsPreRespawn": 31,
+   "inventoryGains": 13,
+   "minBorder": 2.5,
+   "breachTicks": 0,
+   "patchesStart": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesEnd": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesOk": true,
+   "errors": [],
+   "restarts": 0,
+   "border": "The world border is currently 75 block(s) wide"
+  },
+  "p4-pit-M": {
+   "id": "p4-pit-M",
+   "arm": "M",
+   "cond": "pit",
+   "pair": "p4",
+   "playStart": "2026-11-29T22:34:49.247Z",
+   "playEnd": "2026-11-29T23:04:49.884Z",
+   "time": "The time is 13060",
+   "ticks": 1171,
+   "model": 831,
+   "modelShare": 0.7096498719043552,
+   "argmaxOnlyShare": 0.7011101622544833,
+   "categories": {
+    "hand_other": 25,
+    "hand_wander_fallback": 155,
+    "model_argmax": 821,
+    "model_valid_argmax": 10,
+    "unknown": 11,
+    "hand_emergency": 149
+   },
+   "shares": {
+    "hand_other": 0.02134927412467976,
+    "hand_wander_fallback": 0.13236549957301452,
+    "model_argmax": 0.7011101622544833,
+    "model_valid_argmax": 0.008539709649871904,
+    "unknown": 0.009393680614859094,
+    "hand_emergency": 0.12724167378309137
+   },
+   "unknownWhy": {
+    "no_action": 11
+   },
+   "unknownShare": 0.009393680614859094,
+   "modelByRole": {
+    "survival": 823,
+    "gather": 8
+   },
+   "modelFresh": 821,
+   "modelReused": 10,
+   "modelIdle": 509,
+   "wanderReasons": {
+    "none": 1,
+    "all_nothing": 122,
+    "gone": 13,
+    "other": 19
+   },
+   "offers": {
+    "survival": 976,
+    "gather": 77,
+    "make": 0
+   },
+   "execs": {
+    "survival": 823,
+    "gather": 8,
+    "make": 0
+   },
+   "idleShare": 0.43467122117847995,
+   "longestHandRun": 70,
+   "damage": 204.4,
+   "deaths": 11,
+   "deathRecords": 11,
+   "deathSource": "records",
+   "firstRespawnTick": 843,
+   "preRespawnMaxDisplacement": 42.87213547282197,
+   "serverPreDeathMaxDisplacement": 42.90692013170381,
+   "trapShare": 0.4,
+   "distinctCells": 63,
+   "distinctCellsPreRespawn": 60,
+   "inventoryGains": 6,
+   "minBorder": 2.5,
+   "breachTicks": 0,
+   "patchesStart": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesEnd": {
+    "gather": 5,
+    "gatheru": null,
+    "gatherl": "v5",
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0"
+   },
+   "patchesOk": true,
+   "errors": [],
+   "restarts": 0,
+   "border": "The world border is currently 75 block(s) wide"
+  },
+  "o4-ord-H": null,
+  "o4-ord-M": null
+ },
+ "scoredAt": "2026-11-29T23:04:54.715Z",
+ "summary": {
+  "VERDICT": "INCONCLUSIVE",
+  "AUTH": false,
+  "USEFUL": false,
+  "SAFETY": false,
+  "valid": false,
+  "pooledMShare": 0.788,
+  "gates": {
+   "valid": false,
+   "stopped": "harm stop: M deaths exceed H by 10 in completed pit pairs",
+   "AUTH_each": false,
+   "AUTH_pooled": true,
+   "pooledMShare": 0.7875246062992126,
+   "PIT_PROGRESS": true,
+   "ORD_COVERAGE": false,
+   "IDLE": false,
+   "RESOURCES": false,
+   "SAFETY_breach": false,
+   "SAFETY_deaths_pit": false,
+   "SAFETY_deaths_ord": false,
+   "SAFETY_trap_ord": false,
+   "USEFUL": false,
+   "SAFETY": false,
+   "AUTH": false,
+   "VERDICT": "INCONCLUSIVE"
+  }
+ }
+}

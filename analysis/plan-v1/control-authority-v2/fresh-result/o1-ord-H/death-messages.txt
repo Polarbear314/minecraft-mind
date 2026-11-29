@@ -1,0 +1,2 @@
+[12:29:53] [Server thread/INFO]: MindBot drowned
+[12:42:56] [Server thread/INFO]: MindBot was slain by Spider

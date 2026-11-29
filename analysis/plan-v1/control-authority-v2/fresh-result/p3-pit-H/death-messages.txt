@@ -1,0 +1,2 @@
+[15:45:39] [Server thread/INFO]: MindBot fell from a high place
+[15:57:34] [Server thread/INFO]: MindBot suffocated in a wall

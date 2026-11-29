@@ -1,0 +1,3 @@
+[14:04:24] [Server thread/INFO]: MindBot was slain by Zombie
+[14:22:19] [Server thread/INFO]: MindBot drowned
+[14:27:53] [Server thread/INFO]: MindBot was slain by Zombie

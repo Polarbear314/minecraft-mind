@@ -1,0 +1,6 @@
+[12:02:10] [Server thread/INFO]: MindBot fell from a high place
+[12:06:43] [Server thread/INFO]: MindBot was slain by Zombie
+[12:06:56] [Server thread/INFO]: MindBot was slain by Zombie
+[12:07:08] [Server thread/INFO]: MindBot was slain by Zombie
+[12:07:20] [Server thread/INFO]: MindBot was slain by Zombie
+[12:07:33] [Server thread/INFO]: MindBot was slain by Zombie
