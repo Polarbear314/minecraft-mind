@@ -748,3 +748,11 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - **Retention (QA/QB, 48 clusters): RETAINED.** −1.09, upper 95 % bound −0.22 < δ 1.5.
 - **Outcome:** Stage 2 FAIL, so Stage 3 (full-creature integration) was not run. No live changes.
 - Report: `C:/Users/hrisch/Documents/mindbot-fixed-S2-gameplay-retention-result-20261128.md`.
+
+## 2026-11-29 08:42Z: SP5 (one diagnosis-first obstacle attempt): FAIL
+- **Diagnosis:** a policy-distillation mismatch. In development play, C2 choosing directly took 1.25 damage vs S2's 4.70.
+- **One correction:** a one-hot C2-argmin target, giving S3 cbf46005.
+- **Held-out UF/UG new skill: NOT LEARNED** (−0.58, p = .20).
+- **QC/QD retention: RETAINED** (upper bound +0.40 < 1.5).
+- **Outcome:** the obstacle line is stopped; Stage 3 was not run.
+- Report: `C:/Users/hrisch/Documents/mindbot-obstacle-diagnosis-learning-result-20261129.md`.
