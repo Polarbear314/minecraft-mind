@@ -3,6 +3,8 @@ Owner: the Plan v1 session (branch `claude/recursing-colden-0f7e92`, merged into
 Plan: `docs/plan-v1.md` (current version v1.3). Every heading time comes from `date -u`.
 Engineering repairs, weight learning and gameplay results are reported separately.
 
+> **CURRENT AUTHORITATIVE SCOPE (since 2026-11-29 14:56Z):** control-authority v2: one model-heavy whole-agent controller experiment (H border-fixed hybrid vs M model-first, programmed exploration off), brief `C:/Users/hrisch/Documents/mindbot-model-heavy-controller-execution-20261129.md`, work in `analysis/plan-v1/control-authority-v2/`, candidate branch `claude/control-v2` (not merged). All earlier scopes below (SP2-SP5, the overnight border pilot) are HISTORICAL and terminal; their verdicts are unchanged.
+
 ## 2026-11-25 05:49 UTC: start
 - The user approved plan v1 and amendments v1.1-v1.3 and is away for 13-15 h. First checkpoint report: about 18:48 UTC (1:48 pm EST).
 - N1 (session whole-agent-204f60) is at episode 11 of 18 (05:39Z). It holds the sandbox. Its report `sandbox/report-n1.md` does not exist yet. No GPU or sandbox job from this session until it does.
@@ -764,3 +766,11 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - **Other gates:** safety and useful-movement failed (one episode per cell).
 - **Live:** unchanged and still trapped.
 - Report: `C:/Users/hrisch/Documents/mindbot-overnight-learning-and-control-result-20261129.md`.
+
+## 2026-11-29 15:10Z: control-authority v2 started (current scope; engineering, not learning)
+- Brief: `mindbot-model-heavy-controller-execution-20261129.md` (the lead lifted the overnight permission wait for this one experiment).
+- Source read: wander acts only when every model role is quiet; in the overnight pilot it took the tick because Survival said "nothing" (~40 %), programmed exploration landed on "nothing" (~25 %), the pick went stale ("gone", ~25 %) or the argmax was under SURE 0.35.
+- Candidate M (`claude/control-v2` @ 7948d59, flag `MINDBOT_CONTROL=model`, default off; on top of the border fix): own argmax executes, exploration off, no SURE gate, a stale pick is replaced by the answer's best still-valid option (logged separately); "nothing" still yields; emergencies unchanged. Provenance on every tick in both arms.
+- Fixtures RED first, then 22/22; border 11/11 and brain suites pass; simulate.js unchanged (388 OK, same one pre-existing failure); H decisions identical to 7cdf4cb on 400 seeded scenarios.
+- 01:22 Eastern live restart: the live server dropped the bot on a keep-alive timeout at 06:21:34Z, 2 s before my overnight sandbox setup finished copying the live world/vault (06:18:12-06:21:36Z); the supervisor `windows/start-agent.ps1` reconnected it at 06:21:59Z at the same position. Likely caused by that copy (not proven). The overnight report's "nothing changed live" is corrected: no code/config/weights/world change, but one automatic agent restart.
+

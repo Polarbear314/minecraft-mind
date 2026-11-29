@@ -1,0 +1,1 @@
+{"n":400,"differences":0,"layersSeen":{"survive":145,"survival":118,"make":36,"gather":31,"wander":70}}

@@ -1,0 +1,23 @@
+PASS H: argmax p=0.34 (< SURE) -> hand wander acts (characterises the defect)
+FAIL H: that wander tick is logged hand_wander_fallback / reason lowp: undefined
+FAIL M: argmax p=0.34 -> Survival executes its own argmax (seekFood), model_argmax: {"type":"explore","layer":"wander","voices":["wander"],"shadow":{"survival":
+FAIL H: explored second choice = nothing -> wander, hand_wander_fallback / explored_nothing: {"type":"explore","layer":"wander","voices":["wander"],"shadow":{"s
+FAIL M: programmed exploration OFF -> argmax seekFood, model_argmax, never explored: {"type":"explore","layer":"wander","voices":["wander"],"shadow":{"survival"
+FAIL H: explored to a real second choice (dig below) -> executed but category explored, not model: {"type":"dig","at":"below","layer":"survival","voices":["surv
+FAIL H: gone argmax -> wander, hand_wander_fallback / gone: {"type":"explore","layer":"wander","voices":["wander"],"shadow":{"survival":{"pick":"hunt","p":0.6,"
+FAIL M: gone argmax -> its highest-ranked option still on the current menu (seekFood), model_valid_argmax: {"type":"explore","layer":"wander","voices":["wander"
+FAIL H: exact top tie -> category tie (not model): undefined
+FAIL model: exact top tie -> category tie (not model): undefined
+FAIL H: no model answer -> wander, hand_wander_fallback / none: undefined
+FAIL model: no model answer -> wander, hand_wander_fallback / none: undefined
+FAIL H: answer 16 s old -> not used, wander / stale: undefined
+FAIL model: answer 16 s old -> not used, wander / stale: undefined
+FAIL H: all roles nothing -> wander, hand_wander_fallback / all_nothing: undefined
+FAIL model: all roles nothing -> wander, hand_wander_fallback / all_nothing: undefined
+FAIL M: border 0.5 -> returnInside pre-empts the model, hand_emergency: {"type":"returnInside","layer":"survive","voices":["survive","survival","wander"],"shado
+FAIL M: border 3 (safe interior, hard) -> model acts: {"type":"seekFood","layer":"survival","voices":["survival","wander"],"shadow":{"survival":{"pick":"look fo
+FAIL M: first use of an answer is fresh, the next reuse is not (uses 2, same q): [null,null]
+FAIL M: raw proposals kept (wander proposal pre-empted, survival executed): undefined
+FAIL provenance: closed category set; model_* only on learned acts; explored never model: [["explore","wander",null],["explore","wander",null],["dig","survival"
+FAIL H and M agree when the argmax is sure, fresh and valid: ["seekFood","seekFood"]
+21 FAILED
