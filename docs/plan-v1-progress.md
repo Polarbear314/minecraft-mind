@@ -756,3 +756,11 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - **QC/QD retention: RETAINED** (upper bound +0.40 < 1.5).
 - **Outcome:** the obstacle line is stopped; Stage 3 was not run.
 - Report: `C:/Users/hrisch/Documents/mindbot-obstacle-diagnosis-learning-result-20261129.md`.
+
+## 2026-11-29 10:45Z: border-control pilot (Stream B): FAIL; no live change
+- **What it showed:** the matched whole-agent sandbox pilot (live weights; a copy of the live pit state) found that the fix ends the trap (PIT_PROGRESS pass). The baseline reproduced 0 % authority and 0 blocks of movement.
+- **Authority gate failed:** H pooled 57.3 % model-preference, and even the unchanged ordinary baseline reached only 60.5 %.
+  - The rest is the hand-written wander layer plus programmed exploration.
+- **Other gates:** safety and useful-movement failed (one episode per cell).
+- **Live:** unchanged and still trapped.
+- Report: `C:/Users/hrisch/Documents/mindbot-overnight-learning-and-control-result-20261129.md`.
