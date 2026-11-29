@@ -117,7 +117,7 @@ patch('brain/layers.js', [
  ("        if (swap === undefined) continue; // shadow mode: logged only\n        if (name === 'make' && inhibited) continue; // Brooks's wires still hold over a model layer\n",
   "        noteRole(name, ans);\n"
   "        if (swap === undefined) continue; // shadow mode: logged only\n"
-  "        if (name === 'make' && inhibited) { learnedOut.roles.make.inhibited = true; delete learnedOut.info.make; continue; } // Brooks's wires still hold over a model layer\n"),
+  "        if (name === 'make' && inhibited) { if (swap) learnedOut.roles.make.inhibited = true; delete learnedOut.info.make; continue; } // Brooks's wires still hold over a model layer\n"),
  ("    if (learnedOut.learnedBy.includes(layer)) act.learned = layer;\n",
   "    if (learnedOut.learnedBy.includes(layer)) act.learned = layer;\n"
   "    act.prov = provenance(act, layer, voices, proposals, learnedOut);\n"),

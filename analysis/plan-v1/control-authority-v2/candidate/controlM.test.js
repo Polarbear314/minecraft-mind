@@ -109,6 +109,14 @@ const ans = (sv, ga = quiet, mk = quiet) => ({ survival: sv, gather: ga, make: m
   { const h = await run(null, ans(sure), day()); const m = await run('model', ans(sure), day());
     ok('H and M agree when the argmax is sure, fresh and valid', h.type === m.type && h.layer === m.layer && h.prov && m.prov && h.prov.cat === m.prov.cat, [h.type, m.type]); }
 
+  // 12. provenance label: Make inhibited (urgent hunger) but answering "nothing" -> the reason is all_nothing, not inhibited
+  { const { layers, ml } = fresh('model'); const c = { t: 100000 }; const now = () => c.t;
+    const mlx = ml.createModelLayers({ mode: 'on', explore: 0, gatherRule: false, every: { make: 1, gather: 1, survival: 1 }, fetchImpl: service(ans(quiet)), random: () => 0.99, now });
+    const d = layers.createLayerStack({ modelLayers: mlx, stack: 'three', learnedMode: 'off', experimentChance: 0, random: () => 0.99, now });
+    const hungry = { ...drives, hunger: 95 }; const o = day({ inventory: [{ name: 'oak_log', count: 2 }] });
+    d(hungry, o); await sleep(20); const a = d(hungry, o);
+    ok('M: make inhibited but its answer is nothing -> wander reason all_nothing (label fix)', a.layer === 'wander' && a.prov.reason === 'all_nothing', a.prov && [a.prov.reason, a.prov.roles.make]); }
+
   delete process.env.MINDBOT_CONTROL; delete process.env.MINDBOT_BORDER;
   console.log(fail ? `${fail} FAILED` : 'all passed'); process.exit(fail ? 1 : 0);
 })();

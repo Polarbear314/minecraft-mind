@@ -11,6 +11,7 @@ function episode(root, id, ticks, rec = {}) {
   const d = path.join(root, id); fs.mkdirSync(d, { recursive: true });
   fs.writeFileSync(path.join(d, 'ticks-x.jsonl'), ticks.map((t) => JSON.stringify(t)).join('\n') + '\n');
   fs.writeFileSync(path.join(d, 'agent.log'), (rec.deathsLog || ''));
+  if (rec.deathTs) fs.writeFileSync(path.join(d, 'deaths-x.jsonl'), rec.deathTs.map((ts) => JSON.stringify({ ts })).join('\n') + '\n');
   const P = { survivala: 'a0', gathera: 'v5+a0', makea: 'a0' };
   fs.writeFileSync(path.join(d, 'episode.json'), JSON.stringify({ id, playStart: ticks[0].ts, playEnd: ticks[ticks.length - 1].ts, errors: [], restarts: 0, patchesStart: P, patchesEnd: P, posLog: rec.posLog || [], ...rec.over }));
   return d;
@@ -36,9 +37,17 @@ const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ca2s-'));
   const ticks = [];
   for (let i = 0; i < 50; i++) ticks.push(tk(i, model(), { pos: { x: i * 0.05, y: 2, z: 0 } })); // 2.45 blocks
   for (let i = 50; i < 100; i++) ticks.push(tk(i, model(), { pos: { x: 30, y: 70, z: 10 } })); // respawn far away
-  const m = S.episodeMeasures(episode(root, 'b', ticks, { posLog: [{ ts: ticks[0].ts, pos: [0, 2, 0] }, { ts: ticks[60].ts, pos: [30, 70, 10] }] }));
+  const m = S.episodeMeasures(episode(root, 'b', ticks, { deathsLog: '[mind] Died.\n', deathTs: [ticks[50].ts], posLog: [{ ts: ticks[0].ts, pos: [0, 2, 0] }, { ts: ticks[60].ts, pos: [30, 70, 10] }] }));
   ok('pre-respawn displacement uses ticks before the jump (2.45 < 4)', m.preRespawnMaxDisplacement < 4 && m.firstRespawnTick === 50, m.preRespawnMaxDisplacement);
   ok('server pre-death displacement excludes the post-respawn sample', m.serverPreDeathMaxDisplacement === 0, m.serverPreDeathMaxDisplacement);
+}
+// 2b. a fast move (jump > 8 between ticks) with NO death is not a respawn: it counts as progress
+{
+  const ticks = [];
+  for (let i = 0; i < 20; i++) ticks.push(tk(i, model(), { pos: { x: 0, y: 2, z: 0 } }));
+  for (let i = 20; i < 40; i++) ticks.push(tk(i, model(), { pos: { x: 12, y: 2, z: 0 } }));
+  const m = S.episodeMeasures(episode(root, 'b2', ticks, { posLog: [{ ts: ticks[0].ts, pos: [0, 2, 0] }, { ts: ticks[30].ts, pos: [12, 2, 0] }] }));
+  ok('no death: a 12-block jump is progress (12), not a respawn cut', m.preRespawnMaxDisplacement === 12 && m.serverPreDeathMaxDisplacement === 12 && m.deathSource === 'none', [m.preRespawnMaxDisplacement, m.serverPreDeathMaxDisplacement, m.deathSource]);
 }
 // 3. fresh/reused, inventory gains, idle
 {

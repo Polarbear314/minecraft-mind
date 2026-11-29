@@ -6,7 +6,7 @@
 - The bundle's joint effect is tested, not the separate contribution of each change.
 
 ## Arms (differ ONLY by `MINDBOT_CONTROL`)
-- **Code:** both arms use one agent code copy, branch `claude/control-v2` @ `7948d59` (tree sha `f9732931…`; sandbox agent code sha `2dd43372…` in `sandbox/control-v2/SETUP-DONE.json`), with `MINDBOT_BORDER=hard`.
+- **Code:** both arms use one agent code copy, branch `claude/control-v2` @ `7795492` (tree sha `019366be…`; sandbox agent code sha `7db33e6a…` in `sandbox/control-v2/SETUP-DONE.json`; 7795492 = 7948d59 plus a provenance-label-only fix found in development: Make is labelled `inhibited` only when its answer was a real act), with `MINDBOT_BORDER=hard`.
 - **H (comparator, undeployed):** `MINDBOT_CONTROL` unset. This is the border-fixed hybrid: original wander, programmed exploration `EXPLORE=0.2`, and the SURE 0.35 gate.
   - Its decisions are byte-identical to 7cdf4cb on 400 seeded scenarios (`diff-h.txt`). Provenance logging is the only addition.
 - **M (candidate):** `MINDBOT_CONTROL=model`. Each model role executes its own argmax from its current answer:
@@ -113,11 +113,28 @@
 - **Scope:** a 16-episode pilot supports only this registered scope, not general safety certification.
 
 ## Development feasibility (done before this freeze; NOT the result)
-`sandbox/control-v2/dev-feasibility.json`: 4 × 10 min (pit H, pit M, ordinary M, ordinary H by the bed at time 1000). The summary is filled in below before the freeze.
+`sandbox/control-v2/dev-feasibility.json`: 4 × 10 min (pit H, pit M, ordinary M, ordinary H by the bed at time 1000), run 15:09–15:52Z with code 7948d59.
+
+| Dev run | Model share (argmax only) | Explored | Wander | Hand other | Unknown | Idle | Pre-death displacement (tick / server) | Cells | Deaths | Gains |
+|---|---|---|---|---|---|---|---|---|---|---|
+| d1 pit H | 65.4 % (65.4) | 53 | 62 | 17 | 0 | 0.27 | 72.0 / 50.8 | 73 | 0 | 5 |
+| d2 pit M | 79.6 % (78.3) | 0 | 54 | 23 | 0 | 0.32 | 41.5 / 41.5 | 58 | 0 | 13 |
+| d3 ord M | 80.3 % (72.8) | 0 | 48 | 25 | 0 | 0.09 | 86.5 / 83.1 | 234 | 0 | 24 |
+| d4 ord H | 56.0 % (56.0) | 48 | 93 | 23 | 0 | 0.05 | 74.9 / 71.2 | 231 | 0 | 38 |
+
+- **Feasibility verdict: VIABLE.**
+  - The body moves on server measures in both arms.
+  - Provenance is complete (0 unknown); served patches are correct; there were no harness errors.
+  - M's model choices execute in every role (Gather and Make included).
+  - M is not mostly idle.
+- **Found in development and fixed before the freeze** (labels and scoring only, no behaviour change):
+  - (1) The `inhibited` label was applied to Make "nothing" answers.
+  - (2) The scorer detected respawns by position jumps, which cut short legitimate fast movement. It now uses the agent's own death records (`deaths-*.jsonl`), with jump detection kept only as a fallback when a death is logged without a record.
+- **Disclosed, not changed:** `hand_other` ticks (≈ 6 %) are hand-written Gather, Forage and Make proposals acting while that role's model has no answer yet. They occur in both arms and count as hand.
 
 ## Live (strictly conditional)
 - **On PASS only:**
-  - apply the exact controller change: the two border files plus `modelLayers.js`, `layers.js`, `bodyJournal.js` from `7948d59`, and `MINDBOT_BORDER=hard` + `MINDBOT_CONTROL=model` in the live `.env`;
+  - apply the exact controller change: the two border files plus `modelLayers.js`, `layers.js`, `bodyJournal.js` from `7795492`, and `MINDBOT_BORDER=hard` + `MINDBOT_CONTROL=model` in the live `.env`;
   - back up the files and `.env` first (rollback = restore them);
   - restart only the agent;
   - read back the running code sha, config and served patches;

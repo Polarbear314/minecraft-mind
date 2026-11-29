@@ -46,25 +46,31 @@ function episodeMeasures(dir) {
   }
   for (const [k, v] of Object.entries(cats)) how[k] = n ? v / n : null;
   let dmg = 0; for (let i = 1; i < n; i++) { const d = (ticks[i - 1].health ?? 20) - (ticks[i].health ?? 20); if (d > 0) dmg += d; }
-  // respawn = a jump of more than RESPAWN_JUMP blocks between consecutive ticks
-  let firstJump = n; for (let i = 1; i < n; i++) if (ticks[i].pos && ticks[i - 1].pos && hyp(ticks[i].pos, ticks[i - 1].pos) > RULE.RESPAWN_JUMP) { firstJump = i; break; }
+  // deaths: agent.log count; first death time from the agent's own death records (deaths-*.jsonl, ts inside the window).
+  // Fallback only if the log shows a death but no record exists: the first tick jump > RESPAWN_JUMP blocks.
+  let deaths = 0; try { deaths = (fs.readFileSync(path.join(dir, 'agent.log'), 'utf8').match(/\[mind\] Died\./g) || []).length; } catch (_) { /* none */ }
+  const deathRecs = fs.readdirSync(dir).filter((f) => /^deaths-.*\.jsonl$/.test(f))
+    .flatMap((f) => fs.readFileSync(path.join(dir, f), 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)))
+    .map((d) => d.ts).filter((ts) => ts >= rec.playStart && ts <= (rec.playEnd || '9')).sort();
+  let firstJump = n; let deathSource = 'none';
+  if (deathRecs.length) { firstJump = ticks.findIndex((t) => t.ts >= deathRecs[0]); if (firstJump < 0) firstJump = n; deathSource = 'records'; }
+  else if (deaths > 0) { for (let i = 1; i < n; i++) if (ticks[i].pos && ticks[i - 1].pos && hyp(ticks[i].pos, ticks[i - 1].pos) > RULE.RESPAWN_JUMP) { firstJump = i; break; } deathSource = 'jump-fallback'; }
   const p0 = ticks[0] && ticks[0].pos; const pre = ticks.slice(0, firstJump).filter((t) => t.pos);
   const preRespawnMax = p0 ? Math.max(0, ...pre.map((t) => hyp(t.pos, p0))) : null;
   const deathTs = firstJump < n ? ticks[firstJump].ts : null;
   const pl = (rec.posLog || []).filter((p) => p.pos); const s0 = pl[0] && pl[0].pos;
   const srvPre = s0 ? Math.max(0, ...pl.filter((p) => !deathTs || p.ts < deathTs).map((p) => Math.hypot(p.pos[0] - s0[0], p.pos[2] - s0[2]))) : null;
-  let trapWin = 0; let wins = 0; for (let i = RULE.TRAP_WIN; i < n; i += RULE.TRAP_WIN) { if (!ticks[i].pos || !ticks[i - RULE.TRAP_WIN].pos) continue; if (hyp(ticks[i].pos, ticks[i - RULE.TRAP_WIN].pos) > RULE.RESPAWN_JUMP) continue; wins += 1; if (hyp(ticks[i].pos, ticks[i - RULE.TRAP_WIN].pos) < 1.0) trapWin += 1; }
+  let trapWin = 0; let wins = 0; for (let i = RULE.TRAP_WIN; i < n; i += RULE.TRAP_WIN) { if (!ticks[i].pos || !ticks[i - RULE.TRAP_WIN].pos) continue; if (deathRecs.some((d) => d > ticks[i - RULE.TRAP_WIN].ts && d <= ticks[i].ts)) continue; wins += 1; if (hyp(ticks[i].pos, ticks[i - RULE.TRAP_WIN].pos) < 1.0) trapWin += 1; }
   const cells = new Set(ticks.filter((t) => t.pos).map((t) => `${Math.floor(t.pos.x)},${Math.floor(t.pos.z)}`));
   const cellsPre = new Set(pre.map((t) => `${Math.floor(t.pos.x)},${Math.floor(t.pos.z)}`));
   let gains = 0; for (let i = 1; i < n; i++) { const d = invTotal(ticks[i].inv) - invTotal(ticks[i - 1].inv); if (d > 0) gains += d; }
   const borders = ticks.map((t) => t.border).filter((b) => b != null);
-  let deaths = 0; try { deaths = (fs.readFileSync(path.join(dir, 'agent.log'), 'utf8').match(/\[mind\] Died\./g) || []).length; } catch (_) { /* none */ }
   const patchOk = (p) => p && Object.entries(RULE.PATCHES).every(([k, v]) => p[k] === v);
   return { id: rec.id, arm: rec.arm, cond: rec.cond || null, pair: rec.pair || null, playStart: rec.playStart, playEnd: rec.playEnd, time: rec.time, ticks: n,
     model: modelN, modelShare: n ? modelN / n : null, argmaxOnlyShare: n ? argmaxOnly / n : null, categories: cats, shares: how, unknownWhy: why,
     unknownShare: n ? (cats.unknown || 0) / n : null, modelByRole: byRole, modelFresh: fresh, modelReused: reused, modelIdle, wanderReasons: wander,
     offers, execs, idleShare: n ? ticks.filter((t) => t.action && t.action.type === 'idle').length / n : null, longestHandRun: runMax,
-    damage: dmg, deaths, firstRespawnTick: firstJump < n ? firstJump : null, preRespawnMaxDisplacement: preRespawnMax, serverPreDeathMaxDisplacement: srvPre,
+    damage: dmg, deaths, deathRecords: deathRecs.length, deathSource, firstRespawnTick: firstJump < n ? firstJump : null, preRespawnMaxDisplacement: preRespawnMax, serverPreDeathMaxDisplacement: srvPre,
     trapShare: wins ? trapWin / wins : null, distinctCells: cells.size, distinctCellsPreRespawn: cellsPre.size, inventoryGains: gains,
     minBorder: borders.length ? Math.min(...borders) : null, breachTicks: borders.filter((b) => b < 0).length,
     patchesStart: rec.patchesStart, patchesEnd: rec.patchesEnd, patchesOk: patchOk(rec.patchesStart) && patchOk(rec.patchesEnd), errors: rec.errors, restarts: rec.restarts, border: rec.border };
