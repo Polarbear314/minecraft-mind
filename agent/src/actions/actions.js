@@ -21,6 +21,7 @@ const {
 } = require('./bodyFrame');
 const { usableKind } = require('../perception/affordances');
 
+const BORDER_HARD_MODE = (process.env.MINDBOT_BORDER || '').trim().toLowerCase() === 'hard'; // audit 2026-11-29; unset = unchanged
 const BORDER_KEEP_IN = 6; // blocks: destinations are pulled at least this far inside the border
 
 let Vec3 = null;
@@ -459,6 +460,13 @@ async function execute(bot, action) {
       // Brainstem: walk to the nearest point comfortably inside the border.
       if (!pos || !goals) return;
       wanders.delete(bot); // any wander point out there is void now
+      if (BORDER_HARD_MODE) { // audit 2026-11-29: do not reset a path already heading to the same point every tick
+        const g = goalXZ(bot, pos.x, pos.z); const cur = bot.pathfinder && bot.pathfinder.goal;
+        const busy = bot.pathfinder && ((typeof bot.pathfinder.isMoving === 'function' && bot.pathfinder.isMoving()) || (typeof bot.pathfinder.isMining === 'function' && bot.pathfinder.isMining()));
+        if (cur && cur.x === g.x && cur.z === g.z && busy) return done('still heading back inside the border');
+        setGoal(bot, g);
+        return done('heading back inside the border');
+      }
       setGoal(bot, goalXZ(bot, pos.x, pos.z));
       return;
     }

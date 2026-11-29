@@ -62,6 +62,12 @@ const DUSK_PREP = (process.env.SURVIVAL_DUSKPREP || '').trim().toLowerCase() ===
 // branches of Survive (creeper reflex, evening hostile-on-top, fear flee) do not act, so Survival's own model choice
 // meets the hostile. Border return, hazard avoidance and eating are unchanged. Unset (the real creature): unchanged.
 const SURVIVE_FLEE_OFF = (process.env.SURVIVE_FLEE || '').trim().toLowerCase() === 'off';
+// Control-authority audit 2026-11-29 (analysis/plan-v1/control-authority): MINDBOT_BORDER=hard makes the border override a
+// HARD geometric limit (fires only within BORDER_HARD of the edge) instead of a 4-block steering zone. All motor destinations
+// stay clamped BORDER_KEEP_IN (6) inside (actions.js, unchanged). Unset = unchanged (BORDER_MARGIN 4). SANDBOX ONLY.
+const BORDER_HARD_MODE = (process.env.MINDBOT_BORDER || '').trim().toLowerCase() === 'hard';
+const BORDER_HARD = 1.0;
+const BORDER_TRIGGER = BORDER_HARD_MODE ? BORDER_HARD : BORDER_MARGIN;
 const PREP_TICKS = 2400; // game ticks before DUSK (2 minutes of game time)
 const PREP_FOOD = 18; // eat up to this before dark, if carrying food
 // An act refused this many times in a row is set aside for a while, and the layers choose
@@ -129,7 +135,7 @@ function createLayerStack({
 
   // ------------------------------------------------------------ 0 Survive
   function survive(drives, o, rx) {
-    if (o.borderDistance != null && o.borderDistance <= BORDER_MARGIN) return { type: 'returnInside' };
+    if (o.borderDistance != null && o.borderDistance <= BORDER_TRIGGER) return { type: 'returnInside' };
     const c = SURVIVE_FLEE_OFF ? null : rx.creeper(o);
     if (c) return c;
     // Evening and something right on top of us while still out: run.
