@@ -336,15 +336,17 @@ function createLayerStack({
   function learnedProposal(layer, model, drives, o, rx, x) {
     const { probs } = predict(model, x);
     let order = Object.entries(probs).sort((a, b) => b[1] - a[1]);
+    let sampled = false;
     if (random() < learnedSalt) { // sample one by its probability, then the rest in order
+      sampled = true;
       let r = random(); let chosen = order[0];
       for (const e of order) { r -= e[1]; if (r <= 0) { chosen = e; break; } }
       order = [chosen, ...order.filter((e) => e !== chosen)];
     }
-    for (const [cls, p] of order) {
+    for (const [i, [cls, p]] of order.entries()) {
       const act = resolve(layer, cls, drives, o, rx);
       if (act === undefined) continue;
-      return { act, cls, p };
+      return { act, cls, p, sampled: sampled && i === 0, rank: i };
     }
     return { act: null, cls: 'none', p: probs.none || 0 };
   }
@@ -359,7 +361,31 @@ function createLayerStack({
     if (learnedMode === 'on' && m.served) {
       proposals[layerName] = pick.act;
       out.learnedBy.push(layerName);
+      if (pick.act) out.info[layerName] = { how: pick.sampled ? 'sample' : pick.rank > 0 ? 'valid_argmax' : 'argmax', key: pick.cls, p: pick.p, tie: false, stage4: true };
     }
+  }
+
+  /** Control-authority v2 provenance, identical in both arms: which kind of source executed this tick. */
+  function provenance(act, layer, voices, proposals, out) {
+    const proposed = {};
+    for (const [n, pr] of Object.entries(proposals)) if (pr) proposed[n] = keyOf(pr);
+    const base = { control: modelLayers && modelLayers.control || 'hybrid', proposed, preempted: voices.slice(1), roles: out.roles };
+    if (act.learned) {
+      const i = out.info[layer];
+      if (!i) return { ...base, cat: 'unknown', role: layer };
+      const cat = i.how === 'explored' ? 'explored' : i.tie ? 'tie' : i.how === 'sample' ? 'model_sample' : i.how === 'valid_argmax' ? 'model_valid_argmax' : 'model_argmax';
+      return { ...base, cat, role: layer, key: i.key, argmax: i.argmax || i.key, p: i.p, q: i.q || null, ageMs: i.ageMs ?? null, uses: i.uses ?? null, fresh: i.uses != null ? i.uses === 1 : null };
+    }
+    if (layer === 'survive') return { ...base, cat: ['returnInside', 'flee', 'avoid'].includes(act.type) || act.reflex ? 'hand_emergency' : 'hand_survive' };
+    if (layer === 'wander') {
+      const rs = ['survival', 'make', 'gather'].map((n) => out.roles[n]).filter(Boolean);
+      const why = (r) => (r.inhibited ? 'inhibited' : r.status !== 'answered' ? r.status : r.yieldWhy || 'other');
+      const ws = rs.map(why);
+      const pre = ws.find((w) => ['lowp', 'explored_nothing', 'gone', 'unsafe', 'inhibited', 'other'].includes(w));
+      const reason = !rs.length ? 'none' : pre || (ws.every((w) => w === 'nothing') ? 'all_nothing' : ws.includes('stale') ? 'stale' : ws.includes('none') ? 'none' : 'all_nothing');
+      return { ...base, cat: 'hand_wander_fallback', reason };
+    }
+    return { ...base, cat: 'hand_other' };
   }
 
   /** decide(drives, o): every layer proposes; the highest that speaks wins. */
@@ -371,7 +397,15 @@ function createLayerStack({
     proposals.survive = survive(drives, o, rx);
     proposals.shelter = shelter(drives, avoid.length ? { ...o, avoid } : o, rx);
     proposals.forage = forage(drives, o, rx);
-    const learnedOut = { shadow: {}, learnedBy: [] };
+    const learnedOut = { shadow: {}, learnedBy: [], info: {}, roles: {} };
+    // provenance (behaviour-neutral): each model role's state this tick
+    const noteRole = (name, ans) => {
+      if (!ans) { learnedOut.roles[name] = { status: modelLayers.statusOf ? modelLayers.statusOf(name) : 'none' }; return; }
+      const r = { status: 'answered', key: ans.key, p: ans.p, q: ans.q || null, ageMs: ans.at != null ? now() - ans.at : null, uses: ans.uses || 0 };
+      if (ans.pickInfo) Object.assign(r, { acts: true, how: ans.pickInfo.how, pick: ans.pickInfo.key, tie: ans.pickInfo.tie }); else r.yieldWhy = ans.yieldWhy || null;
+      learnedOut.roles[name] = r;
+      if (ans.pickInfo) learnedOut.info[name] = { ...ans.pickInfo, q: r.q, ageMs: r.ageMs, uses: r.uses };
+    };
     const anyLearned = learnedMode !== 'off' && Object.keys(learned() || {}).length;
     const x = anyLearned ? vector(recordFromObservation(o, drives)) : null;
     if (anyLearned) applyLearned('forage', proposals, drives, o, rx, x, learnedOut);
@@ -387,6 +421,7 @@ function createLayerStack({
         const swap = modelLayers.actFor(ans, 'survival');
         if (ans.explored) learnedOut.shadow.survival.explored = true;
         if (modelLayers.gone && modelLayers.gone(ans)) learnedOut.shadow.survival.gone = true;
+        noteRole('survival', ans);
         survival = swap;
         // SURVIVAL_NIGHT=hand (sandbox trial v3, docs/sandbox-plan-v3-2026-11-22.md): from dusk to dawn
         // (Shelter's own isEvening) Survival has no say, so the hand-written Shelter and Forage keep the
@@ -394,7 +429,7 @@ function createLayerStack({
         if (NIGHT_HAND && isEvening(o)) { learnedOut.shadow.survival.nightHand = true; survival = undefined; }
         // SURVIVAL_DUSKPREP=hand (v4): just before dusk, top blocks up (Gather's rule) then eat up.
         else if (DUSK_PREP) { const prep = duskPrep(o); if (prep) { learnedOut.shadow.survival.duskPrep = prep.type; survival = prep; prepped = true; } }
-      }
+      } else noteRole('survival', null);
     }
     const three = survival !== undefined;
     if (three) {
@@ -421,13 +456,14 @@ function createLayerStack({
       // With STACK=three, Shelter's model answers as Survival instead.
       for (const name of stack === 'three' ? ['make', 'gather'] : ['make', 'shelter', 'gather']) {
         const ans = modelLayers.consider(name, o, drives, { planStep: name === 'make' && proposals.make && proposals.make.plan ? proposals.make : null });
-        if (!ans) continue;
+        if (!ans) { noteRole(name, null); continue; }
         learnedOut.shadow[name] = { pick: ans.key, p: Math.round(ans.p * 100) / 100, hand: keyOf(proposals[name]), ms: ans.ms ?? null, ...(ans.gated ? { gated: true } : {}), ...(ans.patch ? { patch: ans.patch } : {}), ...(ans.q ? { q: ans.q } : {}) };
         const swap = modelLayers.actFor(ans, name);
         if (ans.explored) learnedOut.shadow[name].explored = true; // its second choice, on purpose
         if (modelLayers.gone && modelLayers.gone(ans)) learnedOut.shadow[name].gone = true; // its pick isn't on the menu any more: it stayed quiet
+        noteRole(name, ans);
         if (swap === undefined) continue; // shadow mode: logged only
-        if (name === 'make' && inhibited) continue; // Brooks's wires still hold over a model layer
+        if (name === 'make' && inhibited) { learnedOut.roles.make.inhibited = true; delete learnedOut.info.make; continue; } // Brooks's wires still hold over a model layer
         proposals[name] = swap;
         learnedOut.learnedBy.push(name);
       }
@@ -442,6 +478,7 @@ function createLayerStack({
     act.voices = voices;
     if (Object.keys(learnedOut.shadow).length) act.shadow = learnedOut.shadow;
     if (learnedOut.learnedBy.includes(layer)) act.learned = layer;
+    act.prov = provenance(act, layer, voices, proposals, learnedOut);
     // A plan step keeps source 'plan': the plan runner only advances steps it
     // recognises as its own (planRunner.afterTick).
     if (!act.plan) act.source = `layer:${layer}`;

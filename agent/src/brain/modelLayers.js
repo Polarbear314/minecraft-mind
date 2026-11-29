@@ -41,6 +41,11 @@ const SCORING = { survival: (process.env.SURVIVAL_SCORING || '').trim() || null 
 const FRESH_MS = 15000; // an answer older than this no longer stands
 const STEP_UP = (process.env.ACT_STEP_UP || '').trim().toLowerCase() === 'on';
 const SURE = 0.35; // in 'on' mode, below this the layer stays quiet
+// Control-authority v2 candidate M (MINDBOT_CONTROL=model; sandbox only, default off = unchanged): the acting
+// controller executes each layer's own argmax: no programmed second-choice exploration, no SURE gate handing the
+// tick to the hand-written wander; a pick no longer on the current menu is replaced by the answer's highest-ranked
+// option that IS on it (logged as valid_argmax). 'nothing' still yields. Read when the layers are created.
+const controlModel = () => (process.env.MINDBOT_CONTROL || '').trim().toLowerCase() === 'model';
 const MEMORIES = 3;
 const MAKE_CHOICES = 6; // craftable things offered to Make at once (besides planks / table / bread)
 const PASSES = 2; // each question asked this many times, options shuffled, probabilities averaged
@@ -182,6 +187,8 @@ function menuFor(layer, o, { planStep = null } = {}) {
 function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, memoryKinds = null, mode = 'shadow', modes = {}, gatherRule = true, explore = 0, fetchImpl = (...a) => fetch(...a), now = () => Date.now(), every = EVERY, random = Math.random, logQuestion = null } = {}) {
   // Each layer's own mode (modes.gather = 'on' ...), else the shared one.
   const modeOf = (layer) => modes[layer] || mode;
+  const M = controlModel();
+  if (M) explore = 0; // programmed exploration OFF in the acting controller (not moved elsewhere)
   const state = { make: {}, shelter: {}, gather: {}, survival: {} };
   let ticks = 0;
   let down = 0; // when the service was last found unreachable
@@ -220,9 +227,11 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
         ms += j.ms || 0; model = j.model || model; patch = j.patch || patch;
       }
       const best = menu.reduce((b, m) => (total[m.key] > total[b.key] ? m : b), menu[0]);
+      const tops = Object.values(total).sort((x, y) => y - x);
+      const tie = tops.length > 1 && Math.abs(tops[0] - tops[1]) < 1e-9; // menu order broke it
       const ranked = menu.slice().sort((x, y) => total[y.key] - total[x.key]).map((m) => ({ key: m.key, p: Math.round(total[m.key] * 1000) / 1000, act: m.act }));
       const at = now();
-      st.answer = { layer, key: best.key, p: Math.round(total[best.key] * 1000) / 1000, act: best.act, at, q: new Date(at).toISOString(), ms, model, menuSize: menu.length, memories: memories.length, patch, ranked };
+      st.answer = { layer, key: best.key, p: Math.round(total[best.key] * 1000) / 1000, act: best.act, at, q: new Date(at).toISOString(), ms, model, menuSize: menu.length, memories: memories.length, patch, ranked, tie, uses: 0 };
       // The exact question, for nightly learning (cortex/nightly_write.py): what the
       // model saw, so a lesson is fitted to real prompts, not reconstructions.
       if (logQuestion) {
@@ -240,10 +249,12 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
   function consider(layer, o, drives, extra = {}) {
     if (modeOf(layer) === 'off' || !state[layer]) return null;
     const st = state[layer];
+    st.status = null;
     const due = ticks % (every[layer] || 1) === 0;
     if (due && !st.busy && now() - down > 30000) ask(layer, o, drives, extra); // fire and forget: the body doesn't wait
     const a = st.answer;
-    if (!a || now() - a.at >= FRESH_MS) return null;
+    if (!a || now() - a.at >= FRESH_MS) { st.status = a ? 'stale' : 'none'; return null; }
+    st.status = 'answered';
     // An answer is always to an EARLIER observation (it arrives while the body
     // goes on: at least one tick old). Its acts are re-read from the menu of
     // what the body sees NOW: an option that's no longer there doesn't act
@@ -256,11 +267,31 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
     return a;
   }
 
+  /** Candidate M: the layer's own argmax, re-read on the current menu; no exploration, no SURE gate. */
+  function actForModel(answer) {
+    if (answer.unsafe) { answer.yieldWhy = 'unsafe'; return null; }
+    let key = answer.key; let how = 'argmax'; let p = answer.p; let tie = !!answer.tie;
+    if (answer.current && !(key in answer.current)) {
+      const valid = (answer.ranked || []).filter((r) => r.key in answer.current);
+      if (!valid.length) { answer.yieldWhy = 'gone'; return null; }
+      key = valid[0].key; p = valid[0].p; how = 'valid_argmax';
+      tie = valid.length > 1 && Math.abs(valid[0].p - valid[1].p) < 1e-9;
+    }
+    if (key === 'nothing') { answer.yieldWhy = how === 'valid_argmax' ? 'gone' : 'nothing'; return null; }
+    const act = answer.current ? answer.current[key] : ((answer.ranked || []).find((r) => r.key === key) || answer).act;
+    if (!act) { answer.yieldWhy = 'nothing'; return null; }
+    answer.pickInfo = { how, key, argmax: answer.key, p, tie };
+    return { ...act };
+  }
+
   return {
     mode,
     modes,
     consider,
     tick() { ticks += 1; },
+    control: M ? 'model' : 'hybrid',
+    /** Provenance (behaviour-neutral): why the layer had no standing answer this tick ('none' | 'stale' | 'answered'). */
+    statusOf(layer) { return (state[layer] && state[layer].status) || 'none'; },
     /** Was this answer's pick dropped because it's no longer on the current menu (or no longer safe)? */
     gone(answer) {
       if (!answer) return false;
@@ -270,19 +301,27 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
     /** In 'on' mode, the act to use in place of the hand-written proposal (undefined = keep the hand-written one). */
     actFor(answer, layer = answer && answer.layer) {
       if (!answer || modeOf(layer) !== 'on') return undefined;
+      answer.uses = (answer.uses || 0) + 1;
+      answer.pickInfo = null; answer.yieldWhy = null;
+      if (M) return actForModel(answer);
       // Exploration (stage 2): now and then an acting layer takes its second
       // choice, so it meets outcomes it would never choose, and can learn from them.
       // Decided once per answer, so the body doesn't flicker between choices.
       if (explore > 0 && answer.explored === undefined) answer.explored = !answer.gated && (answer.ranked || []).length > 1 && random() < explore;
       const pick = answer.explored ? answer.ranked[1] : answer;
-      if (pick.key === 'nothing' || (!answer.explored && answer.p < SURE)) return null;
+      const how = answer.explored ? 'explored' : 'argmax';
+      if (pick.key === 'nothing') { answer.yieldWhy = answer.explored ? 'explored_nothing' : 'nothing'; return null; }
+      if (!answer.explored && answer.p < SURE) { answer.yieldWhy = 'lowp'; return null; }
       // The act as it stands now (consider() re-read the current menu); gone = quiet.
-      if (answer.unsafe) return null;
+      if (answer.unsafe) { answer.yieldWhy = 'unsafe'; return null; }
       if (answer.current) {
-        if (!(pick.key in answer.current)) return null;
+        if (!(pick.key in answer.current)) { answer.yieldWhy = 'gone'; return null; }
         const act = answer.current[pick.key];
+        if (act) answer.pickInfo = { how, key: pick.key, argmax: answer.key, p: pick.p, tie: how === 'argmax' && !!answer.tie };
+        else answer.yieldWhy = 'nothing';
         return act ? { ...act } : null;
       }
+      if (pick.act) answer.pickInfo = { how, key: pick.key, argmax: answer.key, p: pick.p, tie: how === 'argmax' && !!answer.tie };
       return pick.act ? { ...pick.act } : null;
     },
     modeOf,
