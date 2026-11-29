@@ -22,3 +22,8 @@
 - **22:55Z, S2 trained (sha 424e332d…): NO-GO at G3.** Cross-entropy on new validation 1.524 → 1.514 (gate needed −10 %).
   - Diagnosis: the target entropy is ≈ 1.52, so the gate was unreachable for a continued parent. This is a gate-specification error, disclosed and not relaxed.
   - Stage 2 evaluation and Stage 3 were not run. Report: `mindbot-transfer-retention-integration-result-20261128.md`.
+- **11-29 03:17–04:56Z, SP4E (exploratory fixed-candidate amendment; see `../sp4e/PROTOCOL-SP4E.md`).** The SP4 NO-GO above is unchanged.
+  - CE-bound proof: target entropy is 1.4595, above the G3 threshold of 1.3718. (The figure ≈ 1.52 above was wrong.)
+  - Untouched audit OK. 40/40 original eval jobs run; scored once.
+  - Result: new skill **NOT LEARNED** (−0.62, p = 0.25); retention **RETAINED** (−1.09, upper 95 % bound −0.22 < 1.5). Stage 2 FAIL, so Stage 3 was not run.
+  - Report: `mindbot-fixed-S2-gameplay-retention-result-20261128.md`.

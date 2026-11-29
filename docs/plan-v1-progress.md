@@ -740,3 +740,11 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - **Stage 2: NO-GO at offline gate G3.** S2, continued from S1 with targets from C2 (continued from C1), improved cross-entropy only −0.7 % where −10 % was required; the gate was unreachable because the target entropy is ≈ S1's cross-entropy.
 - Stage 2 gameplay and Stage 3 were not run. Live weights are unchanged; no live rescues under this brief. Sinking spawn pit escalated.
 - Report: `mindbot-transfer-retention-integration-result-20261128.md`.
+
+## 2026-11-29 04:56Z: SP4E fixed-S2 gameplay evaluation (exploratory, eligibility amendment)
+- **Origin:** SP4's G3 gate was unreachable. CE ≥ H, and the target entropy on the gate rows is 1.4595, above the threshold 0.9 × 1.5242 = 1.3718. The original NO-GO is preserved.
+- **What ran:** the unchanged S2 (424e332d) vs its parent S1 (3706c477), on the original never-played tests. 320 episodes; provenance clean.
+- **New skill (TD/TE, 32 clusters): NOT LEARNED.** S2 − S1 = −0.62 damage, p = 0.247.
+- **Retention (QA/QB, 48 clusters): RETAINED.** −1.09, upper 95 % bound −0.22 < δ 1.5.
+- **Outcome:** Stage 2 FAIL, so Stage 3 (full-creature integration) was not run. No live changes.
+- Report: `C:/Users/hrisch/Documents/mindbot-fixed-S2-gameplay-retention-result-20261128.md`.
