@@ -29,16 +29,30 @@ out = {"ticks": len(rows), "span": [rows[0]["ts"], rows[-1]["ts"]] if rows else 
 print(json.dumps(out, indent=1))
 
 # ---- all-tick authority accounting (requirement 2026-11-29: strictly > 70 % model-selected) ----
+def classify(r):
+    """model_pref: executed act = a learned layer's own pick (argmax, or its in-distribution salt sample, not separable);
+    explored: executed act = the learned layer's SECOND choice picked by programmed exploration (EXPLORE);
+    hand:<source>: hand-written layer / reflex / emergency; unknown: no action record."""
+    a = r.get("action") or {}
+    if not a:
+        return "unknown"
+    L = a.get("learned")
+    if L:
+        sh = ((a.get("shadow") or {}).get(L) or {})
+        return "explored" if sh.get("explored") else "model_pref"
+    return "hand:" + str(a.get("source"))
+
+
 def authority(rows):
-    n = len(rows); by_role = collections.Counter(); hand = collections.Counter()
+    n = len(rows); cats = collections.Counter(classify(r) for r in rows); by_role = collections.Counter()
     for r in rows:
         a = r.get("action") or {}
-        if a.get("learned"):
+        if a.get("learned") and classify(r) == "model_pref":
             by_role[a["learned"]] += 1
-        else:
-            hand[(a.get("source"), a.get("type"))] += 1
-    m = sum(by_role.values())
-    return {"ticks": n, "modelExecuted": m, "modelShare": round(m / n, 4) if n else None,
-            "modelByRole": dict(by_role), "handTop": [[list(k), v] for k, v in hand.most_common(8)],
-            "note": "model = action.learned set (the act a learned layer chose and the body executed). Salt samples (learnedSalt 0.1) are NOT separable in the tick record: disclosed, counted inside 'model'. No exclusions."}
+    m = cats.get("model_pref", 0)
+    return {"ticks": n, "modelPreference": m, "modelShare": round(m / n, 4) if n else None, "explored": cats.get("explored", 0),
+            "modelPrefByRole": dict(by_role), "categories": cats.most_common(10),
+            "note": "primary share = model_pref / ALL ticks (no exclusions). Salt samples (learnedSalt 0.1) are inside model_pref and not separable in the tick record; explored (programmed second choice) is NOT counted."}
+
+
 print("AUTHORITY", json.dumps(authority(rows), indent=1))
