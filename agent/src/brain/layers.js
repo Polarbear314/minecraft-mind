@@ -463,7 +463,7 @@ function createLayerStack({
         if (modelLayers.gone && modelLayers.gone(ans)) learnedOut.shadow[name].gone = true; // its pick isn't on the menu any more: it stayed quiet
         noteRole(name, ans);
         if (swap === undefined) continue; // shadow mode: logged only
-        if (name === 'make' && inhibited) { learnedOut.roles.make.inhibited = true; delete learnedOut.info.make; continue; } // Brooks's wires still hold over a model layer
+        if (name === 'make' && inhibited) { if (swap) learnedOut.roles.make.inhibited = true; delete learnedOut.info.make; continue; } // Brooks's wires still hold over a model layer
         proposals[name] = swap;
         learnedOut.learnedBy.push(name);
       }
