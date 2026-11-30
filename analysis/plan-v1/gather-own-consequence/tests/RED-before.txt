@@ -1,0 +1,8 @@
+ℹ todo 0
+ℹ duration_ms 129.6221
+
+✖ failing tests:
+
+test at code\gatherOutcome.test.js:1:1
+✖ code\gatherOutcome.test.js (110.198ms)
+  'test failed'
