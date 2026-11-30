@@ -293,6 +293,8 @@ async function tick(bot, drives, vaultPath, opts = {}) {
     result = { ok: false, reason: `something went wrong in my body (${String(err && err.message || err).slice(0, 60)})` };
   }
   if (result) action.result = result;
+  // Gather own-consequence attribution (sandbox only; absent unless GATHER_OUTCOME=on): observes, never decides.
+  if (opts.gatherOutcome) { try { opts.gatherOutcome.noteTick({ action, observation }); } catch (_) { /* never */ } }
   // The plan runner learns how its step went (and grades waiting tests).
   if (opts.planRunner) {
     try {

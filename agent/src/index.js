@@ -369,6 +369,13 @@ const journal = createBodyJournal({
   logDir: config.decisionLogDir,
   onNight: growth ? (report, now) => growth.onNight(report, now) : null,
 });
+// Gather own-consequence attribution (SANDBOX ONLY, GATHER_OUTCOME=on; analysis/plan-v1/gather-own-consequence): observes
+// Gather-won attempts and their server-confirmed outcomes into logs/gather-attempts-*.jsonl. Never decides. Unset: absent.
+const gatherOutcome = (process.env.GATHER_OUTCOME || '').trim().toLowerCase() === 'on' ? require('./brain/gatherOutcome').createGatherOutcome({
+  bot,
+  write: (r) => { try { const day = new Date().toISOString().slice(0, 10); require('fs').appendFileSync(require('path').join(config.decisionLogDir, `gather-attempts-${day}.jsonl`), JSON.stringify(r) + '
+'); } catch (_) { /* never */ } },
+}) : null;
 // Plan v1.1: the server's own death line ("MindBot was slain by Zombie") goes into the death record as heard.
 bot.on('messagestr', (m) => {
   try {
@@ -424,7 +431,7 @@ bot.once('spawn', () => {
     if (thinking) return; // don't overlap slow ticks
     thinking = true;
     try {
-      const summary = await tick(bot, drives, config.vaultPath, { decide: decideFn, dreamer, chat, observer, journal, blackboard, reflexes, planRunner, bornKnowing: !!nature.bornKnowing });
+      const summary = await tick(bot, drives, config.vaultPath, { decide: decideFn, dreamer, chat, observer, journal, blackboard, reflexes, planRunner, bornKnowing: !!nature.bornKnowing, gatherOutcome });
       const d = summary.drives;
       const act = summary.action;
       const res = act.result && act.result.ok === false ? ` (couldn't: ${act.result.reason})` : '';
