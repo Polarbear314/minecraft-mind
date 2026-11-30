@@ -71,7 +71,7 @@ const NATIVE_RANGE = 16; const NATIVE_EPS = 0.1; const NATIVE_FRESH_MS = 3000;
 const N1_NAMES = { '+x': 'east (+x)', '-x': 'west (-x)', '+z': 'south (+z)', '-z': 'north (-z)' };
 const N1_KIND = { open: 'open ground', step: 'a one-block step up', wall: 'a wall I cannot walk through', water: 'water', lava: 'lava', drop1: 'a drop of 1 block', drop2: 'a drop of 2 blocks', drop3: 'a drop of 3 blocks', 'drop4+': 'a drop of 4 or more blocks' };
 const NACTS = ['stay where I am', 'walk east (+x) for half a second, jumping as I go', 'walk west (-x) for half a second, jumping as I go', 'walk south (+z) for half a second, jumping as I go', 'walk north (-z) for half a second, jumping as I go', 'dig a step in front of me and climb one block up'];
-const NATIVE_MENU = [['n stay', { type: 'nativeStep', dir: 'stay' }], ['n +x', { type: 'nativeStep', dir: '+x' }], ['n -x', { type: 'nativeStep', dir: '-x' }], ['n +z', { type: 'nativeStep', dir: '+z' }], ['n -z', { type: 'nativeStep', dir: '-z' }], ['n climb', { type: 'stepUp' }]].map(([key, act], i) => ({ key, text: NACTS[i], act }));
+const NATIVE_MENU = [['n stay', { type: 'nativeStep', dir: 'stay' }], ['n +x', { type: 'nativeStep', dir: '+x' }], ['n -x', { type: 'nativeStep', dir: '-x' }], ['n +z', { type: 'nativeStep', dir: '+z' }], ['n -z', { type: 'nativeStep', dir: '-z' }], ['n climb', { type: 'stepUp', native: true }]].map(([key, act], i) => ({ key, text: NACTS[i], act }));
 function nativeSituation(n) {
   const r1 = (x) => Math.abs(x).toFixed(1);
   const vert = (dy) => (Math.abs(dy) < 0.5 ? 'level with me' : `${r1(dy)} blocks ${dy > 0 ? 'above' : 'below'} me`);

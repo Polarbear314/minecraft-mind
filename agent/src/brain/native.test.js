@@ -124,5 +124,18 @@ const zombie = (dx, dy, dz) => { const Vec3 = V(); return { name: 'zombie', type
     const c0 = await decideOnce(mods0, obs({ nativeRaw: nraw(5), nearbyEntities: [z], nearestHostile: z }), { drv: hot });
     ok('release flag unset: zombie at 5 with fear high -> hand flee (the retained rule the release removes)', c0.type === 'flee', c0.type);
   }
+  // 7. truthful failures must not trigger the set-aside hand rule for native threat acts (diag 00:41Z): 6 blocked native walks in a row,
+  //    the model's 7th native choice still executes; an ordinary act (dig) is still set aside after 5 refusals.
+  {
+    const mods = fresh();
+    const c = { t: 100000 }; const now = () => c.t;
+    const modelLayers = mods.ml.createModelLayers({ mode: 'on', gatherRule: false, every: { make: 1, gather: 1, survival: 1 }, fetchImpl: svc([], west), random: () => 0.5, now });
+    const decide = mods.layers.createLayerStack({ modelLayers, stack: 'three', learnedMode: 'off', experimentChance: 0, random: () => 0.99, now });
+    const o = obs({ nativeRaw: nraw(5) });
+    decide(drives, o); await sleep(20);
+    let a = null;
+    for (let i = 0; i < 7; i++) { a = decide(drives, o); a.result = { ok: false, reason: 'blocked: tried to walk -x but moved only 0 blocks', blocked: true }; await sleep(20); c.t += 1000; }
+    ok('after 6 blocked native walks the native choice still executes (no set-aside)', a.type === 'nativeStep' && a.layer === 'survival', { type: a.type, layer: a.layer });
+  }
   console.log(fail ? `${fail} FAILED` : 'all passed'); process.exit(fail ? 1 : 0);
 })();

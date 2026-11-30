@@ -123,6 +123,10 @@ function createLayerStack({
   const refused = new Map(); // act key -> { n, until, reason }
   function noteRefusals() {
     if (!lastAct || !lastAct.result || lastAct.layer === 'survive') return;
+    // NATIVE N1 interface repair (2026-11-30, identical in every arm): the native threat acts are exempt from set-aside. Shelving a
+    // direction after repeated blocked results would be a hand-written blocked-direction avoidance rule supplying the skill being
+    // learned (diag 00:41Z: 'nativeStep' set aside after 5 blocked walks; wander/gather then acted in the model's place).
+    if (lastAct.native || lastAct.type === 'nativeStep') return;
     const k = keyOf(lastAct);
     if (lastAct.result.ok !== false) { refused.delete(k); return; }
     const r = refused.get(k) || { n: 0, until: 0 };
