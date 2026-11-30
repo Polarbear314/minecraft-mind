@@ -218,7 +218,7 @@ async function pipeline() {
 if (require.main === module) {
   const c = process.argv[2];
   const go = c === '--setup' ? setup() : c === '--plans' ? Promise.resolve(makePlans()) : c === '--plan' ? runPlan(process.argv[3]) : c === '--pipeline' ? pipeline()
-    : c === '--status' ? Promise.resolve(console.log(JSON.stringify({ pipeline: N.readJson(PIPE), lock: fs.existsSync(PLOCK) ? fs.readFileSync(PLOCK, 'utf8') : null, children: N.readJson(path.join(B, 'children.json')), service: N.readJson(path.join(B, 'service.pid')) && fs.readFileSync(path.join(B, 'service.pid'), 'utf8') }, null, 1)))
+    : c === '--status' ? Promise.resolve(console.log(JSON.stringify({ pipeline: N.readJson(PIPE), lock: fs.existsSync(PLOCK) ? fs.readFileSync(PLOCK, 'utf8') : null, children: N.readJson(path.join(B, 'children.json')), service: fs.existsSync(path.join(B, 'service.pid')) ? fs.readFileSync(path.join(B, 'service.pid'), 'utf8') : null }, null, 1)))
       : Promise.resolve(console.log('usage: --setup | --plans | --plan <name> | --pipeline | --status'));
   go.catch((e) => { say(`error ${e.stack}`); process.exitCode = 1; });
 }

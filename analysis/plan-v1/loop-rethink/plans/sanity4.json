@@ -1,0 +1,36 @@
+{
+ "name": "sanity4",
+ "needFrozen": false,
+ "note": "Fourth (final allowed) development sanity probe after A1 fix 3; seed 7004; development only.",
+ "jobs": [
+  {
+   "id": "s7004-j1",
+   "split": "sanity",
+   "episodeSec": 120,
+   "clearInventory": true,
+   "env": {},
+   "episodes": [
+    {
+     "id": "s7004-000",
+     "x": -168.1,
+     "z": 612
+    },
+    {
+     "id": "s7004-001",
+     "x": -190.7,
+     "z": 630.9
+    },
+    {
+     "id": "s7004-002",
+     "x": -201.2,
+     "z": 613.1
+    },
+    {
+     "id": "s7004-003",
+     "x": -200.5,
+     "z": 602
+    }
+   ]
+  }
+ ]
+}

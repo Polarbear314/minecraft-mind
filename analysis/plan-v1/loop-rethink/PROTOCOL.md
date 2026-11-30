@@ -4,7 +4,7 @@ Design: DESIGN.md (A1 "owned, identified options"; ONE Gather candidate). Eviden
 
 ## 1. Fixed set-up (identical in every job, both arms)
 **Body and code:**
-- agent tree `claude/loop-rethink` @ 5be9456 (= 70bfe84 + A1), copied to `sandbox/lr/agent` (tree sha recorded in `SETUP-DONE.json`);
+- agent tree `claude/loop-rethink` @ 6da9d14 (= 70bfe84 + A1 + the three sanity-probe fixes, DESIGN.md), copied to `sandbox/lr/agent` (tree sha recorded in `SETUP-DONE.json`);
 - `.env` = live `agent/.env` minus live-only keys, plus `OPTION_HOLD=gather`, `DIG_NAMES=on`, `GATHER_OUTCOME=on` (observe-only tracker), `DECISION_MODE=rules`;
 - otherwise as live: `STACK=three`, `EXPLORE=0.2`, `GATHER_RULE=off`, `OBS_SCHEMA=v2`, `ACT_STEP_UP=on`, `MAKE_FEASIBLE=on`.
 
@@ -53,6 +53,8 @@ Fresh job order is ABBA in 6 blocks of 8: P1 C1 C2 P2 P3 C3 C4 P4 P5 C5 C6 P6.
 - support projection: rows per sanity episode × 88 ≥ 150.
 
 Sanity data is never rows or evidence.
+
+**Probe history:** probes 1–3 (seeds 7001–7003) FAILED, each exposing a plumbing defect, each fixed (DESIGN.md). Probe 3 was declared the last free one; its fix (a tracker/motor cell defect, identifiable) used the single allowed extra fix-and-probe. **Probe 4 (seed 7004) on 6da9d14 decides:** pass → freeze and collect; fail → STOP before collection, no further fixes.
 
 ## 4. Rows and signal gate (once, before any fit)
 **Rows:** `gather-own-consequence/rows.js`, unchanged:

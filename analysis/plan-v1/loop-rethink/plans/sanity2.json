@@ -1,0 +1,36 @@
+{
+ "name": "sanity2",
+ "needFrozen": false,
+ "note": "Second development sanity probe after the A1 executability fix (seed 7002); development only.",
+ "jobs": [
+  {
+   "id": "s7002-j1",
+   "split": "sanity",
+   "episodeSec": 120,
+   "clearInventory": true,
+   "env": {},
+   "episodes": [
+    {
+     "id": "s7002-000",
+     "x": -168.1,
+     "z": 602.6
+    },
+    {
+     "id": "s7002-001",
+     "x": -209.9,
+     "z": 627
+    },
+    {
+     "id": "s7002-002",
+     "x": -166.5,
+     "z": 587.4
+    },
+    {
+     "id": "s7002-003",
+     "x": -193.3,
+     "z": 610.7
+    }
+   ]
+  }
+ ]
+}

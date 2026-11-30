@@ -1,0 +1,36 @@
+{
+ "name": "sanity3",
+ "needFrozen": false,
+ "note": "Third development sanity probe after A1 fix 2 (fixed cell, 15 s); seed 7003; development only.",
+ "jobs": [
+  {
+   "id": "s7003-j1",
+   "split": "sanity",
+   "episodeSec": 120,
+   "clearInventory": true,
+   "env": {},
+   "episodes": [
+    {
+     "id": "s7003-000",
+     "x": -168.1,
+     "z": 607.3
+    },
+    {
+     "id": "s7003-001",
+     "x": -174.3,
+     "z": 629
+    },
+    {
+     "id": "s7003-002",
+     "x": -183.8,
+     "z": 626.2
+    },
+    {
+     "id": "s7003-003",
+     "x": -170.9,
+     "z": 606.4
+    }
+   ]
+  }
+ ]
+}

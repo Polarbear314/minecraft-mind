@@ -4,13 +4,13 @@ const fs = require('fs'); const path = require('path');
 const { build } = require('../gather-own-consequence/rows'); const { funnel } = require('../gather-own-consequence/funnel'); const { isHard } = require('./classes');
 const DIR = process.argv[2] || 'C:/Users/hrisch/Documents/minecraft-mind/sandbox/lr/sanity';
 const rd = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
-const plan = JSON.parse(fs.readFileSync(path.join(__dirname, 'plans', 'sanity.json'), 'utf8')); plan.jobs.forEach((j) => { j.split = 'train'; });
-const jobs = fs.readdirSync(DIR).filter((d) => /^s7001-j\d$/.test(d)).map((d) => path.join(DIR, d));
+const plan = JSON.parse(fs.readFileSync(path.join(__dirname, 'plans', process.argv[3] || 'sanity.json'), 'utf8')); plan.jobs.forEach((j) => { j.split = 'train'; });
+const jobs = fs.readdirSync(DIR).filter((d) => /^s\d+-j\d$/.test(d)).map((d) => path.join(DIR, d));
 let ticks = 0; let held = 0; let named = 0; let twoSides = 0; let gq = 0; const ends = {}; const errors = []; let eps = 0; const att = [];
 for (const D of jobs) {
   const job = JSON.parse(fs.readFileSync(path.join(D, 'job.json'), 'utf8')); errors.push(...job.errors); eps += job.results.length;
   for (const f of fs.readdirSync(D)) {
-    if (/^ticks-/.test(f)) for (const t of rd(path.join(D, f))) { ticks += 1; const g = t.action && t.action.shadow && t.action.shadow.gather; if (t.action.layer === 'gather' && g && g.held) held += 1; if (t.action.holdEnd) ends[t.action.holdEnd] = (ends[t.action.holdEnd] || 0) + 1; }
+    if (/^ticks-/.test(f)) for (const t of rd(path.join(D, f))) { ticks += 1; const g = t.action && t.action.shadow && t.action.shadow.gather; if (t.action.layer === 'gather' && g && g.held) held += 1; const he = t.action.shadow && t.action.shadow.hold && t.action.shadow.hold.end; if (he) ends[he] = (ends[he] || 0) + 1; }
     if (/^questions-/.test(f)) for (const q of rd(path.join(D, f))) if (q.layer === 'gather') { gq += 1; if (q.acts.some((a) => /^break the .+ block (ahead|behind|left|right|[a-z]+-[a-z]+) to carry it/.test(a))) named += 1; if (q.keys.filter((k) => /^dig /.test(k) && k !== 'dig log').length >= 2) twoSides += 1; }
     if (/^gather-attempts-/.test(f)) att.push(...rd(path.join(D, f)));
   }

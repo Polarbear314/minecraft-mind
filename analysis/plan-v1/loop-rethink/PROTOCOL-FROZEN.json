@@ -1,0 +1,32 @@
+{
+ "frozenAt": "2026-11-30T16:51:45.863Z",
+ "note": "Frozen after sanity probe 4 PASS (results/sanity4-pass.json), before any collection outcome.",
+ "agentCommit": "6da9d147937d80cb780a00affad8568223a280df",
+ "agentTreeSha": "4d1c0b1e9203e3497993aa99315433da16e6391064e60cee1b32b95133bc3572",
+ "cortexSha": "d3b5d5cbf022f345b8742b95e4eeeb5b4acc92a39f7c94de0e68eedce67d9424",
+ "patches": {
+  "gather-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a",
+  "gather-v5.pt": "e04be66a4f263b6fa478cd49c366680ad0c20e7ee69c011d6a9ffb33191e3fd4",
+  "gathera-current.json": "ea520faf7252c739c77877d2e9b657b0db0015514533c24b5b5cfa1aae20aa70",
+  "make-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a",
+  "makea-current.json": "9d749c4f3832cc14c0d4d3609e9df776987ce5568e7c713681a69de7eff696a2",
+  "survival-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a",
+  "survivala-current.json": "ac0b174e3186e9888f65d96fa085370f9808c11eba4f24836d194b7ee212de50"
+ },
+ "shas": {
+  "PROTOCOL.md": "6f99d9d8e83852591717770196880aed57c29c637b238b5eac49fa2956ba90ff",
+  "DESIGN.md": "0a1309e7ea723983e7b95f5b00cedecc51b2a49cc64d5adfbe3b6ec4cdc5724a",
+  "lr.js": "3f7c92db48f3ae5a1d9290d62bb0551bff881645e921c932649ff4a491c74b16",
+  "classes.js": "71c558f4435464b66ceb9fe57859c318086435cc70a2b5e3d94e5b3beb357109",
+  "signal_lr.js": "84c3e68b5425e4a447d5706b0c1efccad933f1899bbdb2a45148d7d406d8456f",
+  "train_lr.py": "548fc0d608bf6be580b66ee0504a8a1b531299c3d8bd65ae80840a1781cf1eac",
+  "score_lr.js": "50c94ca46856f44477c899efd1b8d7ae9ed62888d965318de8495a34995fa3d4",
+  "preserve_lr.js": "f90255abf1c6a08b3ff4d24504a6473a2a0ad46ef93b75fbe5c0e3a96af260de",
+  "sanity_lr.js": "c0b63b0a0b70cd099b0b772c3420d7af22bfaadcb45e4e5361528c049f92810a",
+  "plans/collect.json": "1b3eedbbacc6aad3a3bbb7d4f76951ae3b56ae8343b9c4707aeab33c9993f93a",
+  "plans/fresh.json": "ec6f62d73638d047a654eac4a9de479b9e0694a7b0954781b5929706c71a813d",
+  "../gather-own-consequence/rows.js": "d2c8f44bd7b94b9c5bed5bae4c45d34b215e4ff816795e4a92f29e4759e1318e",
+  "../gather-own-consequence/funnel.js": "5fa05fd79237458217a2bdad37ac0eb271347c365b0c552e81ae5829e5b3b552",
+  "../native-3d-learning/n3d.js": "4db2e2f5fbf9be87b8cb721a59f918d26b998fc401ed79721a8f2cbda5a5a138"
+ }
+}

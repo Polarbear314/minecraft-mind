@@ -9,7 +9,7 @@
 **When an option ends.** It ends at the first of:
 - its key is no longer on Gather's CURRENT menu (block broken, item collected or gone);
 - the body reports `ok:false`;
-- 10 s have passed;
+- 15 s have passed (raised from 10 s after sanity probe 2: bare-hand stone took > 10 s);
 - Gather is no longer safe (the existing hand gate: evening or a hostile ≤ 10).
 
 The unchanged Survive reflex floor (border, flee, hazard, starving eat) **always** pre-empts.
@@ -20,6 +20,14 @@ The unchanged Survive reflex floor (border, flee, hazard, starving eat) **always
 - W4: sparse menus.
 
 **Scope:** sandbox only, Gather role only. Survival a0 and Make a0 are unchanged and still answer and act. Arbitration order, SURE gate, EXPLORE 0.2, emergencies and Wander are all unchanged.
+
+**Development fixes from the sanity probes** (development data only; none of it becomes evidence):
+1. **Probe 1, 16:18Z:** the hold released whenever the dig was no longer *offered*. Fix: release only when it is no longer *executable*.
+2. **Probe 2, 16:29Z:** digging turns the head, so a body-relative direction pointed at another cell on the next tick. Fix: hold the ABSOLUTE cell the model chose. The motor (`digAt`) and the tracker use that cell. The hold limit rose to 15 s.
+
+3. **Probe 3, 16:41Z:** the tracker resolved the FIRST tick's cell after the dig had turned the head. Fix: a model dig act carries its decision-time cell from tick 1.
+
+Each fix was a fixture written RED first, then GREEN, with flags off still equal to 70bfe84 on 400/400.
 
 **Rollback:** both flags unset gives the 70bfe84 behaviour exactly; this is checked by a fixture.
 

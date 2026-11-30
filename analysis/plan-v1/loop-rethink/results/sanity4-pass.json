@@ -1,0 +1,181 @@
+{
+ "at": "2026-11-30T16:51:32.779Z",
+ "dir": "C:/Users/hrisch/Documents/minecraft-mind/sandbox/lr/sanity4",
+ "episodes": 4,
+ "ticks": 324,
+ "heldTicks": 29,
+ "heldShare": 0.08950617283950617,
+ "holdEnds": {
+  "resolved": 17,
+  "timeout": 1
+ },
+ "gatherQuestions": 298,
+ "namedDigQuestions": 290,
+ "twoSideDigQuestions": 179,
+ "modelAttempts": 18,
+ "preempted": 3,
+ "rows": 12,
+ "rowsR1": 9,
+ "hardRows": 2,
+ "excluded": {
+  "hand": 3,
+  "preempted": 3,
+  "acquired_under_other_layer": 1,
+  "ambiguous_drop": 2
+ },
+ "rowsPerEpisode": 3,
+ "projectedTrainRows": 264,
+ "statuses": {
+  "acquired": 10,
+  "preempted": 3,
+  "drop_not_collected": 2,
+  "broken_no_drop": 1,
+  "ambiguous_drop": 2
+ },
+ "funnel": {
+  "ticks": 324,
+  "categories": {
+   "hand_reflex": 2,
+   "hand_other": 94,
+   "model_argmax": 201,
+   "explored": 27
+  },
+  "shares": {
+   "hand_reflex": 0.006,
+   "hand_other": 0.29,
+   "model_argmax": 0.62,
+   "explored": 0.083
+  },
+  "byLayer": {
+   "survive": 2,
+   "wander": 90,
+   "gather": 51,
+   "survival": 181
+  },
+  "authority": {
+   "modelOwnTop": 0.6203703703703703,
+   "modelIncludingExplored": 0.7037037037037037
+  },
+  "roles": {
+   "answersOnTicks": {
+    "survival": 317,
+    "gather": 317,
+    "make": 324
+   },
+   "nonNothingAnswers": {
+    "survival": 281,
+    "gather": 160,
+    "make": 0
+   },
+   "wins": {
+    "survival": 181,
+    "gather": 47,
+    "make": 0
+   }
+  },
+  "gather": {
+   "questions": 298,
+   "questionsMenu2plus": 298,
+   "menuKeys": {
+    "dig ahead": 82,
+    "dig right": 46,
+    "nothing": 298,
+    "dig behind": 45,
+    "dig right-up": 17,
+    "dig ahead-down": 91,
+    "dig behind-down": 50,
+    "dig left": 59,
+    "dig left-down": 26,
+    "dig left-up": 17,
+    "dig ahead-up": 14,
+    "dig log": 20,
+    "pickup": 60,
+    "dig right-down": 15,
+    "dig behind-up": 7
+   },
+   "answersOnTicks": 317,
+   "gated": 0,
+   "gone": 89,
+   "exploredAnswers": 47,
+   "pickNonNothing": 160,
+   "confidentOwnPick": 71,
+   "confidentLostTo": {
+    "survival": 28
+   },
+   "arbitrationWins": 47,
+   "winsExplored": 4,
+   "winsResultOk": 35,
+   "answerAgeMsMedian": 1013
+  },
+  "attempts": {
+   "n": 21,
+   "byStatus": {
+    "preempted": 5,
+    "acquired": 11,
+    "drop_not_collected": 2,
+    "broken_no_drop": 1,
+    "ambiguous_drop": 2
+   },
+   "byProvStatus": {
+    "hand:preempted": 2,
+    "hand:acquired": 1,
+    "model:acquired": 8,
+    "explored:acquired": 2,
+    "model:preempted": 3,
+    "explored:drop_not_collected": 2,
+    "model:broken_no_drop": 1,
+    "model:ambiguous_drop": 2
+   },
+   "ownModel": 14,
+   "ownModelAcquired": 8,
+   "ownModelServerBreak": 7,
+   "independentOwnAcquisitions": 8,
+   "episodesWithAttempts": 4,
+   "keyByStatus": {
+    "dig left-up": {
+     "acquired": 1
+    },
+    "pickup": {
+     "acquired": 4,
+     "preempted": 2
+    },
+    "dig right-down": {
+     "acquired": 1
+    },
+    "dig behind-down": {
+     "acquired": 1,
+     "broken_no_drop": 1
+    },
+    "dig behind": {
+     "acquired": 1
+    },
+    "dig left-down": {
+     "preempted": 1
+    },
+    "dig ahead-down": {
+     "ambiguous_drop": 1
+    },
+    "dig ahead": {
+     "ambiguous_drop": 1
+    }
+   },
+   "acquiredItems": {
+    "hand:dirt": 1,
+    "model:dirt": 9,
+    "explored:dirt": 2
+   }
+  }
+ },
+ "errors": [],
+ "checks": {
+  "noJobErrors": true,
+  "ticked": true,
+  "namedDigOptions": true,
+  "heldTicks": true,
+  "holdsEnd": true,
+  "attemptsResolved": true,
+  "preemptedShareOk": true,
+  "supportProjection": true
+ },
+ "pass": true
+}
