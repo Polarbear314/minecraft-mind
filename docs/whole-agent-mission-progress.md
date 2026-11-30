@@ -1212,3 +1212,8 @@ Gates, applied as declared:
 - **Who is deciding:** the last 3,000 ticks show the floor choosing returnInside 2,353 times, and no model decision at all. So the models have made none of the decisions for at least that stretch.
 - **Respawns:** none since 11-28 19:45 UTC, so it has stayed alive the whole time.
 - **Action:** none, per alert-only mode (SP4). The watcher loop stopped once with exit code 4 and was restarted. Reported to the plan session.
+
+## 2026-11-30 06:05 UTC: the live server and agent have been down since 06:03 UTC; watcher stopped
+- **What happened (as reported by the plan session):** a Windows restart started at 06:02:42 UTC closed every node and java process, including the live Minecraft server and the live agent. The restart itself failed, so the PC stayed up. Nothing live has been restarted.
+- **The floor-loop finding stands, but only for the time before 06:03 UTC:** about 31 hours motionless at (-173.7, 2, 643.5), with returnInside chosen 2,353 times in 3,000 ticks. Any stuck readings after 06:03 UTC come from the outage, not the loop.
+- **Watcher:** stopped, because there are no live ticks to watch. It starts again only after the live stack is restarted by the user's decision.
