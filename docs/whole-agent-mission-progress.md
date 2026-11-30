@@ -1206,3 +1206,9 @@ Gates, applied as declared:
 - **Disclosure:** the trap that began at 19:45 UTC counts as unassisted live time.
 - **Watcher:** runs alert-only. After each alert it waits 30 minutes, then restarts. Alerts are logged in `stall-watch.log` and nothing else is done.
 - **Waiting on the user:** the sinking spawn column at (-172, 618) needs a terrain or spawn decision.
+
+## 2026-11-30 06:05 UTC: motionless for about 31 hours at (-173.7, 2, 643.5); the floor holds the body with returnInside
+- **Alerts:** in alert-only mode the watcher raised 64 alerts. 62 of them were at exactly (-173.7, 2, 643.5), from 11-28 23:15 UTC to 11-30 05:46 UTC. The x/z range is 0.0 and y never changes. Health 20, food 11, no hostiles, no sky.
+- **Who is deciding:** the last 3,000 ticks show the floor choosing returnInside 2,353 times, and no model decision at all. So the models have made none of the decisions for at least that stretch.
+- **Respawns:** none since 11-28 19:45 UTC, so it has stayed alive the whole time.
+- **Action:** none, per alert-only mode (SP4). The watcher loop stopped once with exit code 4 and was restarted. Reported to the plan session.
