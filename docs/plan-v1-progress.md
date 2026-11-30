@@ -815,3 +815,17 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - **Live** :25565/:3010/agent still DOWN since 06:02Z; nothing live touched.
 - **Report:** `C:/Users/hrisch/Documents/mindbot-gather-own-consequence-result-20261129.md`.
 - **Next decision** (user): ONE new pre-registered, larger Gather collection on the C1 body (only if the C1 trial is safe), or stop the Gather line.
+
+## 2026-11-30 15:52Z: CURRENT SCOPE: learning-loop rethink (supersedes the Gather own-consequence and eat-feasibility scopes as the current scope; both stay as history)
+- **Owner:** session "MindBot — learning-loop rethink 2026-11-30", worktree `.claude/worktrees/recursing-colden-0f7e92`, branch `claude/recursing-colden-0f7e92` (41b2e94 at start). Prior owner local_a6ec8259 is terminal.
+- **Brief:** `C:/Users/hrisch/Documents/mindbot-learning-loop-rethink-meta-prompt-20261130.md`: stage-1 retrospective → ONE design → bounded sandbox evidence → at most ONE candidate fit → fresh parent-vs-candidate play. No live change, deployment or hold lift.
+- **Verified at 15:50Z (read-only):**
+  - no java, node or MindBot python processes;
+  - ports 25565 / 25569 / 3010 / 3015–3017 not listening (live is still DOWN; not restarted);
+  - no active `logs/layers/write/write.lock` (only released ones);
+  - no sandbox run.lock;
+  - GPU idle (824 MiB used).
+  - The dirty files are other sessions' and are left alone.
+- **Durable paths:**
+  - `analysis/plan-v1/loop-rethink/{RETROSPECTIVE,DESIGN,PROTOCOL,STATUS}.md`;
+  - result: `C:/Users/hrisch/Documents/mindbot-learning-loop-rethink-result-20261130.md`.
