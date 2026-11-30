@@ -80,3 +80,20 @@ This file was written and committed BEFORE any development gameplay. Section 4 a
   - **not shadowed:** in M1, executed avoid acts ≥ 25 % of the ticks with a zombie ≤ 10 blocks away (S1's support);
   - the motor moves: median tick-to-tick displacement after an unblocked stepDir ≥ 1.0 block.
 - **If shadowed:** this is a STOP/REASSESS (brief A6). No bridge variant is fitted to gameplay. The single required design decision is reported: whether the hand-written flee (and the evening hostile-on-top flee) is released for Survival's model in BOTH M arms.
+
+## 5. Development result (2026-11-29 23:36–00:08Z; `dev-result/`). Gate A = STOP/REASSESS
+**What `feas.js` reported (VIABLE):**
+- served patches correct (S1 / a0 at start and end; every avoid answer's patch matched its arm);
+- no errors; unknown ≤ 2 %;
+- 238 executed avoid acts in M1;
+- the flee did NOT shadow S1: executed avoid acts took 181 of 242 M1 ticks (74.8 %) with a zombie ≤ 10, the hand flee 61;
+- the median free step was 1.82 blocks.
+
+**Why gate A still stops.** The brief's A6 lists "mostly unexecutable choices" and "false motor success" as genuine STOP/REASSESS conditions. My `feas.js` did not encode them; that omission is mine. Measured on the same dev data:
+- **Mostly unexecutable:** only 27 of 238 executed S1 steps (11 %) moved the body ≥ 0.5 block by the next tick. 202 of 238 went into a direction flagged blocked. 155 of those were the same act (+z into a wall), with the body in a hole it had dug (y 45, walled on three sides).
+- **False motor success:** `stepDir` reported `ok: walked …` on every one of them.
+- **Interface mismatch the bridge cannot repair faithfully:** on 260 of 302 exposure ticks (86 %) the zombie was > 1.5 blocks above or below the body (> 3 blocks on 215). S1's input has no height and says "flat ground". Adding height or step facts would be new input that S1 never learned from, i.e. a new learning problem, not a bridge.
+- **Opportunity:** both pit runs (copied p4 start, night, 10 min) had 0 zombie ticks; all exposure came from the ordinary start.
+- **Outcomes, shown for completeness and not used:** M1 ordinary 1 death ("slain by Zombie"), 6 damage ticks during exposure. Model share: d1 pit M1 68.4 %, d2 pit M0 90.7 %, d3 ord M1 70.8 %.
+
+**Consequence (brief C, "if A fails"):** stop and report the exact problem. No fresh three-arm blocks, no bridge variant, no new training recipe. The six fresh blocks were not run.

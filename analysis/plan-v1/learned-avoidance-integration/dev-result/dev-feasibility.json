@@ -1,0 +1,227 @@
+{
+ "rule": {
+  "MIN_AVOID_EXEC": 30,
+  "MIN_SUPPORT_EXEC_SHARE": 0.25,
+  "MIN_STEP_MEDIAN": 1,
+  "UNKNOWN_MAX": 0.02
+ },
+ "episodes": [
+  {
+   "id": "d1-pit-M1",
+   "arm": "M1",
+   "ticks": 374,
+   "modelShare": 0.6844919786096256,
+   "categories": {
+    "hand_other": 21,
+    "hand_wander_fallback": 95,
+    "model_argmax": 214,
+    "model_valid_argmax": 42,
+    "hand_emergency": 2
+   },
+   "unknownShare": 0,
+   "deaths": 0,
+   "serverPreDeath": 44.37760590690029,
+   "cells": 93,
+   "errors": [],
+   "patchesStart": {
+    "gather": null,
+    "gatheru": null,
+    "gatherl": null,
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0",
+    "survivals1": "S1"
+   },
+   "patchesEnd": {
+    "gather": null,
+    "gatheru": null,
+    "gatherl": null,
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0",
+    "survivals1": "S1"
+   },
+   "avoid": {
+    "ticks": 378,
+    "zombie16": 0,
+    "zombie10": 0,
+    "avoidAsked": 0,
+    "avoidExec": 0,
+    "avoidExec10": 0,
+    "flee10": 0,
+    "otherHand10": 0,
+    "patchMismatch": 0,
+    "dirs": {},
+    "supportExecShare": null,
+    "stepFreeMedian": null,
+    "stepBlockedMedian": null,
+    "nStepFree": 0,
+    "nStepBlocked": 0
+   }
+  },
+  {
+   "id": "d2-pit-M0",
+   "arm": "M0",
+   "ticks": 389,
+   "modelShare": 0.9074550128534704,
+   "categories": {
+    "hand_other": 16,
+    "hand_wander_fallback": 20,
+    "model_argmax": 352,
+    "model_valid_argmax": 1
+   },
+   "unknownShare": 0,
+   "deaths": 0,
+   "serverPreDeath": 21.965294813070262,
+   "cells": 25,
+   "errors": [],
+   "patchesStart": {
+    "gather": null,
+    "gatheru": null,
+    "gatherl": null,
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0",
+    "survivals1": "S1"
+   },
+   "patchesEnd": {
+    "gather": null,
+    "gatheru": null,
+    "gatherl": null,
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0",
+    "survivals1": "S1"
+   },
+   "avoid": {
+    "ticks": 392,
+    "zombie16": 0,
+    "zombie10": 0,
+    "avoidAsked": 0,
+    "avoidExec": 0,
+    "avoidExec10": 0,
+    "flee10": 0,
+    "otherHand10": 0,
+    "patchMismatch": 0,
+    "dirs": {},
+    "supportExecShare": null,
+    "stepFreeMedian": null,
+    "stepBlockedMedian": null,
+    "nStepFree": 0,
+    "nStepBlocked": 0
+   }
+  },
+  {
+   "id": "d3-ord-M1",
+   "arm": "M1",
+   "ticks": 391,
+   "modelShare": 0.7084398976982097,
+   "categories": {
+    "hand_other": 15,
+    "hand_wander_fallback": 33,
+    "model_argmax": 272,
+    "model_valid_argmax": 5,
+    "hand_emergency": 65,
+    "unknown": 1
+   },
+   "unknownShare": 0.0025575447570332483,
+   "deaths": 1,
+   "serverPreDeath": 50.13288118326245,
+   "cells": 77,
+   "errors": [],
+   "patchesStart": {
+    "gather": null,
+    "gatheru": null,
+    "gatherl": null,
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0",
+    "survivals1": "S1"
+   },
+   "patchesEnd": {
+    "gather": null,
+    "gatheru": null,
+    "gatherl": null,
+    "gathera": "v5+a0",
+    "survivala": "a0",
+    "makea": "a0",
+    "survivals1": "S1"
+   },
+   "avoid": {
+    "ticks": 394,
+    "zombie16": 302,
+    "zombie10": 242,
+    "avoidAsked": 302,
+    "avoidExec": 238,
+    "avoidExec10": 181,
+    "flee10": 61,
+    "otherHand10": 0,
+    "patchMismatch": 0,
+    "dirs": {
+     "-x": 57,
+     "-z": 5,
+     "+z": 167,
+     "+x": 9
+    },
+    "supportExecShare": 0.7479338842975206,
+    "stepFreeMedian": 1.8248287590894696,
+    "stepBlockedMedian": 0,
+    "nStepFree": 36,
+    "nStepBlocked": 202
+   }
+  }
+ ],
+ "gates": {
+  "served": true,
+  "noErrors": true,
+  "unknown": true,
+  "avoidExecuted": true,
+  "notShadowed": true,
+  "motorMoves": true,
+  "VIABLE": true
+ },
+ "summary": {
+  "VIABLE": true,
+  "gates": {
+   "served": true,
+   "noErrors": true,
+   "unknown": true,
+   "avoidExecuted": true,
+   "notShadowed": true,
+   "motorMoves": true,
+   "VIABLE": true
+  },
+  "m1AvoidExec": 238,
+  "m1Zombie10": 242,
+  "m1AvoidExec10": 181,
+  "m1SupportExecShare": 0.748,
+  "modelShares": [
+   [
+    "d1-pit-M1",
+    0.684
+   ],
+   [
+    "d2-pit-M0",
+    0.907
+   ],
+   [
+    "d3-ord-M1",
+    0.708
+   ]
+  ],
+  "deaths": [
+   [
+    "d1-pit-M1",
+    0
+   ],
+   [
+    "d2-pit-M0",
+    0
+   ],
+   [
+    "d3-ord-M1",
+    1
+   ]
+  ]
+ }
+}

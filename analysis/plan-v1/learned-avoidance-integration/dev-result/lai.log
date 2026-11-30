@@ -1,0 +1,8 @@
+[lai] 2026-11-29T23:35:39.354Z setup done
+[lai] 2026-11-29T23:36:58.459Z d1-pit-M1 playing 10 min (The time is 13060)
+[lai] 2026-11-29T23:47:02.623Z d1-pit-M1 done {"at":"2026-11-29T23:47:02.623Z","errors":[],"restarts":0}
+[lai] 2026-11-29T23:47:51.881Z d2-pit-M0 playing 10 min (The time is 13060)
+[lai] 2026-11-29T23:57:56.015Z d2-pit-M0 done {"at":"2026-11-29T23:57:56.014Z","errors":[],"restarts":0}
+[lai] 2026-11-29T23:58:29.584Z d3-ord-M1 playing 10 min (The time is 13060)
+[lai] 2026-11-30T00:08:33.308Z d3-ord-M1 done {"at":"2026-11-30T00:08:33.308Z","errors":[],"restarts":0}
+[lai] 2026-11-30T00:08:33.375Z DEV {"VIABLE":true,"gates":{"served":true,"noErrors":true,"unknown":true,"avoidExecuted":true,"notShadowed":true,"motorMoves":true,"VIABLE":true},"m1AvoidExec":238,"m1Zombie10":242,"m1AvoidExec10":181,"m1SupportExecShare":0.748,"modelShares":[["d1-pit-M1",0.684],["d2-pit-M0",0.907],["d3-ord-M1",0.708]],"deaths":[["d1-pit-M1",0],["d2-pit-M0",0],["d3-ord-M1",1]]}
