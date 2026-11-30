@@ -376,8 +376,7 @@ const gatherOutcome = (process.env.GATHER_OUTCOME || '').trim().toLowerCase() ==
   bot,
   // the server's own block state at a suspected break (sandbox RCON); unknown without RCON
   serverCheck: gocRcon ? async (p) => { const out = String(await gocRcon.command(`execute if block ${Math.floor(p.x)} ${Math.floor(p.y)} ${Math.floor(p.z)} minecraft:air`)); return /passed/i.test(out) ? true : /failed/i.test(out) ? false : null; } : null,
-  write: (r) => { try { const day = new Date().toISOString().slice(0, 10); require('fs').appendFileSync(require('path').join(config.decisionLogDir, `gather-attempts-${day}.jsonl`), JSON.stringify(r) + '
-'); } catch (_) { /* never */ } },
+  write: (r) => { try { const day = new Date().toISOString().slice(0, 10); require('fs').appendFileSync(require('path').join(config.decisionLogDir, `gather-attempts-${day}.jsonl`), JSON.stringify(r) + '\n'); } catch (_) { /* never */ } },
 }) : null;
 // Plan v1.1: the server's own death line ("MindBot was slain by Zombie") goes into the death record as heard.
 bot.on('messagestr', (m) => {
