@@ -23,7 +23,7 @@ const ENV_STRIP = /^(SURVIVAL_|NIGHTLY_|TEACHER|DECISION_MODE|MC_|RCON_|VAULT_PA
 // ---- the registered design (PROTOCOL.md): 4 matched pairs x 4 episodes x 6 min, ABBA pair order ----
 const CENTER = [-191.5, 608.5]; const SPREAD = 26; const PIT = '-173.7 2 643.5';
 const KIT = [['bread', 6], ['dirt', 16]];
-const FOOD_TARGET = 11; const EPISODE_SEC = 360;
+const FOOD_TARGET = 11; const EPISODE_SEC = 360; const EPISODE_SEC_DEV = { v: null }; // dev check only (90 s)
 const KINDS = [{ k: 'day', time: 1000 }, { k: 'day', time: 6000 }, { k: 'dusk', time: 11800 }, { k: 'pit', time: 13500 }];
 const ORDER = [['H', 'F1'], ['F1', 'H'], ['F1', 'H'], ['H', 'F1']];
 function prng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
@@ -134,7 +134,7 @@ async function episode(rcon, e, job, rec, st) {
   const r = { id: e.id, kind: e.kind, t0: iso(), start: parsePos(await cmd(`data get entity ${BOT} Pos`)), food0: await food(), health0: parseNum(await cmd(`data get entity ${BOT} Health`)), inv0: parseInventory(await cmd(`data get entity ${BOT} Inventory`)), track: [] };
   if (!(r.food0 != null && r.food0 <= FOOD_TARGET)) errs.push(`${e.id}: food drain did not reach ${FOOD_TARGET} (food ${r.food0})`);
   fs.writeFileSync(EPFILE, `${job.id}/${e.id}`);
-  r.playStart = iso(); const end = Date.now() + EPISODE_SEC * 1000;
+  r.playStart = iso(); const end = Date.now() + (EPISODE_SEC_DEV.v || EPISODE_SEC) * 1000;
   while (Date.now() < end) { await sleep(10000); r.track.push({ ts: iso(), pos: parsePos(await cmd(`data get entity ${BOT} Pos`)), hp: parseNum(await cmd(`data get entity ${BOT} Health`)), food: await food() }); }
   r.playEnd = iso(); fs.writeFileSync(EPFILE, '');
   r.food1 = await food(); r.inv1 = parseInventory(await cmd(`data get entity ${BOT} Inventory`)); r.end = parsePos(await cmd(`data get entity ${BOT} Pos`));
@@ -227,8 +227,36 @@ async function runStage(name) {
   }
 }
 
+// Harness check (never part of any verdict): ONE 90-s H episode at a start used by no stage (seed 7399), in sandbox/eatf/dev.
+// Checks the in-game mechanics only (food drain, RCON reads, patch read-back, ticks in window, episode attribution); no outcome is compared.
+async function devCheck() {
+  checkFrozen();
+  if (fs.existsSync(WRITE_LOCK)) throw new Error(`GPU/gameplay lock held: ${fs.readFileSync(WRITE_LOCK, 'utf8').slice(0, 200)}`);
+  if (await portOpen(PORT)) throw new Error(`port ${PORT} busy`);
+  const out = path.join(B, 'dev-check.json'); if (readJson(out)) { say('dev check exists (kept)'); return readJson(out); }
+  fs.writeFileSync(WRITE_LOCK, JSON.stringify({ pid: process.pid, by: 'eat-feasibility-trial', ts: iso(), why: 'harness dev check (one 90-s episode, not part of any verdict)' }));
+  let res;
+  try {
+    await ensureService();
+    const r = prng(7399); const ep = { id: 'dev-e1-day', kind: 'day', time: 1000, x: Math.round((CENTER[0] + (r() * 2 - 1) * SPREAD) * 10) / 10, z: Math.round((CENTER[1] + (r() * 2 - 1) * SPREAD) * 10) / 10 };
+    const savedSec = EPISODE_SEC_DEV.v; EPISODE_SEC_DEV.v = 90;
+    const job = { id: 'dev-H', pair: 'dev', arm: 'H', episodes: [ep] };
+    const jdir = path.join(B, 'dev', 'dev-H'); if (fs.existsSync(jdir)) fs.renameSync(jdir, `${jdir}-earlier-${Date.now()}`);
+    const rec = await runJob(job, jdir, {}); EPISODE_SEC_DEV.v = savedSec;
+    const L = require('./eft_score').loadJob(jdir); const e = rec.results[0] || {};
+    const st = e.playStart ? require('./eft_score').episodeStats(L, e) : null;
+    const checks = { noJobErrors: rec.errors.length === 0, patchesStartEnd: patchesOk(rec.serviceStart) && patchesOk(rec.serviceEnd), foodDrained: e.food0 != null && e.food0 >= 6 && e.food0 <= FOOD_TARGET,
+      inventoryRead: !!(e.inv0 && e.inv0.bread === 6 && e.inv0.dirt === 16), positionRead: !!(e.start && e.end), ticksInWindow: !!(st && st.ticks >= 20), unknownZero: !!(st && st.unknown === 0),
+      obsV2: L.ticks.some((t) => t.aff && t.aff.obs === 'v2'), deathsFileOrNone: true };
+    res = { at: iso(), pass: Object.values(checks).every(Boolean), checks, episode: e.id, food0: e.food0, inv0: e.inv0, ticks: st && st.ticks, errors: rec.errors };
+  } catch (err) { res = { at: iso(), pass: false, error: err.message }; }
+  finally { try { fs.renameSync(WRITE_LOCK, `${WRITE_LOCK}.eat-feasibility-dev-released-${iso().replace(/[:.]/g, '')}`); } catch (_) { /* gone */ } }
+  writeJson(out, res); say(`DEV CHECK ${JSON.stringify(res)}`); return res;
+}
+
 if (require.main === module) {
   const c = process.argv[2];
+  if (c === '--dev') { devCheck().then((r) => { process.exitCode = r && r.pass ? 0 : 2; }).catch((e) => { say(`error ${e.stack}`); process.exitCode = 1; }); return; }
   const go = c === '--setup' ? setup()
     : c === '--gen' ? Promise.resolve((() => { const p = makePlans(); writeJson(path.join(__dirname, 'plans', 'stage1.json'), p.stage1); writeJson(path.join(__dirname, 'plans', 'stage2.json'), p.stage2); console.log('plans written'); })())
       : c === '--run' ? runStage(process.argv[3]) : c === '--stop-service' ? Promise.resolve(stopService()) : Promise.resolve(console.log('usage: --setup | --gen | --run <stage1|stage2> | --stop-service'));

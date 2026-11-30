@@ -55,6 +55,19 @@ All arms use one agent code copy: branch `claude/eat-feasibility` at the commit 
 - **Runs ONLY IF** stage 1 is VALID, had no harm stop, and F1's pooled own-choice share is ≤ 0.70 (§7: "F2 only if F1 ≤ 70 %").
 - **Not run** when F1 passes AUTH, or when stage 1 is invalid or harm-stopped.
 
+**Harness dev check (before stage 1; never part of any verdict):** `eft.js --dev` runs ONE 90-s H episode at a start no stage uses (seed 7399), in `sandbox/eatf/dev`.
+- **It checks mechanics only:**
+  - no job errors;
+  - patches read back at start and end;
+  - food drained to [6, 11];
+  - inventory = kit;
+  - positions read;
+  - ≥ 20 ticks in the window;
+  - 0 unknown ticks;
+  - OBS v2 present.
+- **It compares no outcome.**
+- **If it fails,** stage 1 does not start. The harness may then be fixed and re-frozen, still before any stage data, with the failure kept and disclosed.
+
 ## Accounting (`eft_score.js`; every tick in the play window, no exclusions)
 **Category per tick (who chose the executed act):**
 - **model_own** (numerator): an open-model role (Survival, Gather, Make) won with its own top choice.

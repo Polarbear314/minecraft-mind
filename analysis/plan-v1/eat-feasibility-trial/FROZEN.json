@@ -1,9 +1,9 @@
 {
- "frozenAt": "2026-11-30T06:49:10.458Z",
- "note": "frozen before any trial episode; no gameplay has run",
+ "frozenAt": "2026-11-30T06:49:59.828Z",
+ "note": "v2: adds the non-counted harness dev check; frozen before any trial or dev episode; no gameplay has run. v1 (FROZEN-v1-superseded.json) differed only by the dev check.",
  "shas": {
-  "PROTOCOL.md": "6bd4459f4f3cea9a08b1d0ca0208e64a9404959c353fdcd02b39bd5dfb586cfb",
-  "eft.js": "2a86989303e01ac1527cc67b1a9b2954c255bd444426543d9176be1230f8b315",
+  "PROTOCOL.md": "7e29bcb295b11b68b513071aa6773af6e7a7ff1509c7457b93c86629d5388696",
+  "eft.js": "a24763bf5742c60748448c32eb8cdf2d65cce2af7140d0f17f5c9b72b0010d24",
   "eft_score.js": "c7a9af6b098233868d55f20ff734092eec58b01703da6420e961c13162233993",
   "eft_score.test.js": "f3be2d4b25d64b11620156809c7dcb99db16e16869463939536b99c162361c6c",
   "plans/stage1.json": "d20b2b1feaf311273e2fbf68065a39c2fe4b6556bd1b6ad8c8ffc8288387da38",

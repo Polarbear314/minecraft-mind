@@ -1,0 +1,24 @@
+{
+ "frozenAt": "2026-11-30T06:49:10.458Z",
+ "note": "frozen before any trial episode; no gameplay has run",
+ "shas": {
+  "PROTOCOL.md": "6bd4459f4f3cea9a08b1d0ca0208e64a9404959c353fdcd02b39bd5dfb586cfb",
+  "eft.js": "2a86989303e01ac1527cc67b1a9b2954c255bd444426543d9176be1230f8b315",
+  "eft_score.js": "c7a9af6b098233868d55f20ff734092eec58b01703da6420e961c13162233993",
+  "eft_score.test.js": "f3be2d4b25d64b11620156809c7dcb99db16e16869463939536b99c162361c6c",
+  "plans/stage1.json": "d20b2b1feaf311273e2fbf68065a39c2fe4b6556bd1b6ad8c8ffc8288387da38",
+  "plans/stage2.json": "e975ae4e03ed33954c2cfbeb2857ea8626c2f49803eb243aece275bb4ecfec44"
+ },
+ "branchCommit": "0210170b86e2ed6f50102d7be4d811c36910406f",
+ "agentCodeSha": "b9d829aa02bf3707d31f8529f4806bd4a41443b6e35cd99638da4b8e09c6e247",
+ "cortexSha": "d3b5d5cbf022f345b8742b95e4eeeb5b4acc92a39f7c94de0e68eedce67d9424",
+ "patches": {
+  "gather-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a",
+  "gather-v5.pt": "e04be66a4f263b6fa478cd49c366680ad0c20e7ee69c011d6a9ffb33191e3fd4",
+  "gathera-current.json": "ea520faf7252c739c77877d2e9b657b0db0015514533c24b5b5cfa1aae20aa70",
+  "make-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a",
+  "makea-current.json": "9d749c4f3832cc14c0d4d3609e9df776987ce5568e7c713681a69de7eff696a2",
+  "survival-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a",
+  "survivala-current.json": "ac0b174e3186e9888f65d96fa085370f9808c11eba4f24836d194b7ee212de50"
+ }
+}
