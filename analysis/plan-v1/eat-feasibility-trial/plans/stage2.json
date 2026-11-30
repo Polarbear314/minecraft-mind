@@ -1,0 +1,142 @@
+{
+ "name": "stage2",
+ "condition": "run only if stage-1 is VALID, no harm stop, and F1 pooled own-choice share <= 0.70",
+ "jobs": [
+  {
+   "id": "p1-F2",
+   "pair": "p1",
+   "arm": "F2",
+   "episodes": [
+    {
+     "id": "p1-e1-day",
+     "kind": "day",
+     "time": 1000,
+     "x": -214.1,
+     "z": 608.9
+    },
+    {
+     "id": "p1-e2-day",
+     "kind": "day",
+     "time": 6000,
+     "x": -172,
+     "z": 630.6
+    },
+    {
+     "id": "p1-e3-dusk",
+     "kind": "dusk",
+     "time": 11800,
+     "x": -204.3,
+     "z": 616.8
+    },
+    {
+     "id": "p1-e4-pit",
+     "kind": "pit",
+     "time": 13500,
+     "tp": "-173.7 2 643.5"
+    }
+   ]
+  },
+  {
+   "id": "p2-F2",
+   "pair": "p2",
+   "arm": "F2",
+   "episodes": [
+    {
+     "id": "p2-e1-day",
+     "kind": "day",
+     "time": 1000,
+     "x": -214.1,
+     "z": 613.6
+    },
+    {
+     "id": "p2-e2-day",
+     "kind": "day",
+     "time": 6000,
+     "x": -188.4,
+     "z": 632.5
+    },
+    {
+     "id": "p2-e3-dusk",
+     "kind": "dusk",
+     "time": 11800,
+     "x": -169.6,
+     "z": 603.6
+    },
+    {
+     "id": "p2-e4-pit",
+     "kind": "pit",
+     "time": 13500,
+     "tp": "-173.7 2 643.5"
+    }
+   ]
+  },
+  {
+   "id": "p3-F2",
+   "pair": "p3",
+   "arm": "F2",
+   "episodes": [
+    {
+     "id": "p3-e1-day",
+     "kind": "day",
+     "time": 1000,
+     "x": -214,
+     "z": 618.3
+    },
+    {
+     "id": "p3-e2-day",
+     "kind": "day",
+     "time": 6000,
+     "x": -204.8,
+     "z": 634.4
+    },
+    {
+     "id": "p3-e3-dusk",
+     "kind": "dusk",
+     "time": 11800,
+     "x": -187,
+     "z": 590.5
+    },
+    {
+     "id": "p3-e4-pit",
+     "kind": "pit",
+     "time": 13500,
+     "tp": "-173.7 2 643.5"
+    }
+   ]
+  },
+  {
+   "id": "p4-F2",
+   "pair": "p4",
+   "arm": "F2",
+   "episodes": [
+    {
+     "id": "p4-e1-day",
+     "kind": "day",
+     "time": 1000,
+     "x": -214,
+     "z": 623
+    },
+    {
+     "id": "p4-e2-day",
+     "kind": "day",
+     "time": 6000,
+     "x": -169.2,
+     "z": 584.3
+    },
+    {
+     "id": "p4-e3-dusk",
+     "kind": "dusk",
+     "time": 11800,
+     "x": -204.3,
+     "z": 629.4
+    },
+    {
+     "id": "p4-e4-pit",
+     "kind": "pit",
+     "time": 13500,
+     "tp": "-173.7 2 643.5"
+    }
+   ]
+  }
+ ]
+}
