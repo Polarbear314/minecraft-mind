@@ -144,3 +144,21 @@ test('server-validation regression (server_refuses): client-predicted air revert
   adv(100); bot.emit('blockUpdate', block([2, 64, 0], 'air'), block([2, 64, 0], 'oak_log')); adv(21000);
   assert.strictEqual(out[0].status, 'client_only_break'); assert.strictEqual(out[0].serverBreakAt, null); assert.strictEqual(out[0].reverts, 1);
 });
+
+test('server check (sandbox RCON): client air with NO revert packet but the server says the block is still there = client_only_break', async () => {
+  let t = 1000; const out = []; const bot = fakeBot(); let asked = 0;
+  const go = createGatherOutcome({ bot, now: () => t, write: (r) => out.push(r), timeoutMs: 20000, episode: () => 'ep', serverCheck: async () => { asked += 1; return false; } });
+  go.noteTick({ action: gatherDig([2, 64, 0], 'oak_log') }); t += 2000;
+  bot.emit('blockUpdate', block([2, 64, 0], 'oak_log'), block([2, 64, 0], 'air')); t += 1600; go.poll(); await new Promise((r) => setImmediate(r));
+  t += 21000; go.poll();
+  assert.strictEqual(asked, 1); assert.strictEqual(out[0].status, 'client_only_break'); assert.strictEqual(out[0].serverRefused, true);
+});
+
+test('server check confirms a no-drop break (stone by hand) = broken_no_drop confirmedBy server', async () => {
+  let t = 1000; const out = []; const bot = fakeBot();
+  const go = createGatherOutcome({ bot, now: () => t, write: (r) => out.push(r), timeoutMs: 20000, episode: () => 'ep', serverCheck: async () => true });
+  go.noteTick({ action: gatherDig([1, 63, 0], 'stone') }); t += 7500;
+  bot.emit('blockUpdate', block([1, 63, 0], 'stone'), block([1, 63, 0], 'air')); t += 1600; go.poll(); await new Promise((r) => setImmediate(r));
+  t += 21000; go.poll();
+  assert.strictEqual(out[0].status, 'broken_no_drop'); assert.strictEqual(out[0].confirmedBy, 'server');
+});

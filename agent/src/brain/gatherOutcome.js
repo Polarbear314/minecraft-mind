@@ -14,7 +14,7 @@ const isAir = (b) => !b || /^(air|cave_air|void_air)$/.test(b.name);
 
 function defaultResolveAt() { try { return require('../actions/bodyFrame').resolve; } catch (_) { return null; } }
 
-function createGatherOutcome({ bot, write, now = () => Date.now(), timeoutMs = 20000, resolveAt = defaultResolveAt(), episode = () => { const f = process.env.GOC_EPISODE_FILE; if (f) { try { return require('fs').readFileSync(f, 'utf8').trim() || null; } catch (_) { return null; } } return process.env.GOC_EPISODE || null; } } = {}) {
+function createGatherOutcome({ bot, write, now = () => Date.now(), timeoutMs = 20000, resolveAt = defaultResolveAt(), serverCheck = null, episode = () => { const f = process.env.GOC_EPISODE_FILE; if (f) { try { return require('fs').readFileSync(f, 'utf8').trim() || null; } catch (_) { return null; } } return process.env.GOC_EPISODE || null; } } = {}) {
   let seq = 0; const open = []; let current = null;
   const inv = () => { const m = {}; try { for (const i of bot.inventory.items()) m[i.name] = (m[i.name] || 0) + (i.count || 1); } catch (_) { /* none */ } return m; };
   const drops = new Map(); // entity id -> { attempts: [ids], name, count, at }
@@ -79,6 +79,16 @@ function createGatherOutcome({ bot, write, now = () => Date.now(), timeoutMs = 2
     for (const a of at(newB.position)) if (a.serverBreakAt == null && a.breakCandAt == null) { a.breakCandAt = now(); a.brokenName = oldB ? oldB.name : a.target.name; }
   }
   function confirm(a, t) { if (a.serverBreakAt == null && a.breakCandAt != null) { a.serverBreakAt = a.breakCandAt; a.confirmedBy = a.confirmedBy || 'settle'; } }
+  // serverCheck(pos) -> Promise<true air | false not air | null unknown>: the SERVER's own block state (sandbox: RCON 'execute if block').
+  // Server validation 11-30: when the server refuses a break the client may stay desynced (air) with no revert packet, so the client
+  // view alone cannot confirm a no-drop break.
+  function check(a) {
+    a.checking = true; const cand = a.breakCandAt;
+    Promise.resolve().then(() => serverCheck(a.target.pos)).then((air) => {
+      a.checking = false; if (a.serverBreakAt != null || a.breakCandAt !== cand) return;
+      if (air === true) { a.serverBreakAt = cand; a.confirmedBy = 'server'; } else if (air === false) { a.reverts = (a.reverts || 0) + 1; a.serverRefused = true; a.breakCandAt = null; } else { a.unverified = true; confirm(a); }
+    }).catch(() => { a.checking = false; a.unverified = true; confirm(a); });
+  }
   function onSpawn(e) {
     if (!e || e.name !== 'item' || !e.position) return; const t = now();
     const bt = (a) => (a.serverBreakAt != null ? a.serverBreakAt : a.breakCandAt);
@@ -134,13 +144,13 @@ function createGatherOutcome({ bot, write, now = () => Date.now(), timeoutMs = 2
     const rec = { id: a.id, episode: a.episode, t0: new Date(a.t0).toISOString(), type: a.type, at: a.at, key: a.key, p: a.p, q: a.q, prov: a.prov,
       target: { pos: a.target.pos ? [a.target.pos.x, a.target.pos.y, a.target.pos.z] : null, name: a.target.name, how: a.target.how, entityId: a.target.entityId ?? null },
       ticks: a.ticks, results: a.results.slice(0, 6), reason: a.failedReason, status: statusOf(a), brokenName: a.brokenName,
-      clientDoneAt: rel(a.clientDoneAt), reverts: a.reverts || 0, confirmedBy: a.confirmedBy || null, abortedAt: rel(a.abortedAt), serverBreakAt: rel(a.serverBreakAt), dropAt: rel(a.dropAt), pickupAt: rel(a.pickupAt),
+      clientDoneAt: rel(a.clientDoneAt), reverts: a.reverts || 0, confirmedBy: a.confirmedBy || null, serverRefused: !!a.serverRefused, unverified: !!a.unverified, abortedAt: rel(a.abortedAt), serverBreakAt: rel(a.serverBreakAt), dropAt: rel(a.dropAt), pickupAt: rel(a.pickupAt),
       drops: a.drops.map((id) => { const d = drops.get(id); return { name: d.name, count: d.count }; }), ambiguousDrops: a.ambiguousDrops, acquired: a.acquired, takenByOther: a.takenByOther,
       otherPickups: a.otherPickups.map((o) => ({ name: o.name, at: o.at - a.t0, ambiguous: o.ambiguous })), preemptedBy: a.preemptedBy, preemptedAt: rel(a.preemptedAt), invDelta: delta, timeoutMs };
     try { write(rec); } catch (_) { /* logging never breaks the body */ }
   }
-  function poll() { const t = now(); for (const a of open) if (!a.ended && a.breakCandAt != null && a.serverBreakAt == null && t - a.breakCandAt >= SETTLE) confirm(a, t);
-    for (const a of open) if (!a.ended && t - a.t0 >= timeoutMs) finish(a); for (let i = open.length - 1; i >= 0; i--) if (open[i].ended) open.splice(i, 1); if (current && current.ended) current = null; }
+  function poll() { const t = now(); for (const a of open) if (!a.ended && a.breakCandAt != null && a.serverBreakAt == null && !a.checking && t - a.breakCandAt >= SETTLE) { if (serverCheck) check(a); else confirm(a, t); }
+    for (const a of open) if (!a.ended && !a.checking && t - a.t0 >= timeoutMs) finish(a); for (let i = open.length - 1; i >= 0; i--) if (open[i].ended) open.splice(i, 1); if (current && current.ended) current = null; }
   return { noteTick, poll, openCount: () => open.length };
 }
 module.exports = { createGatherOutcome };

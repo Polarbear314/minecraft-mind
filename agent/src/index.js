@@ -371,8 +371,11 @@ const journal = createBodyJournal({
 });
 // Gather own-consequence attribution (SANDBOX ONLY, GATHER_OUTCOME=on; analysis/plan-v1/gather-own-consequence): observes
 // Gather-won attempts and their server-confirmed outcomes into logs/gather-attempts-*.jsonl. Never decides. Unset: absent.
+const gocRcon = (process.env.GATHER_OUTCOME || '').trim().toLowerCase() === 'on' && config.rcon.password ? createRcon({ port: config.rcon.port, password: config.rcon.password }) : null;
 const gatherOutcome = (process.env.GATHER_OUTCOME || '').trim().toLowerCase() === 'on' ? require('./brain/gatherOutcome').createGatherOutcome({
   bot,
+  // the server's own block state at a suspected break (sandbox RCON); unknown without RCON
+  serverCheck: gocRcon ? async (p) => { const out = String(await gocRcon.command(`execute if block ${Math.floor(p.x)} ${Math.floor(p.y)} ${Math.floor(p.z)} minecraft:air`)); return /passed/i.test(out) ? true : /failed/i.test(out) ? false : null; } : null,
   write: (r) => { try { const day = new Date().toISOString().slice(0, 10); require('fs').appendFileSync(require('path').join(config.decisionLogDir, `gather-attempts-${day}.jsonl`), JSON.stringify(r) + '
 '); } catch (_) { /* never */ } },
 }) : null;
