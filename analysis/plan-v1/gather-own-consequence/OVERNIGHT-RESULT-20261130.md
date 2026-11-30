@@ -1,4 +1,4 @@
-# MindBot overnight result (2026-11-30, checkpoint written 08:10Z)
+# MindBot overnight result (2026-11-30; checkpoint written 08:10Z, updated 13:12Z with the C1 trial)
 
 Owner after the 08:04:56Z handoff: session local_a6ec8259 ("MindBot — overnight continuation 2026-11-30"), worktree `recursing-colden-0f7e92`, branch `claude/recursing-colden-0f7e92`.
 
@@ -47,8 +47,18 @@ Full report: `C:/Users/hrisch/Documents/mindbot-gather-own-consequence-result-20
 - One default-off sandbox filter, `EAT_FEASIBLE=on`: Survival is not offered "eat" at food 20.
 - Truthful set-aside / nulled-proposal logging in the tick record.
 - Branch `claude/eat-feasibility` @ 0cb7b78 (fixtures RED 5 → 42/42; simulate.js verdicts unchanged). Hand-over: `C:/Users/hrisch/Documents/mindbot-eat-feasibility-handover-20261130.md`.
-- Its frozen matched trial (H vs F1; F2 only if F1 ≤ 70 %) **started 08:06:51Z** in its own sandbox (ports 25568/3017), about 4–6 h. Its result is that session's report; **none yet**.
-- The diagnosis ceiling for C1 alone is about 63.5 %, so F1 is not expected to pass > 70 % on its own.
+- **Its frozen matched trial FINISHED (11:30–13:09Z): F1 FAIL, F2 FAIL; no harm stop.** Report: `C:/Users/hrisch/Documents/mindbot-eat-feasibility-trial-result-20261130.md` (branch `claude/eat-feasibility` @ fdf7457). I verified the report and lock files; I did not re-score.
+
+  | Arm | Own-choice share, pooled (gate > 0.70) | Gather-owned acquisitions | Deaths |
+  |---|---|---|---|
+  | H (unchanged) | 0.402 | 27 | 4 |
+  | F1 (+ C1, eat only when it can eat) | 0.475 | 13 | 2 |
+  | F2 (+ exploration only for the learned role) | 0.610 | 4 | 1 |
+
+  - The lowest episode was 0 in every arm.
+  - **Confound (disclosed):** all 12 pit starts were 100 % Survive `returnInside` (the border loop), identical in every arm.
+  - Post-hoc, unregistered, pit starts excluded: H 0.536 / F1 0.635 / F2 0.815. F2's gain is mostly the model choosing idle (non-idle about 0.50), so it is not useful control.
+  - **Conclusion:** removing the infeasible eat (and exploration) does not produce > 70 % genuine USEFUL control. It moves control to a model that mostly stays put, and Gather's own acquisitions fall. Nothing deployed; that lock was released at 13:09:40Z.
 
 **Live:** no model-control measurement tonight. The live creature is down (§3).
 
@@ -59,7 +69,7 @@ Full report: `C:/Users/hrisch/Documents/mindbot-gather-own-consequence-result-20
 - Live weights are unchanged: survivala a0, gathera v5+a0, makea a0.
 - All holds are in place. Nothing was pushed.
 
-**Running:** only the eat-feasibility trial (local_06c2f9b0), which holds `logs/layers/write/write.lock`.
+**Running:** nothing. No write.lock is held (the last one was released 13:09:40Z by the eat-feasibility trial); no sandbox service or server of either session is running.
 
 **Gather run:**
 - lock released 08:05:52Z (`write.lock.gather-own-consequence-released-20261130T080552Z`);
@@ -74,13 +84,27 @@ Full report: `C:/Users/hrisch/Documents/mindbot-gather-own-consequence-result-20
 - A duplicate successor session was launched at 06:32Z. It deferred to this owner and took only the CPU side task, so there was no conflict.
 
 ## 4. ONE next decision
-**Should the user authorise ONE new, separately pre-registered Gather collection-and-fit on the C1 body**, conditional on the running C1 trial showing it safe?
+**Should the user authorise ONE newly pre-registered, larger Gather collection-and-fit on the UNCHANGED body?**
+
+**Why the unchanged body:** the C1 trial showed C1 cuts Gather's own acquisitions (27 → 13).
+
+**Design:**
 - Fresh seeds; tonight's rows are never trained on.
-- Sized from tonight's measured yield (about 1.3 eligible rows per episode, so about 120 train episodes ≈ 4 gameplay-h for ≥ 150 rows; above the old 3-h cap).
+- About 120 train episodes ≈ 4 gameplay-h, sized from tonight's yield of about 1.3 eligible rows per episode. This is above the old 3-h cap.
 - A signal test declared to have power with mixed-kind episodes.
+- Pit / border-loop starts excluded by declaration.
 
-**Why:** the outcome signal itself is faithful and sharp (pickup 40/40 vs dig 17/53). What failed is support: Survival pre-empts Gather, partly through the infeasible-eat artifact. If the user declines, the honest alternative is to stop the Gather line here.
+**Evidence for it:**
+- The Gather outcome signal is faithful and sharp: pickup 40/40 vs dig 17/53.
+- Gather is the one role whose learning target is measurable.
+- Tonight's failure was support, not signal.
 
-**Separately, the user decides** whether and when to bring live back up. That is a restart of the live server and agent, which this brief did not authorise.
+**Evidence against:**
+- Whole-creature control stays < 70 % genuine-and-useful in every arm tested tonight (58.4 %, 40–61 %), because an untrained Survival a0 dominates the ticks.
+- A Gather win would remain narrow.
+
+If the user declines, the honest alternative is to stop the Gather line and redirect to Survival's own decision quality, the actual control bottleneck.
+
+**Separately, the user decides** whether and when to restart live. It has been down since 06:02Z, and this brief did not authorise a restart.
 
 END_OVERNIGHT_RESULT
