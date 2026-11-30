@@ -18,7 +18,8 @@ const say = (s) => { const l = `[goc] ${iso()} ${s}`; console.log(l); fs.mkdirSy
 function treeSha(dir) { const h = crypto.createHash('sha256'); const walk = (d) => { for (const n of fs.readdirSync(d).sort()) { const p = path.join(d, n); if (fs.statSync(p).isDirectory()) { if (n !== '__pycache__') walk(p); } else if (/\.(js|py)$/.test(n)) { h.update(path.relative(dir, p)); h.update(fs.readFileSync(p)); } } }; walk(dir); return h.digest('hex'); }
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 
-function makeEpisodes(seed, n, prefix) { const r = N.prng(seed); const out = []; for (let i = 0; i < n; i++) out.push({ id: `${prefix}-${String(i).padStart(3, '0')}`, x: Math.round((CENTER[0] + (r() * 2 - 1) * SPREAD) * 10) / 10, z: Math.round((CENTER[1] + (r() * 2 - 1) * SPREAD) * 10) / 10 }); return out; }
+// half: undefined = whole area; 'west' = x in [C-26, C) (train/dev families); 'east' = x in [C, C+26] (fresh untaught test starts)
+function makeEpisodes(seed, n, prefix, half) { const r = N.prng(seed); const out = []; for (let i = 0; i < n; i++) { const u = r(); const dx = half === 'west' ? -u * SPREAD : half === 'east' ? u * SPREAD : (u * 2 - 1) * SPREAD; out.push({ id: `${prefix}-${String(i).padStart(3, '0')}`, x: Math.round((CENTER[0] + dx) * 10) / 10, z: Math.round((CENTER[1] + (r() * 2 - 1) * SPREAD) * 10) / 10 }); } return out; }
 
 async function setup() {
   if (fs.existsSync(path.join(B, 'SETUP-DONE.json'))) { say('setup exists (kept)'); return; }
@@ -98,7 +99,7 @@ const killTree = N.killTree;
 
 async function runPlan(name) {
   const planFile = path.join(__dirname, 'plans', `${name}.json`); const plan = N.readJson(planFile); if (!plan) throw new Error(`no plan ${planFile}`);
-  if (plan.needFrozen) { const fz = N.readJson(path.join(__dirname, 'PROTOCOL-FROZEN.json')); if (!fz) { say('WAIT protocol not frozen'); return; } for (const [f, h] of Object.entries(fz.shas || {})) if (sha(path.join(__dirname, f)) !== h) throw new Error(`${f} changed since freeze`); }
+  if (plan.needFrozen) { const fz = N.readJson(path.join(__dirname, typeof plan.needFrozen === 'string' ? plan.needFrozen : 'PROTOCOL-FROZEN.json')); if (!fz) { say('WAIT protocol not frozen'); return; } for (const [f, h] of Object.entries(fz.shas || {})) if (sha(path.join(__dirname, f)) !== h) throw new Error(`${f} changed since freeze`); }
   if (await N.portOpen(N.PORT)) throw new Error(`port ${N.PORT} busy`);
   const EP = path.join(B, name); const STATE = path.join(B, `state-${name}.json`);
   const lock = path.join(B, 'run.lock'); if (fs.existsSync(lock)) throw new Error(`lock held: ${fs.readFileSync(lock, 'utf8')}`);

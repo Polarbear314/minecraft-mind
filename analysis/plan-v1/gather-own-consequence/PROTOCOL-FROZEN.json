@@ -1,0 +1,20 @@
+{
+ "frozenAt": "2026-11-30T05:27:30.669Z",
+ "shas": {
+  "PROTOCOL.md": "7948731dfff7d0eff7652a09145bc20cc6fd8cebdfaa22437f0281a54a37ebc8",
+  "PREFLIGHT.md": "e830b3ec8d7a7672460564bdb33afc1035f76f95055595fc0b6b2fee577f4c6b",
+  "GATE-A.md": "00a1cfc500ddf3b98f2749370dec722c4fad0b7c4914f903424bd610fbef116c",
+  "rows.js": "d2c8f44bd7b94b9c5bed5bae4c45d34b215e4ff816795e4a92f29e4759e1318e",
+  "signal.js": "1feb6d5c8cb02cfabbd08bb69c2839d3c7da3e5b0fbd2f7f442d25e4aa54a339",
+  "train_goc.py": "fd99a5506298b85a192bcb868a1a2e35d87a8ee1c8ca69acca5c08a9a967c0bf",
+  "goc.js": "fd2f82d38085deaf70f1d10fc645151a76eff2f5e85af0bd4c6fc1444b92f398",
+  "funnel.js": "5fa05fd79237458217a2bdad37ac0eb271347c365b0c552e81ae5829e5b3b552",
+  "plans/collect.json": "eaa69d1c79e0b5687180b1d0a2c11fc1adbcedb09d2ae3aeeb5b4acdf91aebc0"
+ },
+ "sandboxAgentTree": "9cb9bd3f3b8c864feee610d768afd8cf50a056a38c0c9d3c24df9acb96dbcdba",
+ "branchCommit": "70bfe843a4af6e742b46c8efa64c7fb44881aba0",
+ "parent": {
+  "gather-v5.pt": "e04be66a4f263b6fa478cd49c366680ad0c20e7ee69c011d6a9ffb33191e3fd4",
+  "gather-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+ }
+}
