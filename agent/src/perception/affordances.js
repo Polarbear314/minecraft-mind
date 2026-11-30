@@ -90,10 +90,13 @@ function senseAffordances(bot) {
 
   const canDig = [];
   const canPlace = [];
+  // Loop rethink A1 (DIG_NAMES=on, sandbox; analysis/plan-v1/loop-rethink/DESIGN.md): the block each dig would break, as a fact.
+  const NAMES = (process.env.DIG_NAMES || '').trim().toLowerCase() === 'on';
+  const digNames = {};
   for (const dir of Object.keys(DIRECTIONS)) {
     const p = resolve(bot, dir);
     const b = p && at(bot, p.x, p.y, p.z);
-    if (isDiggable(b)) canDig.push(dir);
+    if (isDiggable(b)) { canDig.push(dir); if (NAMES && b && b.name) digNames[dir] = b.name; }
     // Open, and something solid beside it to set a block against (the same check
     // the hand makes, actions.placeAt). Without it, Shelter tried to place over its
     // head in the open, refused, all night long (2026-11-19: 3 nights of 20).
@@ -123,6 +126,7 @@ function senseAffordances(bot) {
     standingOn: below ? below.name : null,
     canDigBelow: isDiggable(below),
     canDig,
+    ...(NAMES ? { digNames } : {}),
     // Plan v1.6 candidate: could the body take one staircase step up here? (computed only with ACT_STEP_UP=on)
     ...((process.env.ACT_STEP_UP || '').trim().toLowerCase() === 'on' ? { canStepUp: require('../actions/actions').stepUpPossible(bot) } : {}),
     canPlace: placeable.length ? canPlace : [],

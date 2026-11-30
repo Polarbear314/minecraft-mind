@@ -88,7 +88,7 @@ function liquidWords(o, digSide = null) {
   }
   const L = (o.affordances || {}).liquid || {};
   if (L.inWater) out.push('I am in water.');
-  if (digSide && L.digTouches && L.digTouches[digSide]) out.push(`The block ${digSide} touches ${L.digTouches[digSide]}.`);
+  for (const ds of Array.isArray(digSide) ? digSide : [digSide]) if (ds && L.digTouches && L.digTouches[ds]) out.push(`The block ${ds} touches ${L.digTouches[ds]}.`);
   if (!out.length) out.push('No water or lava within 8 blocks.');
   return ' ' + out.join(' ');
 }
@@ -101,6 +101,21 @@ function itemsWords(o) {
 }
 
 const isLog = (n) => /_(log|stem)$/.test(n);
+const DIG_NAMES = () => (process.env.DIG_NAMES || '').trim().toLowerCase() === 'on';
+const DIG_CHOICES = 2;
+/** "grass_block" -> "grass block", "stone" -> "stone block". */
+const blockWords = (n) => { const w = n.replace(/^minecraft:/, '').replace(/_/g, ' '); return /\bblock$/.test(w) ? w : `${w} block`; };
+/** The side digs offered with DIG_NAMES=on: the first diggable side, then further sides only with a different, known block name. */
+function digSides(a) {
+  const names = a.digNames || {}; const seen = new Set(); const out = [];
+  for (const dir of (a.canDig || []).filter((d) => d !== 'below' && d !== 'above')) {
+    if (out.length >= DIG_CHOICES) break;
+    const name = names[dir] || null;
+    if (out.length && (name == null || seen.has(name))) continue;
+    seen.add(name); out.push({ dir, name });
+  }
+  return out;
+}
 const count = (o, test) => (o.inventory || []).filter((i) => test(i.name)).reduce((s, i) => s + (i.count || 1), 0);
 
 /** The acts a layer could do right now: [{ key, text, act }]; "nothing" always last. */
@@ -143,8 +158,14 @@ function menuFor(layer, o, { planStep = null } = {}) {
     if (item) add('pickup', `pick up the ${item.name.replace(/_/g, ' ')} lying nearby`, { type: 'pickup', target: item });
     const log = (o.nearbyBlocks || []).filter((b) => isLog(b.name) && b.position).sort((x, y) => (x.distance || 0) - (y.distance || 0))[0];
     if (log) add('dig log', `break the ${log.name.replace(/_/g, ' ')} ${Math.round(log.distance || 0)} blocks away`, { type: 'dig', target: log });
-    const side = (a.canDig || []).find((d) => d !== 'below' && d !== 'above');
-    if (side) add(`dig ${side}`, `break the block ${side} to carry it`, { type: 'dig', at: side });
+    if (DIG_NAMES()) {
+      // Loop rethink A1 (DIG_NAMES=on, sandbox): each side dig names the block it would break (a fact the body sees), and up to
+      // DIG_CHOICES side digs with DIFFERENT block names are offered, so the model chooses between real, executable options.
+      for (const s of digSides(a)) add(`dig ${s.dir}`, s.name ? `break the ${blockWords(s.name)} ${s.dir} to carry it` : `break the block ${s.dir} to carry it`, { type: 'dig', at: s.dir });
+    } else {
+      const side = (a.canDig || []).find((d) => d !== 'below' && d !== 'above');
+      if (side) add(`dig ${side}`, `break the block ${side} to carry it`, { type: 'dig', at: side });
+    }
   } else if (layer === 'make') {
     const log = (o.inventory || []).find((i) => isLog(i.name));
     const planksName = log ? log.name.replace(/^stripped_/, '').replace(/_(log|stem)$/, '_planks') : null;
@@ -194,7 +215,7 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
       if (menu.length < 2) { st.answer = { key: 'nothing', p: 1, act: null, at: now(), menuSize: 1 }; return; }
       if (layer === 'gather' && gatherRule && !gatherSafe(o)) { st.answer = { key: 'nothing', p: 1, act: null, at: now(), menuSize: menu.length, gated: true }; return; }
       const v2 = OBS_V2() && layer === 'gather';
-      const digSide = v2 ? (((o.affordances || {}).canDig || []).find((d) => d !== 'below' && d !== 'above') || null) : null;
+      const digSide = v2 ? (DIG_NAMES() ? digSides(o.affordances || {}).map((x) => x.dir) : (((o.affordances || {}).canDig || []).find((d) => d !== 'below' && d !== 'above') || null)) : null;
       const situation = situationWords(o, drives) + (isEvening(o) ? ' Evening is here or coming.' : '') + (layer === 'gather' || layer === 'survival' ? itemsWords(o) : '') + (v2 ? liquidWords(o, digSide) : '');
       let memories = [];
       if (memory) {
@@ -289,4 +310,4 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
   };
 }
 
-module.exports = { createModelLayers, menuFor, gatherSafe, itemsWords, liquidWords, JOB, EVERY, NOTHING, SERVICE };
+module.exports = { createModelLayers, menuFor, digSides, blockWords, gatherSafe, itemsWords, liquidWords, JOB, EVERY, NOTHING, SERVICE };

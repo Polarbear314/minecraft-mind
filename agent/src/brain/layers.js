@@ -69,6 +69,13 @@ const PREP_FOOD = 18; // eat up to this before dark, if carrying food
 // with the body out in the open; before that, digs at air and impossible placements).
 const REFUSALS = 5;
 const SET_ASIDE_MS = 2 * 60 * 1000;
+// Loop rethink A1 (OPTION_HOLD=gather, SANDBOX ONLY; analysis/plan-v1/loop-rethink/DESIGN.md): a Gather act the MODEL started (its own
+// pick or the logged EXPLORE second choice) keeps the body until it resolves - it is off Gather's CURRENT menu (block broken / item
+// collected or gone / the block at that side changed), the body said ok:false, HOLD_MS passed, or a hostile is within HOLD_SAFE.
+// The hand Survive reflex floor always pre-empts. It never chooses an act: it only lets the chosen one finish. Unset: unchanged.
+const HOLD_GATHER = () => (process.env.OPTION_HOLD || '').trim().toLowerCase() === 'gather';
+const HOLD_MS = 10000;
+const HOLD_SAFE = 10;
 
 /** An act as a model layer's menu key (brain/modelLayers.js menuFor), or 'nothing'. */
 const keyOf = (p) => (!p ? 'nothing' : p.plan ? 'plan step' : p.type === 'idle' ? 'stay'
@@ -109,6 +116,9 @@ function createLayerStack({
   let lastMade = 0;
   // Refusals: what the body said about the last act (loop.js puts it on the act as .result).
   let lastAct = null;
+  let lastAt = 0; // when lastAct was decided
+  let lastObs = null; // the observation lastAct was decided on
+  let held = null; // OPTION_HOLD: { key, since, shadow, name, pos, item }
   const refused = new Map(); // act key -> { n, until, reason }
   function noteRefusals() {
     if (!lastAct || !lastAct.result || lastAct.layer === 'survive') return;
@@ -429,8 +439,10 @@ function createLayerStack({
     }
     // A set-aside act isn't proposed again until its time is up (the reflex floor excepted).
     if (avoid.length) for (const n of Object.keys(proposals)) if (n !== 'survive' && proposals[n] && avoid.includes(keyOf(proposals[n]))) proposals[n] = null;
+    const holding = HOLD_GATHER() && modelLayers ? holdNow(o, proposals, avoid, learnedOut) : null;
+    if (holding) proposals.gather = holding;
     const voices = (three ? ORDER_THREE : ORDER).filter((n) => proposals[n]);
-    const layer = voices[0] || 'wander';
+    const layer = holding ? 'gather' : voices[0] || 'wander';
     const act = { ...(proposals[layer] || { type: 'idle' }) };
     act.layer = layer;
     act.voices = voices;
@@ -444,9 +456,44 @@ function createLayerStack({
         `${layer} → ${act.type}${act.at ? ' ' + act.at : ''}${act.item ? ' ' + act.item : ''}${voices.length > 1 ? ` (over ${voices.slice(1).join(', ')})` : ''}`);
     }
     if (avoid.length) act.setAside = avoid; // logged with the tick
+    if (learnedOut.holdEnd) act.holdEnd = learnedOut.holdEnd; // why a held option ended (logged with the tick)
     lastAct = act; // its .result arrives from the body (loop.js); read at the next decision
+    lastAt = now(); lastObs = o;
     return act;
   };
+
+  /** OPTION_HOLD: the held Gather option's act as it stands NOW (fresh target from the current menu), or null (none / released). */
+  function holdNow(o, proposals, avoid, out) {
+    const near = (p, q, r) => !!(p && q) && Math.hypot(p.x - q.x, p.y - q.y, p.z - q.z) <= r;
+    // A new option starts from the last tick's MODEL Gather act (not hand-written Gather, not an already-held tick).
+    if (!held && lastAct && lastAct.layer === 'gather' && lastAct.learned === 'gather' && lastAct.shadow && lastAct.shadow.gather && !lastAct.shadow.gather.held) {
+      const aff = (lastObs && lastObs.affordances) || {};
+      held = { key: keyOf(lastAct), since: lastAt, shadow: { ...lastAct.shadow.gather },
+        name: lastAct.type === 'dig' && lastAct.at ? (aff.digNames || {})[lastAct.at] || null : null,
+        pos: lastAct.target && lastAct.target.position ? lastAct.target.position : null, item: lastAct.type === 'pickup' && lastAct.target ? lastAct.target.name : null };
+      if (lastAct.result && lastAct.result.ok === false) { held = null; out.holdEnd = 'failed'; return null; }
+      return holdNow(o, proposals, avoid, out);
+    }
+    if (!held) return null;
+    const end = (why) => { out.holdEnd = why; held = null; return null; };
+    if (!lastAct || lastAct.layer !== 'gather') return end('preempted');
+    if (lastAct.result && lastAct.result.ok === false) return end('failed');
+    if (now() - held.since > HOLD_MS) return end('timeout');
+    if (proposals.survive) return end('survive');
+    if (hostileWithin(o, HOLD_SAFE) || (o.nearbyEntities || []).some((e) => e.hostile && (e.distance == null || e.distance < HOLD_SAFE))) return end('hostile');
+    if (avoid.includes(held.key)) return end('set aside');
+    let cur = null;
+    try { cur = require('./modelLayers').menuFor('gather', o).find((m) => m.key === held.key) || null; } catch (_) { cur = null; }
+    if (!cur || !cur.act) return end('resolved');
+    const act = cur.act;
+    if (act.type === 'dig' && act.at && held.name != null && ((o.affordances || {}).digNames || {})[act.at] !== held.name) return end('resolved');
+    if (act.type === 'dig' && !act.at && !(act.target && near(act.target.position, held.pos, 0.5))) return end('resolved');
+    if (act.type === 'pickup' && !(act.target && act.target.name === held.item && near(act.target.position, held.pos, 2.5))) return end('resolved');
+    if (act.type === 'pickup' && act.target) held.pos = act.target.position; // the same item, as it lies now
+    out.shadow.gather = { ...held.shadow, held: true, heldMs: now() - held.since };
+    if (!out.learnedBy.includes('gather')) out.learnedBy.push('gather');
+    return { ...act };
+  }
 }
 
 /**
