@@ -123,7 +123,8 @@ async function stack(mods, log, rot, o, { clock = { t: 100000 }, o2 = null, afte
       look: async (yaw, pitch) => ev.push(['look', yaw, pitch]), setControlState: (k, v) => ev.push(['ctl', k, v, Date.now() - t0]) };
     const r = await actions.execute(bot, { type: 'stepDir', dir: '-x' });
     const look = ev.find((e) => e[0] === 'look'); const fwd = ev.find((e) => e[0] === 'ctl');
-    ok('stepDir -x: pathfinder goal cleared, look yaw +pi/2 pitch 0, forward on, cleared after ~0.5 s, ok', r && r.ok && ev[0][0] === 'goal' && ev[0][1] === null && look && Math.abs(look[1] - Math.PI / 2) < 1e-12 && look[2] === 0 && fwd && fwd[1] === 'forward' && Date.now() - t0 >= 490 && ev[ev.length - 1][0] === 'clear', ev);
+    // NATIVE N1 truthfulness fix: this mock body never moves, so the honest result is a measured failure (was asserted ok).
+    ok('stepDir -x: pathfinder goal cleared, look yaw +pi/2 pitch 0, forward on, cleared after ~0.5 s; mock body did not move -> ok=false, moved 0', r && r.ok === false && r.moved === 0 && ev[0][0] === 'goal' && ev[0][1] === null && look && Math.abs(look[1] - Math.PI / 2) < 1e-12 && look[2] === 0 && fwd && fwd[1] === 'forward' && Date.now() - t0 >= 490 && ev[ev.length - 1][0] === 'clear', ev);
     const ev2 = []; const bot2 = { ...bot, look: async () => ev2.push('look'), setControlState: () => ev2.push('ctl') };
     const r2 = await actions.execute(bot2, { type: 'stepDir', dir: 'stay' });
     ok('stepDir stay: no look, no walking, ok', r2 && r2.ok && ev2.length === 0, ev2);

@@ -62,6 +62,11 @@ const DUSK_PREP = (process.env.SURVIVAL_DUSKPREP || '').trim().toLowerCase() ===
 // branches of Survive (creeper reflex, evening hostile-on-top, fear flee) do not act, so Survival's own model choice
 // meets the hostile. Border return, hazard avoidance and eating are unchanged. Unset (the real creature): unchanged.
 const SURVIVE_FLEE_OFF = (process.env.SURVIVE_FLEE || '').trim().toLowerCase() === 'off';
+// NATIVE N1 sandbox isolation (MINDBOT_ZOMBIE_FLEE=off): the two hand flee branches (evening hostile-on-top, fear flee) do not act
+// when the nearest hostile is a zombie, so they cannot supply the zombie-avoidance being learned. Creeper reflex, hazards, border,
+// eating and flee from every other hostile are unchanged. Unset (the real creature): unchanged.
+const ZOMBIE_FLEE_OFF = (process.env.MINDBOT_ZOMBIE_FLEE || '').trim().toLowerCase() === 'off';
+const zombieReleased = (o) => ZOMBIE_FLEE_OFF && !!(o.nearestHostile && o.nearestHostile.name === 'zombie');
 // Control-authority audit 2026-11-29 (analysis/plan-v1/control-authority): MINDBOT_BORDER=hard makes the border override a
 // HARD geometric limit (fires only within BORDER_HARD of the edge) instead of a 4-block steering zone. All motor destinations
 // stay clamped BORDER_KEEP_IN (6) inside (actions.js, unchanged). Unset = unchanged (BORDER_MARGIN 4). SANDBOX ONLY.
@@ -139,10 +144,10 @@ function createLayerStack({
     const c = SURVIVE_FLEE_OFF ? null : rx.creeper(o);
     if (c) return c;
     // Evening and something right on top of us while still out: run.
-    if (!SURVIVE_FLEE_OFF && isEvening(o) && !(o.affordances && o.affordances.enclosed) && hostileWithin(o, HOSTILE_ON_TOP)) {
+    if (!SURVIVE_FLEE_OFF && !zombieReleased(o) && isEvening(o) && !(o.affordances && o.affordances.enclosed) && hostileWithin(o, HOSTILE_ON_TOP)) {
       return { type: 'flee', target: o.nearestHostile };
     }
-    if (!SURVIVE_FLEE_OFF && drives.fear > FEAR_THRESHOLD && hostileWithin(o, FLEE_RANGE) && !(isEvening(o) && o.affordances && o.affordances.enclosed)) {
+    if (!SURVIVE_FLEE_OFF && !zombieReleased(o) && drives.fear > FEAR_THRESHOLD && hostileWithin(o, FLEE_RANGE) && !(isEvening(o) && o.affordances && o.affordances.enclosed)) {
       return { type: 'flee', target: o.nearestHostile };
     }
     const hazard = (o.nearbyBlocks || []).find(

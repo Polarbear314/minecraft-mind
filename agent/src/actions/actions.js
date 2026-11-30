@@ -447,12 +447,34 @@ async function execute(bot, action) {
     case 'stepDir': { // learned-avoidance bridge B1 (MINDBOT_AVOID_BRIDGE=s1 only): the SP2-SP4 arena motor, 0.5 s look-and-walk
       const YAW = { '+x': -Math.PI / 2, '-x': Math.PI / 2, '+z': Math.PI, '-z': 0 };
       if (action.dir !== 'stay' && !(action.dir in YAW)) return fail('no such direction');
+      // NATIVE N1 truthfulness fix (2026-11-30): measured displacement; no progress = failure (was: always 'walked').
+      const p0 = bot.entity && bot.entity.position ? { x: bot.entity.position.x, y: bot.entity.position.y, z: bot.entity.position.z } : null;
       if (bot.pathfinder && typeof bot.pathfinder.setGoal === 'function') bot.pathfinder.setGoal(null);
       bot.clearControlStates();
       if (action.dir !== 'stay') { await bot.look(YAW[action.dir], 0, true); bot.setControlState('forward', true); }
       await new Promise((r) => setTimeout(r, 500));
       bot.clearControlStates();
-      return done(action.dir === 'stay' ? 'stood still for half a second' : `walked ${action.dir} for half a second`);
+      await new Promise((r) => setTimeout(r, 150)); // let the server's position settle before measuring
+      const p1 = bot.entity && bot.entity.position; const moved = p0 && p1 ? Math.round(Math.hypot(p1.x - p0.x, p1.z - p0.z) * 100) / 100 : null; const dy = p0 && p1 ? Math.round((p1.y - p0.y) * 100) / 100 : null;
+      if (action.dir === 'stay') return { ok: true, did: 'stood still for half a second', moved, dy };
+      if (moved == null || moved < 0.3) return { ok: false, reason: `blocked: tried to walk ${action.dir} but moved only ${moved} blocks`, moved, dy, blocked: true };
+      return { ok: true, did: `walked ${action.dir}: moved ${moved} blocks${dy != null && Math.abs(dy) >= 0.5 ? `, ${dy > 0 ? 'up' : 'down'} ${Math.abs(dy)}` : ''}`, moved, dy };
+    }
+
+    case 'nativeStep': { // NATIVE N1 (MINDBOT_NATIVE=n1 only): look along a world axis, walk + jump 0.5 s; measured, truthful result
+      const YAW = { '+x': -Math.PI / 2, '-x': Math.PI / 2, '+z': Math.PI, '-z': 0 };
+      if (action.dir !== 'stay' && !(action.dir in YAW)) return fail('no such direction');
+      const p0 = bot.entity && bot.entity.position ? { x: bot.entity.position.x, y: bot.entity.position.y, z: bot.entity.position.z } : null;
+      if (bot.pathfinder && typeof bot.pathfinder.setGoal === 'function') bot.pathfinder.setGoal(null);
+      bot.clearControlStates();
+      if (action.dir !== 'stay') { await bot.look(YAW[action.dir], 0, true); bot.setControlState('forward', true); bot.setControlState('jump', true); }
+      await new Promise((r) => setTimeout(r, 500));
+      bot.clearControlStates();
+      await new Promise((r) => setTimeout(r, 150)); // let the server's position settle before measuring
+      const p1 = bot.entity && bot.entity.position; const moved = p0 && p1 ? Math.round(Math.hypot(p1.x - p0.x, p1.z - p0.z) * 100) / 100 : null; const dy = p0 && p1 ? Math.round((p1.y - p0.y) * 100) / 100 : null;
+      if (action.dir === 'stay') return { ok: true, did: 'stood still for half a second', moved, dy };
+      if (moved == null || moved < 0.3) return { ok: false, reason: `blocked: tried to walk ${action.dir} but moved only ${moved} blocks`, moved, dy, blocked: true };
+      return { ok: true, did: `walked ${action.dir}: moved ${moved} blocks${dy != null && Math.abs(dy) >= 0.5 ? `, ${dy > 0 ? 'up' : 'down'} ${Math.abs(dy)}` : ''}`, moved, dy };
     }
 
     case 'flee':

@@ -20,6 +20,39 @@ function avoidFacts(bot, p, ents) {
   } catch (_) { return null; }
 }
 
+/** N1 facts. Terrain kind of the adjacent cell in each world direction, judged at the body's feet level:
+ *  water/lava (liquid at feet or head), step (solid at feet, free above it and room over my own head), wall (otherwise blocked),
+ *  open (free and solid ground at the same level), dropN (free, ground N blocks lower; 4+ capped). Facts only, no advice. */
+const N1_DIRV = { '+x': [1, 0], '-x': [-1, 0], '+z': [0, 1], '-z': [0, -1] };
+const N1_YAW = { '+x': -Math.PI / 2, '-x': Math.PI / 2, '+z': Math.PI, '-z': 0 };
+function nativeFacts(bot, p, ents) {
+  try {
+    const { Vec3 } = require('vec3');
+    const at = (x, y, z) => bot.blockAt(new Vec3(x, y, z));
+    const solid = (b) => !!(b && b.boundingBox === 'block');
+    const liquid = (b) => (b && (b.name === 'water' || b.name === 'lava') ? b.name : null);
+    const fx = Math.floor(p.x); const fy = Math.floor(p.y + 0.01); const fz = Math.floor(p.z);
+    const headroom = solid(at(fx, fy + 2, fz)) ? 'block' : 'open';
+    const kind = (x, z) => {
+      const feet = at(x, fy, z); const head = at(x, fy + 1, z); const up2 = at(x, fy + 2, z);
+      const lq = liquid(feet) || liquid(head); if (lq) return lq;
+      if (solid(feet)) return !solid(head) && !solid(up2) && headroom === 'open' ? 'step' : 'wall';
+      if (solid(head)) return 'wall';
+      let drop = 0; for (let k = 1; k <= 4; k++) { const b = at(x, fy - k, z); if (solid(b)) break; if (liquid(b)) return liquid(b); drop += 1; }
+      return drop === 0 ? 'open' : drop >= 4 ? 'drop4+' : `drop${drop}`;
+    };
+    const dirs = {}; for (const [d, [vx, vz]] of Object.entries(N1_DIRV)) dirs[d] = kind(fx + vx, fz + vz);
+    const r1 = (v) => Math.round(v * 10) / 10;
+    const host = ents.filter((e) => e.hostile !== false && e.position && e.name && (e.hostile || e.name === 'zombie')).map((e) => ({ name: e.name, dx: r1(e.position.x - p.x), dy: r1(e.position.y - p.y), dz: r1(e.position.z - p.z), dist: e.distance != null ? e.distance : r1(e.position.distanceTo ? e.position.distanceTo(p) : 0) }));
+    host.sort((a, b) => a.dist - b.dist);
+    const zombie = host.find((h) => h.name === 'zombie') || null;
+    const others = host.filter((h) => h !== zombie).slice(0, 2);
+    const yaw = bot.entity.yaw || 0; const ang = (a) => Math.abs(Math.atan2(Math.sin(a - yaw), Math.cos(a - yaw)));
+    const facing = Object.keys(N1_YAW).sort((a, b) => ang(N1_YAW[a]) - ang(N1_YAW[b]))[0];
+    return { v: 'n1', pos: [r1(p.x), r1(p.y), r1(p.z)], zombie, others, dirs, headroom, facing, health: bot.health, food: bot.food, isDay: bot.time ? !!bot.time.isDay : true };
+  } catch (_) { return null; }
+}
+
 function perceive(bot) {
   const me = bot.entity;
   const myPos = me && me.position;
@@ -63,6 +96,8 @@ function perceive(bot) {
   const hostiles = nearbyEntities.filter((e) => e.hostile);
   // Learned-avoidance bridge B1 (MINDBOT_AVOID_BRIDGE=s1, sandbox only): the raw facts the SP2-SP4 arena gave S1. Unset: absent.
   const avoidRaw = (process.env.MINDBOT_AVOID_BRIDGE || '').trim().toLowerCase() === 's1' && myPos ? avoidFacts(bot, myPos, nearbyEntities) : null;
+  // Native 3-D interface N1 (MINDBOT_NATIVE=n1, sandbox only): factual body/hostile xyz, terrain kinds per direction, headroom, facing.
+  const nativeRaw = (process.env.MINDBOT_NATIVE || '').trim().toLowerCase() === 'n1' && myPos ? nativeFacts(bot, myPos, nearbyEntities) : null;
   const items = bot.inventory && typeof bot.inventory.items === 'function' ? bot.inventory.items() : [];
   const inventoryFood = items.filter((i) => FOOD_ITEMS.has(i.name));
 
@@ -78,6 +113,7 @@ function perceive(bot) {
     nearestHostile: hostiles[0] || null,
     hostileCount: hostiles.length,
     ...(avoidRaw ? { avoidRaw } : {}),
+    ...(nativeRaw ? { nativeRaw } : {}),
     inventory: items.map((i) => ({ name: i.name, count: i.count })),
     inventoryFood,
     heldItem: bot.heldItem ? bot.heldItem.name : null,

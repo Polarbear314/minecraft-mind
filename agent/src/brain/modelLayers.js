@@ -62,6 +62,24 @@ function s1Situation(raw) {
     z = `A zombie is ${raw.dist.toFixed(1)} blocks away: ${Math.abs(dx).toFixed(1)} blocks ${dx >= 0 ? 'east (+x)' : 'west (-x)'} and ${Math.abs(dz).toFixed(1)} blocks ${dz >= 0 ? 'south (+z)' : 'north (-z)'} of me.`; }
   return `It is night on flat ground. ${z} My health is ${Math.round(raw.health)}/20. ${bl.length ? `A block is in the way next to me to the ${bl.join(', ')}.` : 'Nothing blocks me in any direction.'}`;
 }
+// Native 3-D interface N1 (MINDBOT_NATIVE=n1, sandbox only; unset = unchanged). While a zombie is within NATIVE_RANGE, Survival is
+// asked a factual native question (heights, terrain kinds, headroom, facing) with 6 canonical body acts and the 'rot' read-out,
+// on the arm's fixed Survival view. NATIVE_SAMPLE=on (collection only): own-distribution sample, 10% logged uniform exploration.
+const NATIVE_ON = () => (process.env.MINDBOT_NATIVE || '').trim().toLowerCase() === 'n1';
+const NATIVE_SAMPLE = () => (process.env.NATIVE_SAMPLE || '').trim().toLowerCase() === 'on';
+const NATIVE_RANGE = 16; const NATIVE_EPS = 0.1; const NATIVE_FRESH_MS = 3000;
+const N1_NAMES = { '+x': 'east (+x)', '-x': 'west (-x)', '+z': 'south (+z)', '-z': 'north (-z)' };
+const N1_KIND = { open: 'open ground', step: 'a one-block step up', wall: 'a wall I cannot walk through', water: 'water', lava: 'lava', drop1: 'a drop of 1 block', drop2: 'a drop of 2 blocks', drop3: 'a drop of 3 blocks', 'drop4+': 'a drop of 4 or more blocks' };
+const NACTS = ['stay where I am', 'walk east (+x) for half a second, jumping as I go', 'walk west (-x) for half a second, jumping as I go', 'walk south (+z) for half a second, jumping as I go', 'walk north (-z) for half a second, jumping as I go', 'dig a step in front of me and climb one block up'];
+const NATIVE_MENU = [['n stay', { type: 'nativeStep', dir: 'stay' }], ['n +x', { type: 'nativeStep', dir: '+x' }], ['n -x', { type: 'nativeStep', dir: '-x' }], ['n +z', { type: 'nativeStep', dir: '+z' }], ['n -z', { type: 'nativeStep', dir: '-z' }], ['n climb', { type: 'stepUp' }]].map(([key, act], i) => ({ key, text: NACTS[i], act }));
+function nativeSituation(n) {
+  const r1 = (x) => Math.abs(x).toFixed(1);
+  const vert = (dy) => (Math.abs(dy) < 0.5 ? 'level with me' : `${r1(dy)} blocks ${dy > 0 ? 'above' : 'below'} me`);
+  const z = n.zombie ? `A zombie is ${n.zombie.dist.toFixed(1)} blocks away: ${r1(n.zombie.dx)} blocks ${n.zombie.dx >= 0 ? 'east (+x)' : 'west (-x)'}, ${r1(n.zombie.dz)} blocks ${n.zombie.dz >= 0 ? 'south (+z)' : 'north (-z)'}, and ${vert(n.zombie.dy)}.` : 'No zombie is in sight.';
+  const o = n.others && n.others.length ? ` Also near: ${n.others.map((h) => `a ${h.name.replace(/_/g, ' ')} ${Number(h.dist).toFixed(1)} blocks away, ${vert(h.dy)}`).join('; ')}.` : '';
+  return `It is ${n.isDay ? 'day' : 'night'}. ${z}${o} My health is ${Math.round(n.health)}/20 and my food is ${Math.round(n.food)}/20. I am facing ${N1_NAMES[n.facing]}. Around me: ${['+x', '-x', '+z', '-z'].map((d) => `${N1_NAMES[d]} ${N1_KIND[n.dirs[d]] || n.dirs[d]}`).join('; ')}. Above my head: ${n.headroom === 'open' ? 'room to stand and jump' : 'a block right over my head'}.`;
+}
+const nativeActive = (o) => NATIVE_ON() && !!(o && o.nativeRaw && o.nativeRaw.zombie && o.nativeRaw.zombie.dist <= NATIVE_RANGE);
 const avoidable = (o) => AVOID_ON() && !!(o && o.avoidRaw && o.avoidRaw.zombie && o.avoidRaw.dist <= AVOID_RANGE);
 const MEMORIES = 3;
 const MAKE_CHOICES = 6; // craftable things offered to Make at once (besides planks / table / bread)
@@ -146,6 +164,9 @@ function menuFor(layer, o, { planStep = null } = {}) {
   };
   if (layer === 'shelter') {
     shelterActs();
+  } else if (layer === 'survival' && nativeActive(o)) {
+    for (const m of NATIVE_MENU) out.push({ key: m.key, text: m.text, act: { ...m.act } });
+    return out; // native threat menu: 6 body acts, no 'nothing'
   } else if (layer === 'survival' && avoidable(o)) {
     for (const m of AVOID_MENU) out.push({ key: m.key, text: m.text, act: { ...m.act } });
     return out; // S1's arena menu has no 'nothing'
@@ -234,11 +255,38 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
     if (logQuestion) { try { logQuestion({ kind: 'avoid', ts: st.answer.q, layer: 'survival', job: QJOB, situation, memories: [], keys: menu.map((m) => m.key), acts: menu.map((m) => m.text), probs: total, patch: j.patch, view: j.view }); } catch (_) { /* never */ } }
   }
 
+  /** N1: the native question, one 'rot' request; argmax, or (NATIVE_SAMPLE) own-distribution sample / 10% uniform exploration. */
+  async function askNative(st, menu, o) {
+    const situation = nativeSituation(o.nativeRaw);
+    const res = await fetchImpl(`${endpoint}/choose`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(10000),
+      body: JSON.stringify({ layer: SERVICE.survival, view: VIEW.survival, scoring: 'rot', job: QJOB, situation, memories: [], acts: menu.map((m) => m.text) }),
+    });
+    if (!res.ok) throw new Error(`service ${res.status}`);
+    const j = await res.json();
+    if (j.error) throw new Error(j.error);
+    if (j.scoring !== 'rot' || !Array.isArray(j.probs) || j.probs.length !== menu.length) throw new Error('native read-out not served');
+    const probs = j.probs; const n = menu.length;
+    let g = 0; for (let k = 1; k < n; k++) if (probs[k] > probs[g]) g = k;
+    const tops = probs.slice().sort((x, y) => y - x); const tie = n > 1 && Math.abs(tops[0] - tops[1]) < 1e-9;
+    let a = g; let how = 'argmax'; let explored = false; let behaviorProb = 1;
+    if (NATIVE_SAMPLE()) {
+      if (random() < NATIVE_EPS) { a = Math.min(n - 1, Math.floor(random() * n)); explored = true; how = 'explored'; }
+      else { let u = random(); a = 0; while (a < n - 1 && u > probs[a]) { u -= probs[a]; a += 1; } how = 'sample'; }
+      behaviorProb = NATIVE_EPS / n + (1 - NATIVE_EPS) * probs[a];
+    }
+    const ranked = menu.map((m, i) => ({ key: m.key, p: Math.round(probs[i] * 1000) / 1000, act: m.act })).sort((x, y) => y.p - x.p);
+    const at = now();
+    st.answer = { layer: 'survival', kind: 'native', key: menu[a].key, how, argmaxKey: menu[g].key, p: Math.round(probs[a] * 1000) / 1000, act: menu[a].act, at, q: new Date(at).toISOString(), ms: j.ms || 0, model: j.model, menuSize: n, memories: 0, patch: j.patch, view: j.view, ranked, tie: how === 'argmax' && tie, uses: 0, probs, behaviorProb, explored, situation };
+    if (logQuestion) { try { logQuestion({ kind: 'native', v: 'n1', ts: st.answer.q, layer: 'survival', job: QJOB, situation, raw: o.nativeRaw, memories: [], keys: menu.map((m) => m.key), acts: menu.map((m) => m.text), probs, picked: menu[a].key, argmax: menu[g].key, how, explored, behaviorProb, patch: j.patch, view: j.view }); } catch (_) { /* never */ } }
+  }
+
   async function ask(layer, o, drives, extra) {
     const st = state[layer];
     st.busy = true;
     try {
       const menu = menuFor(layer, o, extra);
+      if (layer === 'survival' && nativeActive(o)) { await askNative(st, menu, o); return; }
       if (layer === 'survival' && avoidable(o)) { await askAvoid(st, menu, o); return; }
       if (menu.length < 2) { st.answer = { key: 'nothing', p: 1, act: null, at: now(), menuSize: 1 }; return; }
       if (layer === 'gather' && gatherRule && !gatherSafe(o)) { st.answer = { key: 'nothing', p: 1, act: null, at: now(), menuSize: menu.length, gated: true }; return; }
@@ -297,6 +345,7 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
     const a = st.answer;
     if (!a || now() - a.at >= FRESH_MS) { st.status = a ? 'stale' : 'none'; return null; }
     if (a.kind === 'avoid' && now() - a.at >= AVOID_FRESH_MS) { st.status = 'stale'; return null; } // B1: a moving zombie
+    if (a.kind === 'native' && now() - a.at >= NATIVE_FRESH_MS) { st.status = 'stale'; return null; } // N1: a moving zombie
     st.status = 'answered';
     // An answer is always to an EARLIER observation (it arrives while the body
     // goes on: at least one tick old). Its acts are re-read from the menu of
@@ -313,7 +362,7 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
   /** Candidate M: the layer's own argmax, re-read on the current menu; no exploration, no SURE gate. */
   function actForModel(answer) {
     if (answer.unsafe) { answer.yieldWhy = 'unsafe'; return null; }
-    let key = answer.key; let how = 'argmax'; let p = answer.p; let tie = !!answer.tie;
+    let key = answer.key; let how = answer.how || 'argmax'; let p = answer.p; let tie = !!answer.tie;
     if (answer.current && !(key in answer.current)) {
       const valid = (answer.ranked || []).filter((r) => r.key in answer.current);
       if (!valid.length) { answer.yieldWhy = 'gone'; return null; }
@@ -371,4 +420,4 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
   };
 }
 
-module.exports = { s1Situation, AVOID_MENU, QJOB, QACTS, createModelLayers, menuFor, gatherSafe, itemsWords, liquidWords, JOB, EVERY, NOTHING, SERVICE };
+module.exports = { nativeSituation, NATIVE_MENU, NACTS, s1Situation, AVOID_MENU, QJOB, QACTS, createModelLayers, menuFor, gatherSafe, itemsWords, liquidWords, JOB, EVERY, NOTHING, SERVICE };
