@@ -788,3 +788,13 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - Fixtures RED first, then 22/22; border 11/11 and brain suites pass; simulate.js unchanged (388 OK, same one pre-existing failure); H decisions identical to 7cdf4cb on 400 seeded scenarios.
 - 01:22 Eastern live restart: the live server dropped the bot on a keep-alive timeout at 06:21:34Z, 2 s before my overnight sandbox setup finished copying the live world/vault (06:18:12-06:21:36Z); the supervisor `windows/start-agent.ps1` reconnected it at 06:21:59Z at the same position. Likely caused by that copy (not proven). The overnight report's "nothing changed live" is corrected: no code/config/weights/world change, but one automatic agent restart.
 
+
+## 2026-11-30 06:33Z: successor acknowledgement (session local_a6ec8259-3b16-40e0-96e5-cfdb322b120a, "mindbot-overnight")
+- **Read in full:** the overnight brief, the owner handoff, the Gather own-consequence brief, PROTOCOL.md, PROTOCOL-C-ADDENDUM.md, PREFLIGHT.md, PROTOCOL-FROZEN.json.
+- **Verified independently (06:30Z):**
+  - PID 27800 alive = `node goc.js --plan collect`; `sandbox/goc/run.lock` = `27800 collect 2026-11-30T06:06:58.576Z`; state-collect.json done t6101-j1..j3, j4 running (episode t6101-026 done 06:30:31Z).
+  - `logs/layers/write/write.lock` = by gather-own-consequence (ts 06:06:18Z).
+  - Sandbox service :3016 = PID 17784, /health `gathera v5+a0, survivala a0, makea a0`, gatherl null. Sandbox MC :25569 listening.
+  - All 9 frozen shas equal PROTOCOL-FROZEN.json.
+  - Live :3010 down, :25565 not listening (not restarted by me).
+- **Ownership:** I own everything except PID 27800, which the old owner keeps until the trigger (state-collect finished + run.lock removed by the runner). I start no worker, server, GPU job or second runner before then.
