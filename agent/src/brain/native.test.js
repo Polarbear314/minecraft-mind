@@ -137,5 +137,16 @@ const zombie = (dx, dy, dz) => { const Vec3 = V(); return { name: 'zombie', type
     for (let i = 0; i < 7; i++) { a = decide(drives, o); a.result = { ok: false, reason: 'blocked: tried to walk -x but moved only 0 blocks', blocked: true }; await sleep(20); c.t += 1000; }
     ok('after 6 blocked native walks the native choice still executes (no set-aside)', a.type === 'nativeStep' && a.layer === 'survival', { type: a.type, layer: a.layer });
   }
+  // 8. probe menu N2 primitive (action-consequence probe): sustained sprint along a FIXED world axis (the caller names the axis; no
+  //    direction is chosen here), 1 s with sprint+forward+jump, measured and truthful like nativeStep.
+  {
+    const { actions } = fresh();
+    const b1 = body(); const r1 = await actions.execute(b1.bot, { type: 'nativeSprint', dir: '+z' }); b1.stop();
+    ok('nativeSprint +z on open ground: ok, sprint held, moved >= 2', r1 && r1.ok === true && r1.moved >= 2 && b1.ev.some((e) => e[0] === 'ctl' && e[1] === 'sprint' && e[2] === true), r1);
+    const b2 = body({ solid: new Set(['1,64,0', '1,65,0']) }); const r2 = await actions.execute(b2.bot, { type: 'nativeSprint', dir: '+x' }); b2.stop();
+    ok('nativeSprint +x into a wall: ok=false, blocked, moved < 0.3', r2 && r2.ok === false && r2.blocked === true && r2.moved < 0.3, r2);
+    const r3 = await actions.execute(body().bot, { type: 'nativeSprint', dir: 'away' });
+    ok('nativeSprint refuses a non-axis direction', r3 && r3.ok === false, r3);
+  }
   console.log(fail ? `${fail} FAILED` : 'all passed'); process.exit(fail ? 1 : 0);
 })();

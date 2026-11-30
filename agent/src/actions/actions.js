@@ -477,6 +477,22 @@ async function execute(bot, action) {
       return { ok: true, did: `walked ${action.dir}: moved ${moved} blocks${dy != null && Math.abs(dy) >= 0.5 ? `, ${dy > 0 ? 'up' : 'down'} ${Math.abs(dy)}` : ''}`, moved, dy };
     }
 
+    case 'nativeSprint': { // PROBE MENU N2 primitive (action-consequence probe): sprint along a FIXED world axis named by the caller for 1 s
+      // (sprint + forward + jump), then measured and truthful exactly like nativeStep. It never picks a direction itself.
+      const YAW = { '+x': -Math.PI / 2, '-x': Math.PI / 2, '+z': Math.PI, '-z': 0 };
+      if (!(action.dir in YAW)) return fail('no such direction');
+      const p0 = bot.entity && bot.entity.position ? { x: bot.entity.position.x, y: bot.entity.position.y, z: bot.entity.position.z } : null;
+      if (bot.pathfinder && typeof bot.pathfinder.setGoal === 'function') bot.pathfinder.setGoal(null);
+      bot.clearControlStates();
+      await bot.look(YAW[action.dir], 0, true); bot.setControlState('forward', true); bot.setControlState('sprint', true); bot.setControlState('jump', true);
+      await new Promise((r) => setTimeout(r, 1000));
+      bot.clearControlStates();
+      await new Promise((r) => setTimeout(r, 150));
+      const p1 = bot.entity && bot.entity.position; const moved = p0 && p1 ? Math.round(Math.hypot(p1.x - p0.x, p1.z - p0.z) * 100) / 100 : null; const dy = p0 && p1 ? Math.round((p1.y - p0.y) * 100) / 100 : null;
+      if (moved == null || moved < 0.3) return { ok: false, reason: `blocked: tried to sprint ${action.dir} but moved only ${moved} blocks`, moved, dy, blocked: true };
+      return { ok: true, did: `sprinted ${action.dir}: moved ${moved} blocks${dy != null && Math.abs(dy) >= 0.5 ? `, ${dy > 0 ? 'up' : 'down'} ${Math.abs(dy)}` : ''}`, moved, dy };
+    }
+
     case 'flee':
     case 'avoid': {
       // Path directly away from the target: a hostile entity (flee) or a
