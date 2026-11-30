@@ -278,7 +278,12 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
       // Exploration (stage 2): now and then an acting layer takes its second
       // choice, so it meets outcomes it would never choose, and can learn from them.
       // Decided once per answer, so the body doesn't flicker between choices.
-      if (explore > 0 && answer.explored === undefined) answer.explored = !answer.gated && (answer.ranked || []).length > 1 && random() < explore;
+      // Control-27 diagnosis §5 C2 (2026-11-30), EXPLORE_ROLES=<comma list> (default unset = every acting role, as before;
+      // sandbox-only): programmed exploration only in the listed roles (e.g. "gather", the role being learned). The
+      // others act on their own top choice. Rates, the SURE gate and arbitration are unchanged.
+      const roles = (process.env.EXPLORE_ROLES || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+      const mayExplore = !roles.length || roles.includes(String(layer || '').toLowerCase());
+      if (explore > 0 && mayExplore && answer.explored === undefined) answer.explored = !answer.gated && (answer.ranked || []).length > 1 && random() < explore;
       const pick = answer.explored ? answer.ranked[1] : answer;
       if (pick.key === 'nothing' || (!answer.explored && answer.p < SURE)) return null;
       // The act as it stands now (consider() re-read the current menu); gone = quiet.
