@@ -456,6 +456,9 @@ function createLayerStack({
         `${layer} → ${act.type}${act.at ? ' ' + act.at : ''}${act.item ? ' ' + act.item : ''}${voices.length > 1 ? ` (over ${voices.slice(1).join(', ')})` : ''}`);
     }
     if (avoid.length) act.setAside = avoid; // logged with the tick
+    // OPTION_HOLD: a MODEL Gather dig carries the cell its option referred to (the decision-time observation), from its first tick, so the
+    // motor and the tracker act on that block even after digging turns the head (sanity probe 3, 16:41Z).
+    if (HOLD_GATHER() && layer === 'gather' && act.learned === 'gather' && act.type === 'dig' && act.at && !act.cell) { const c = ((o.affordances || {}).digCells || {})[act.at]; if (c) act.cell = { ...c }; }
     if (learnedOut.holdEnd) { act.holdEnd = learnedOut.holdEnd; act.shadow = { ...(act.shadow || {}), hold: { end: learnedOut.holdEnd } }; } // why a held option ended (journaled in shadow)
     lastAct = act; // its .result arrives from the body (loop.js); read at the next decision
     lastAt = now(); lastObs = o;

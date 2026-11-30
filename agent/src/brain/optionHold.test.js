@@ -102,6 +102,12 @@ function creature(answers, { hold = 'gather', names = 'on' } = {}) {
     const b = await c.step(day({}, { canDig: ['below', 'ahead'], digNames: { below: 'dirt', ahead: 'grass_block' } }));
     ok('hold on: the end reason is in the journaled shadow (shadow.hold.end)', b.layer === 'survival' && b.shadow.hold && b.shadow.hold.end === 'resolved', b.shadow);
   }
+  { // sanity probe 3 (16:41Z): the tracker resolved the FIRST tick's cell after the dig had already turned the head. The model's dig act
+    // carries the cell its option referred to (decision-time observation) from its first tick.
+    ans.survival = prefer('nothing'); ans.gather = prefer('break the');
+    const c = creature(ans); await c.step(day()); const first = await c.step(day());
+    ok('first tick: a model Gather dig carries the decision-time cell of its direction', first.layer === 'gather' && first.at === 'ahead' && first.cell && first.cell.x === 0 && first.cell.y === 64 && first.cell.z === 1, first);
+  }
   { // sanity probe 2 (16:29Z): digging turns the head, so a body-relative direction points at another cell next tick. The held dig is
     // the ABSOLUTE cell the model chose: still held when that cell now lies "left", re-issued with that cell; released once it is gone.
     ans.survival = prefer('nothing'); ans.gather = prefer('break the');
