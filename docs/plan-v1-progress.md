@@ -829,3 +829,12 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - **Durable paths:**
   - `analysis/plan-v1/loop-rethink/{RETROSPECTIVE,DESIGN,PROTOCOL,STATUS}.md`;
   - result: `C:/Users/hrisch/Documents/mindbot-learning-loop-rethink-result-20261130.md`.
+- **16:52Z update (same scope).**
+  - A1 "owned, identified options" is built on `claude/loop-rethink` @ 6da9d14 (sandbox flags OPTION_HOLD=gather, DIG_NAMES=on). Fixtures RED → GREEN; flags off = 70bfe84 on 400/400.
+  - Sanity probes 1–3 FAILED, each on a plumbing defect, each fixed:
+    - the hold checked "offered" instead of "executable";
+    - body-relative dig directions drift as digging turns the head;
+    - the tracker resolved the first-tick cell late.
+  - Probe 4 PASSED: pre-empted 3/18, projected train rows 264.
+  - PROTOCOL frozen 16:51:45Z. The pipeline (pid 36396) has been running collect since 16:51:52Z; write.lock = loop-rethink.
+  - See `analysis/plan-v1/loop-rethink/STATUS.md`.

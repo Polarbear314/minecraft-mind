@@ -1,12 +1,16 @@
 # Learning-loop rethink: STATUS
 
-**Current stage:** development sanity probe (sandbox `sandbox/lr/sanity`, seed 7001), started 2026-11-30T16:07Z.
+**Current stage:** PIPELINE RUNNING since 2026-11-30T16:51:52Z: stage `collect` (15 jobs × 8 episodes × 120 s; about 4.75 h wall).
+- **Handles:** pipeline pid 36396 (`sandbox/lr/pipeline.lock`); service pid in `sandbox/lr/service.pid`; java/agent pids in `sandbox/lr/children.json`.
+- **Logs:** `sandbox/lr/pipeline.out`, `sandbox/lr/lr.log`.
+- **Development:** sanity probes 1–3 FAILED and each fixed a plumbing defect; probe 4 PASSED (`results/sanity4-pass.json`). PROTOCOL frozen at 16:51:45Z (`PROTOCOL-FROZEN.json`, agent 6da9d14).
+- The `error` field in `pipeline.json` dated 16:08 is the deliberate pre-freeze refusal test.
 
 **Owner:** session "MindBot — learning-loop rethink 2026-11-30", worktree `recursing-colden-0f7e92`.
 
 **Locks:** `logs/layers/write/write.lock` = loop-rethink (taken 16:06:33Z).
 
-**Code:** `claude/loop-rethink` @ 5be9456 (A1, sandbox flags).
+**Code:** `claude/loop-rethink` @ 6da9d14 (A1 + 3 probe fixes, sandbox flags).
 
 **Live:** untouched and still down.
 
