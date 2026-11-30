@@ -91,3 +91,18 @@ Every tick keeps:
 **Climb success** (`stepped up`) is reported but not gating; if it never succeeds, act 6 is disclosed as practically unexecutable.
 
 **If not VIABLE:** STOP with ONE precise design decision. No training on a broken body.
+
+## A6 result (diag2, 00:43–00:55Z; `sandbox/n3d/diag2/`; development only): VIABLE
+
+| Criterion | Result | Need |
+|---|---|---|
+| 1. Errors / unknown provenance | 0 errors; 0 % unknown | none / ≤ 2 % |
+| 2. Threat opportunity | 9 of 10 encounters with ≥ 10 zombie-near ticks | ≥ 8 |
+| 3. Model execution | native acts executed on 198 of 226 zombie-near ticks (87.6 %) | ≥ 50 % |
+| 4. Executable, controllable choices | 98 of 133 executed walks moved (74 %); all 6 acts executed ≥ 27 times (stay 27, +x 41, −x 33, +z 31, −z 28, climb 38) | ≥ 25 %; ≥ 3 acts ≥ 10 times |
+| 5. Outcome signal | health lost in 9 of 10 encounters; 5 deaths, all "slain by Zombie" | ≥ 3 encounters |
+| 6. Served patch | S1 on all 198 executed answers | all |
+
+- **Climb:** 13 of 38 calls `ok` (mostly digging progress), only 3 actual step-ups. The commonest failure is "no solid block ahead to step onto". Disclosed: climbing is mostly unexecutable in these situations. It stays on the menu identically for both weights, and its failures are real outcomes.
+- **Row-builder bug found and fixed before any collection:** `rows.js` first read `action.result`, but the tick log stores the result at the top level, so blocked walks showed as 0. Fixed; the numbers above are after the fix.
+- **Known measurement caveat:** encounter-end server displacement includes respawn moves after a death. Movement guards use pre-death positions only (PROTOCOL C1).

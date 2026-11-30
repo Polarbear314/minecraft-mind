@@ -29,7 +29,7 @@ function jobRows(dir) {
     const ex = execByQ.get(q.ts); if (!ex) { invalid.notExecuted += 1; continue; }
     const k = ticks[ex[0]]; const t = T(k.ts); const e = encOf(t); if (!e) { invalid.outsideEncounter += 1; continue; }
     const out = lossBetween(t, Math.min(t + HORIZON_S * 1000, e.b));
-    const res = k.action.result || {};
+    const res = k.result || {};
     rows.push({ job: job.id, arm: job.arm, view: job.view, enc: e.id, cond: e.cond, q: q.ts, tExec: k.ts, situation: q.situation, raw: q.raw, acts: q.acts, keys: q.keys, probs: q.probs, picked: q.picked, argmax: q.argmax, how: q.how,
       explored: q.explored, behaviorProb: q.behaviorProb, patch: q.patch, uses: ex.length, result: { ok: res.ok, moved: res.moved, dy: res.dy, blocked: !!res.blocked, text: res.did || res.reason || null }, cost: out.loss, died: out.died });
   }
@@ -43,7 +43,7 @@ function jobRows(dir) {
     const climbs = nat.filter((k) => k.action.type === 'stepUp');
     const out = lossBetween(e.a, e.b);
     return { id: e.id, cond: e.cond, ticks: tk.length, zombie16: z16, nativeExec: nat.length, cats: cat, flee: tk.filter((k) => k.action.type === 'flee').length,
-      walks: walks.length, walksBlocked: walks.filter((k) => (k.action.result || {}).blocked).length, climbs: climbs.length, climbsUp: climbs.filter((k) => /stepped up/.test(((k.action.result || {}).did) || '')).length,
+      walks: walks.length, walksBlocked: walks.filter((k) => (k.result || {}).blocked).length, climbs: climbs.length, climbsUp: climbs.filter((k) => /stepped up/.test(((k.result || {}).did) || '')).length,
       acts: nat.reduce((m, k) => { const d = k.action.type === 'stepUp' ? 'climb' : k.action.dir; m[d] = (m[d] || 0) + 1; return m; }, {}), damage: out.loss, died: out.died,
       serverMoved: e.track && e.track.length && e.start && e.track[e.track.length - 1].bot ? Math.round(Math.hypot(e.track[e.track.length - 1].bot[0] - e.start[0], e.track[e.track.length - 1].bot[2] - e.start[2]) * 10) / 10 : null,
       serverDy: e.track && e.track.length && e.start && e.track[e.track.length - 1].bot ? Math.round((e.track[e.track.length - 1].bot[1] - e.start[1]) * 10) / 10 : null };

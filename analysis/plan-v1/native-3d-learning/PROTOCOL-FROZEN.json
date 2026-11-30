@@ -1,0 +1,20 @@
+{
+ "frozenAt": "2026-11-30T00:56:02.741Z",
+ "PROTOCOL": "cf86a0ee88d4a8d204329af5972a5b5a5618479b2de7106b38176838678acceb",
+ "PREFLIGHT": "88f16cbbe66ecad950c19234f01dd97c8ebbc8be312db801fb68b3a12064e6af",
+ "n3d": "4db2e2f5fbf9be87b8cb721a59f918d26b998fc401ed79721a8f2cbda5a5a138",
+ "rows": "8f8ad5bedd1cd6e4f1dd061837c5e8172fe9f2adb5bf9c26926d761dd70739a0",
+ "train_n1": "3747b888a27e0e40a5a08b5431ae9378e3ac2eb1eb9808f03a7f4a4a88fa6f4f",
+ "collectPlan": "08d78ea518e5f35fe8344892a2c40622156d06c8186c164a5b4bcc3658882ac0",
+ "agentCodeSha": "3121042ce69e88a2777f9dcd8bc6b076a4d72f230909be7cc571679be834697a",
+ "nativeCommit": "1dee2a4",
+ "S1": "3706c477aebb98cdda4fc6c23563216c0e7ae6e4b98993eddb9982d742f2973c",
+ "seeds": {
+  "train": 3201,
+  "dev": 3301,
+  "test": 3401,
+  "retention": 7373,
+  "permutation": 1301,
+  "signflip": 424242
+ }
+}

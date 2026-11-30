@@ -1,0 +1,986 @@
+{
+ "name": "collect",
+ "needFrozen": true,
+ "jobs": [
+  {
+   "id": "train-0",
+   "arm": "P",
+   "view": "survivals1",
+   "sample": true,
+   "encounters": [
+    {
+     "id": "train-000",
+     "phase": "train",
+     "cond": "L",
+     "x": -185.2,
+     "z": 612.2,
+     "bearing": 56.6,
+     "dist": 7
+    },
+    {
+     "id": "train-001",
+     "phase": "train",
+     "cond": "D",
+     "x": -215.2,
+     "z": 587.3,
+     "bearing": 88.4,
+     "dist": 7.6
+    },
+    {
+     "id": "train-002",
+     "phase": "train",
+     "cond": "L",
+     "x": -208.5,
+     "z": 625.2,
+     "bearing": 196.8,
+     "dist": 6.6
+    },
+    {
+     "id": "train-003",
+     "phase": "train",
+     "cond": "D",
+     "x": -171.7,
+     "z": 607.7,
+     "bearing": 343.6,
+     "dist": 7.9
+    },
+    {
+     "id": "train-004",
+     "phase": "train",
+     "cond": "L",
+     "x": -205.6,
+     "z": 618.6,
+     "bearing": 56.5,
+     "dist": 7.3
+    },
+    {
+     "id": "train-005",
+     "phase": "train",
+     "cond": "D",
+     "x": -176.5,
+     "z": 624.2,
+     "bearing": 181,
+     "dist": 5.7
+    },
+    {
+     "id": "train-006",
+     "phase": "train",
+     "cond": "L",
+     "x": -176.3,
+     "z": 590.3,
+     "bearing": 94.6,
+     "dist": 6.3
+    },
+    {
+     "id": "train-007",
+     "phase": "train",
+     "cond": "D",
+     "x": -168.9,
+     "z": 605.3,
+     "bearing": 354.7,
+     "dist": 5.4
+    },
+    {
+     "id": "train-008",
+     "phase": "train",
+     "cond": "D",
+     "x": -196.8,
+     "z": 629.5,
+     "bearing": 204.1,
+     "dist": 7.8
+    },
+    {
+     "id": "train-009",
+     "phase": "train",
+     "cond": "L",
+     "x": -176.6,
+     "z": 625.4,
+     "bearing": 141.2,
+     "dist": 5.1
+    }
+   ]
+  },
+  {
+   "id": "train-1",
+   "arm": "P",
+   "view": "survivals1",
+   "sample": true,
+   "encounters": [
+    {
+     "id": "train-010",
+     "phase": "train",
+     "cond": "L",
+     "x": -172.9,
+     "z": 603.5,
+     "bearing": 275.5,
+     "dist": 7.8
+    },
+    {
+     "id": "train-011",
+     "phase": "train",
+     "cond": "D",
+     "x": -178.2,
+     "z": 606.6,
+     "bearing": 128.7,
+     "dist": 5.9
+    },
+    {
+     "id": "train-012",
+     "phase": "train",
+     "cond": "D",
+     "x": -181.5,
+     "z": 630.9,
+     "bearing": 201.6,
+     "dist": 7.9
+    },
+    {
+     "id": "train-013",
+     "phase": "train",
+     "cond": "L",
+     "x": -185.6,
+     "z": 593.6,
+     "bearing": 82.2,
+     "dist": 7
+    },
+    {
+     "id": "train-014",
+     "phase": "train",
+     "cond": "D",
+     "x": -190.4,
+     "z": 599.5,
+     "bearing": 158.9,
+     "dist": 7.5
+    },
+    {
+     "id": "train-015",
+     "phase": "train",
+     "cond": "L",
+     "x": -211.1,
+     "z": 601.6,
+     "bearing": 193.9,
+     "dist": 6.4
+    },
+    {
+     "id": "train-016",
+     "phase": "train",
+     "cond": "L",
+     "x": -217.4,
+     "z": 590.8,
+     "bearing": 346.3,
+     "dist": 4.8
+    },
+    {
+     "id": "train-017",
+     "phase": "train",
+     "cond": "D",
+     "x": -174.8,
+     "z": 597.3,
+     "bearing": 105.6,
+     "dist": 5.3
+    },
+    {
+     "id": "train-018",
+     "phase": "train",
+     "cond": "L",
+     "x": -210.8,
+     "z": 619.6,
+     "bearing": 236.4,
+     "dist": 5.8
+    },
+    {
+     "id": "train-019",
+     "phase": "train",
+     "cond": "D",
+     "x": -191.4,
+     "z": 617.8,
+     "bearing": 72.9,
+     "dist": 5.1
+    }
+   ]
+  },
+  {
+   "id": "train-2",
+   "arm": "P",
+   "view": "survivals1",
+   "sample": true,
+   "encounters": [
+    {
+     "id": "train-020",
+     "phase": "train",
+     "cond": "L",
+     "x": -171.8,
+     "z": 605.3,
+     "bearing": 324.3,
+     "dist": 7.7
+    },
+    {
+     "id": "train-021",
+     "phase": "train",
+     "cond": "D",
+     "x": -181.9,
+     "z": 613.6,
+     "bearing": 316.6,
+     "dist": 7.3
+    },
+    {
+     "id": "train-022",
+     "phase": "train",
+     "cond": "D",
+     "x": -211.6,
+     "z": 608.5,
+     "bearing": 105.5,
+     "dist": 6.8
+    },
+    {
+     "id": "train-023",
+     "phase": "train",
+     "cond": "L",
+     "x": -204.6,
+     "z": 616.6,
+     "bearing": 105.9,
+     "dist": 6.1
+    },
+    {
+     "id": "train-024",
+     "phase": "train",
+     "cond": "L",
+     "x": -205.4,
+     "z": 582.9,
+     "bearing": 226.9,
+     "dist": 6
+    },
+    {
+     "id": "train-025",
+     "phase": "train",
+     "cond": "D",
+     "x": -175.9,
+     "z": 595.8,
+     "bearing": 76.9,
+     "dist": 5.1
+    },
+    {
+     "id": "train-026",
+     "phase": "train",
+     "cond": "D",
+     "x": -190.3,
+     "z": 609.2,
+     "bearing": 78.9,
+     "dist": 5.9
+    },
+    {
+     "id": "train-027",
+     "phase": "train",
+     "cond": "L",
+     "x": -183.1,
+     "z": 603,
+     "bearing": 237.9,
+     "dist": 6.4
+    },
+    {
+     "id": "train-028",
+     "phase": "train",
+     "cond": "D",
+     "x": -181.7,
+     "z": 587.6,
+     "bearing": 72.6,
+     "dist": 6.8
+    },
+    {
+     "id": "train-029",
+     "phase": "train",
+     "cond": "L",
+     "x": -182.4,
+     "z": 624.5,
+     "bearing": 37.8,
+     "dist": 5.7
+    }
+   ]
+  },
+  {
+   "id": "train-3",
+   "arm": "P",
+   "view": "survivals1",
+   "sample": true,
+   "encounters": [
+    {
+     "id": "train-030",
+     "phase": "train",
+     "cond": "D",
+     "x": -207.8,
+     "z": 598,
+     "bearing": 199.6,
+     "dist": 7.1
+    },
+    {
+     "id": "train-031",
+     "phase": "train",
+     "cond": "L",
+     "x": -211.5,
+     "z": 627.5,
+     "bearing": 119,
+     "dist": 7.1
+    },
+    {
+     "id": "train-032",
+     "phase": "train",
+     "cond": "D",
+     "x": -197.7,
+     "z": 625.3,
+     "bearing": 119.3,
+     "dist": 6.7
+    },
+    {
+     "id": "train-033",
+     "phase": "train",
+     "cond": "L",
+     "x": -170.7,
+     "z": 616.3,
+     "bearing": 125,
+     "dist": 6.7
+    },
+    {
+     "id": "train-034",
+     "phase": "train",
+     "cond": "D",
+     "x": -167.3,
+     "z": 602.1,
+     "bearing": 143.9,
+     "dist": 4.1
+    },
+    {
+     "id": "train-035",
+     "phase": "train",
+     "cond": "L",
+     "x": -212.3,
+     "z": 622.8,
+     "bearing": 194,
+     "dist": 7.7
+    },
+    {
+     "id": "train-036",
+     "phase": "train",
+     "cond": "L",
+     "x": -206.8,
+     "z": 601.9,
+     "bearing": 94.8,
+     "dist": 4.5
+    },
+    {
+     "id": "train-037",
+     "phase": "train",
+     "cond": "D",
+     "x": -205.8,
+     "z": 630.4,
+     "bearing": 177,
+     "dist": 5.9
+    },
+    {
+     "id": "train-038",
+     "phase": "train",
+     "cond": "D",
+     "x": -184,
+     "z": 598,
+     "bearing": 3.3,
+     "dist": 4
+    },
+    {
+     "id": "train-039",
+     "phase": "train",
+     "cond": "L",
+     "x": -204.9,
+     "z": 620.7,
+     "bearing": 80.1,
+     "dist": 6.3
+    }
+   ]
+  },
+  {
+   "id": "train-4",
+   "arm": "P",
+   "view": "survivals1",
+   "sample": true,
+   "encounters": [
+    {
+     "id": "train-040",
+     "phase": "train",
+     "cond": "L",
+     "x": -216.2,
+     "z": 624.8,
+     "bearing": 261.7,
+     "dist": 5.2
+    },
+    {
+     "id": "train-041",
+     "phase": "train",
+     "cond": "D",
+     "x": -192.7,
+     "z": 583.1,
+     "bearing": 246.8,
+     "dist": 6
+    },
+    {
+     "id": "train-042",
+     "phase": "train",
+     "cond": "L",
+     "x": -211.5,
+     "z": 629.4,
+     "bearing": 3.7,
+     "dist": 4.7
+    },
+    {
+     "id": "train-043",
+     "phase": "train",
+     "cond": "D",
+     "x": -171.9,
+     "z": 611.1,
+     "bearing": 288.5,
+     "dist": 7.3
+    },
+    {
+     "id": "train-044",
+     "phase": "train",
+     "cond": "D",
+     "x": -204.5,
+     "z": 608.8,
+     "bearing": 294.2,
+     "dist": 7
+    },
+    {
+     "id": "train-045",
+     "phase": "train",
+     "cond": "L",
+     "x": -166.8,
+     "z": 606.5,
+     "bearing": 136.5,
+     "dist": 5
+    },
+    {
+     "id": "train-046",
+     "phase": "train",
+     "cond": "L",
+     "x": -191.9,
+     "z": 583,
+     "bearing": 196.6,
+     "dist": 6.4
+    },
+    {
+     "id": "train-047",
+     "phase": "train",
+     "cond": "D",
+     "x": -213,
+     "z": 589.3,
+     "bearing": 323.7,
+     "dist": 6.3
+    },
+    {
+     "id": "train-048",
+     "phase": "train",
+     "cond": "D",
+     "x": -168.1,
+     "z": 628.4,
+     "bearing": 294.7,
+     "dist": 4.6
+    },
+    {
+     "id": "train-049",
+     "phase": "train",
+     "cond": "L",
+     "x": -207.7,
+     "z": 626.4,
+     "bearing": 327.8,
+     "dist": 4.7
+    }
+   ]
+  },
+  {
+   "id": "train-5",
+   "arm": "P",
+   "view": "survivals1",
+   "sample": true,
+   "encounters": [
+    {
+     "id": "train-050",
+     "phase": "train",
+     "cond": "D",
+     "x": -173.9,
+     "z": 591.8,
+     "bearing": 328.7,
+     "dist": 5.5
+    },
+    {
+     "id": "train-051",
+     "phase": "train",
+     "cond": "L",
+     "x": -173.4,
+     "z": 608.1,
+     "bearing": 23.4,
+     "dist": 7.5
+    },
+    {
+     "id": "train-052",
+     "phase": "train",
+     "cond": "L",
+     "x": -193.8,
+     "z": 616.6,
+     "bearing": 80.3,
+     "dist": 6.9
+    },
+    {
+     "id": "train-053",
+     "phase": "train",
+     "cond": "D",
+     "x": -207.9,
+     "z": 621.2,
+     "bearing": 311.9,
+     "dist": 6.4
+    },
+    {
+     "id": "train-054",
+     "phase": "train",
+     "cond": "L",
+     "x": -206.3,
+     "z": 632.4,
+     "bearing": 267.5,
+     "dist": 5
+    },
+    {
+     "id": "train-055",
+     "phase": "train",
+     "cond": "D",
+     "x": -188.3,
+     "z": 593.1,
+     "bearing": 309.4,
+     "dist": 7.7
+    },
+    {
+     "id": "train-056",
+     "phase": "train",
+     "cond": "D",
+     "x": -183.8,
+     "z": 630.5,
+     "bearing": 194,
+     "dist": 5.2
+    },
+    {
+     "id": "train-057",
+     "phase": "train",
+     "cond": "L",
+     "x": -197.1,
+     "z": 618.1,
+     "bearing": 253.1,
+     "dist": 5.4
+    },
+    {
+     "id": "train-058",
+     "phase": "train",
+     "cond": "L",
+     "x": -215.3,
+     "z": 594.2,
+     "bearing": 290,
+     "dist": 5.1
+    },
+    {
+     "id": "train-059",
+     "phase": "train",
+     "cond": "D",
+     "x": -195,
+     "z": 612.9,
+     "bearing": 233,
+     "dist": 4.8
+    }
+   ]
+  },
+  {
+   "id": "train-6",
+   "arm": "P",
+   "view": "survivals1",
+   "sample": true,
+   "encounters": [
+    {
+     "id": "train-060",
+     "phase": "train",
+     "cond": "D",
+     "x": -212.4,
+     "z": 623.6,
+     "bearing": 174,
+     "dist": 7.4
+    },
+    {
+     "id": "train-061",
+     "phase": "train",
+     "cond": "L",
+     "x": -201.2,
+     "z": 605.3,
+     "bearing": 7.1,
+     "dist": 4.5
+    },
+    {
+     "id": "train-062",
+     "phase": "train",
+     "cond": "L",
+     "x": -212.2,
+     "z": 588.3,
+     "bearing": 156,
+     "dist": 7
+    },
+    {
+     "id": "train-063",
+     "phase": "train",
+     "cond": "D",
+     "x": -196.1,
+     "z": 597.5,
+     "bearing": 160.6,
+     "dist": 5.7
+    },
+    {
+     "id": "train-064",
+     "phase": "train",
+     "cond": "L",
+     "x": -205.7,
+     "z": 609.2,
+     "bearing": 315.9,
+     "dist": 6.4
+    },
+    {
+     "id": "train-065",
+     "phase": "train",
+     "cond": "D",
+     "x": -176.7,
+     "z": 591,
+     "bearing": 38.3,
+     "dist": 4
+    },
+    {
+     "id": "train-066",
+     "phase": "train",
+     "cond": "D",
+     "x": -202.7,
+     "z": 593.7,
+     "bearing": 65.2,
+     "dist": 7.9
+    },
+    {
+     "id": "train-067",
+     "phase": "train",
+     "cond": "L",
+     "x": -204.8,
+     "z": 584,
+     "bearing": 357.1,
+     "dist": 6.2
+    },
+    {
+     "id": "train-068",
+     "phase": "train",
+     "cond": "D",
+     "x": -165.6,
+     "z": 603.1,
+     "bearing": 210.2,
+     "dist": 7.3
+    },
+    {
+     "id": "train-069",
+     "phase": "train",
+     "cond": "L",
+     "x": -204.7,
+     "z": 616.6,
+     "bearing": 198.9,
+     "dist": 5.2
+    }
+   ]
+  },
+  {
+   "id": "train-7",
+   "arm": "P",
+   "view": "survivals1",
+   "sample": true,
+   "encounters": [
+    {
+     "id": "train-070",
+     "phase": "train",
+     "cond": "D",
+     "x": -216.4,
+     "z": 589.7,
+     "bearing": 344.3,
+     "dist": 4.2
+    },
+    {
+     "id": "train-071",
+     "phase": "train",
+     "cond": "L",
+     "x": -202.3,
+     "z": 598.4,
+     "bearing": 47.5,
+     "dist": 6.4
+    },
+    {
+     "id": "train-072",
+     "phase": "train",
+     "cond": "D",
+     "x": -182.3,
+     "z": 592,
+     "bearing": 68.6,
+     "dist": 4.2
+    },
+    {
+     "id": "train-073",
+     "phase": "train",
+     "cond": "L",
+     "x": -186.8,
+     "z": 607,
+     "bearing": 301.4,
+     "dist": 5.3
+    },
+    {
+     "id": "train-074",
+     "phase": "train",
+     "cond": "L",
+     "x": -171.1,
+     "z": 618.3,
+     "bearing": 106.5,
+     "dist": 5.2
+    },
+    {
+     "id": "train-075",
+     "phase": "train",
+     "cond": "D",
+     "x": -188.2,
+     "z": 607.2,
+     "bearing": 200.1,
+     "dist": 6.8
+    },
+    {
+     "id": "train-076",
+     "phase": "train",
+     "cond": "L",
+     "x": -208.1,
+     "z": 601.8,
+     "bearing": 155.1,
+     "dist": 5.3
+    },
+    {
+     "id": "train-077",
+     "phase": "train",
+     "cond": "D",
+     "x": -217.2,
+     "z": 590.8,
+     "bearing": 175.8,
+     "dist": 5.8
+    },
+    {
+     "id": "train-078",
+     "phase": "train",
+     "cond": "D",
+     "x": -189.4,
+     "z": 600.4,
+     "bearing": 16.7,
+     "dist": 7.6
+    },
+    {
+     "id": "train-079",
+     "phase": "train",
+     "cond": "L",
+     "x": -186.3,
+     "z": 617.4,
+     "bearing": 8.5,
+     "dist": 7.7
+    }
+   ]
+  },
+  {
+   "id": "dev-0",
+   "arm": "P",
+   "view": "survivals1",
+   "sample": true,
+   "encounters": [
+    {
+     "id": "dev-000",
+     "phase": "dev",
+     "cond": "D",
+     "x": -181.5,
+     "z": 584.7,
+     "bearing": 309.2,
+     "dist": 5.6
+    },
+    {
+     "id": "dev-001",
+     "phase": "dev",
+     "cond": "L",
+     "x": -175.1,
+     "z": 592.7,
+     "bearing": 309.9,
+     "dist": 7.1
+    },
+    {
+     "id": "dev-002",
+     "phase": "dev",
+     "cond": "L",
+     "x": -189.2,
+     "z": 598.2,
+     "bearing": 83.8,
+     "dist": 7.3
+    },
+    {
+     "id": "dev-003",
+     "phase": "dev",
+     "cond": "D",
+     "x": -180.4,
+     "z": 587.4,
+     "bearing": 97.1,
+     "dist": 6
+    },
+    {
+     "id": "dev-004",
+     "phase": "dev",
+     "cond": "L",
+     "x": -170.3,
+     "z": 624.3,
+     "bearing": 158.3,
+     "dist": 7.4
+    },
+    {
+     "id": "dev-005",
+     "phase": "dev",
+     "cond": "D",
+     "x": -167.6,
+     "z": 610.7,
+     "bearing": 246.2,
+     "dist": 5.4
+    },
+    {
+     "id": "dev-006",
+     "phase": "dev",
+     "cond": "D",
+     "x": -177,
+     "z": 628.3,
+     "bearing": 8.3,
+     "dist": 4.3
+    },
+    {
+     "id": "dev-007",
+     "phase": "dev",
+     "cond": "L",
+     "x": -203.7,
+     "z": 586.6,
+     "bearing": 260.2,
+     "dist": 6.5
+    },
+    {
+     "id": "dev-008",
+     "phase": "dev",
+     "cond": "L",
+     "x": -186.4,
+     "z": 621.5,
+     "bearing": 78.7,
+     "dist": 4.8
+    },
+    {
+     "id": "dev-009",
+     "phase": "dev",
+     "cond": "D",
+     "x": -178.6,
+     "z": 623.3,
+     "bearing": 17.7,
+     "dist": 6.6
+    }
+   ]
+  },
+  {
+   "id": "dev-1",
+   "arm": "P",
+   "view": "survivals1",
+   "sample": true,
+   "encounters": [
+    {
+     "id": "dev-010",
+     "phase": "dev",
+     "cond": "L",
+     "x": -188.5,
+     "z": 613.6,
+     "bearing": 198.6,
+     "dist": 5.4
+    },
+    {
+     "id": "dev-011",
+     "phase": "dev",
+     "cond": "D",
+     "x": -166.2,
+     "z": 605.7,
+     "bearing": 144.5,
+     "dist": 6.5
+    },
+    {
+     "id": "dev-012",
+     "phase": "dev",
+     "cond": "D",
+     "x": -175.6,
+     "z": 605.8,
+     "bearing": 4.9,
+     "dist": 6.1
+    },
+    {
+     "id": "dev-013",
+     "phase": "dev",
+     "cond": "L",
+     "x": -210.8,
+     "z": 630,
+     "bearing": 35.2,
+     "dist": 6.8
+    },
+    {
+     "id": "dev-014",
+     "phase": "dev",
+     "cond": "L",
+     "x": -166.4,
+     "z": 590.4,
+     "bearing": 40,
+     "dist": 7.2
+    },
+    {
+     "id": "dev-015",
+     "phase": "dev",
+     "cond": "D",
+     "x": -193,
+     "z": 605.8,
+     "bearing": 3.6,
+     "dist": 4.5
+    },
+    {
+     "id": "dev-016",
+     "phase": "dev",
+     "cond": "L",
+     "x": -189.7,
+     "z": 617.5,
+     "bearing": 205.4,
+     "dist": 6.9
+    },
+    {
+     "id": "dev-017",
+     "phase": "dev",
+     "cond": "D",
+     "x": -199.7,
+     "z": 586.5,
+     "bearing": 33,
+     "dist": 6.1
+    },
+    {
+     "id": "dev-018",
+     "phase": "dev",
+     "cond": "L",
+     "x": -180.6,
+     "z": 614.2,
+     "bearing": 227.8,
+     "dist": 6.3
+    },
+    {
+     "id": "dev-019",
+     "phase": "dev",
+     "cond": "D",
+     "x": -188.9,
+     "z": 600.5,
+     "bearing": 313.9,
+     "dist": 7.5
+    }
+   ]
+  }
+ ]
+}
