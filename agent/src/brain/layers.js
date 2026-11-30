@@ -456,7 +456,7 @@ function createLayerStack({
         `${layer} → ${act.type}${act.at ? ' ' + act.at : ''}${act.item ? ' ' + act.item : ''}${voices.length > 1 ? ` (over ${voices.slice(1).join(', ')})` : ''}`);
     }
     if (avoid.length) act.setAside = avoid; // logged with the tick
-    if (learnedOut.holdEnd) act.holdEnd = learnedOut.holdEnd; // why a held option ended (logged with the tick)
+    if (learnedOut.holdEnd) { act.holdEnd = learnedOut.holdEnd; act.shadow = { ...(act.shadow || {}), hold: { end: learnedOut.holdEnd } }; } // why a held option ended (journaled in shadow)
     lastAct = act; // its .result arrives from the body (loop.js); read at the next decision
     lastAt = now(); lastObs = o;
     return act;
@@ -482,17 +482,22 @@ function createLayerStack({
     if (proposals.survive) return end('survive');
     if (hostileWithin(o, HOLD_SAFE) || (o.nearbyEntities || []).some((e) => e.hostile && (e.distance == null || e.distance < HOLD_SAFE))) return end('hostile');
     if (avoid.includes(held.key)) return end('set aside');
-    let cur = null;
-    try { cur = require('./modelLayers').menuFor('gather', o).find((m) => m.key === held.key) || null; } catch (_) { cur = null; }
-    if (!cur || !cur.act) return end('resolved');
-    const act = cur.act;
-    if (act.type === 'dig' && act.at && held.name != null && ((o.affordances || {}).digNames || {})[act.at] !== held.name) return end('resolved');
-    if (act.type === 'dig' && !act.at && !(act.target && near(act.target.position, held.pos, 0.5))) return end('resolved');
-    if (act.type === 'pickup' && !(act.target && act.target.name === held.item && near(act.target.position, held.pos, 2.5))) return end('resolved');
-    if (act.type === 'pickup' && act.target) held.pos = act.target.position; // the same item, as it lies now
+    // Still EXECUTABLE (not merely still offered: the menu shows only differently-named side digs, sanity probe 16:18Z)?
+    const aff = o.affordances || {}; let act = null;
+    if (held.key === 'pickup') {
+      const it = (o.nearbyItems || []).find((i) => i.name === held.item && (i.distance == null || i.distance <= ITEM_RANGE) && near(i.position, held.pos, 2.5));
+      if (it) { act = { type: 'pickup', target: it }; held.pos = it.position; }
+    } else if (held.key === 'dig log') {
+      const lg = (o.nearbyBlocks || []).find((b) => isLog(b.name) && b.position && near(b.position, held.pos, 0.5));
+      if (lg) act = { type: 'dig', target: lg };
+    } else if (held.key.startsWith('dig ')) {
+      const dir = held.key.slice(4);
+      if ((aff.canDig || []).includes(dir) && (held.name == null || (aff.digNames || {})[dir] === held.name)) act = { type: 'dig', at: dir };
+    }
+    if (!act) return end('resolved');
     out.shadow.gather = { ...held.shadow, held: true, heldMs: now() - held.since };
     if (!out.learnedBy.includes('gather')) out.learnedBy.push('gather');
-    return { ...act };
+    return act;
   }
 }
 

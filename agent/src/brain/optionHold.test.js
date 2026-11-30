@@ -90,6 +90,18 @@ function creature(answers, { hold = 'gather', names = 'on' } = {}) {
     const a = await c.step(day({}, { digNames: { below: 'dirt', ahead: 'stone' } }));
     ok('hold on: block at the held side changed -> released', a.layer === 'survival', a);
   }
+  { // sanity-probe defect (2026-11-30 16:18Z): a held side dig that is still EXECUTABLE but no longer OFFERED (another side with the
+    // same block name comes first, and the menu offers only differently-named sides) must stay held; the end reason is logged.
+    ans.survival = prefer('nothing'); ans.gather = prefer('break the');
+    const o1 = () => day({}, { canDig: ['below', 'behind-down'], digNames: { below: 'dirt', 'behind-down': 'grass_block' } });
+    const c = creature(ans); await c.step(o1()); const first = await c.step(o1());
+    ans.survival = prefer('go looking'); await c.step(o1());
+    const o2 = day({}, { canDig: ['below', 'ahead', 'behind-down'], digNames: { below: 'dirt', ahead: 'grass_block', 'behind-down': 'grass_block' } });
+    const a = await c.step(o2);
+    ok('hold on: executable-but-not-offered side dig stays held', first.at === 'behind-down' && a.layer === 'gather' && a.at === 'behind-down' && a.shadow.gather.held, a);
+    const b = await c.step(day({}, { canDig: ['below', 'ahead'], digNames: { below: 'dirt', ahead: 'grass_block' } }));
+    ok('hold on: the end reason is in the journaled shadow (shadow.hold.end)', b.layer === 'survival' && b.shadow.hold && b.shadow.hold.end === 'resolved', b.shadow);
+  }
   { // Survive reflex floor always pre-empts
     ans.survival = prefer('nothing'); ans.gather = prefer('break the');
     const c = creature(ans); await c.step(day()); await c.step(day());
