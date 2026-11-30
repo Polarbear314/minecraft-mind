@@ -129,7 +129,12 @@ function menuFor(layer, o, { planStep = null } = {}) {
     // below it still flee, avoid hazards, and eat when starving or badly hurt).
     shelterActs();
     const food = (o.inventoryFood || [])[0];
-    if (food) add('eat', `eat a ${food.name.replace(/_/g, ' ')} I carry`, { type: 'eat', item: food.name });
+    // Control-27 diagnosis §5 C1 (2026-11-30), EAT_FEASIBLE=on (default off, sandbox-only): "eat" is offered only
+    // where the body can eat. Minecraft refuses any eat at a full bar (food 20) "too full", so only that case is
+    // withheld; an unknown food level keeps the old menu. Body feasibility only, like MAKE_FEASIBLE: nothing is
+    // chosen for the model, and the Survive reflexes (starving eat included) are untouched.
+    const canEat = (process.env.EAT_FEASIBLE || '').trim().toLowerCase() !== 'on' || !(o.food >= 20);
+    if (food && canEat) add('eat', `eat a ${food.name.replace(/_/g, ' ')} I carry`, { type: 'eat', item: food.name });
     const drop = (o.nearbyItems || []).find((i) => FOOD_DROPS.includes(i.name) && (i.distance == null || i.distance <= ITEM_RANGE) && canReach(o, i));
     if (drop) add('pickup', `pick up the ${drop.name.replace(/_/g, ' ')} lying nearby`, { type: 'pickup', target: drop });
     const crop = (o.nearbyCrops || []).find((c) => c.ripe && c.position && (c.distance == null || c.distance <= CROP_REACH));

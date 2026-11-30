@@ -428,7 +428,10 @@ function createLayerStack({
       modelLayers.tick(); // after asking: every layer is asked on the first tick
     }
     // A set-aside act isn't proposed again until its time is up (the reflex floor excepted).
-    if (avoid.length) for (const n of Object.keys(proposals)) if (n !== 'survive' && proposals[n] && avoid.includes(keyOf(proposals[n]))) proposals[n] = null;
+    // Logging only (control-27 diagnosis §5): which role's proposal the set-aside nulled, so the tick record no longer
+    // shows a shelved pick as "a valid pick that lost". The decision is unchanged.
+    const nulled = {};
+    if (avoid.length) for (const n of Object.keys(proposals)) if (n !== 'survive' && proposals[n] && avoid.includes(keyOf(proposals[n]))) { nulled[n] = keyOf(proposals[n]); proposals[n] = null; }
     const voices = (three ? ORDER_THREE : ORDER).filter((n) => proposals[n]);
     const layer = voices[0] || 'wander';
     const act = { ...(proposals[layer] || { type: 'idle' }) };
@@ -443,7 +446,8 @@ function createLayerStack({
       blackboard.post('layers', layer, { action: act.type, voices },
         `${layer} → ${act.type}${act.at ? ' ' + act.at : ''}${act.item ? ' ' + act.item : ''}${voices.length > 1 ? ` (over ${voices.slice(1).join(', ')})` : ''}`);
     }
-    if (avoid.length) act.setAside = avoid; // logged with the tick
+    if (avoid.length) act.setAside = avoid; // logged with the tick (bodyJournal writes it since 11-30)
+    if (Object.keys(nulled).length) act.nulled = nulled;
     lastAct = act; // its .result arrives from the body (loop.js); read at the next decision
     return act;
   };
