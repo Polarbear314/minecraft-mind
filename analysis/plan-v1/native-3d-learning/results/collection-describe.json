@@ -1,0 +1,360 @@
+{
+ "jobs": {
+  "dev-0": {
+   "rows": 201,
+   "encounters": 10,
+   "errors": 0,
+   "deaths": 6,
+   "harmed": 9,
+   "meanDamage": 15.09,
+   "modelShare": 0.736,
+   "explored": 14,
+   "nativeExec": 201,
+   "z16": 236,
+   "walks": 128,
+   "walksBlocked": 34,
+   "climbs": 49,
+   "climbsUp": 5,
+   "rowsPerEnc": [
+    0,
+    35,
+    26,
+    3,
+    21,
+    32,
+    21,
+    15,
+    14,
+    34
+   ]
+  },
+  "dev-1": {
+   "rows": 169,
+   "encounters": 10,
+   "errors": 0,
+   "deaths": 5,
+   "harmed": 7,
+   "meanDamage": 14.26,
+   "modelShare": 0.712,
+   "explored": 17,
+   "nativeExec": 169,
+   "z16": 209,
+   "walks": 113,
+   "walksBlocked": 32,
+   "climbs": 42,
+   "climbsUp": 0,
+   "rowsPerEnc": [
+    0,
+    20,
+    18,
+    6,
+    17,
+    4,
+    17,
+    20,
+    33,
+    34
+   ]
+  },
+  "train-0": {
+   "rows": 204,
+   "encounters": 10,
+   "errors": 0,
+   "deaths": 6,
+   "harmed": 8,
+   "meanDamage": 12.2,
+   "modelShare": 0.683,
+   "explored": 18,
+   "nativeExec": 204,
+   "z16": 243,
+   "walks": 140,
+   "walksBlocked": 28,
+   "climbs": 43,
+   "climbsUp": 0,
+   "rowsPerEnc": [
+    0,
+    29,
+    35,
+    27,
+    13,
+    26,
+    25,
+    14,
+    10,
+    25
+   ]
+  },
+  "train-1": {
+   "rows": 220,
+   "encounters": 10,
+   "errors": 0,
+   "deaths": 6,
+   "harmed": 7,
+   "meanDamage": 11.94,
+   "modelShare": 0.754,
+   "explored": 20,
+   "nativeExec": 220,
+   "z16": 252,
+   "walks": 139,
+   "walksBlocked": 55,
+   "climbs": 56,
+   "climbsUp": 6,
+   "rowsPerEnc": [
+    12,
+    39,
+    12,
+    17,
+    15,
+    30,
+    26,
+    40,
+    11,
+    18
+   ]
+  },
+  "train-2": {
+   "rows": 197,
+   "encounters": 10,
+   "errors": 0,
+   "deaths": 6,
+   "harmed": 8,
+   "meanDamage": 19.42,
+   "modelShare": 0.666,
+   "explored": 25,
+   "nativeExec": 197,
+   "z16": 238,
+   "walks": 128,
+   "walksBlocked": 43,
+   "climbs": 46,
+   "climbsUp": 2,
+   "rowsPerEnc": [
+    10,
+    32,
+    18,
+    11,
+    15,
+    39,
+    5,
+    18,
+    19,
+    30
+   ]
+  },
+  "train-3": {
+   "rows": 195,
+   "encounters": 10,
+   "errors": 0,
+   "deaths": 5,
+   "harmed": 7,
+   "meanDamage": 13.16,
+   "modelShare": 0.66,
+   "explored": 22,
+   "nativeExec": 195,
+   "z16": 234,
+   "walks": 139,
+   "walksBlocked": 45,
+   "climbs": 39,
+   "climbsUp": 2,
+   "rowsPerEnc": [
+    0,
+    1,
+    39,
+    28,
+    38,
+    17,
+    13,
+    16,
+    28,
+    15
+   ]
+  },
+  "train-4": {
+   "rows": 187,
+   "encounters": 10,
+   "errors": 0,
+   "deaths": 8,
+   "harmed": 10,
+   "meanDamage": 16.93,
+   "modelShare": 0.721,
+   "explored": 15,
+   "nativeExec": 187,
+   "z16": 209,
+   "walks": 118,
+   "walksBlocked": 24,
+   "climbs": 48,
+   "climbsUp": 1,
+   "rowsPerEnc": [
+    0,
+    17,
+    22,
+    16,
+    24,
+    14,
+    12,
+    30,
+    30,
+    22
+   ]
+  },
+  "train-5": {
+   "rows": 228,
+   "encounters": 10,
+   "errors": 0,
+   "deaths": 6,
+   "harmed": 9,
+   "meanDamage": 15.46,
+   "modelShare": 0.77,
+   "explored": 18,
+   "nativeExec": 228,
+   "z16": 270,
+   "walks": 151,
+   "walksBlocked": 36,
+   "climbs": 50,
+   "climbsUp": 1,
+   "rowsPerEnc": [
+    12,
+    32,
+    29,
+    12,
+    11,
+    30,
+    19,
+    25,
+    39,
+    19
+   ]
+  },
+  "train-6": {
+   "rows": 249,
+   "encounters": 10,
+   "errors": 0,
+   "deaths": 6,
+   "harmed": 8,
+   "meanDamage": 13.19,
+   "modelShare": 0.725,
+   "explored": 30,
+   "nativeExec": 249,
+   "z16": 290,
+   "walks": 153,
+   "walksBlocked": 51,
+   "climbs": 66,
+   "climbsUp": 1,
+   "rowsPerEnc": [
+    13,
+    17,
+    28,
+    12,
+    27,
+    25,
+    20,
+    36,
+    39,
+    32
+   ]
+  },
+  "train-7": {
+   "rows": 190,
+   "encounters": 10,
+   "errors": 0,
+   "deaths": 8,
+   "harmed": 8,
+   "meanDamage": 17.34,
+   "modelShare": 0.755,
+   "explored": 17,
+   "nativeExec": 190,
+   "z16": 221,
+   "walks": 123,
+   "walksBlocked": 33,
+   "climbs": 49,
+   "climbsUp": 1,
+   "rowsPerEnc": [
+    13,
+    12,
+    5,
+    17,
+    23,
+    16,
+    36,
+    18,
+    30,
+    20
+   ]
+  }
+ },
+ "devDecomp": {
+  "betweenEncounterShare": 0.199
+ },
+ "trainDecomp": {
+  "betweenEncounterShare": 0.314
+ },
+ "trainPermPostHocDescriptive": {
+  "stat": 3468.37,
+  "p": 0.9625187406296851,
+  "encounters": 77,
+  "varying": 59
+ },
+ "trainPerAct": {
+  "n +x": {
+   "n": 287,
+   "meanCost": 2.61,
+   "meanAdv": -0.03
+  },
+  "n +z": {
+   "n": 249,
+   "meanCost": 2.36,
+   "meanAdv": 0.24
+  },
+  "n -x": {
+   "n": 304,
+   "meanCost": 2.4,
+   "meanAdv": 0.14
+  },
+  "n -z": {
+   "n": 251,
+   "meanCost": 2.62,
+   "meanAdv": -0.18
+  },
+  "n climb": {
+   "n": 397,
+   "meanCost": 2.61,
+   "meanAdv": -0.23
+  },
+  "n stay": {
+   "n": 182,
+   "meanCost": 2.25,
+   "meanAdv": 0.24
+  }
+ },
+ "devPerAct": {
+  "n +x": {
+   "n": 64,
+   "meanCost": 2.72,
+   "meanAdv": -0.38
+  },
+  "n +z": {
+   "n": 47,
+   "meanCost": 2.55,
+   "meanAdv": -0.16
+  },
+  "n -x": {
+   "n": 77,
+   "meanCost": 2.59,
+   "meanAdv": 0.03
+  },
+  "n -z": {
+   "n": 53,
+   "meanCost": 3.26,
+   "meanAdv": -0.49
+  },
+  "n climb": {
+   "n": 91,
+   "meanCost": 2.18,
+   "meanAdv": 0.37
+  },
+  "n stay": {
+   "n": 38,
+   "meanCost": 1.87,
+   "meanAdv": 0.58
+  }
+ }
+}

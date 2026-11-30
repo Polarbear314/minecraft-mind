@@ -1,0 +1,3099 @@
+{
+ "at": "2026-11-30T02:48:19.344Z",
+ "jobs": [
+  "dev-0",
+  "dev-1",
+  "train-0",
+  "train-1",
+  "train-2",
+  "train-3",
+  "train-4",
+  "train-5",
+  "train-6",
+  "train-7"
+ ],
+ "rows": {
+  "train": 1670,
+  "dev": 370
+ },
+ "invalid": {
+  "notExecuted": 253,
+  "outsideEncounter": 11
+ },
+ "errors": {
+  "dev-0": [],
+  "dev-1": [],
+  "train-0": [],
+  "train-1": [],
+  "train-2": [],
+  "train-3": [],
+  "train-4": [],
+  "train-5": [],
+  "train-6": [],
+  "train-7": []
+ },
+ "perm": {
+  "stat": 997.34,
+  "p": 0.3728135932033983,
+  "encounters": 18,
+  "varying": 14
+ },
+ "gates": {
+  "a_counts": true,
+  "b_varying": true,
+  "c_actionExplains": false,
+  "VALID": false
+ },
+ "describe": {
+  "trainExplored": 0.09880239520958084,
+  "trainHarmed": 0.4101796407185629,
+  "trainDied": 0.11197604790419162,
+  "meanCostTrain": 2.4964670658682633,
+  "perAct": {
+   "n +x": {
+    "n": 64,
+    "meanCost": 2.72,
+    "blocked": 0.234375
+   },
+   "n +z": {
+    "n": 47,
+    "meanCost": 2.55,
+    "blocked": 0.2127659574468085
+   },
+   "n -x": {
+    "n": 77,
+    "meanCost": 2.59,
+    "blocked": 0.3116883116883117
+   },
+   "n -z": {
+    "n": 53,
+    "meanCost": 3.26,
+    "blocked": 0.32075471698113206
+   },
+   "n climb": {
+    "n": 91,
+    "meanCost": 2.18,
+    "blocked": 0
+   },
+   "n stay": {
+    "n": 38,
+    "meanCost": 1.87,
+    "blocked": 0
+   }
+  }
+ },
+ "encounters": {
+  "dev-0": [
+   {
+    "id": "dev-000",
+    "cond": "D",
+    "ticks": 33,
+    "zombie16": 14,
+    "nativeExec": 0,
+    "cats": {
+     "hand_other": 18,
+     "model_argmax": 11,
+     "hand_wander_fallback": 4
+    },
+    "flee": 0,
+    "walks": 0,
+    "walksBlocked": 0,
+    "climbs": 0,
+    "climbsUp": 0,
+    "acts": {},
+    "damage": 15.2,
+    "died": true,
+    "serverMoved": 35.3,
+    "serverDy": -3.2
+   },
+   {
+    "id": "dev-001",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 37,
+    "nativeExec": 35,
+    "cats": {
+     "model_argmax": 3,
+     "model_sample": 32,
+     "explored": 3,
+     "hand_emergency": 1,
+     "hand_wander_fallback": 1
+    },
+    "flee": 1,
+    "walks": 25,
+    "walksBlocked": 7,
+    "climbs": 9,
+    "climbsUp": 0,
+    "acts": {
+     "+x": 4,
+     "climb": 9,
+     "-x": 8,
+     "+z": 7,
+     "-z": 6,
+     "stay": 1
+    },
+    "damage": 16.7,
+    "died": true,
+    "serverMoved": 24.5,
+    "serverDy": -16.3
+   },
+   {
+    "id": "dev-002",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 28,
+    "nativeExec": 26,
+    "cats": {
+     "hand_wander_fallback": 7,
+     "model_sample": 26,
+     "model_valid_argmax": 1,
+     "model_argmax": 6
+    },
+    "flee": 0,
+    "walks": 19,
+    "walksBlocked": 5,
+    "climbs": 5,
+    "climbsUp": 0,
+    "acts": {
+     "-x": 5,
+     "+x": 4,
+     "+z": 8,
+     "-z": 2,
+     "stay": 2,
+     "climb": 5
+    },
+    "damage": 19.5,
+    "died": true,
+    "serverMoved": 29,
+    "serverDy": -8
+   },
+   {
+    "id": "dev-003",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 5,
+    "nativeExec": 3,
+    "cats": {
+     "model_argmax": 16,
+     "model_valid_argmax": 5,
+     "hand_wander_fallback": 12,
+     "model_sample": 3,
+     "hand_emergency": 4
+    },
+    "flee": 4,
+    "walks": 2,
+    "walksBlocked": 2,
+    "climbs": 1,
+    "climbsUp": 1,
+    "acts": {
+     "climb": 1,
+     "-x": 2
+    },
+    "damage": 0,
+    "died": false,
+    "serverMoved": 15.5,
+    "serverDy": 2.3
+   },
+   {
+    "id": "dev-004",
+    "cond": "L",
+    "ticks": 38,
+    "zombie16": 24,
+    "nativeExec": 21,
+    "cats": {
+     "hand_wander_fallback": 5,
+     "model_sample": 19,
+     "explored": 2,
+     "model_argmax": 6,
+     "model_valid_argmax": 5,
+     "tie": 1
+    },
+    "flee": 0,
+    "walks": 11,
+    "walksBlocked": 3,
+    "climbs": 8,
+    "climbsUp": 1,
+    "acts": {
+     "-z": 4,
+     "+x": 3,
+     "climb": 8,
+     "-x": 3,
+     "stay": 2,
+     "+z": 1
+    },
+    "damage": 14,
+    "died": false,
+    "serverMoved": 0.4,
+    "serverDy": -16
+   },
+   {
+    "id": "dev-005",
+    "cond": "D",
+    "ticks": 39,
+    "zombie16": 33,
+    "nativeExec": 32,
+    "cats": {
+     "model_sample": 27,
+     "explored": 5,
+     "hand_wander_fallback": 3,
+     "model_argmax": 4
+    },
+    "flee": 0,
+    "walks": 19,
+    "walksBlocked": 3,
+    "climbs": 9,
+    "climbsUp": 0,
+    "acts": {
+     "+z": 4,
+     "-x": 5,
+     "climb": 9,
+     "stay": 4,
+     "-z": 5,
+     "+x": 5
+    },
+    "damage": 16.4,
+    "died": false,
+    "serverMoved": 16.2,
+    "serverDy": -15.9
+   },
+   {
+    "id": "dev-006",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 29,
+    "nativeExec": 21,
+    "cats": {
+     "model_argmax": 6,
+     "model_sample": 20,
+     "hand_emergency": 6,
+     "explored": 1,
+     "hand_wander_fallback": 5,
+     "model_valid_argmax": 2
+    },
+    "flee": 6,
+    "walks": 9,
+    "walksBlocked": 1,
+    "climbs": 5,
+    "climbsUp": 1,
+    "acts": {
+     "stay": 7,
+     "-x": 3,
+     "+x": 4,
+     "climb": 5,
+     "+z": 2
+    },
+    "damage": 22.3,
+    "died": true,
+    "serverMoved": 8.7,
+    "serverDy": -12.2
+   },
+   {
+    "id": "dev-007",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 17,
+    "nativeExec": 15,
+    "cats": {
+     "hand_wander_fallback": 4,
+     "model_sample": 15,
+     "model_argmax": 14,
+     "tie": 3,
+     "model_valid_argmax": 3,
+     "hand_emergency": 1
+    },
+    "flee": 1,
+    "walks": 10,
+    "walksBlocked": 1,
+    "climbs": 3,
+    "climbsUp": 1,
+    "acts": {
+     "stay": 2,
+     "-z": 3,
+     "climb": 3,
+     "+z": 3,
+     "+x": 3,
+     "-x": 1
+    },
+    "damage": 2,
+    "died": false,
+    "serverMoved": 19.4,
+    "serverDy": -9
+   },
+   {
+    "id": "dev-008",
+    "cond": "L",
+    "ticks": 35,
+    "zombie16": 14,
+    "nativeExec": 14,
+    "cats": {
+     "model_sample": 13,
+     "explored": 1,
+     "hand_other": 1,
+     "hand_wander_fallback": 10,
+     "model_argmax": 8,
+     "model_valid_argmax": 2
+    },
+    "flee": 0,
+    "walks": 11,
+    "walksBlocked": 2,
+    "climbs": 3,
+    "climbsUp": 0,
+    "acts": {
+     "-z": 4,
+     "-x": 3,
+     "+z": 1,
+     "climb": 3,
+     "+x": 3
+    },
+    "damage": 26,
+    "died": true,
+    "serverMoved": 14.1,
+    "serverDy": -11.2
+   },
+   {
+    "id": "dev-009",
+    "cond": "D",
+    "ticks": 37,
+    "zombie16": 35,
+    "nativeExec": 34,
+    "cats": {
+     "model_sample": 32,
+     "model_valid_argmax": 1,
+     "model_argmax": 1,
+     "hand_wander_fallback": 1,
+     "explored": 2
+    },
+    "flee": 0,
+    "walks": 22,
+    "walksBlocked": 10,
+    "climbs": 6,
+    "climbsUp": 1,
+    "acts": {
+     "+z": 5,
+     "+x": 7,
+     "climb": 6,
+     "-x": 7,
+     "-z": 3,
+     "stay": 6
+    },
+    "damage": 18.8,
+    "died": true,
+    "serverMoved": 6.1,
+    "serverDy": -4
+   }
+  ],
+  "dev-1": [
+   {
+    "id": "dev-010",
+    "cond": "L",
+    "ticks": 33,
+    "zombie16": 13,
+    "nativeExec": 0,
+    "cats": {
+     "hand_other": 15,
+     "hand_wander_fallback": 3,
+     "model_argmax": 14,
+     "model_valid_argmax": 1
+    },
+    "flee": 0,
+    "walks": 0,
+    "walksBlocked": 0,
+    "climbs": 0,
+    "climbsUp": 0,
+    "acts": {},
+    "damage": 21.5,
+    "died": true,
+    "serverMoved": 17.5,
+    "serverDy": -16
+   },
+   {
+    "id": "dev-011",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 22,
+    "nativeExec": 20,
+    "cats": {
+     "hand_wander_fallback": 9,
+     "model_argmax": 10,
+     "model_sample": 19,
+     "explored": 1,
+     "model_valid_argmax": 1
+    },
+    "flee": 0,
+    "walks": 12,
+    "walksBlocked": 5,
+    "climbs": 7,
+    "climbsUp": 0,
+    "acts": {
+     "-z": 3,
+     "climb": 7,
+     "stay": 1,
+     "+z": 4,
+     "+x": 2,
+     "-x": 3
+    },
+    "damage": 19.7,
+    "died": true,
+    "serverMoved": 10.8,
+    "serverDy": -20
+   },
+   {
+    "id": "dev-012",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 30,
+    "nativeExec": 18,
+    "cats": {
+     "explored": 2,
+     "model_sample": 16,
+     "model_argmax": 2,
+     "model_valid_argmax": 1,
+     "hand_emergency": 13,
+     "hand_wander_fallback": 6
+    },
+    "flee": 13,
+    "walks": 12,
+    "walksBlocked": 4,
+    "climbs": 5,
+    "climbsUp": 0,
+    "acts": {
+     "stay": 1,
+     "+x": 3,
+     "-x": 5,
+     "climb": 5,
+     "-z": 3,
+     "+z": 1
+    },
+    "damage": 8.2,
+    "died": false,
+    "serverMoved": 29.7,
+    "serverDy": -14.5
+   },
+   {
+    "id": "dev-013",
+    "cond": "L",
+    "ticks": 37,
+    "zombie16": 8,
+    "nativeExec": 6,
+    "cats": {
+     "hand_wander_fallback": 5,
+     "model_sample": 5,
+     "hand_other": 2,
+     "model_argmax": 21,
+     "model_valid_argmax": 3,
+     "explored": 1
+    },
+    "flee": 0,
+    "walks": 1,
+    "walksBlocked": 0,
+    "climbs": 3,
+    "climbsUp": 0,
+    "acts": {
+     "-z": 1,
+     "climb": 3,
+     "stay": 2
+    },
+    "damage": 0,
+    "died": false,
+    "serverMoved": 15.4,
+    "serverDy": 5
+   },
+   {
+    "id": "dev-014",
+    "cond": "L",
+    "ticks": 39,
+    "zombie16": 20,
+    "nativeExec": 17,
+    "cats": {
+     "hand_wander_fallback": 12,
+     "model_sample": 15,
+     "explored": 2,
+     "tie": 1,
+     "model_argmax": 9
+    },
+    "flee": 0,
+    "walks": 9,
+    "walksBlocked": 2,
+    "climbs": 5,
+    "climbsUp": 0,
+    "acts": {
+     "stay": 3,
+     "-x": 4,
+     "climb": 5,
+     "+x": 3,
+     "+z": 1,
+     "-z": 1
+    },
+    "damage": 19.2,
+    "died": true,
+    "serverMoved": 28.5,
+    "serverDy": -4
+   },
+   {
+    "id": "dev-015",
+    "cond": "D",
+    "ticks": 39,
+    "zombie16": 5,
+    "nativeExec": 4,
+    "cats": {
+     "model_sample": 4,
+     "tie": 3,
+     "model_argmax": 25,
+     "hand_wander_fallback": 5,
+     "model_valid_argmax": 2
+    },
+    "flee": 0,
+    "walks": 4,
+    "walksBlocked": 3,
+    "climbs": 0,
+    "climbsUp": 0,
+    "acts": {
+     "-z": 1,
+     "-x": 2,
+     "+z": 1
+    },
+    "damage": 11,
+    "died": false,
+    "serverMoved": 7.1,
+    "serverDy": -23
+   },
+   {
+    "id": "dev-016",
+    "cond": "L",
+    "ticks": 39,
+    "zombie16": 19,
+    "nativeExec": 17,
+    "cats": {
+     "model_sample": 15,
+     "explored": 2,
+     "model_argmax": 13,
+     "model_valid_argmax": 2,
+     "hand_wander_fallback": 5,
+     "tie": 2
+    },
+    "flee": 0,
+    "walks": 10,
+    "walksBlocked": 1,
+    "climbs": 4,
+    "climbsUp": 0,
+    "acts": {
+     "climb": 4,
+     "+x": 4,
+     "+z": 1,
+     "stay": 3,
+     "-x": 3,
+     "-z": 2
+    },
+    "damage": 0,
+    "died": false,
+    "serverMoved": 11.3,
+    "serverDy": 1
+   },
+   {
+    "id": "dev-017",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 20,
+    "nativeExec": 20,
+    "cats": {
+     "model_sample": 17,
+     "explored": 3,
+     "hand_wander_fallback": 6,
+     "model_valid_argmax": 2,
+     "model_argmax": 12
+    },
+    "flee": 0,
+    "walks": 15,
+    "walksBlocked": 8,
+    "climbs": 4,
+    "climbsUp": 0,
+    "acts": {
+     "-z": 5,
+     "+x": 3,
+     "-x": 6,
+     "climb": 4,
+     "stay": 1,
+     "+z": 1
+    },
+    "damage": 20.3,
+    "died": true,
+    "serverMoved": 41.8,
+    "serverDy": -2
+   },
+   {
+    "id": "dev-018",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 36,
+    "nativeExec": 33,
+    "cats": {
+     "model_argmax": 2,
+     "model_sample": 30,
+     "explored": 3,
+     "model_valid_argmax": 1,
+     "hand_wander_fallback": 4
+    },
+    "flee": 0,
+    "walks": 23,
+    "walksBlocked": 9,
+    "climbs": 8,
+    "climbsUp": 0,
+    "acts": {
+     "-z": 7,
+     "+z": 2,
+     "climb": 8,
+     "-x": 9,
+     "+x": 5,
+     "stay": 2
+    },
+    "damage": 42.7,
+    "died": true,
+    "serverMoved": 9.2,
+    "serverDy": -2.2
+   },
+   {
+    "id": "dev-019",
+    "cond": "D",
+    "ticks": 38,
+    "zombie16": 36,
+    "nativeExec": 34,
+    "cats": {
+     "model_valid_argmax": 1,
+     "hand_wander_fallback": 3,
+     "model_sample": 31,
+     "explored": 3
+    },
+    "flee": 0,
+    "walks": 27,
+    "walksBlocked": 0,
+    "climbs": 6,
+    "climbsUp": 0,
+    "acts": {
+     "-x": 8,
+     "+x": 11,
+     "climb": 6,
+     "-z": 3,
+     "+z": 5,
+     "stay": 1
+    },
+    "damage": 0,
+    "died": false,
+    "serverMoved": 6.3,
+    "serverDy": 1
+   }
+  ],
+  "train-0": [
+   {
+    "id": "train-000",
+    "cond": "L",
+    "ticks": 23,
+    "zombie16": 11,
+    "nativeExec": 0,
+    "cats": {
+     "hand_other": 20,
+     "hand_wander_fallback": 2,
+     "model_argmax": 1
+    },
+    "flee": 0,
+    "walks": 0,
+    "walksBlocked": 0,
+    "climbs": 0,
+    "climbsUp": 0,
+    "acts": {},
+    "damage": 18.5,
+    "died": true,
+    "serverMoved": 15.2,
+    "serverDy": -4
+   },
+   {
+    "id": "train-001",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 32,
+    "nativeExec": 29,
+    "cats": {
+     "model_sample": 25,
+     "hand_emergency": 9,
+     "explored": 4,
+     "hand_wander_fallback": 2
+    },
+    "flee": 9,
+    "walks": 18,
+    "walksBlocked": 2,
+    "climbs": 9,
+    "climbsUp": 0,
+    "acts": {
+     "climb": 9,
+     "-z": 6,
+     "-x": 6,
+     "+z": 3,
+     "+x": 3,
+     "stay": 2
+    },
+    "damage": 0,
+    "died": false,
+    "serverMoved": 19,
+    "serverDy": 1.2
+   },
+   {
+    "id": "train-002",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 37,
+    "nativeExec": 35,
+    "cats": {
+     "hand_wander_fallback": 4,
+     "model_sample": 31,
+     "explored": 4,
+     "model_valid_argmax": 1
+    },
+    "flee": 0,
+    "walks": 21,
+    "walksBlocked": 1,
+    "climbs": 7,
+    "climbsUp": 0,
+    "acts": {
+     "+z": 8,
+     "-x": 6,
+     "climb": 7,
+     "stay": 7,
+     "+x": 4,
+     "-z": 3
+    },
+    "damage": 1,
+    "died": false,
+    "serverMoved": 10.7,
+    "serverDy": -2.2
+   },
+   {
+    "id": "train-003",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 31,
+    "nativeExec": 27,
+    "cats": {
+     "hand_wander_fallback": 6,
+     "model_sample": 25,
+     "explored": 2,
+     "model_argmax": 2,
+     "hand_emergency": 5
+    },
+    "flee": 5,
+    "walks": 19,
+    "walksBlocked": 4,
+    "climbs": 4,
+    "climbsUp": 0,
+    "acts": {
+     "-x": 6,
+     "+z": 5,
+     "+x": 4,
+     "climb": 4,
+     "-z": 4,
+     "stay": 4
+    },
+    "damage": 20.3,
+    "died": true,
+    "serverMoved": 6.2,
+    "serverDy": -10.7
+   },
+   {
+    "id": "train-004",
+    "cond": "L",
+    "ticks": 38,
+    "zombie16": 15,
+    "nativeExec": 13,
+    "cats": {
+     "hand_wander_fallback": 7,
+     "model_sample": 12,
+     "explored": 1,
+     "hand_emergency": 8,
+     "model_argmax": 9,
+     "model_valid_argmax": 1
+    },
+    "flee": 8,
+    "walks": 11,
+    "walksBlocked": 4,
+    "climbs": 2,
+    "climbsUp": 0,
+    "acts": {
+     "+z": 4,
+     "+x": 3,
+     "climb": 2,
+     "-x": 4
+    },
+    "damage": 21,
+    "died": true,
+    "serverMoved": 34.6,
+    "serverDy": -17.2
+   },
+   {
+    "id": "train-005",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 27,
+    "nativeExec": 26,
+    "cats": {
+     "model_argmax": 12,
+     "model_sample": 24,
+     "explored": 2,
+     "model_valid_argmax": 2
+    },
+    "flee": 0,
+    "walks": 18,
+    "walksBlocked": 10,
+    "climbs": 5,
+    "climbsUp": 0,
+    "acts": {
+     "+x": 4,
+     "climb": 5,
+     "-x": 9,
+     "+z": 3,
+     "-z": 2,
+     "stay": 3
+    },
+    "damage": 2,
+    "died": false,
+    "serverMoved": 6.9,
+    "serverDy": -0.7
+   },
+   {
+    "id": "train-006",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 26,
+    "nativeExec": 25,
+    "cats": {
+     "model_sample": 23,
+     "hand_wander_fallback": 6,
+     "explored": 2,
+     "model_valid_argmax": 2,
+     "model_argmax": 7
+    },
+    "flee": 0,
+    "walks": 19,
+    "walksBlocked": 2,
+    "climbs": 5,
+    "climbsUp": 0,
+    "acts": {
+     "-x": 7,
+     "+x": 3,
+     "climb": 5,
+     "-z": 5,
+     "+z": 4,
+     "stay": 1
+    },
+    "damage": 21,
+    "died": true,
+    "serverMoved": 32.4,
+    "serverDy": -19
+   },
+   {
+    "id": "train-007",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 15,
+    "nativeExec": 14,
+    "cats": {
+     "model_sample": 14,
+     "hand_wander_fallback": 7,
+     "model_argmax": 16,
+     "model_valid_argmax": 2,
+     "tie": 1
+    },
+    "flee": 0,
+    "walks": 11,
+    "walksBlocked": 1,
+    "climbs": 2,
+    "climbsUp": 0,
+    "acts": {
+     "-x": 3,
+     "+z": 3,
+     "-z": 3,
+     "climb": 2,
+     "stay": 1,
+     "+x": 2
+    },
+    "damage": 19.5,
+    "died": true,
+    "serverMoved": 20,
+    "serverDy": -1
+   },
+   {
+    "id": "train-008",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 20,
+    "nativeExec": 10,
+    "cats": {
+     "hand_wander_fallback": 7,
+     "model_argmax": 10,
+     "hand_emergency": 11,
+     "model_sample": 8,
+     "explored": 2,
+     "model_valid_argmax": 2
+    },
+    "flee": 11,
+    "walks": 7,
+    "walksBlocked": 0,
+    "climbs": 2,
+    "climbsUp": 0,
+    "acts": {
+     "-z": 4,
+     "+x": 2,
+     "climb": 2,
+     "-x": 1,
+     "stay": 1
+    },
+    "damage": 0,
+    "died": false,
+    "serverMoved": 17.9,
+    "serverDy": 0
+   },
+   {
+    "id": "train-009",
+    "cond": "L",
+    "ticks": 37,
+    "zombie16": 29,
+    "nativeExec": 25,
+    "cats": {
+     "hand_wander_fallback": 2,
+     "model_sample": 24,
+     "hand_survive": 1,
+     "tie": 2,
+     "hand_other": 2,
+     "model_argmax": 5,
+     "explored": 1
+    },
+    "flee": 0,
+    "walks": 16,
+    "walksBlocked": 4,
+    "climbs": 7,
+    "climbsUp": 0,
+    "acts": {
+     "+x": 6,
+     "climb": 7,
+     "-x": 7,
+     "stay": 2,
+     "+z": 2,
+     "-z": 1
+    },
+    "damage": 18.7,
+    "died": true,
+    "serverMoved": 8.9,
+    "serverDy": -19.4
+   }
+  ],
+  "train-1": [
+   {
+    "id": "train-010",
+    "cond": "L",
+    "ticks": 32,
+    "zombie16": 26,
+    "nativeExec": 12,
+    "cats": {
+     "hand_other": 19,
+     "hand_wander_fallback": 1,
+     "model_sample": 9,
+     "explored": 3
+    },
+    "flee": 0,
+    "walks": 8,
+    "walksBlocked": 2,
+    "climbs": 4,
+    "climbsUp": 0,
+    "acts": {
+     "climb": 4,
+     "+z": 2,
+     "-x": 3,
+     "+x": 2,
+     "-z": 1
+    },
+    "damage": 0,
+    "died": false,
+    "serverMoved": 1.2,
+    "serverDy": -4
+   },
+   {
+    "id": "train-011",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 40,
+    "nativeExec": 39,
+    "cats": {
+     "hand_wander_fallback": 1,
+     "model_sample": 37,
+     "explored": 2
+    },
+    "flee": 0,
+    "walks": 25,
+    "walksBlocked": 9,
+    "climbs": 10,
+    "climbsUp": 1,
+    "acts": {
+     "+x": 8,
+     "-x": 5,
+     "stay": 4,
+     "climb": 10,
+     "+z": 5,
+     "-z": 7
+    },
+    "damage": 0,
+    "died": false,
+    "serverMoved": 0.8,
+    "serverDy": 0
+   },
+   {
+    "id": "train-012",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 12,
+    "nativeExec": 12,
+    "cats": {
+     "model_sample": 11,
+     "explored": 1,
+     "hand_wander_fallback": 9,
+     "model_valid_argmax": 4,
+     "model_argmax": 15
+    },
+    "flee": 0,
+    "walks": 7,
+    "walksBlocked": 3,
+    "climbs": 3,
+    "climbsUp": 0,
+    "acts": {
+     "+x": 4,
+     "climb": 3,
+     "stay": 2,
+     "-x": 2,
+     "-z": 1
+    },
+    "damage": 19,
+    "died": true,
+    "serverMoved": 16.3,
+    "serverDy": -11
+   },
+   {
+    "id": "train-013",
+    "cond": "L",
+    "ticks": 38,
+    "zombie16": 18,
+    "nativeExec": 17,
+    "cats": {
+     "hand_wander_fallback": 3,
+     "model_sample": 15,
+     "explored": 2,
+     "model_argmax": 18
+    },
+    "flee": 0,
+    "walks": 10,
+    "walksBlocked": 3,
+    "climbs": 3,
+    "climbsUp": 0,
+    "acts": {
+     "stay": 4,
+     "-x": 3,
+     "climb": 3,
+     "-z": 4,
+     "+x": 2,
+     "+z": 1
+    },
+    "damage": 20.8,
+    "died": true,
+    "serverMoved": 28.2,
+    "serverDy": -13
+   },
+   {
+    "id": "train-014",
+    "cond": "D",
+    "ticks": 39,
+    "zombie16": 23,
+    "nativeExec": 15,
+    "cats": {
+     "hand_wander_fallback": 3,
+     "model_sample": 13,
+     "model_argmax": 6,
+     "model_valid_argmax": 1,
+     "hand_emergency": 13,
+     "explored": 2,
+     "hand_other": 1
+    },
+    "flee": 13,
+    "walks": 9,
+    "walksBlocked": 2,
+    "climbs": 5,
+    "climbsUp": 2,
+    "acts": {
+     "stay": 1,
+     "climb": 5,
+     "+x": 4,
+     "-z": 3,
+     "-x": 1,
+     "+z": 1
+    },
+    "damage": 17.5,
+    "died": true,
+    "serverMoved": 23.2,
+    "serverDy": -5
+   },
+   {
+    "id": "train-015",
+    "cond": "L",
+    "ticks": 39,
+    "zombie16": 31,
+    "nativeExec": 30,
+    "cats": {
+     "hand_wander_fallback": 3,
+     "model_sample": 28,
+     "explored": 2,
+     "model_valid_argmax": 1,
+     "model_argmax": 5
+    },
+    "flee": 0,
+    "walks": 18,
+    "walksBlocked": 17,
+    "climbs": 9,
+    "climbsUp": 0,
+    "acts": {
+     "stay": 3,
+     "climb": 9,
+     "-z": 4,
+     "-x": 4,
+     "+z": 6,
+     "+x": 4
+    },
+    "damage": 0,
+    "died": false,
+    "serverMoved": 6.7,
+    "serverDy": -2
+   },
+   {
+    "id": "train-016",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 28,
+    "nativeExec": 26,
+    "cats": {
+     "explored": 3,
+     "model_sample": 23,
+     "hand_wander_fallback": 7,
+     "model_argmax": 5,
+     "model_valid_argmax": 2
+    },
+    "flee": 0,
+    "walks": 21,
+    "walksBlocked": 9,
+    "climbs": 3,
+    "climbsUp": 0,
+    "acts": {
+     "+x": 5,
+     "-x": 9,
+     "-z": 6,
+     "climb": 3,
+     "stay": 2,
+     "+z": 1
+    },
+    "damage": 20,
+    "died": true,
+    "serverMoved": 55.2,
+    "serverDy": -7.6
+   },
+   {
+    "id": "train-017",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 40,
+    "nativeExec": 40,
+    "cats": {
+     "model_sample": 38,
+     "explored": 2
+    },
+    "flee": 0,
+    "walks": 26,
+    "walksBlocked": 7,
+    "climbs": 11,
+    "climbsUp": 3,
+    "acts": {
+     "climb": 11,
+     "+z": 11,
+     "stay": 3,
+     "+x": 6,
+     "-x": 4,
+     "-z": 5
+    },
+    "damage": 3,
+    "died": false,
+    "serverMoved": 5,
+    "serverDy": 0.1
+   },
+   {
+    "id": "train-018",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 13,
+    "nativeExec": 11,
+    "cats": {
+     "model_argmax": 25,
+     "model_sample": 10,
+     "explored": 1,
+     "hand_wander_fallback": 3,
+     "model_valid_argmax": 1
+    },
+    "flee": 0,
+    "walks": 5,
+    "walksBlocked": 2,
+    "climbs": 4,
+    "climbsUp": 0,
+    "acts": {
+     "+z": 1,
+     "-z": 2,
+     "climb": 4,
+     "stay": 2,
+     "+x": 1,
+     "-x": 1
+    },
+    "damage": 18.1,
+    "died": true,
+    "serverMoved": 51.3,
+    "serverDy": -3
+   },
+   {
+    "id": "train-019",
+    "cond": "D",
+    "ticks": 38,
+    "zombie16": 21,
+    "nativeExec": 18,
+    "cats": {
+     "hand_wander_fallback": 12,
+     "model_argmax": 8,
+     "model_sample": 16,
+     "explored": 2
+    },
+    "flee": 0,
+    "walks": 10,
+    "walksBlocked": 1,
+    "climbs": 4,
+    "climbsUp": 0,
+    "acts": {
+     "+x": 2,
+     "stay": 4,
+     "-x": 4,
+     "climb": 4,
+     "+z": 3,
+     "-z": 1
+    },
+    "damage": 21,
+    "died": true,
+    "serverMoved": 31.8,
+    "serverDy": 3
+   }
+  ],
+  "train-2": [
+   {
+    "id": "train-020",
+    "cond": "L",
+    "ticks": 32,
+    "zombie16": 30,
+    "nativeExec": 10,
+    "cats": {
+     "hand_other": 15,
+     "hand_wander_fallback": 6,
+     "model_argmax": 1,
+     "model_sample": 8,
+     "explored": 2
+    },
+    "flee": 0,
+    "walks": 6,
+    "walksBlocked": 3,
+    "climbs": 2,
+    "climbsUp": 0,
+    "acts": {
+     "-x": 4,
+     "stay": 2,
+     "climb": 2,
+     "+z": 2
+    },
+    "damage": 13.7,
+    "died": true,
+    "serverMoved": 14.2,
+    "serverDy": -20
+   },
+   {
+    "id": "train-021",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 36,
+    "nativeExec": 32,
+    "cats": {
+     "hand_wander_fallback": 7,
+     "explored": 4,
+     "model_sample": 28,
+     "model_argmax": 1
+    },
+    "flee": 0,
+    "walks": 26,
+    "walksBlocked": 7,
+    "climbs": 5,
+    "climbsUp": 0,
+    "acts": {
+     "+z": 5,
+     "+x": 9,
+     "climb": 5,
+     "stay": 1,
+     "-x": 11,
+     "-z": 1
+    },
+    "damage": 61.2,
+    "died": true,
+    "serverMoved": 8.2,
+    "serverDy": -15.2
+   },
+   {
+    "id": "train-022",
+    "cond": "D",
+    "ticks": 39,
+    "zombie16": 24,
+    "nativeExec": 18,
+    "cats": {
+     "hand_wander_fallback": 4,
+     "explored": 4,
+     "model_sample": 14,
+     "hand_emergency": 11,
+     "model_argmax": 6
+    },
+    "flee": 11,
+    "walks": 10,
+    "walksBlocked": 1,
+    "climbs": 4,
+    "climbsUp": 0,
+    "acts": {
+     "+x": 5,
+     "-z": 1,
+     "stay": 4,
+     "+z": 2,
+     "climb": 4,
+     "-x": 2
+    },
+    "damage": 3,
+    "died": false,
+    "serverMoved": 45,
+    "serverDy": 0
+   },
+   {
+    "id": "train-023",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 12,
+    "nativeExec": 11,
+    "cats": {
+     "model_sample": 10,
+     "explored": 1,
+     "hand_survive": 1,
+     "hand_wander_fallback": 7,
+     "model_valid_argmax": 3,
+     "model_argmax": 18
+    },
+    "flee": 0,
+    "walks": 8,
+    "walksBlocked": 2,
+    "climbs": 2,
+    "climbsUp": 0,
+    "acts": {
+     "-x": 1,
+     "-z": 4,
+     "climb": 2,
+     "stay": 1,
+     "+z": 1,
+     "+x": 2
+    },
+    "damage": 19.8,
+    "died": true,
+    "serverMoved": 33.1,
+    "serverDy": -8.7
+   },
+   {
+    "id": "train-024",
+    "cond": "L",
+    "ticks": 38,
+    "zombie16": 16,
+    "nativeExec": 15,
+    "cats": {
+     "model_argmax": 9,
+     "model_sample": 13,
+     "explored": 2,
+     "hand_wander_fallback": 6,
+     "hand_emergency": 8
+    },
+    "flee": 8,
+    "walks": 12,
+    "walksBlocked": 5,
+    "climbs": 2,
+    "climbsUp": 0,
+    "acts": {
+     "+z": 4,
+     "climb": 2,
+     "-z": 3,
+     "-x": 1,
+     "+x": 4,
+     "stay": 1
+    },
+    "damage": 20.2,
+    "died": true,
+    "serverMoved": 49.5,
+    "serverDy": -1
+   },
+   {
+    "id": "train-025",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 40,
+    "nativeExec": 39,
+    "cats": {
+     "hand_wander_fallback": 1,
+     "model_sample": 37,
+     "explored": 2
+    },
+    "flee": 0,
+    "walks": 24,
+    "walksBlocked": 9,
+    "climbs": 12,
+    "climbsUp": 0,
+    "acts": {
+     "-x": 5,
+     "+x": 8,
+     "-z": 8,
+     "+z": 3,
+     "stay": 3,
+     "climb": 12
+    },
+    "damage": 0,
+    "died": false,
+    "serverMoved": 4.2,
+    "serverDy": -5
+   },
+   {
+    "id": "train-026",
+    "cond": "D",
+    "ticks": 39,
+    "zombie16": 6,
+    "nativeExec": 5,
+    "cats": {
+     "hand_wander_fallback": 9,
+     "model_sample": 4,
+     "explored": 1,
+     "model_argmax": 16,
+     "model_valid_argmax": 9
+    },
+    "flee": 0,
+    "walks": 4,
+    "walksBlocked": 2,
+    "climbs": 0,
+    "climbsUp": 0,
+    "acts": {
+     "stay": 1,
+     "-x": 1,
+     "+z": 2,
+     "+x": 1
+    },
+    "damage": 3,
+    "died": false,
+    "serverMoved": 22.9,
+    "serverDy": -17
+   },
+   {
+    "id": "train-027",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 21,
+    "nativeExec": 18,
+    "cats": {
+     "model_argmax": 6,
+     "model_sample": 15,
+     "explored": 3,
+     "hand_wander_fallback": 9,
+     "hand_emergency": 6,
+     "model_valid_argmax": 1
+    },
+    "flee": 6,
+    "walks": 11,
+    "walksBlocked": 2,
+    "climbs": 5,
+    "climbsUp": 0,
+    "acts": {
+     "+x": 5,
+     "climb": 5,
+     "stay": 2,
+     "-x": 2,
+     "+z": 4
+    },
+    "damage": 22.3,
+    "died": true,
+    "serverMoved": 17.9,
+    "serverDy": 1
+   },
+   {
+    "id": "train-028",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 20,
+    "nativeExec": 19,
+    "cats": {
+     "model_argmax": 13,
+     "hand_wander_fallback": 8,
+     "model_sample": 16,
+     "explored": 3
+    },
+    "flee": 0,
+    "walks": 7,
+    "walksBlocked": 7,
+    "climbs": 7,
+    "climbsUp": 1,
+    "acts": {
+     "stay": 5,
+     "+z": 3,
+     "climb": 7,
+     "-x": 3,
+     "+x": 1
+    },
+    "damage": 0,
+    "died": false,
+    "serverMoved": 1.2,
+    "serverDy": 1
+   },
+   {
+    "id": "train-029",
+    "cond": "L",
+    "ticks": 38,
+    "zombie16": 33,
+    "nativeExec": 30,
+    "cats": {
+     "model_sample": 27,
+     "hand_wander_fallback": 5,
+     "hand_other": 1,
+     "explored": 3,
+     "model_argmax": 2
+    },
+    "flee": 0,
+    "walks": 20,
+    "walksBlocked": 5,
+    "climbs": 7,
+    "climbsUp": 1,
+    "acts": {
+     "-z": 3,
+     "stay": 3,
+     "+z": 7,
+     "climb": 7,
+     "-x": 5,
+     "+x": 5
+    },
+    "damage": 51,
+    "died": true,
+    "serverMoved": 12.6,
+    "serverDy": -7.4
+   }
+  ],
+  "train-3": [
+   {
+    "id": "train-030",
+    "cond": "D",
+    "ticks": 33,
+    "zombie16": 9,
+    "nativeExec": 0,
+    "cats": {
+     "hand_other": 17,
+     "model_argmax": 8,
+     "hand_wander_fallback": 4,
+     "model_valid_argmax": 2,
+     "hand_emergency": 2
+    },
+    "flee": 2,
+    "walks": 0,
+    "walksBlocked": 0,
+    "climbs": 0,
+    "climbsUp": 0,
+    "acts": {},
+    "damage": 5,
+    "died": false,
+    "serverMoved": 16.3,
+    "serverDy": -11
+   },
+   {
+    "id": "train-031",
+    "cond": "L",
+    "ticks": 38,
+    "zombie16": 3,
+    "nativeExec": 1,
+    "cats": {
+     "hand_wander_fallback": 15,
+     "model_sample": 1,
+     "model_argmax": 11,
+     "hand_emergency": 7,
+     "tie": 1,
+     "model_valid_argmax": 3
+    },
+    "flee": 7,
+    "walks": 0,
+    "walksBlocked": 0,
+    "climbs": 1,
+    "climbsUp": 0,
+    "acts": {
+     "climb": 1
+    },
+    "damage": 0,
+    "died": false,
+    "serverMoved": 36.4,
+    "serverDy": -5.8
+   },
+   {
+    "id": "train-032",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 40,
+    "nativeExec": 39,
+    "cats": {
+     "model_argmax": 1,
+     "model_sample": 36,
+     "explored": 3
+    },
+    "flee": 0,
+    "walks": 28,
+    "walksBlocked": 7,
+    "climbs": 8,
+    "climbsUp": 0,
+    "acts": {
+     "-x": 7,
+     "+z": 7,
+     "climb": 8,
+     "+x": 8,
+     "-z": 6,
+     "stay": 3
+    },
+    "damage": 0,
+    "died": false,
+    "serverMoved": 2.3,
+    "serverDy": 1
+   },
+   {
+    "id": "train-033",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 32,
+    "nativeExec": 28,
+    "cats": {
+     "model_sample": 25,
+     "explored": 3,
+     "hand_wander_fallback": 4,
+     "hand_emergency": 3,
+     "model_argmax": 5
+    },
+    "flee": 3,
+    "walks": 24,
+    "walksBlocked": 6,
+    "climbs": 2,
+    "climbsUp": 0,
+    "acts": {
+     "+x": 8,
+     "-x": 7,
+     "stay": 2,
+     "-z": 4,
+     "+z": 5,
+     "climb": 2
+    },
+    "damage": 27.2,
+    "died": true,
+    "serverMoved": 1.7,
+    "serverDy": -15
+   },
+   {
+    "id": "train-034",
+    "cond": "D",
+    "ticks": 38,
+    "zombie16": 38,
+    "nativeExec": 38,
+    "cats": {
+     "explored": 6,
+     "model_sample": 32
+    },
+    "flee": 0,
+    "walks": 29,
+    "walksBlocked": 8,
+    "climbs": 5,
+    "climbsUp": 1,
+    "acts": {
+     "climb": 5,
+     "+z": 9,
+     "stay": 4,
+     "+x": 8,
+     "-x": 6,
+     "-z": 6
+    },
+    "damage": 36.2,
+    "died": true,
+    "serverMoved": 17.2,
+    "serverDy": -38
+   },
+   {
+    "id": "train-035",
+    "cond": "L",
+    "ticks": 37,
+    "zombie16": 19,
+    "nativeExec": 17,
+    "cats": {
+     "model_sample": 14,
+     "explored": 3,
+     "tie": 3,
+     "hand_wander_fallback": 8,
+     "model_argmax": 9
+    },
+    "flee": 0,
+    "walks": 12,
+    "walksBlocked": 7,
+    "climbs": 4,
+    "climbsUp": 1,
+    "acts": {
+     "+z": 4,
+     "climb": 4,
+     "-z": 4,
+     "-x": 2,
+     "+x": 2,
+     "stay": 1
+    },
+    "damage": 19.2,
+    "died": true,
+    "serverMoved": 40.1,
+    "serverDy": -10
+   },
+   {
+    "id": "train-036",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 14,
+    "nativeExec": 13,
+    "cats": {
+     "hand_wander_fallback": 12,
+     "model_sample": 13,
+     "model_argmax": 15
+    },
+    "flee": 0,
+    "walks": 10,
+    "walksBlocked": 3,
+    "climbs": 2,
+    "climbsUp": 0,
+    "acts": {
+     "-x": 2,
+     "+z": 4,
+     "stay": 1,
+     "+x": 3,
+     "-z": 1,
+     "climb": 2
+    },
+    "damage": 20,
+    "died": true,
+    "serverMoved": 39.8,
+    "serverDy": -20
+   },
+   {
+    "id": "train-037",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 23,
+    "nativeExec": 16,
+    "cats": {
+     "hand_wander_fallback": 8,
+     "model_sample": 15,
+     "hand_emergency": 7,
+     "model_argmax": 7,
+     "model_valid_argmax": 2,
+     "explored": 1
+    },
+    "flee": 7,
+    "walks": 10,
+    "walksBlocked": 4,
+    "climbs": 4,
+    "climbsUp": 0,
+    "acts": {
+     "stay": 2,
+     "+x": 4,
+     "climb": 4,
+     "-z": 3,
+     "-x": 1,
+     "+z": 2
+    },
+    "damage": 0,
+    "died": false,
+    "serverMoved": 18.2,
+    "serverDy": 7
+   },
+   {
+    "id": "train-038",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 30,
+    "nativeExec": 28,
+    "cats": {
+     "model_argmax": 11,
+     "model_sample": 25,
+     "explored": 3,
+     "hand_wander_fallback": 1
+    },
+    "flee": 0,
+    "walks": 16,
+    "walksBlocked": 10,
+    "climbs": 9,
+    "climbsUp": 0,
+    "acts": {
+     "+x": 4,
+     "climb": 9,
+     "+z": 2,
+     "-x": 7,
+     "-z": 3,
+     "stay": 3
+    },
+    "damage": 16,
+    "died": true,
+    "serverMoved": 20.1,
+    "serverDy": -1
+   },
+   {
+    "id": "train-039",
+    "cond": "L",
+    "ticks": 39,
+    "zombie16": 26,
+    "nativeExec": 15,
+    "cats": {
+     "model_valid_argmax": 2,
+     "model_sample": 12,
+     "hand_emergency": 9,
+     "explored": 3,
+     "hand_wander_fallback": 8,
+     "model_argmax": 5
+    },
+    "flee": 9,
+    "walks": 10,
+    "walksBlocked": 0,
+    "climbs": 4,
+    "climbsUp": 0,
+    "acts": {
+     "+x": 3,
+     "-z": 4,
+     "climb": 4,
+     "-x": 2,
+     "+z": 1,
+     "stay": 1
+    },
+    "damage": 8,
+    "died": false,
+    "serverMoved": 35.8,
+    "serverDy": -12.9
+   }
+  ],
+  "train-4": [
+   {
+    "id": "train-040",
+    "cond": "L",
+    "ticks": 33,
+    "zombie16": 9,
+    "nativeExec": 0,
+    "cats": {
+     "hand_other": 13,
+     "hand_wander_fallback": 10,
+     "hand_emergency": 1,
+     "model_argmax": 6,
+     "model_valid_argmax": 3
+    },
+    "flee": 1,
+    "walks": 0,
+    "walksBlocked": 0,
+    "climbs": 0,
+    "climbsUp": 0,
+    "acts": {},
+    "damage": 15.5,
+    "died": true,
+    "serverMoved": 46.2,
+    "serverDy": -15
+   },
+   {
+    "id": "train-041",
+    "cond": "D",
+    "ticks": 37,
+    "zombie16": 19,
+    "nativeExec": 17,
+    "cats": {
+     "hand_wander_fallback": 11,
+     "model_sample": 13,
+     "model_argmax": 9,
+     "explored": 4
+    },
+    "flee": 0,
+    "walks": 11,
+    "walksBlocked": 2,
+    "climbs": 6,
+    "climbsUp": 0,
+    "acts": {
+     "+x": 4,
+     "+z": 5,
+     "climb": 6,
+     "-x": 2
+    },
+    "damage": 20.8,
+    "died": true,
+    "serverMoved": 41.2,
+    "serverDy": -4.8
+   },
+   {
+    "id": "train-042",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 23,
+    "nativeExec": 22,
+    "cats": {
+     "model_sample": 21,
+     "tie": 1,
+     "model_argmax": 12,
+     "hand_wander_fallback": 4,
+     "model_valid_argmax": 1,
+     "explored": 1
+    },
+    "flee": 0,
+    "walks": 12,
+    "walksBlocked": 3,
+    "climbs": 6,
+    "climbsUp": 0,
+    "acts": {
+     "-z": 6,
+     "climb": 6,
+     "-x": 3,
+     "stay": 4,
+     "+x": 2,
+     "+z": 1
+    },
+    "damage": 20.3,
+    "died": true,
+    "serverMoved": 37.5,
+    "serverDy": -6.3
+   },
+   {
+    "id": "train-043",
+    "cond": "D",
+    "ticks": 39,
+    "zombie16": 19,
+    "nativeExec": 16,
+    "cats": {
+     "hand_wander_fallback": 14,
+     "model_argmax": 8,
+     "model_sample": 16,
+     "model_valid_argmax": 1
+    },
+    "flee": 0,
+    "walks": 10,
+    "walksBlocked": 1,
+    "climbs": 6,
+    "climbsUp": 1,
+    "acts": {
+     "climb": 6,
+     "-z": 3,
+     "+z": 1,
+     "-x": 3,
+     "+x": 3
+    },
+    "damage": 20.1,
+    "died": true,
+    "serverMoved": 9.6,
+    "serverDy": -17
+   },
+   {
+    "id": "train-044",
+    "cond": "D",
+    "ticks": 38,
+    "zombie16": 25,
+    "nativeExec": 24,
+    "cats": {
+     "model_sample": 22,
+     "model_argmax": 5,
+     "hand_wander_fallback": 4,
+     "explored": 2,
+     "hand_emergency": 4,
+     "model_valid_argmax": 1
+    },
+    "flee": 4,
+    "walks": 17,
+    "walksBlocked": 4,
+    "climbs": 7,
+    "climbsUp": 0,
+    "acts": {
+     "climb": 7,
+     "+z": 6,
+     "+x": 4,
+     "-z": 6,
+     "-x": 1
+    },
+    "damage": 20.3,
+    "died": true,
+    "serverMoved": 35.5,
+    "serverDy": -7
+   },
+   {
+    "id": "train-045",
+    "cond": "L",
+    "ticks": 39,
+    "zombie16": 15,
+    "nativeExec": 14,
+    "cats": {
+     "model_argmax": 19,
+     "explored": 3,
+     "model_sample": 11,
+     "hand_wander_fallback": 5,
+     "model_valid_argmax": 1
+    },
+    "flee": 0,
+    "walks": 8,
+    "walksBlocked": 1,
+    "climbs": 3,
+    "climbsUp": 0,
+    "acts": {
+     "-z": 4,
+     "stay": 3,
+     "climb": 3,
+     "+z": 1,
+     "+x": 2,
+     "-x": 1
+    },
+    "damage": 18.8,
+    "died": true,
+    "serverMoved": 14.3,
+    "serverDy": -27
+   },
+   {
+    "id": "train-046",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 13,
+    "nativeExec": 12,
+    "cats": {
+     "hand_wander_fallback": 6,
+     "model_sample": 12,
+     "model_argmax": 20,
+     "model_valid_argmax": 2
+    },
+    "flee": 0,
+    "walks": 6,
+    "walksBlocked": 1,
+    "climbs": 4,
+    "climbsUp": 0,
+    "acts": {
+     "-z": 2,
+     "+x": 2,
+     "stay": 2,
+     "climb": 4,
+     "-x": 2
+    },
+    "damage": 15.9,
+    "died": true,
+    "serverMoved": 42.4,
+    "serverDy": -19
+   },
+   {
+    "id": "train-047",
+    "cond": "D",
+    "ticks": 39,
+    "zombie16": 32,
+    "nativeExec": 30,
+    "cats": {
+     "model_argmax": 4,
+     "model_sample": 27,
+     "explored": 3,
+     "hand_survive": 1,
+     "hand_wander_fallback": 4
+    },
+    "flee": 0,
+    "walks": 24,
+    "walksBlocked": 7,
+    "climbs": 3,
+    "climbsUp": 0,
+    "acts": {
+     "+z": 3,
+     "climb": 3,
+     "-z": 11,
+     "-x": 3,
+     "stay": 3,
+     "+x": 7
+    },
+    "damage": 12.7,
+    "died": false,
+    "serverMoved": 17.2,
+    "serverDy": -2.7
+   },
+   {
+    "id": "train-048",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 31,
+    "nativeExec": 30,
+    "cats": {
+     "model_argmax": 3,
+     "hand_wander_fallback": 6,
+     "model_valid_argmax": 1,
+     "model_sample": 28,
+     "explored": 2
+    },
+    "flee": 0,
+    "walks": 21,
+    "walksBlocked": 2,
+    "climbs": 6,
+    "climbsUp": 0,
+    "acts": {
+     "climb": 6,
+     "stay": 3,
+     "-x": 7,
+     "+z": 3,
+     "-z": 5,
+     "+x": 6
+    },
+    "damage": 4.4,
+    "died": false,
+    "serverMoved": 7.4,
+    "serverDy": 8.6
+   },
+   {
+    "id": "train-049",
+    "cond": "L",
+    "ticks": 39,
+    "zombie16": 23,
+    "nativeExec": 22,
+    "cats": {
+     "model_sample": 22,
+     "hand_wander_fallback": 8,
+     "model_argmax": 7,
+     "model_valid_argmax": 2
+    },
+    "flee": 0,
+    "walks": 9,
+    "walksBlocked": 3,
+    "climbs": 7,
+    "climbsUp": 0,
+    "acts": {
+     "+z": 3,
+     "+x": 3,
+     "-z": 2,
+     "-x": 1,
+     "stay": 6,
+     "climb": 7
+    },
+    "damage": 20.5,
+    "died": true,
+    "serverMoved": 38,
+    "serverDy": -4.4
+   }
+  ],
+  "train-5": [
+   {
+    "id": "train-050",
+    "cond": "D",
+    "ticks": 32,
+    "zombie16": 30,
+    "nativeExec": 12,
+    "cats": {
+     "hand_other": 16,
+     "hand_wander_fallback": 3,
+     "model_sample": 12,
+     "model_argmax": 1
+    },
+    "flee": 0,
+    "walks": 6,
+    "walksBlocked": 1,
+    "climbs": 5,
+    "climbsUp": 0,
+    "acts": {
+     "climb": 5,
+     "-x": 2,
+     "+z": 1,
+     "+x": 2,
+     "-z": 1,
+     "stay": 1
+    },
+    "damage": 1.5,
+    "died": false,
+    "serverMoved": 11,
+    "serverDy": -10
+   },
+   {
+    "id": "train-051",
+    "cond": "L",
+    "ticks": 38,
+    "zombie16": 33,
+    "nativeExec": 32,
+    "cats": {
+     "model_sample": 32,
+     "hand_wander_fallback": 3,
+     "model_argmax": 3
+    },
+    "flee": 0,
+    "walks": 21,
+    "walksBlocked": 4,
+    "climbs": 7,
+    "climbsUp": 1,
+    "acts": {
+     "+x": 4,
+     "+z": 7,
+     "-x": 5,
+     "climb": 7,
+     "-z": 5,
+     "stay": 4
+    },
+    "damage": 18.2,
+    "died": true,
+    "serverMoved": 11.5,
+    "serverDy": -8
+   },
+   {
+    "id": "train-052",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 32,
+    "nativeExec": 29,
+    "cats": {
+     "hand_wander_fallback": 7,
+     "model_sample": 24,
+     "explored": 5,
+     "model_valid_argmax": 2,
+     "model_argmax": 2
+    },
+    "flee": 0,
+    "walks": 20,
+    "walksBlocked": 2,
+    "climbs": 4,
+    "climbsUp": 0,
+    "acts": {
+     "-x": 5,
+     "-z": 8,
+     "stay": 5,
+     "climb": 4,
+     "+z": 3,
+     "+x": 4
+    },
+    "damage": 28.3,
+    "died": true,
+    "serverMoved": 22.1,
+    "serverDy": -18
+   },
+   {
+    "id": "train-053",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 13,
+    "nativeExec": 12,
+    "cats": {
+     "model_argmax": 15,
+     "model_sample": 12,
+     "hand_wander_fallback": 12,
+     "model_valid_argmax": 1
+    },
+    "flee": 0,
+    "walks": 6,
+    "walksBlocked": 1,
+    "climbs": 3,
+    "climbsUp": 0,
+    "acts": {
+     "+z": 2,
+     "-x": 2,
+     "climb": 3,
+     "+x": 1,
+     "-z": 1,
+     "stay": 3
+    },
+    "damage": 26.2,
+    "died": true,
+    "serverMoved": 31.9,
+    "serverDy": -16.8
+   },
+   {
+    "id": "train-054",
+    "cond": "L",
+    "ticks": 36,
+    "zombie16": 22,
+    "nativeExec": 11,
+    "cats": {
+     "hand_wander_fallback": 1,
+     "model_sample": 10,
+     "explored": 1,
+     "hand_emergency": 10,
+     "model_argmax": 12,
+     "model_valid_argmax": 2
+    },
+    "flee": 10,
+    "walks": 6,
+    "walksBlocked": 2,
+    "climbs": 4,
+    "climbsUp": 0,
+    "acts": {
+     "climb": 4,
+     "+z": 2,
+     "-x": 2,
+     "stay": 1,
+     "-z": 1,
+     "+x": 1
+    },
+    "damage": 6.2,
+    "died": false,
+    "serverMoved": 30.8,
+    "serverDy": -4.2
+   },
+   {
+    "id": "train-055",
+    "cond": "D",
+    "ticks": 39,
+    "zombie16": 32,
+    "nativeExec": 30,
+    "cats": {
+     "model_sample": 29,
+     "model_argmax": 8,
+     "model_valid_argmax": 1,
+     "explored": 1
+    },
+    "flee": 0,
+    "walks": 19,
+    "walksBlocked": 5,
+    "climbs": 7,
+    "climbsUp": 0,
+    "acts": {
+     "+z": 5,
+     "-x": 6,
+     "climb": 7,
+     "stay": 4,
+     "+x": 4,
+     "-z": 4
+    },
+    "damage": 0,
+    "died": false,
+    "serverMoved": 18.6,
+    "serverDy": -5.8
+   },
+   {
+    "id": "train-056",
+    "cond": "D",
+    "ticks": 39,
+    "zombie16": 21,
+    "nativeExec": 19,
+    "cats": {
+     "model_sample": 17,
+     "explored": 2,
+     "hand_wander_fallback": 5,
+     "model_valid_argmax": 5,
+     "model_argmax": 10
+    },
+    "flee": 0,
+    "walks": 13,
+    "walksBlocked": 5,
+    "climbs": 6,
+    "climbsUp": 0,
+    "acts": {
+     "climb": 6,
+     "+x": 4,
+     "-z": 3,
+     "-x": 3,
+     "+z": 3
+    },
+    "damage": 25.9,
+    "died": true,
+    "serverMoved": 15.6,
+    "serverDy": -24.3
+   },
+   {
+    "id": "train-057",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 27,
+    "nativeExec": 25,
+    "cats": {
+     "model_sample": 24,
+     "explored": 1,
+     "hand_wander_fallback": 7,
+     "model_argmax": 5,
+     "model_valid_argmax": 3
+    },
+    "flee": 0,
+    "walks": 16,
+    "walksBlocked": 4,
+    "climbs": 3,
+    "climbsUp": 0,
+    "acts": {
+     "-x": 3,
+     "climb": 3,
+     "stay": 6,
+     "-z": 5,
+     "+z": 5,
+     "+x": 3
+    },
+    "damage": 19.3,
+    "died": true,
+    "serverMoved": 23.4,
+    "serverDy": -4.8
+   },
+   {
+    "id": "train-058",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 40,
+    "nativeExec": 39,
+    "cats": {
+     "hand_wander_fallback": 1,
+     "model_sample": 33,
+     "explored": 6
+    },
+    "flee": 0,
+    "walks": 27,
+    "walksBlocked": 10,
+    "climbs": 9,
+    "climbsUp": 0,
+    "acts": {
+     "+x": 8,
+     "-x": 13,
+     "-z": 1,
+     "stay": 3,
+     "climb": 9,
+     "+z": 5
+    },
+    "damage": 3,
+    "died": false,
+    "serverMoved": 7.5,
+    "serverDy": -1.1
+   },
+   {
+    "id": "train-059",
+    "cond": "D",
+    "ticks": 38,
+    "zombie16": 20,
+    "nativeExec": 19,
+    "cats": {
+     "hand_wander_fallback": 4,
+     "model_sample": 17,
+     "explored": 2,
+     "hand_emergency": 1,
+     "model_argmax": 13,
+     "model_valid_argmax": 1
+    },
+    "flee": 1,
+    "walks": 17,
+    "walksBlocked": 2,
+    "climbs": 2,
+    "climbsUp": 0,
+    "acts": {
+     "-x": 7,
+     "+x": 6,
+     "+z": 2,
+     "climb": 2,
+     "-z": 2
+    },
+    "damage": 26,
+    "died": true,
+    "serverMoved": 21.9,
+    "serverDy": -27.2
+   }
+  ],
+  "train-6": [
+   {
+    "id": "train-060",
+    "cond": "D",
+    "ticks": 33,
+    "zombie16": 33,
+    "nativeExec": 13,
+    "cats": {
+     "hand_other": 19,
+     "model_argmax": 1,
+     "model_sample": 12,
+     "explored": 1
+    },
+    "flee": 0,
+    "walks": 7,
+    "walksBlocked": 4,
+    "climbs": 4,
+    "climbsUp": 0,
+    "acts": {
+     "+z": 1,
+     "climb": 4,
+     "-x": 3,
+     "+x": 1,
+     "-z": 2,
+     "stay": 2
+    },
+    "damage": 0,
+    "died": false,
+    "serverMoved": 0.3,
+    "serverDy": -1
+   },
+   {
+    "id": "train-061",
+    "cond": "L",
+    "ticks": 39,
+    "zombie16": 19,
+    "nativeExec": 17,
+    "cats": {
+     "hand_wander_fallback": 5,
+     "model_sample": 15,
+     "model_valid_argmax": 2,
+     "model_argmax": 6,
+     "hand_emergency": 9,
+     "explored": 2
+    },
+    "flee": 9,
+    "walks": 9,
+    "walksBlocked": 4,
+    "climbs": 5,
+    "climbsUp": 1,
+    "acts": {
+     "-z": 2,
+     "climb": 5,
+     "-x": 2,
+     "stay": 3,
+     "+z": 3,
+     "+x": 2
+    },
+    "damage": 23.2,
+    "died": true,
+    "serverMoved": 31.8,
+    "serverDy": -3
+   },
+   {
+    "id": "train-062",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 30,
+    "nativeExec": 28,
+    "cats": {
+     "model_sample": 23,
+     "explored": 5,
+     "hand_wander_fallback": 9,
+     "model_argmax": 3
+    },
+    "flee": 0,
+    "walks": 16,
+    "walksBlocked": 3,
+    "climbs": 7,
+    "climbsUp": 0,
+    "acts": {
+     "+x": 2,
+     "-z": 5,
+     "-x": 6,
+     "climb": 7,
+     "+z": 3,
+     "stay": 5
+    },
+    "damage": 19.2,
+    "died": true,
+    "serverMoved": 49.8,
+    "serverDy": -4
+   },
+   {
+    "id": "train-063",
+    "cond": "D",
+    "ticks": 39,
+    "zombie16": 14,
+    "nativeExec": 12,
+    "cats": {
+     "model_argmax": 25,
+     "explored": 2,
+     "model_sample": 10,
+     "hand_wander_fallback": 2
+    },
+    "flee": 0,
+    "walks": 7,
+    "walksBlocked": 3,
+    "climbs": 4,
+    "climbsUp": 0,
+    "acts": {
+     "climb": 4,
+     "stay": 1,
+     "-z": 2,
+     "+x": 3,
+     "-x": 2
+    },
+    "damage": 0,
+    "died": false,
+    "serverMoved": 0.2,
+    "serverDy": 0
+   },
+   {
+    "id": "train-064",
+    "cond": "L",
+    "ticks": 38,
+    "zombie16": 29,
+    "nativeExec": 27,
+    "cats": {
+     "hand_wander_fallback": 7,
+     "explored": 3,
+     "model_sample": 24,
+     "model_argmax": 3,
+     "model_valid_argmax": 1
+    },
+    "flee": 0,
+    "walks": 19,
+    "walksBlocked": 4,
+    "climbs": 3,
+    "climbsUp": 0,
+    "acts": {
+     "-z": 8,
+     "-x": 6,
+     "climb": 3,
+     "stay": 5,
+     "+z": 4,
+     "+x": 1
+    },
+    "damage": 25.8,
+    "died": true,
+    "serverMoved": 36.7,
+    "serverDy": -5
+   },
+   {
+    "id": "train-065",
+    "cond": "D",
+    "ticks": 39,
+    "zombie16": 28,
+    "nativeExec": 25,
+    "cats": {
+     "hand_wander_fallback": 5,
+     "model_sample": 25,
+     "model_argmax": 6,
+     "model_valid_argmax": 2,
+     "tie": 1
+    },
+    "flee": 0,
+    "walks": 15,
+    "walksBlocked": 6,
+    "climbs": 9,
+    "climbsUp": 0,
+    "acts": {
+     "+z": 6,
+     "+x": 2,
+     "-x": 5,
+     "climb": 9,
+     "stay": 1,
+     "-z": 2
+    },
+    "damage": 2,
+    "died": false,
+    "serverMoved": 10.9,
+    "serverDy": -6
+   },
+   {
+    "id": "train-066",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 24,
+    "nativeExec": 20,
+    "cats": {
+     "hand_wander_fallback": 9,
+     "model_argmax": 10,
+     "model_valid_argmax": 1,
+     "model_sample": 15,
+     "explored": 5
+    },
+    "flee": 0,
+    "walks": 14,
+    "walksBlocked": 2,
+    "climbs": 6,
+    "climbsUp": 0,
+    "acts": {
+     "+z": 8,
+     "-x": 3,
+     "climb": 6,
+     "+x": 3
+    },
+    "damage": 20.1,
+    "died": true,
+    "serverMoved": 40.3,
+    "serverDy": -9
+   },
+   {
+    "id": "train-067",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 38,
+    "nativeExec": 36,
+    "cats": {
+     "hand_wander_fallback": 4,
+     "model_sample": 33,
+     "explored": 3
+    },
+    "flee": 0,
+    "walks": 24,
+    "walksBlocked": 12,
+    "climbs": 7,
+    "climbsUp": 0,
+    "acts": {
+     "-x": 7,
+     "climb": 7,
+     "+z": 4,
+     "-z": 5,
+     "stay": 5,
+     "+x": 8
+    },
+    "damage": 17.8,
+    "died": true,
+    "serverMoved": 46.2,
+    "serverDy": -3
+   },
+   {
+    "id": "train-068",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 40,
+    "nativeExec": 39,
+    "cats": {
+     "hand_wander_fallback": 1,
+     "explored": 5,
+     "model_sample": 34
+    },
+    "flee": 0,
+    "walks": 23,
+    "walksBlocked": 6,
+    "climbs": 9,
+    "climbsUp": 0,
+    "acts": {
+     "+x": 9,
+     "climb": 9,
+     "+z": 5,
+     "-z": 5,
+     "stay": 7,
+     "-x": 4
+    },
+    "damage": 1,
+    "died": false,
+    "serverMoved": 10.4,
+    "serverDy": -11.1
+   },
+   {
+    "id": "train-069",
+    "cond": "L",
+    "ticks": 37,
+    "zombie16": 35,
+    "nativeExec": 32,
+    "cats": {
+     "explored": 4,
+     "model_sample": 28,
+     "hand_survive": 1,
+     "hand_wander_fallback": 2,
+     "hand_other": 2
+    },
+    "flee": 0,
+    "walks": 19,
+    "walksBlocked": 7,
+    "climbs": 12,
+    "climbsUp": 0,
+    "acts": {
+     "climb": 12,
+     "+z": 3,
+     "-x": 5,
+     "+x": 6,
+     "-z": 5,
+     "stay": 1
+    },
+    "damage": 22.8,
+    "died": true,
+    "serverMoved": 37.5,
+    "serverDy": -13
+   }
+  ],
+  "train-7": [
+   {
+    "id": "train-070",
+    "cond": "D",
+    "ticks": 33,
+    "zombie16": 33,
+    "nativeExec": 13,
+    "cats": {
+     "hand_other": 19,
+     "model_argmax": 1,
+     "model_sample": 11,
+     "explored": 2
+    },
+    "flee": 0,
+    "walks": 8,
+    "walksBlocked": 3,
+    "climbs": 3,
+    "climbsUp": 0,
+    "acts": {
+     "stay": 2,
+     "-x": 3,
+     "-z": 1,
+     "climb": 3,
+     "+z": 2,
+     "+x": 2
+    },
+    "damage": 0,
+    "died": false,
+    "serverMoved": 0.3,
+    "serverDy": -0.2
+   },
+   {
+    "id": "train-071",
+    "cond": "L",
+    "ticks": 39,
+    "zombie16": 13,
+    "nativeExec": 12,
+    "cats": {
+     "hand_wander_fallback": 13,
+     "model_sample": 11,
+     "explored": 1,
+     "model_argmax": 14
+    },
+    "flee": 0,
+    "walks": 7,
+    "walksBlocked": 0,
+    "climbs": 3,
+    "climbsUp": 0,
+    "acts": {
+     "stay": 2,
+     "climb": 3,
+     "+x": 1,
+     "+z": 2,
+     "-z": 2,
+     "-x": 2
+    },
+    "damage": 19.2,
+    "died": true,
+    "serverMoved": 35.8,
+    "serverDy": -13
+   },
+   {
+    "id": "train-072",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 7,
+    "nativeExec": 5,
+    "cats": {
+     "hand_wander_fallback": 12,
+     "model_sample": 4,
+     "model_argmax": 19,
+     "explored": 1,
+     "model_valid_argmax": 4
+    },
+    "flee": 0,
+    "walks": 4,
+    "walksBlocked": 1,
+    "climbs": 0,
+    "climbsUp": 0,
+    "acts": {
+     "-x": 2,
+     "+x": 1,
+     "stay": 1,
+     "-z": 1
+    },
+    "damage": 23,
+    "died": true,
+    "serverMoved": 26.9,
+    "serverDy": -22
+   },
+   {
+    "id": "train-073",
+    "cond": "L",
+    "ticks": 39,
+    "zombie16": 18,
+    "nativeExec": 17,
+    "cats": {
+     "model_sample": 14,
+     "explored": 3,
+     "hand_wander_fallback": 11,
+     "model_argmax": 9,
+     "model_valid_argmax": 2
+    },
+    "flee": 0,
+    "walks": 10,
+    "walksBlocked": 1,
+    "climbs": 6,
+    "climbsUp": 0,
+    "acts": {
+     "-z": 3,
+     "climb": 6,
+     "-x": 4,
+     "stay": 1,
+     "+z": 1,
+     "+x": 2
+    },
+    "damage": 19.3,
+    "died": true,
+    "serverMoved": 20.7,
+    "serverDy": -10
+   },
+   {
+    "id": "train-074",
+    "cond": "L",
+    "ticks": 38,
+    "zombie16": 24,
+    "nativeExec": 23,
+    "cats": {
+     "model_sample": 21,
+     "explored": 2,
+     "hand_wander_fallback": 3,
+     "model_argmax": 12
+    },
+    "flee": 0,
+    "walks": 18,
+    "walksBlocked": 3,
+    "climbs": 4,
+    "climbsUp": 0,
+    "acts": {
+     "-z": 9,
+     "-x": 2,
+     "+z": 3,
+     "+x": 4,
+     "climb": 4,
+     "stay": 1
+    },
+    "damage": 0,
+    "died": false,
+    "serverMoved": 18.9,
+    "serverDy": 1
+   },
+   {
+    "id": "train-075",
+    "cond": "D",
+    "ticks": 39,
+    "zombie16": 16,
+    "nativeExec": 16,
+    "cats": {
+     "model_sample": 15,
+     "explored": 1,
+     "hand_wander_fallback": 4,
+     "model_argmax": 18,
+     "model_valid_argmax": 1
+    },
+    "flee": 0,
+    "walks": 8,
+    "walksBlocked": 1,
+    "climbs": 6,
+    "climbsUp": 0,
+    "acts": {
+     "stay": 2,
+     "+z": 2,
+     "-x": 3,
+     "+x": 3,
+     "climb": 6
+    },
+    "damage": 32.3,
+    "died": true,
+    "serverMoved": 26.4,
+    "serverDy": -32
+   },
+   {
+    "id": "train-076",
+    "cond": "L",
+    "ticks": 40,
+    "zombie16": 38,
+    "nativeExec": 36,
+    "cats": {
+     "hand_wander_fallback": 2,
+     "model_sample": 33,
+     "explored": 3,
+     "model_argmax": 2
+    },
+    "flee": 0,
+    "walks": 26,
+    "walksBlocked": 10,
+    "climbs": 8,
+    "climbsUp": 0,
+    "acts": {
+     "+x": 6,
+     "-z": 8,
+     "-x": 7,
+     "climb": 8,
+     "+z": 5,
+     "stay": 2
+    },
+    "damage": 22,
+    "died": true,
+    "serverMoved": 40.7,
+    "serverDy": -21
+   },
+   {
+    "id": "train-077",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 18,
+    "nativeExec": 18,
+    "cats": {
+     "model_sample": 17,
+     "explored": 1,
+     "hand_wander_fallback": 4,
+     "model_argmax": 17,
+     "model_valid_argmax": 1
+    },
+    "flee": 0,
+    "walks": 12,
+    "walksBlocked": 7,
+    "climbs": 2,
+    "climbsUp": 0,
+    "acts": {
+     "-x": 5,
+     "stay": 4,
+     "+z": 3,
+     "climb": 2,
+     "+x": 3,
+     "-z": 1
+    },
+    "damage": 19.1,
+    "died": true,
+    "serverMoved": 54.7,
+    "serverDy": -3
+   },
+   {
+    "id": "train-078",
+    "cond": "D",
+    "ticks": 40,
+    "zombie16": 32,
+    "nativeExec": 30,
+    "cats": {
+     "model_sample": 28,
+     "explored": 2,
+     "hand_wander_fallback": 3,
+     "model_argmax": 7
+    },
+    "flee": 0,
+    "walks": 19,
+    "walksBlocked": 5,
+    "climbs": 8,
+    "climbsUp": 0,
+    "acts": {
+     "climb": 8,
+     "-z": 4,
+     "-x": 5,
+     "stay": 3,
+     "+x": 6,
+     "+z": 4
+    },
+    "damage": 21.5,
+    "died": true,
+    "serverMoved": 28.2,
+    "serverDy": -12
+   },
+   {
+    "id": "train-079",
+    "cond": "L",
+    "ticks": 39,
+    "zombie16": 22,
+    "nativeExec": 20,
+    "cats": {
+     "model_argmax": 12,
+     "model_sample": 19,
+     "explored": 1,
+     "hand_other": 2,
+     "hand_wander_fallback": 5
+    },
+    "flee": 0,
+    "walks": 11,
+    "walksBlocked": 2,
+    "climbs": 9,
+    "climbsUp": 1,
+    "acts": {
+     "-x": 3,
+     "climb": 9,
+     "-z": 3,
+     "+x": 3,
+     "+z": 2
+    },
+    "damage": 17,
+    "died": true,
+    "serverMoved": 16,
+    "serverDy": -6
+   }
+  ]
+ }
+}
