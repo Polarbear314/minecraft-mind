@@ -34,7 +34,7 @@ test('success: own break -> server air -> own drop -> own pickup = acquired with
   adv(21000);
   assert.strictEqual(out.length, 1); const r = out[0];
   assert.strictEqual(r.status, 'acquired'); assert.strictEqual(r.prov, 'model'); assert.ok(r.id && r.episode === 'ep1');
-  assert.deepStrictEqual(r.acquired, [{ name: 'oak_log', count: 1 }]); assert.ok(r.serverBreakAt != null && r.dropAt != null && r.pickupAt != null);
+  assert.deepStrictEqual(r.acquired, [{ name: 'oak_log', count: 1, layer: 'gather' }]); assert.ok(r.serverBreakAt != null && r.dropAt != null && r.pickupAt != null);
   assert.strictEqual(r.invDelta.oak_log, 1);
 });
 
@@ -105,7 +105,7 @@ test('pickup act: the targeted item collected by the body = acquired; collected 
   bot.entities = { 90: itemEnt(90, [3.5, 64, 0.5], 'wheat_seeds'), 91: itemEnt(91, [0.5, 64, 4.5], 'stick') };
   go.noteTick({ action: { type: 'pickup', target: { name: 'wheat_seeds', position: V(3.5, 64, 0.5) }, layer: 'gather', learned: 'gather', shadow: { gather: { pick: 'pickup', p: 0.9, q: 'q3' } } } });
   adv(1000); bot.inv.wheat_seeds = 1; bot.emit('playerCollect', bot.entity, { id: 90 }); adv(21000);
-  assert.strictEqual(out[0].status, 'acquired'); assert.deepStrictEqual(out[0].acquired, [{ name: 'wheat_seeds', count: 1 }]);
+  assert.strictEqual(out[0].status, 'acquired'); assert.deepStrictEqual(out[0].acquired, [{ name: 'wheat_seeds', count: 1, layer: 'gather' }]);
   go.noteTick({ action: { type: 'pickup', target: { name: 'stick', position: V(0.5, 64, 4.5) }, layer: 'gather', learned: 'gather', shadow: { gather: { pick: 'pickup', p: 0.9, q: 'q4' } } } });
   adv(500); bot.emit('playerCollect', { id: 55 }, { id: 91 }); adv(21000);
   assert.strictEqual(out[1].status, 'taken_by_other');

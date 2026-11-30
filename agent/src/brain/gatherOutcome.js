@@ -15,7 +15,7 @@ const isAir = (b) => !b || /^(air|cave_air|void_air)$/.test(b.name);
 function defaultResolveAt() { try { return require('../actions/bodyFrame').resolve; } catch (_) { return null; } }
 
 function createGatherOutcome({ bot, write, now = () => Date.now(), timeoutMs = 20000, resolveAt = defaultResolveAt(), serverCheck = null, episode = () => { const f = process.env.GOC_EPISODE_FILE; if (f) { try { return require('fs').readFileSync(f, 'utf8').trim() || null; } catch (_) { return null; } } return process.env.GOC_EPISODE || null; } } = {}) {
-  let seq = 0; const open = []; let current = null;
+  let seq = 0; const open = []; let current = null; let lastLayer = null; // the layer holding the body on the latest tick
   const inv = () => { const m = {}; try { for (const i of bot.inventory.items()) m[i.name] = (m[i.name] || 0) + (i.count || 1); } catch (_) { /* none */ } return m; };
   const drops = new Map(); // entity id -> { attempts: [ids], name, count, at }
 
@@ -48,7 +48,7 @@ function createGatherOutcome({ bot, write, now = () => Date.now(), timeoutMs = 2
 
   function noteTick({ action }) {
     if (!action) return;
-    const t = now();
+    const t = now(); lastLayer = action.layer || action.type || null;
     if (action.layer !== 'gather') {
       for (const a of open) if (!a.ended && a.serverBreakAt == null && a.status == null && a === current) { a.preemptedBy = action.layer || action.type; a.preemptedAt = t; }
       current = null; poll(); return;
@@ -108,13 +108,13 @@ function createGatherOutcome({ bot, write, now = () => Date.now(), timeoutMs = 2
       const a = open.find((x) => x.id === d.attempts[0]);
       if (a && !a.ended) {
         if ((d.name == null) && d.entity) { try { const it = d.entity.getDroppedItem(); if (it) { d.name = it.name; d.count = it.count; } } catch (_) { /* unknown */ } }
-        if (mine) { a.acquired.push({ name: d.name, count: d.count }); if (a.pickupAt == null) a.pickupAt = t; } else a.takenByOther.push({ name: d.name, by: collector && collector.id });
+        if (mine) { a.acquired.push({ name: d.name, count: d.count, layer: lastLayer }); if (a.pickupAt == null) a.pickupAt = t; } else a.takenByOther.push({ name: d.name, by: collector && collector.id });
         return;
       }
     }
     // pickup attempts: the targeted entity
     for (const a of open) if (!a.ended && a.type === 'pickup' && a.target.entityId != null && a.target.entityId === collected.id) {
-      if (mine) { const e = (bot.entities || {})[collected.id] || collected; let it = null; try { it = e.getDroppedItem && e.getDroppedItem(); } catch (_) { /* */ } a.acquired.push({ name: it ? it.name : a.target.name, count: it ? it.count : null }); a.pickupAt = t; } else a.takenByOther.push({ name: a.target.name, by: collector && collector.id });
+      if (mine) { const e = (bot.entities || {})[collected.id] || collected; let it = null; try { it = e.getDroppedItem && e.getDroppedItem(); } catch (_) { /* */ } a.acquired.push({ name: it ? it.name : a.target.name, count: it ? it.count : null, layer: lastLayer }); a.pickupAt = t; } else a.takenByOther.push({ name: a.target.name, by: collector && collector.id });
       return;
     }
     if (mine) { let it = null; try { const e = (bot.entities || {})[collected.id] || collected; it = e.getDroppedItem && e.getDroppedItem(); } catch (_) { /* */ }
