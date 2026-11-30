@@ -3,7 +3,7 @@
 ## Who owns what
 **Old owner:** session "MindBot Plan v1 (clean slate)", worktree `C:/Users/hrisch/Documents/minecraft-mind/.claude/worktrees/recursing-colden-0f7e92`, branch `claude/recursing-colden-0f7e92`. It remains CARETAKER of exactly one thing: the running collection worker (below), until the handoff trigger.
 
-**Successor:** "MindBot — overnight continuation 2026-11-30". Its session id is recorded in the progress log once created. It takes ownership of everything else now, and of runtime decisions at the trigger.
+**Successor:** "MindBot — overnight continuation 2026-11-30", session id `local_a6ec8259-3b16-40e0-96e5-cfdb322b120a` (name mindbot-overnight), same worktree and branch. It takes ownership of everything else now, and of runtime decisions at the trigger.
 
 **Authority:**
 - Brief: `C:/Users/hrisch/Documents/mindbot-gather-own-consequence-execution-20261129.md`.
