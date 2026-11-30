@@ -1,0 +1,24 @@
+{
+ "note": "POST-HOC, not registered; pit episodes excluded because every pit tick in every arm was survive:returnInside with at:null",
+ "H": {
+  "nonPitTicks": 2826,
+  "ownShare": 0.536,
+  "ownNonIdleApprox": 0.298,
+  "minEpisode": 0.283,
+  "minId": "p4-e1-day"
+ },
+ "F1": {
+  "nonPitTicks": 2803,
+  "ownShare": 0.635,
+  "ownNonIdleApprox": 0.415,
+  "minEpisode": 0.249,
+  "minId": "p3-e3-dusk"
+ },
+ "F2": {
+  "nonPitTicks": 2814,
+  "ownShare": 0.815,
+  "ownNonIdleApprox": 0.505,
+  "minEpisode": 0.688,
+  "minId": "p1-e3-dusk"
+ }
+}

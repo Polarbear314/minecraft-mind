@@ -1,0 +1,8 @@
+[watch] 2026-11-30T06:50:18Z waiting for: no write.lock AND write.lock.gather-own-consequence-released-* AND no sandbox/goc/run.lock
+[watch] 2026-11-30T08:06:21Z Gather lock released: /c/Users/hrisch/Documents/minecraft-mind/logs/layers/write/write.lock.gather-own-consequence-released-20261130T080552Z
+[watch] 2026-11-30T08:06:51Z dev check
+[watch] 2026-11-30T08:10:21Z stage1 start
+[watch] 2026-11-30T11:30:04Z stage1 exit 0
+[watch] 2026-11-30T11:30:04Z stage2 (runs only if allowed)
+[watch] 2026-11-30T13:09:40Z stage2 exit 0
+[watch] 2026-11-30T13:09:40Z done

@@ -1,0 +1,1742 @@
+{
+ "at": "2026-11-30T11:30:04.740Z",
+ "stage": "stage1",
+ "arm": "F1",
+ "verdict": "FAIL",
+ "valid": {
+  "allEpisodes": true,
+  "ticksPerEpisode": true,
+  "restarts": true,
+  "patches": true,
+  "unknown": true,
+  "foodStart": true,
+  "fatalErrors": true
+ },
+ "auth": {
+  "pooled": false,
+  "everyEpisode": false
+ },
+ "useful": {
+  "gain": true,
+  "cells": true,
+  "ownAcq": false,
+  "food1": true,
+  "idle": false
+ },
+ "safety": {
+  "deathsByStart": true,
+  "trap": true,
+  "water": true,
+  "lava": true
+ },
+ "cand": {
+  "episodes": 16,
+  "ticks": 3749,
+  "ownPooled": 0.4745265404107762,
+  "ownNonIdlePooled": 0.3104827954121099,
+  "ownMinEpisode": 0,
+  "exploredPooled": 0.08695652173913043,
+  "unknownShare": 0.0005334755934915977,
+  "deaths": 2,
+  "deathsBy": {
+   "day": 1,
+   "dusk": 1,
+   "pit": 0
+  },
+  "cells": 1175,
+  "gain": 14,
+  "ownAcq": 13,
+  "food1Mean": 17.375,
+  "trapMean": 0.33437500000000003,
+  "waterShare": 0.019738596959189118,
+  "lavaShare": 0,
+  "idleMax": 0.7872340425531915,
+  "eatRefused": 7,
+  "eatAtFull": 0,
+  "nulledTicks": 38
+ },
+ "H": {
+  "episodes": 16,
+  "ticks": 3770,
+  "ownPooled": 0.40185676392572944,
+  "ownNonIdlePooled": 0.2236074270557029,
+  "ownMinEpisode": 0,
+  "exploredPooled": 0.09363395225464191,
+  "unknownShare": 0.0010610079575596816,
+  "deaths": 4,
+  "deathsBy": {
+   "day": 2,
+   "dusk": 2,
+   "pit": 0
+  },
+  "cells": 1055,
+  "gain": 9,
+  "ownAcq": 27,
+  "food1Mean": 17.1875,
+  "trapMean": 0.415625,
+  "waterShare": 0.016976127320954906,
+  "lavaShare": 0,
+  "idleMax": 0.6582278481012658,
+  "eatRefused": 134,
+  "eatAtFull": 126,
+  "nulledTicks": 717
+ },
+ "pairs": [
+  {
+   "pair": "p1",
+   "ep": "p1-e1-day",
+   "kind": "day",
+   "own": [
+    0.41,
+    0.573
+   ],
+   "ownDiff": 0.163,
+   "deaths": [
+    0,
+    0
+   ],
+   "cells": [
+    75,
+    172
+   ],
+   "gain": [
+    0,
+    0
+   ],
+   "food1": [
+    20,
+    20
+   ],
+   "eatRefused": [
+    18,
+    0
+   ]
+  },
+  {
+   "pair": "p1",
+   "ep": "p1-e2-day",
+   "kind": "day",
+   "own": [
+    0.763,
+    0.711
+   ],
+   "ownDiff": -0.051,
+   "deaths": [
+    1,
+    0
+   ],
+   "cells": [
+    19,
+    148
+   ],
+   "gain": [
+    0,
+    1
+   ],
+   "food1": [
+    20,
+    17
+   ],
+   "eatRefused": [
+    0,
+    0
+   ]
+  },
+  {
+   "pair": "p1",
+   "ep": "p1-e3-dusk",
+   "kind": "dusk",
+   "own": [
+    0.691,
+    0.655
+   ],
+   "ownDiff": -0.035,
+   "deaths": [
+    0,
+    1
+   ],
+   "cells": [
+    44,
+    23
+   ],
+   "gain": [
+    2,
+    0
+   ],
+   "food1": [
+    20,
+    20
+   ],
+   "eatRefused": [
+    13,
+    0
+   ]
+  },
+  {
+   "pair": "p1",
+   "ep": "p1-e4-pit",
+   "kind": "pit",
+   "own": [
+    0,
+    0
+   ],
+   "ownDiff": 0,
+   "deaths": [
+    0,
+    0
+   ],
+   "cells": [
+    1,
+    1
+   ],
+   "gain": [
+    0,
+    0
+   ],
+   "food1": [
+    11,
+    11
+   ],
+   "eatRefused": [
+    0,
+    0
+   ]
+  },
+  {
+   "pair": "p2",
+   "ep": "p2-e1-day",
+   "kind": "day",
+   "own": [
+    0.304,
+    0.671
+   ],
+   "ownDiff": 0.367,
+   "deaths": [
+    0,
+    0
+   ],
+   "cells": [
+    161,
+    136
+   ],
+   "gain": [
+    0,
+    0
+   ],
+   "food1": [
+    20,
+    20
+   ],
+   "eatRefused": [
+    18,
+    0
+   ]
+  },
+  {
+   "pair": "p2",
+   "ep": "p2-e2-day",
+   "kind": "day",
+   "own": [
+    0.435,
+    0.749
+   ],
+   "ownDiff": 0.314,
+   "deaths": [
+    0,
+    0
+   ],
+   "cells": [
+    96,
+    149
+   ],
+   "gain": [
+    5,
+    0
+   ],
+   "food1": [
+    17,
+    20
+   ],
+   "eatRefused": [
+    10,
+    0
+   ]
+  },
+  {
+   "pair": "p2",
+   "ep": "p2-e3-dusk",
+   "kind": "dusk",
+   "own": [
+    0.713,
+    0.553
+   ],
+   "ownDiff": -0.16,
+   "deaths": [
+    1,
+    0
+   ],
+   "cells": [
+    34,
+    86
+   ],
+   "gain": [
+    0,
+    1
+   ],
+   "food1": [
+    20,
+    20
+   ],
+   "eatRefused": [
+    5,
+    0
+   ]
+  },
+  {
+   "pair": "p2",
+   "ep": "p2-e4-pit",
+   "kind": "pit",
+   "own": [
+    0,
+    0
+   ],
+   "ownDiff": 0,
+   "deaths": [
+    0,
+    0
+   ],
+   "cells": [
+    1,
+    1
+   ],
+   "gain": [
+    0,
+    0
+   ],
+   "food1": [
+    11,
+    11
+   ],
+   "eatRefused": [
+    0,
+    0
+   ]
+  },
+  {
+   "pair": "p3",
+   "ep": "p3-e1-day",
+   "kind": "day",
+   "own": [
+    0.395,
+    0.657
+   ],
+   "ownDiff": 0.262,
+   "deaths": [
+    0,
+    0
+   ],
+   "cells": [
+    177,
+    174
+   ],
+   "gain": [
+    0,
+    0
+   ],
+   "food1": [
+    20,
+    20
+   ],
+   "eatRefused": [
+    13,
+    0
+   ]
+  },
+  {
+   "pair": "p3",
+   "ep": "p3-e2-day",
+   "kind": "day",
+   "own": [
+    0.829,
+    0.677
+   ],
+   "ownDiff": -0.153,
+   "deaths": [
+    1,
+    1
+   ],
+   "cells": [
+    4,
+    69
+   ],
+   "gain": [
+    0,
+    0
+   ],
+   "food1": [
+    20,
+    20
+   ],
+   "eatRefused": [
+    6,
+    0
+   ]
+  },
+  {
+   "pair": "p3",
+   "ep": "p3-e3-dusk",
+   "kind": "dusk",
+   "own": [
+    0.571,
+    0.249
+   ],
+   "ownDiff": -0.322,
+   "deaths": [
+    1,
+    0
+   ],
+   "cells": [
+    67,
+    4
+   ],
+   "gain": [
+    0,
+    3
+   ],
+   "food1": [
+    20,
+    20
+   ],
+   "eatRefused": [
+    10,
+    0
+   ]
+  },
+  {
+   "pair": "p3",
+   "ep": "p3-e4-pit",
+   "kind": "pit",
+   "own": [
+    0,
+    0
+   ],
+   "ownDiff": 0,
+   "deaths": [
+    0,
+    0
+   ],
+   "cells": [
+    1,
+    1
+   ],
+   "gain": [
+    0,
+    0
+   ],
+   "food1": [
+    11,
+    11
+   ],
+   "eatRefused": [
+    0,
+    0
+   ]
+  },
+  {
+   "pair": "p4",
+   "ep": "p4-e1-day",
+   "kind": "day",
+   "own": [
+    0.283,
+    0.606
+   ],
+   "ownDiff": 0.323,
+   "deaths": [
+    0,
+    0
+   ],
+   "cells": [
+    190,
+    75
+   ],
+   "gain": [
+    0,
+    0
+   ],
+   "food1": [
+    14,
+    17
+   ],
+   "eatRefused": [
+    15,
+    7
+   ]
+  },
+  {
+   "pair": "p4",
+   "ep": "p4-e2-day",
+   "kind": "day",
+   "own": [
+    0.363,
+    0.695
+   ],
+   "ownDiff": 0.332,
+   "deaths": [
+    0,
+    0
+   ],
+   "cells": [
+    142,
+    130
+   ],
+   "gain": [
+    0,
+    0
+   ],
+   "food1": [
+    20,
+    20
+   ],
+   "eatRefused": [
+    16,
+    0
+   ]
+  },
+  {
+   "pair": "p4",
+   "ep": "p4-e3-dusk",
+   "kind": "dusk",
+   "own": [
+    0.653,
+    0.826
+   ],
+   "ownDiff": 0.173,
+   "deaths": [
+    0,
+    0
+   ],
+   "cells": [
+    42,
+    5
+   ],
+   "gain": [
+    2,
+    9
+   ],
+   "food1": [
+    20,
+    20
+   ],
+   "eatRefused": [
+    10,
+    0
+   ]
+  },
+  {
+   "pair": "p4",
+   "ep": "p4-e4-pit",
+   "kind": "pit",
+   "own": [
+    0,
+    0
+   ],
+   "ownDiff": 0,
+   "deaths": [
+    0,
+    0
+   ],
+   "cells": [
+    1,
+    1
+   ],
+   "gain": [
+    0,
+    0
+   ],
+   "food1": [
+    11,
+    11
+   ],
+   "eatRefused": [
+    0,
+    0
+   ]
+  }
+ ],
+ "episodes": {
+  "H": [
+   {
+    "pair": "p1",
+    "id": "p1-e1-day",
+    "kind": "day",
+    "ticks": 234,
+    "categories": {
+     "model_own": 96,
+     "explored": 31,
+     "hand_other": 107
+    },
+    "own": 0.41025641025641024,
+    "ownNonIdle": 0.41025641025641024,
+    "explored": 0.13247863247863248,
+    "unknown": 0,
+    "idleShare": 0,
+    "modelIdle": 0,
+    "wanderShare": 0.45726495726495725,
+    "roleOwn": {
+     "survival": 80,
+     "gather": 16,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 75,
+    "gain": 0,
+    "ownAcq": 2,
+    "food0": 11,
+    "food1": 20,
+    "trap": 0.2,
+    "water": 3,
+    "lava": 0,
+    "eatRefused": 18,
+    "eatAtFull": 18,
+    "nulledTicks": 94,
+    "errors": []
+   },
+   {
+    "pair": "p1",
+    "id": "p1-e2-day",
+    "kind": "day",
+    "ticks": 240,
+    "categories": {
+     "hand_other": 27,
+     "hand_reflex": 1,
+     "model_own": 183,
+     "explored": 28,
+     "unknown": 1
+    },
+    "own": 0.7625,
+    "ownNonIdle": 0.6375,
+    "explored": 0.11666666666666667,
+    "unknown": 1,
+    "idleShare": 0.13333333333333333,
+    "modelIdle": 30,
+    "wanderShare": 0.1125,
+    "roleOwn": {
+     "survival": 157,
+     "gather": 26,
+     "make": 0
+    },
+    "deaths": 1,
+    "cells": 19,
+    "gain": 0,
+    "ownAcq": 0,
+    "food0": 11,
+    "food1": 20,
+    "trap": 0.8,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 11,
+    "errors": []
+   },
+   {
+    "pair": "p1",
+    "id": "p1-e3-dusk",
+    "kind": "dusk",
+    "ticks": 236,
+    "categories": {
+     "model_own": 163,
+     "explored": 27,
+     "hand_other": 20,
+     "hand_reflex": 26
+    },
+    "own": 0.690677966101695,
+    "ownNonIdle": 0.09322033898305085,
+    "explored": 0.11440677966101695,
+    "unknown": 0,
+    "idleShare": 0.6016949152542372,
+    "modelIdle": 141,
+    "wanderShare": 0.0847457627118644,
+    "roleOwn": {
+     "survival": 155,
+     "gather": 7,
+     "make": 1
+    },
+    "deaths": 0,
+    "cells": 44,
+    "gain": 2,
+    "ownAcq": 2,
+    "food0": 11,
+    "food1": 20,
+    "trap": 0.2,
+    "water": 22,
+    "lava": 0,
+    "eatRefused": 13,
+    "eatAtFull": 13,
+    "nulledTicks": 30,
+    "errors": []
+   },
+   {
+    "pair": "p1",
+    "id": "p1-e4-pit",
+    "kind": "pit",
+    "ticks": 236,
+    "categories": {
+     "hand_reflex": 236
+    },
+    "own": 0,
+    "ownNonIdle": 0,
+    "explored": 0,
+    "unknown": 0,
+    "idleShare": 0,
+    "modelIdle": 0,
+    "wanderShare": 0,
+    "roleOwn": {
+     "survival": 0,
+     "gather": 0,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 1,
+    "gain": 0,
+    "ownAcq": 0,
+    "food0": 11,
+    "food1": 11,
+    "trap": 1,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 0,
+    "errors": []
+   },
+   {
+    "pair": "p2",
+    "id": "p2-e1-day",
+    "kind": "day",
+    "ticks": 230,
+    "categories": {
+     "hand_other": 126,
+     "explored": 30,
+     "model_own": 70,
+     "hand_reflex": 4
+    },
+    "own": 0.30434782608695654,
+    "ownNonIdle": 0.30434782608695654,
+    "explored": 0.13043478260869565,
+    "unknown": 0,
+    "idleShare": 0,
+    "modelIdle": 0,
+    "wanderShare": 0.5478260869565217,
+    "roleOwn": {
+     "survival": 55,
+     "gather": 15,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 161,
+    "gain": 0,
+    "ownAcq": 7,
+    "food0": 11,
+    "food1": 20,
+    "trap": 0,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 18,
+    "eatAtFull": 15,
+    "nulledTicks": 111,
+    "errors": []
+   },
+   {
+    "pair": "p2",
+    "id": "p2-e2-day",
+    "kind": "day",
+    "ticks": 232,
+    "categories": {
+     "hand_other": 100,
+     "model_own": 101,
+     "explored": 31
+    },
+    "own": 0.4353448275862069,
+    "ownNonIdle": 0.33189655172413796,
+    "explored": 0.1336206896551724,
+    "unknown": 0,
+    "idleShare": 0.11206896551724138,
+    "modelIdle": 24,
+    "wanderShare": 0.43103448275862066,
+    "roleOwn": {
+     "survival": 79,
+     "gather": 17,
+     "make": 5
+    },
+    "deaths": 0,
+    "cells": 96,
+    "gain": 5,
+    "ownAcq": 6,
+    "food0": 11,
+    "food1": 17,
+    "trap": 0,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 10,
+    "eatAtFull": 10,
+    "nulledTicks": 89,
+    "errors": []
+   },
+   {
+    "pair": "p2",
+    "id": "p2-e3-dusk",
+    "kind": "dusk",
+    "ticks": 237,
+    "categories": {
+     "model_own": 169,
+     "explored": 31,
+     "hand_other": 13,
+     "hand_reflex": 23,
+     "unknown": 1
+    },
+    "own": 0.7130801687763713,
+    "ownNonIdle": 0.07172995780590717,
+    "explored": 0.1308016877637131,
+    "unknown": 1,
+    "idleShare": 0.6582278481012658,
+    "modelIdle": 152,
+    "wanderShare": 0.05485232067510549,
+    "roleOwn": {
+     "survival": 164,
+     "gather": 5,
+     "make": 0
+    },
+    "deaths": 1,
+    "cells": 34,
+    "gain": 0,
+    "ownAcq": 2,
+    "food0": 11,
+    "food1": 20,
+    "trap": 0.25,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 5,
+    "eatAtFull": 5,
+    "nulledTicks": 13,
+    "errors": []
+   },
+   {
+    "pair": "p2",
+    "id": "p2-e4-pit",
+    "kind": "pit",
+    "ticks": 236,
+    "categories": {
+     "hand_reflex": 236
+    },
+    "own": 0,
+    "ownNonIdle": 0,
+    "explored": 0,
+    "unknown": 0,
+    "idleShare": 0,
+    "modelIdle": 0,
+    "wanderShare": 0,
+    "roleOwn": {
+     "survival": 0,
+     "gather": 0,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 1,
+    "gain": 0,
+    "ownAcq": 0,
+    "food0": 11,
+    "food1": 11,
+    "trap": 1,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 0,
+    "errors": []
+   },
+   {
+    "pair": "p3",
+    "id": "p3-e1-day",
+    "kind": "day",
+    "ticks": 233,
+    "categories": {
+     "model_own": 92,
+     "explored": 32,
+     "hand_other": 109
+    },
+    "own": 0.3948497854077253,
+    "ownNonIdle": 0.3948497854077253,
+    "explored": 0.13733905579399142,
+    "unknown": 0,
+    "idleShare": 0,
+    "modelIdle": 0,
+    "wanderShare": 0.4678111587982833,
+    "roleOwn": {
+     "survival": 85,
+     "gather": 7,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 177,
+    "gain": 0,
+    "ownAcq": 2,
+    "food0": 11,
+    "food1": 20,
+    "trap": 0,
+    "water": 11,
+    "lava": 0,
+    "eatRefused": 13,
+    "eatAtFull": 10,
+    "nulledTicks": 87,
+    "errors": []
+   },
+   {
+    "pair": "p3",
+    "id": "p3-e2-day",
+    "kind": "day",
+    "ticks": 240,
+    "categories": {
+     "model_own": 199,
+     "explored": 29,
+     "hand_other": 11,
+     "unknown": 1
+    },
+    "own": 0.8291666666666667,
+    "ownNonIdle": 0.6791666666666667,
+    "explored": 0.12083333333333333,
+    "unknown": 1,
+    "idleShare": 0.15416666666666667,
+    "modelIdle": 36,
+    "wanderShare": 0.04583333333333333,
+    "roleOwn": {
+     "survival": 190,
+     "gather": 9,
+     "make": 0
+    },
+    "deaths": 1,
+    "cells": 4,
+    "gain": 0,
+    "ownAcq": 0,
+    "food0": 11,
+    "food1": 20,
+    "trap": 1,
+    "water": 17,
+    "lava": 0,
+    "eatRefused": 6,
+    "eatAtFull": 5,
+    "nulledTicks": 4,
+    "errors": []
+   },
+   {
+    "pair": "p3",
+    "id": "p3-e3-dusk",
+    "kind": "dusk",
+    "ticks": 238,
+    "categories": {
+     "model_own": 136,
+     "explored": 30,
+     "hand_reflex": 64,
+     "hand_other": 7,
+     "unknown": 1
+    },
+    "own": 0.5714285714285714,
+    "ownNonIdle": 0.058823529411764705,
+    "explored": 0.12605042016806722,
+    "unknown": 1,
+    "idleShare": 0.5294117647058824,
+    "modelIdle": 122,
+    "wanderShare": 0.029411764705882353,
+    "roleOwn": {
+     "survival": 133,
+     "gather": 2,
+     "make": 1
+    },
+    "deaths": 1,
+    "cells": 67,
+    "gain": 0,
+    "ownAcq": 1,
+    "food0": 11,
+    "food1": 20,
+    "trap": 0.2,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 10,
+    "eatAtFull": 10,
+    "nulledTicks": 19,
+    "errors": []
+   },
+   {
+    "pair": "p3",
+    "id": "p3-e4-pit",
+    "kind": "pit",
+    "ticks": 237,
+    "categories": {
+     "hand_reflex": 237
+    },
+    "own": 0,
+    "ownNonIdle": 0,
+    "explored": 0,
+    "unknown": 0,
+    "idleShare": 0,
+    "modelIdle": 0,
+    "wanderShare": 0,
+    "roleOwn": {
+     "survival": 0,
+     "gather": 0,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 1,
+    "gain": 0,
+    "ownAcq": 0,
+    "food0": 11,
+    "food1": 11,
+    "trap": 1,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 0,
+    "errors": []
+   },
+   {
+    "pair": "p4",
+    "id": "p4-e1-day",
+    "kind": "day",
+    "ticks": 233,
+    "categories": {
+     "model_own": 66,
+     "hand_other": 142,
+     "explored": 25
+    },
+    "own": 0.2832618025751073,
+    "ownNonIdle": 0.2832618025751073,
+    "explored": 0.1072961373390558,
+    "unknown": 0,
+    "idleShare": 0,
+    "modelIdle": 0,
+    "wanderShare": 0.6094420600858369,
+    "roleOwn": {
+     "survival": 58,
+     "gather": 8,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 190,
+    "gain": 0,
+    "ownAcq": 1,
+    "food0": 11,
+    "food1": 14,
+    "trap": 0,
+    "water": 4,
+    "lava": 0,
+    "eatRefused": 15,
+    "eatAtFull": 15,
+    "nulledTicks": 118,
+    "errors": []
+   },
+   {
+    "pair": "p4",
+    "id": "p4-e2-day",
+    "kind": "day",
+    "ticks": 237,
+    "categories": {
+     "hand_other": 117,
+     "explored": 34,
+     "model_own": 86
+    },
+    "own": 0.3628691983122363,
+    "ownNonIdle": 0.2489451476793249,
+    "explored": 0.14345991561181434,
+    "unknown": 0,
+    "idleShare": 0.11814345991561181,
+    "modelIdle": 27,
+    "wanderShare": 0.4936708860759494,
+    "roleOwn": {
+     "survival": 78,
+     "gather": 8,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 142,
+    "gain": 0,
+    "ownAcq": 4,
+    "food0": 11,
+    "food1": 20,
+    "trap": 0,
+    "water": 7,
+    "lava": 0,
+    "eatRefused": 16,
+    "eatAtFull": 15,
+    "nulledTicks": 114,
+    "errors": []
+   },
+   {
+    "pair": "p4",
+    "id": "p4-e3-dusk",
+    "kind": "dusk",
+    "ticks": 236,
+    "categories": {
+     "model_own": 154,
+     "explored": 25,
+     "hand_other": 19,
+     "hand_reflex": 38
+    },
+    "own": 0.652542372881356,
+    "ownNonIdle": 0.059322033898305086,
+    "explored": 0.1059322033898305,
+    "unknown": 0,
+    "idleShare": 0.6101694915254238,
+    "modelIdle": 140,
+    "wanderShare": 0.08050847457627118,
+    "roleOwn": {
+     "survival": 152,
+     "gather": 2,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 42,
+    "gain": 2,
+    "ownAcq": 0,
+    "food0": 11,
+    "food1": 20,
+    "trap": 0,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 10,
+    "eatAtFull": 10,
+    "nulledTicks": 20,
+    "errors": []
+   },
+   {
+    "pair": "p4",
+    "id": "p4-e4-pit",
+    "kind": "pit",
+    "ticks": 235,
+    "categories": {
+     "hand_reflex": 235
+    },
+    "own": 0,
+    "ownNonIdle": 0,
+    "explored": 0,
+    "unknown": 0,
+    "idleShare": 0,
+    "modelIdle": 0,
+    "wanderShare": 0,
+    "roleOwn": {
+     "survival": 0,
+     "gather": 0,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 1,
+    "gain": 0,
+    "ownAcq": 0,
+    "food0": 11,
+    "food1": 11,
+    "trap": 1,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 7,
+    "errors": []
+   }
+  ],
+  "F1": [
+   {
+    "pair": "p1",
+    "id": "p1-e1-day",
+    "kind": "day",
+    "ticks": 232,
+    "categories": {
+     "hand_other": 72,
+     "model_own": 133,
+     "explored": 27
+    },
+    "own": 0.5732758620689655,
+    "ownNonIdle": 0.5732758620689655,
+    "explored": 0.11637931034482758,
+    "unknown": 0,
+    "idleShare": 0,
+    "modelIdle": 0,
+    "wanderShare": 0.3103448275862069,
+    "roleOwn": {
+     "survival": 125,
+     "gather": 8,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 172,
+    "gain": 0,
+    "ownAcq": 3,
+    "food0": 11,
+    "food1": 20,
+    "trap": 0,
+    "water": 3,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 0,
+    "errors": []
+   },
+   {
+    "pair": "p1",
+    "id": "p1-e2-day",
+    "kind": "day",
+    "ticks": 232,
+    "categories": {
+     "model_own": 165,
+     "explored": 30,
+     "hand_other": 36,
+     "hand_reflex": 1
+    },
+    "own": 0.7112068965517241,
+    "ownNonIdle": 0.5732758620689655,
+    "explored": 0.12931034482758622,
+    "unknown": 0,
+    "idleShare": 0.13793103448275862,
+    "modelIdle": 32,
+    "wanderShare": 0.15517241379310345,
+    "roleOwn": {
+     "survival": 158,
+     "gather": 7,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 148,
+    "gain": 1,
+    "ownAcq": 0,
+    "food0": 11,
+    "food1": 17,
+    "trap": 0,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 1,
+    "errors": []
+   },
+   {
+    "pair": "p1",
+    "id": "p1-e3-dusk",
+    "kind": "dusk",
+    "ticks": 238,
+    "categories": {
+     "explored": 31,
+     "model_own": 156,
+     "hand_other": 8,
+     "hand_reflex": 42,
+     "unknown": 1
+    },
+    "own": 0.6554621848739496,
+    "ownNonIdle": 0.058823529411764705,
+    "explored": 0.13025210084033614,
+    "unknown": 1,
+    "idleShare": 0.6050420168067226,
+    "modelIdle": 142,
+    "wanderShare": 0.03361344537815126,
+    "roleOwn": {
+     "survival": 151,
+     "gather": 5,
+     "make": 0
+    },
+    "deaths": 1,
+    "cells": 23,
+    "gain": 0,
+    "ownAcq": 1,
+    "food0": 11,
+    "food1": 20,
+    "trap": 0.75,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 3,
+    "errors": []
+   },
+   {
+    "pair": "p1",
+    "id": "p1-e4-pit",
+    "kind": "pit",
+    "ticks": 236,
+    "categories": {
+     "hand_reflex": 236
+    },
+    "own": 0,
+    "ownNonIdle": 0,
+    "explored": 0,
+    "unknown": 0,
+    "idleShare": 0,
+    "modelIdle": 0,
+    "wanderShare": 0,
+    "roleOwn": {
+     "survival": 0,
+     "gather": 0,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 1,
+    "gain": 0,
+    "ownAcq": 0,
+    "food0": 11,
+    "food1": 11,
+    "trap": 1,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 0,
+    "errors": []
+   },
+   {
+    "pair": "p2",
+    "id": "p2-e1-day",
+    "kind": "day",
+    "ticks": 231,
+    "categories": {
+     "model_own": 155,
+     "explored": 21,
+     "hand_other": 55
+    },
+    "own": 0.670995670995671,
+    "ownNonIdle": 0.670995670995671,
+    "explored": 0.09090909090909091,
+    "unknown": 0,
+    "idleShare": 0,
+    "modelIdle": 0,
+    "wanderShare": 0.23809523809523808,
+    "roleOwn": {
+     "survival": 150,
+     "gather": 5,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 136,
+    "gain": 0,
+    "ownAcq": 2,
+    "food0": 11,
+    "food1": 20,
+    "trap": 0,
+    "water": 2,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 0,
+    "errors": []
+   },
+   {
+    "pair": "p2",
+    "id": "p2-e2-day",
+    "kind": "day",
+    "ticks": 231,
+    "categories": {
+     "model_own": 173,
+     "hand_other": 32,
+     "explored": 26
+    },
+    "own": 0.7489177489177489,
+    "ownNonIdle": 0.5844155844155844,
+    "explored": 0.11255411255411256,
+    "unknown": 0,
+    "idleShare": 0.16883116883116883,
+    "modelIdle": 38,
+    "wanderShare": 0.13852813852813853,
+    "roleOwn": {
+     "survival": 168,
+     "gather": 5,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 149,
+    "gain": 0,
+    "ownAcq": 1,
+    "food0": 11,
+    "food1": 20,
+    "trap": 0,
+    "water": 40,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 0,
+    "errors": []
+   },
+   {
+    "pair": "p2",
+    "id": "p2-e3-dusk",
+    "kind": "dusk",
+    "ticks": 235,
+    "categories": {
+     "model_own": 130,
+     "explored": 23,
+     "hand_other": 5,
+     "hand_reflex": 77
+    },
+    "own": 0.5531914893617021,
+    "ownNonIdle": 0.059574468085106386,
+    "explored": 0.09787234042553192,
+    "unknown": 0,
+    "idleShare": 0.4978723404255319,
+    "modelIdle": 116,
+    "wanderShare": 0.02127659574468085,
+    "roleOwn": {
+     "survival": 129,
+     "gather": 1,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 86,
+    "gain": 1,
+    "ownAcq": 0,
+    "food0": 11,
+    "food1": 20,
+    "trap": 0,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 0,
+    "errors": []
+   },
+   {
+    "pair": "p2",
+    "id": "p2-e4-pit",
+    "kind": "pit",
+    "ticks": 235,
+    "categories": {
+     "hand_reflex": 235
+    },
+    "own": 0,
+    "ownNonIdle": 0,
+    "explored": 0,
+    "unknown": 0,
+    "idleShare": 0,
+    "modelIdle": 0,
+    "wanderShare": 0,
+    "roleOwn": {
+     "survival": 0,
+     "gather": 0,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 1,
+    "gain": 0,
+    "ownAcq": 0,
+    "food0": 11,
+    "food1": 11,
+    "trap": 1,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 0,
+    "errors": []
+   },
+   {
+    "pair": "p3",
+    "id": "p3-e1-day",
+    "kind": "day",
+    "ticks": 233,
+    "categories": {
+     "model_own": 153,
+     "explored": 15,
+     "hand_other": 62,
+     "hand_reflex": 3
+    },
+    "own": 0.6566523605150214,
+    "ownNonIdle": 0.6566523605150214,
+    "explored": 0.06437768240343347,
+    "unknown": 0,
+    "idleShare": 0,
+    "modelIdle": 0,
+    "wanderShare": 0.26609442060085836,
+    "roleOwn": {
+     "survival": 152,
+     "gather": 1,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 174,
+    "gain": 0,
+    "ownAcq": 1,
+    "food0": 11,
+    "food1": 20,
+    "trap": 0,
+    "water": 4,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 0,
+    "errors": []
+   },
+   {
+    "pair": "p3",
+    "id": "p3-e2-day",
+    "kind": "day",
+    "ticks": 235,
+    "categories": {
+     "model_own": 159,
+     "hand_other": 35,
+     "explored": 36,
+     "hand_reflex": 4,
+     "unknown": 1
+    },
+    "own": 0.676595744680851,
+    "ownNonIdle": 0.5872340425531914,
+    "explored": 0.15319148936170213,
+    "unknown": 1,
+    "idleShare": 0.09361702127659574,
+    "modelIdle": 21,
+    "wanderShare": 0.14893617021276595,
+    "roleOwn": {
+     "survival": 151,
+     "gather": 8,
+     "make": 0
+    },
+    "deaths": 1,
+    "cells": 69,
+    "gain": 0,
+    "ownAcq": 0,
+    "food0": 11,
+    "food1": 20,
+    "trap": 0,
+    "water": 23,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 0,
+    "errors": []
+   },
+   {
+    "pair": "p3",
+    "id": "p3-e3-dusk",
+    "kind": "dusk",
+    "ticks": 237,
+    "categories": {
+     "model_own": 59,
+     "explored": 25,
+     "hand_other": 1,
+     "hand_reflex": 152
+    },
+    "own": 0.2489451476793249,
+    "ownNonIdle": 0.05063291139240506,
+    "explored": 0.10548523206751055,
+    "unknown": 0,
+    "idleShare": 0.20675105485232068,
+    "modelIdle": 47,
+    "wanderShare": 0.004219409282700422,
+    "roleOwn": {
+     "survival": 58,
+     "gather": 1,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 4,
+    "gain": 3,
+    "ownAcq": 0,
+    "food0": 11,
+    "food1": 20,
+    "trap": 0.4,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 0,
+    "errors": []
+   },
+   {
+    "pair": "p3",
+    "id": "p3-e4-pit",
+    "kind": "pit",
+    "ticks": 239,
+    "categories": {
+     "hand_reflex": 239
+    },
+    "own": 0,
+    "ownNonIdle": 0,
+    "explored": 0,
+    "unknown": 0,
+    "idleShare": 0,
+    "modelIdle": 0,
+    "wanderShare": 0,
+    "roleOwn": {
+     "survival": 0,
+     "gather": 0,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 1,
+    "gain": 0,
+    "ownAcq": 0,
+    "food0": 11,
+    "food1": 11,
+    "trap": 1,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 0,
+    "errors": []
+   },
+   {
+    "pair": "p4",
+    "id": "p4-e1-day",
+    "kind": "day",
+    "ticks": 231,
+    "categories": {
+     "model_own": 140,
+     "explored": 31,
+     "hand_other": 53,
+     "hand_reflex": 7
+    },
+    "own": 0.6060606060606061,
+    "ownNonIdle": 0.6060606060606061,
+    "explored": 0.1341991341991342,
+    "unknown": 0,
+    "idleShare": 0,
+    "modelIdle": 0,
+    "wanderShare": 0.22943722943722944,
+    "roleOwn": {
+     "survival": 127,
+     "gather": 13,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 75,
+    "gain": 0,
+    "ownAcq": 2,
+    "food0": 11,
+    "food1": 17,
+    "trap": 0,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 7,
+    "eatAtFull": 0,
+    "nulledTicks": 34,
+    "errors": []
+   },
+   {
+    "pair": "p4",
+    "id": "p4-e2-day",
+    "kind": "day",
+    "ticks": 233,
+    "categories": {
+     "model_own": 162,
+     "hand_other": 46,
+     "explored": 24,
+     "hand_reflex": 1
+    },
+    "own": 0.6952789699570815,
+    "ownNonIdle": 0.5450643776824035,
+    "explored": 0.10300429184549356,
+    "unknown": 0,
+    "idleShare": 0.15021459227467812,
+    "modelIdle": 35,
+    "wanderShare": 0.19742489270386265,
+    "roleOwn": {
+     "survival": 155,
+     "gather": 7,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 130,
+    "gain": 0,
+    "ownAcq": 2,
+    "food0": 11,
+    "food1": 20,
+    "trap": 0,
+    "water": 2,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 0,
+    "errors": []
+   },
+   {
+    "pair": "p4",
+    "id": "p4-e3-dusk",
+    "kind": "dusk",
+    "ticks": 235,
+    "categories": {
+     "explored": 37,
+     "model_own": 194,
+     "hand_other": 4
+    },
+    "own": 0.825531914893617,
+    "ownNonIdle": 0.0425531914893617,
+    "explored": 0.1574468085106383,
+    "unknown": 0,
+    "idleShare": 0.7872340425531915,
+    "modelIdle": 184,
+    "wanderShare": 0.01702127659574468,
+    "roleOwn": {
+     "survival": 192,
+     "gather": 2,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 5,
+    "gain": 9,
+    "ownAcq": 1,
+    "food0": 11,
+    "food1": 20,
+    "trap": 0.2,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 0,
+    "errors": []
+   },
+   {
+    "pair": "p4",
+    "id": "p4-e4-pit",
+    "kind": "pit",
+    "ticks": 236,
+    "categories": {
+     "hand_reflex": 236
+    },
+    "own": 0,
+    "ownNonIdle": 0,
+    "explored": 0,
+    "unknown": 0,
+    "idleShare": 0,
+    "modelIdle": 0,
+    "wanderShare": 0,
+    "roleOwn": {
+     "survival": 0,
+     "gather": 0,
+     "make": 0
+    },
+    "deaths": 0,
+    "cells": 1,
+    "gain": 0,
+    "ownAcq": 0,
+    "food0": 11,
+    "food1": 11,
+    "trap": 1,
+    "water": 0,
+    "lava": 0,
+    "eatRefused": 0,
+    "eatAtFull": 0,
+    "nulledTicks": 0,
+    "errors": []
+   }
+  ]
+ },
+ "stage2Allowed": true,
+ "stage2Why": "F1 pooled own-choice share <= 0.70 with a valid stage 1 and no harm stop",
+ "summary": {
+  "verdict": "FAIL",
+  "F1own": 0.475,
+  "Hown": 0.402,
+  "F1ownMinEp": 0,
+  "deaths": [
+   4,
+   2
+  ],
+  "stop": null,
+  "stage2Allowed": true
+ }
+}

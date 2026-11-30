@@ -1,0 +1,23 @@
+{
+ "at": "2026-11-30T08:10:21.895Z",
+ "pass": true,
+ "checks": {
+  "noJobErrors": true,
+  "patchesStartEnd": true,
+  "foodDrained": true,
+  "inventoryRead": true,
+  "positionRead": true,
+  "ticksInWindow": true,
+  "unknownZero": true,
+  "obsV2": true,
+  "deathsFileOrNone": true
+ },
+ "episode": "dev-e1-day",
+ "food0": 11,
+ "inv0": {
+  "bread": 6,
+  "dirt": 16
+ },
+ "ticks": 57,
+ "errors": []
+}
