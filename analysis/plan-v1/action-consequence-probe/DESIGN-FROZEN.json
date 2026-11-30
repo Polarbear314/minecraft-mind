@@ -1,0 +1,17 @@
+{
+ "frozenAt": "2026-11-30T03:09:54Z",
+ "shas": {
+  "acp.js": "e4fc206b94eec57958c9576332b98902eb4ac1f8d59ecb25148bbab501cbd039",
+  "acp_score.js": "ef7678d4a4310cafc9cc5313bc523901bf700e1769b7d24b25a40e3ffa5f59e9",
+  "DESIGN.md": "6788be04a99ab5c482109e0b8507061061f76ac5e2eacc1ac96d14db5b0fbb80"
+ },
+ "nativeCommit": "8376c4c40b84d2fa86efeda2c2fdc64b14a07cc1",
+ "seeds": {
+  "dev": 5001,
+  "main": 5101,
+  "boot": 777,
+  "flip": 424242,
+  "perm": 1301
+ },
+ "note": "frozen after the dev body check (never scored) and before any main-phase outcome"
+}
