@@ -1,0 +1,36 @@
+{
+ "name": "sanity",
+ "needFrozen": false,
+ "note": "Development sanity probe (seed 7001, 4 episodes, parent): plumbing + support preflight only; never rows, never evidence.",
+ "jobs": [
+  {
+   "id": "s7001-j1",
+   "split": "sanity",
+   "episodeSec": 120,
+   "clearInventory": true,
+   "env": {},
+   "episodes": [
+    {
+     "id": "s7001-000",
+     "x": -168.1,
+     "z": 597.9
+    },
+    {
+     "id": "s7001-001",
+     "x": -193.5,
+     "z": 625.1
+    },
+    {
+     "id": "s7001-002",
+     "x": -201.2,
+     "z": 600.5
+    },
+    {
+     "id": "s7001-003",
+     "x": -215.7,
+     "z": 615.1
+    }
+   ]
+  }
+ ]
+}
