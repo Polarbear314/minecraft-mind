@@ -1,0 +1,97 @@
+{
+ "kind": "eval",
+ "world": "flat",
+ "arm": "init",
+ "policy": {
+  "qwen": {
+   "port": 3016,
+   "view": "survivals1",
+   "sample": false,
+   "scoring": "rot"
+  },
+  "eps": 0,
+  "seed": 7373
+ },
+ "episodes": [
+  {
+   "id": "rQA0r-init",
+   "layout": "QA",
+   "start": [
+    -15,
+    -605
+   ],
+   "bearing": 83,
+   "dist": 3.7
+  },
+  {
+   "id": "rQA4r-init",
+   "layout": "QA",
+   "start": [
+    2,
+    -602
+   ],
+   "bearing": 119,
+   "dist": 5.3
+  },
+  {
+   "id": "rQA8r-init",
+   "layout": "QA",
+   "start": [
+    -11,
+    -599
+   ],
+   "bearing": 198,
+   "dist": 4.1
+  },
+  {
+   "id": "rQA12r-init",
+   "layout": "QA",
+   "start": [
+    16,
+    -603
+   ],
+   "bearing": 310,
+   "dist": 4.2
+  },
+  {
+   "id": "rQA16r-init",
+   "layout": "QA",
+   "start": [
+    3,
+    -594
+   ],
+   "bearing": 109,
+   "dist": 4.3
+  },
+  {
+   "id": "rQA20r-init",
+   "layout": "QA",
+   "start": [
+    5,
+    -617
+   ],
+   "bearing": 79,
+   "dist": 6.3
+  },
+  {
+   "id": "rQA24r-init",
+   "layout": "QA",
+   "start": [
+    -14,
+    -583
+   ],
+   "bearing": 51,
+   "dist": 5.1
+  },
+  {
+   "id": "rQA28r-init",
+   "layout": "QA",
+   "start": [
+    -11,
+    -599
+   ],
+   "bearing": 171,
+   "dist": 4.3
+  }
+ ]
+}

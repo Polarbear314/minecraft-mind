@@ -1,0 +1,97 @@
+{
+ "kind": "eval",
+ "world": "flat",
+ "arm": "trained",
+ "policy": {
+  "qwen": {
+   "port": 3016,
+   "view": "survivaln1",
+   "sample": false,
+   "scoring": "rot"
+  },
+  "eps": 0,
+  "seed": 7373
+ },
+ "episodes": [
+  {
+   "id": "rQA0-trained",
+   "layout": "QA",
+   "start": [
+    6,
+    -597
+   ],
+   "bearing": 263,
+   "dist": 6
+  },
+  {
+   "id": "rQA4-trained",
+   "layout": "QA",
+   "start": [
+    4,
+    -615
+   ],
+   "bearing": 299,
+   "dist": 5.4
+  },
+  {
+   "id": "rQA8-trained",
+   "layout": "QA",
+   "start": [
+    12,
+    -614
+   ],
+   "bearing": 18,
+   "dist": 4.6
+  },
+  {
+   "id": "rQA12-trained",
+   "layout": "QA",
+   "start": [
+    14,
+    -590
+   ],
+   "bearing": 130,
+   "dist": 4.4
+  },
+  {
+   "id": "rQA16-trained",
+   "layout": "QA",
+   "start": [
+    7,
+    -616
+   ],
+   "bearing": 289,
+   "dist": 5.8
+  },
+  {
+   "id": "rQA20-trained",
+   "layout": "QA",
+   "start": [
+    7,
+    -583
+   ],
+   "bearing": 259,
+   "dist": 4.6
+  },
+  {
+   "id": "rQA24-trained",
+   "layout": "QA",
+   "start": [
+    2,
+    -584
+   ],
+   "bearing": 231,
+   "dist": 6.1
+  },
+  {
+   "id": "rQA28-trained",
+   "layout": "QA",
+   "start": [
+    -8,
+    -592
+   ],
+   "bearing": 351,
+   "dist": 4.6
+  }
+ ]
+}

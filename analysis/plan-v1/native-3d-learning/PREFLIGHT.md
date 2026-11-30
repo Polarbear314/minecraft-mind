@@ -100,7 +100,7 @@ Every tick keeps:
 | 2. Threat opportunity | 9 of 10 encounters with ≥ 10 zombie-near ticks | ≥ 8 |
 | 3. Model execution | native acts executed on 198 of 226 zombie-near ticks (87.6 %) | ≥ 50 % |
 | 4. Executable, controllable choices | 98 of 133 executed walks moved (74 %); all 6 acts executed ≥ 27 times (stay 27, +x 41, −x 33, +z 31, −z 28, climb 38) | ≥ 25 %; ≥ 3 acts ≥ 10 times |
-| 5. Outcome signal | health lost in 9 of 10 encounters; 5 deaths, all "slain by Zombie" | ≥ 3 encounters |
+| 5. Outcome signal | health lost in 9 of 10 encounters; 7 deaths, all zombie-caused (5 "slain by Zombie", 2 "doomed to fall by Zombie") | ≥ 3 encounters |
 | 6. Served patch | S1 on all 198 executed answers | all |
 
 - **Climb:** 13 of 38 calls `ok` (mostly digging progress), only 3 actual step-ups. The commonest failure is "no solid block ahead to step onto". Disclosed: climbing is mostly unexecutable in these situations. It stays on the menu identically for both weights, and its failures are real outcomes.

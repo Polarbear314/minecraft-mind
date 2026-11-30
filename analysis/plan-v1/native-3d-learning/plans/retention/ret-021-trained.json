@@ -1,0 +1,97 @@
+{
+ "kind": "eval",
+ "world": "flat",
+ "arm": "trained",
+ "policy": {
+  "qwen": {
+   "port": 3016,
+   "view": "survivaln1",
+   "sample": false,
+   "scoring": "rot"
+  },
+  "eps": 0,
+  "seed": 7373
+ },
+ "episodes": [
+  {
+   "id": "rQB1-trained",
+   "layout": "QB",
+   "start": [
+    582,
+    -601
+   ],
+   "bearing": 290,
+   "dist": 3.8
+  },
+  {
+   "id": "rQB5-trained",
+   "layout": "QB",
+   "start": [
+    591,
+    -599
+   ],
+   "bearing": 221,
+   "dist": 5.4
+  },
+  {
+   "id": "rQB9-trained",
+   "layout": "QB",
+   "start": [
+    596,
+    -604
+   ],
+   "bearing": 283,
+   "dist": 6.4
+  },
+  {
+   "id": "rQB13-trained",
+   "layout": "QB",
+   "start": [
+    613,
+    -606
+   ],
+   "bearing": 228,
+   "dist": 7
+  },
+  {
+   "id": "rQB17-trained",
+   "layout": "QB",
+   "start": [
+    606,
+    -615
+   ],
+   "bearing": 42,
+   "dist": 5.5
+  },
+  {
+   "id": "rQB21-trained",
+   "layout": "QB",
+   "start": [
+    603,
+    -607
+   ],
+   "bearing": 58,
+   "dist": 4.1
+  },
+  {
+   "id": "rQB25-trained",
+   "layout": "QB",
+   "start": [
+    601,
+    -589
+   ],
+   "bearing": 116,
+   "dist": 5.9
+  },
+  {
+   "id": "rQB29-trained",
+   "layout": "QB",
+   "start": [
+    592,
+    -585
+   ],
+   "bearing": 188,
+   "dist": 6.8
+  }
+ ]
+}
