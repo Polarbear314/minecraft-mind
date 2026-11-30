@@ -1,0 +1,1043 @@
+{
+ "rule": {
+  "SUPPORT": 20,
+  "H_SHORT": 6,
+  "H_LONG": 20,
+  "ALPHA": 0.05,
+  "ACTION_MIN_REDUCTION": 2,
+  "EXEC_MIN": 0.5,
+  "BOOT": 10000,
+  "BOOT_SEED": 777,
+  "FLIPS": 100000,
+  "FLIP_SEED": 424242,
+  "PERMS": 10000,
+  "PERM_SEED": 1301,
+  "OLD_WINDOW_SHARE": 0.161
+ },
+ "trials": 168,
+ "invalidTrials": 32,
+ "startsSeen": 28,
+ "completeStarts": 21,
+ "support": true,
+ "perArm": {
+  "stay": {
+   "n": 21,
+   "meanDmg6": 1.0714285714285714,
+   "meanDmg20": 10.428571428571429,
+   "deaths20": 4,
+   "medianFirstHit": 4.854,
+   "noHit20": 12,
+   "calls": 289,
+   "callsOk": 1,
+   "meanMovedPerCall": 0.15560553633217994,
+   "blockedShare": 0,
+   "steppedUp": 0,
+   "zombieDamageDealtMean": 0.23809523809523808,
+   "zombieKilled": 0,
+   "execShare": 1,
+   "trappedShare": 0.7619047619047619,
+   "byCond": {
+    "L": 15.642857142857142,
+    "D": 0
+   }
+  },
+  "walkAway": {
+   "n": 21,
+   "meanDmg6": 2.119047619047619,
+   "meanDmg20": 12.175238095238095,
+   "deaths20": 4,
+   "medianFirstHit": 5.344,
+   "noHit20": 8,
+   "calls": 289,
+   "callsOk": 0.3079584775086505,
+   "meanMovedPerCall": 0.8407266435986159,
+   "blockedShare": 0.6920415224913494,
+   "steppedUp": 0,
+   "zombieDamageDealtMean": 0.2857142857142857,
+   "zombieKilled": 0,
+   "execShare": 0.3079584775086505,
+   "trappedShare": 0.2857142857142857,
+   "byCond": {
+    "L": 13.524285714285714,
+    "D": 9.477142857142857
+   }
+  },
+  "sprintAway": {
+   "n": 21,
+   "meanDmg6": 3.3095238095238093,
+   "meanDmg20": 14.015714285714285,
+   "deaths20": 4,
+   "medianFirstHit": 3.398,
+   "noHit20": 6,
+   "calls": 286,
+   "callsOk": 0.19230769230769232,
+   "meanMovedPerCall": 0.9130769230769228,
+   "blockedShare": 0.8076923076923077,
+   "steppedUp": 0,
+   "zombieDamageDealtMean": 0.38095238095238093,
+   "zombieKilled": 0,
+   "execShare": 0.19230769230769232,
+   "trappedShare": 0.2857142857142857,
+   "byCond": {
+    "L": 15.25,
+    "D": 11.547142857142857
+   }
+  },
+  "sprintPerp": {
+   "n": 21,
+   "meanDmg6": 3.4761904761904763,
+   "meanDmg20": 12.595238095238095,
+   "deaths20": 3,
+   "medianFirstHit": 3.022,
+   "noHit20": 6,
+   "calls": 289,
+   "callsOk": 0.22145328719723184,
+   "meanMovedPerCall": 1.0422491349480962,
+   "blockedShare": 0.7785467128027682,
+   "steppedUp": 0,
+   "zombieDamageDealtMean": 0.2857142857142857,
+   "zombieKilled": 0,
+   "execShare": 0.22145328719723184,
+   "trappedShare": 0.3333333333333333,
+   "byCond": {
+    "L": 15.892857142857142,
+    "D": 6
+   }
+  },
+  "attack": {
+   "n": 21,
+   "meanDmg6": 4.809523809523809,
+   "meanDmg20": 20.999523809523808,
+   "deaths20": 5,
+   "medianFirstHit": 3.099,
+   "noHit20": 3,
+   "calls": 285,
+   "callsOk": 1,
+   "meanMovedPerCall": null,
+   "blockedShare": 0,
+   "steppedUp": 0,
+   "zombieDamageDealtMean": 9.026904247619047,
+   "zombieKilled": 0,
+   "execShare": 0.8571428571428571,
+   "trappedShare": 0.09523809523809523,
+   "byCond": {
+    "L": 23.808571428571423,
+    "D": 15.381428571428572
+   }
+  },
+  "climb": {
+   "n": 21,
+   "meanDmg6": 0.5952380952380952,
+   "meanDmg20": 9.912857142857144,
+   "deaths20": 1,
+   "medianFirstHit": 9.082,
+   "noHit20": 11,
+   "calls": 293,
+   "callsOk": 0.3378839590443686,
+   "meanMovedPerCall": null,
+   "blockedShare": 0,
+   "steppedUp": 9,
+   "zombieDamageDealtMean": 0.47619047619047616,
+   "zombieKilled": 0,
+   "execShare": 0.42857142857142855,
+   "trappedShare": 0.2857142857142857,
+   "byCond": {
+    "L": 12.726428571428572,
+    "D": 4.285714285714286
+   }
+  }
+ },
+ "primary20": [
+  {
+   "arm": "walkAway",
+   "n": 21,
+   "meanDiff": 1.746666666666667,
+   "sdDiff": 14.705450803471932,
+   "ci95": [
+    -4.468095238095238,
+    8.032857142857145
+   ],
+   "p": 0.5940940590594094,
+   "mde80": 8.985178858047908,
+   "holmSignificant": false
+  },
+  {
+   "arm": "sprintAway",
+   "n": 21,
+   "meanDiff": 3.587142857142857,
+   "sdDiff": 16.95808483964423,
+   "ci95": [
+    -3.642857142857143,
+    10.618571428571427
+   ],
+   "p": 0.3412465875341247,
+   "mde80": 10.361560989220367,
+   "holmSignificant": false
+  },
+  {
+   "arm": "sprintPerp",
+   "n": 21,
+   "meanDiff": 2.1666666666666665,
+   "sdDiff": 15.327772614875697,
+   "ci95": [
+    -4.285714285714286,
+    8.555238095238094
+   ],
+   "p": 0.5258847411525884,
+   "mde80": 9.365423765698544,
+   "holmSignificant": false
+  },
+  {
+   "arm": "attack",
+   "n": 21,
+   "meanDiff": 10.57095238095238,
+   "sdDiff": 14.437091433097562,
+   "ci95": [
+    4.681904761904762,
+    16.785238095238093
+   ],
+   "p": 0.0033999660003399966,
+   "mde80": 8.821208574289075,
+   "holmSignificant": true
+  },
+  {
+   "arm": "climb",
+   "n": 21,
+   "meanDiff": -0.5157142857142857,
+   "sdDiff": 7.857421696350891,
+   "ci95": [
+    -3.785238095238095,
+    2.77
+   ],
+   "p": 0.7720122798772012,
+   "mde80": 4.80096395876217,
+   "holmSignificant": false
+  }
+ ],
+ "secondary6": [
+  {
+   "arm": "walkAway",
+   "n": 21,
+   "meanDiff": 1.0476190476190477,
+   "sdDiff": 4.469073622980387,
+   "ci95": [
+    -0.7380952380952381,
+    3.0476190476190474
+   ],
+   "p": 0.3107468925310747,
+   "mde80": 2.7306490884850882,
+   "holmSignificant": false
+  },
+  {
+   "arm": "sprintAway",
+   "n": 21,
+   "meanDiff": 2.238095238095238,
+   "sdDiff": 5.802195807664214,
+   "ci95": [
+    -0.047619047619047616,
+    4.809523809523809
+   ],
+   "p": 0.09625903740962591,
+   "mde80": 3.5452001980768926,
+   "holmSignificant": false
+  },
+  {
+   "arm": "sprintPerp",
+   "n": 21,
+   "meanDiff": 2.4047619047619047,
+   "sdDiff": 4.23857006435852,
+   "ci95": [
+    0.8571428571428571,
+    4.333333333333333
+   ],
+   "p": 0.008639913600863991,
+   "mde80": 2.5898090877729016,
+   "holmSignificant": true
+  },
+  {
+   "arm": "attack",
+   "n": 21,
+   "meanDiff": 3.738095238095238,
+   "sdDiff": 3.652461661739407,
+   "ci95": [
+    2.2857142857142856,
+    5.285714285714286
+   ],
+   "p": 0.0001999980000199998,
+   "mde80": 2.2316909383793364,
+   "holmSignificant": true
+  },
+  {
+   "arm": "climb",
+   "n": 21,
+   "meanDiff": -0.47619047619047616,
+   "sdDiff": 1.5039630187955955,
+   "ci95": [
+    -1.1904761904761905,
+    0
+   ],
+   "p": 0.4983250167498325,
+   "mde80": 0.9189365834726813,
+   "holmSignificant": false
+  }
+ ],
+ "omnibus": {
+  "h6": {
+   "stat": 1472.75,
+   "p": 1
+  },
+  "h20": {
+   "stat": 10564.41,
+   "p": 1
+  }
+ },
+ "effectDetected20": true,
+ "effectDetected6": true,
+ "actionable": [],
+ "oldEstimatorDilution": [
+  {
+   "arm": "walkAway",
+   "sustained6": 1.0476190476190477,
+   "dilutedPredicted": 0.17
+  },
+  {
+   "arm": "sprintAway",
+   "sustained6": 2.238095238095238,
+   "dilutedPredicted": 0.36
+  },
+  {
+   "arm": "sprintPerp",
+   "sustained6": 2.4047619047619047,
+   "dilutedPredicted": 0.39
+  },
+  {
+   "arm": "attack",
+   "sustained6": 3.738095238095238,
+   "dilutedPredicted": 0.6
+  },
+  {
+   "arm": "climb",
+   "sustained6": -0.47619047619047616,
+   "dilutedPredicted": -0.08
+  }
+ ],
+ "verdict": "CAUSAL EFFECT DETECTED, NOT ACTIONABLE BY RULE",
+ "perStart": [
+  {
+   "id": "s5101-00",
+   "cond": "L",
+   "stay": [
+    5,
+    32.33,
+    1
+   ],
+   "walkAway": [
+    1,
+    3,
+    0
+   ],
+   "sprintAway": [
+    5,
+    5,
+    0
+   ],
+   "sprintPerp": [
+    16,
+    16,
+    0
+   ],
+   "attack": [
+    10.5,
+    25,
+    0
+   ],
+   "climb": [
+    0,
+    15,
+    0
+   ]
+  },
+  {
+   "id": "s5101-01",
+   "cond": "D",
+   "stay": [
+    0,
+    0,
+    0
+   ],
+   "walkAway": [
+    0,
+    0,
+    0
+   ],
+   "sprintAway": [
+    0,
+    0,
+    0
+   ],
+   "sprintPerp": [
+    0,
+    0,
+    0
+   ],
+   "attack": [
+    0,
+    0,
+    0
+   ],
+   "climb": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s5101-02",
+   "cond": "D",
+   "stay": [
+    0,
+    0,
+    0
+   ],
+   "walkAway": [
+    0,
+    0,
+    0
+   ],
+   "sprintAway": [
+    0,
+    0,
+    0
+   ],
+   "sprintPerp": [
+    0,
+    0,
+    0
+   ],
+   "attack": [
+    0,
+    0,
+    0
+   ],
+   "climb": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s5101-03",
+   "cond": "L",
+   "stay": [
+    5,
+    34.17,
+    1
+   ],
+   "walkAway": [
+    0,
+    33.17,
+    1
+   ],
+   "sprintAway": [
+    0,
+    17.5,
+    0
+   ],
+   "sprintPerp": [
+    7.5,
+    32.17,
+    1
+   ],
+   "attack": [
+    6.5,
+    33,
+    1
+   ],
+   "climb": [
+    0,
+    33.17,
+    1
+   ]
+  },
+  {
+   "id": "s5101-04",
+   "cond": "L",
+   "stay": [
+    0,
+    27.5,
+    0
+   ],
+   "walkAway": [
+    0,
+    30,
+    0
+   ],
+   "sprintAway": [
+    0,
+    32.33,
+    1
+   ],
+   "sprintPerp": [
+    4.5,
+    10,
+    0
+   ],
+   "attack": [
+    12.5,
+    17.5,
+    0
+   ],
+   "climb": [
+    0,
+    30,
+    0
+   ]
+  },
+  {
+   "id": "s5101-06",
+   "cond": "D",
+   "stay": [
+    0,
+    0,
+    0
+   ],
+   "walkAway": [
+    0,
+    0,
+    0
+   ],
+   "sprintAway": [
+    0,
+    15,
+    0
+   ],
+   "sprintPerp": [
+    0,
+    0,
+    0
+   ],
+   "attack": [
+    5,
+    33.5,
+    1
+   ],
+   "climb": [
+    0,
+    15,
+    0
+   ]
+  },
+  {
+   "id": "s5101-07",
+   "cond": "L",
+   "stay": [
+    0,
+    0,
+    0
+   ],
+   "walkAway": [
+    9,
+    14,
+    0
+   ],
+   "sprintAway": [
+    11,
+    23.5,
+    0
+   ],
+   "sprintPerp": [
+    2,
+    17,
+    0
+   ],
+   "attack": [
+    5,
+    33.33,
+    1
+   ],
+   "climb": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s5101-08",
+   "cond": "L",
+   "stay": [
+    0,
+    0,
+    0
+   ],
+   "walkAway": [
+    11,
+    11,
+    0
+   ],
+   "sprintAway": [
+    12,
+    12,
+    0
+   ],
+   "sprintPerp": [
+    15,
+    34.33,
+    1
+   ],
+   "attack": [
+    0,
+    30,
+    0
+   ],
+   "climb": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s5101-09",
+   "cond": "D",
+   "stay": [
+    0,
+    0,
+    0
+   ],
+   "walkAway": [
+    10,
+    33.17,
+    1
+   ],
+   "sprintAway": [
+    7.5,
+    33,
+    1
+   ],
+   "sprintPerp": [
+    0,
+    15,
+    0
+   ],
+   "attack": [
+    6.5,
+    31.67,
+    1
+   ],
+   "climb": [
+    0,
+    15,
+    0
+   ]
+  },
+  {
+   "id": "s5101-10",
+   "cond": "L",
+   "stay": [
+    0,
+    0,
+    0
+   ],
+   "walkAway": [
+    2,
+    2,
+    0
+   ],
+   "sprintAway": [
+    2,
+    19.5,
+    0
+   ],
+   "sprintPerp": [
+    6,
+    23.5,
+    0
+   ],
+   "attack": [
+    8,
+    23,
+    0
+   ],
+   "climb": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s5101-13",
+   "cond": "L",
+   "stay": [
+    0,
+    27.5,
+    0
+   ],
+   "walkAway": [
+    5,
+    33.67,
+    1
+   ],
+   "sprintAway": [
+    5,
+    32.17,
+    1
+   ],
+   "sprintPerp": [
+    0,
+    12.5,
+    0
+   ],
+   "attack": [
+    5,
+    32.5,
+    0
+   ],
+   "climb": [
+    0,
+    22.5,
+    0
+   ]
+  },
+  {
+   "id": "s5101-14",
+   "cond": "L",
+   "stay": [
+    0,
+    0,
+    0
+   ],
+   "walkAway": [
+    2,
+    13,
+    0
+   ],
+   "sprintAway": [
+    18,
+    18,
+    0
+   ],
+   "sprintPerp": [
+    6,
+    6,
+    0
+   ],
+   "attack": [
+    0,
+    0,
+    0
+   ],
+   "climb": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s5101-15",
+   "cond": "D",
+   "stay": [
+    0,
+    0,
+    0
+   ],
+   "walkAway": [
+    0,
+    0,
+    0
+   ],
+   "sprintAway": [
+    0,
+    0,
+    0
+   ],
+   "sprintPerp": [
+    0,
+    0,
+    0
+   ],
+   "attack": [
+    5,
+    27.5,
+    0
+   ],
+   "climb": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s5101-16",
+   "cond": "L",
+   "stay": [
+    0,
+    12.5,
+    0
+   ],
+   "walkAway": [
+    0,
+    0,
+    0
+   ],
+   "sprintAway": [
+    0,
+    0,
+    0
+   ],
+   "sprintPerp": [
+    0,
+    0,
+    0
+   ],
+   "attack": [
+    9.5,
+    27,
+    0
+   ],
+   "climb": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s5101-18",
+   "cond": "D",
+   "stay": [
+    0,
+    0,
+    0
+   ],
+   "walkAway": [
+    0,
+    0,
+    0
+   ],
+   "sprintAway": [
+    0,
+    0,
+    0
+   ],
+   "sprintPerp": [
+    0,
+    0,
+    0
+   ],
+   "attack": [
+    2.5,
+    7.5,
+    0
+   ],
+   "climb": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s5101-19",
+   "cond": "L",
+   "stay": [
+    2.5,
+    2.5,
+    0
+   ],
+   "walkAway": [
+    0,
+    0,
+    0
+   ],
+   "sprintAway": [
+    2,
+    16.5,
+    0
+   ],
+   "sprintPerp": [
+    0,
+    20,
+    0
+   ],
+   "attack": [
+    0,
+    14.83,
+    0
+   ],
+   "climb": [
+    2.5,
+    2.5,
+    0
+   ]
+  },
+  {
+   "id": "s5101-20",
+   "cond": "L",
+   "stay": [
+    0,
+    15,
+    0
+   ],
+   "walkAway": [
+    0,
+    12.5,
+    0
+   ],
+   "sprintAway": [
+    2,
+    2,
+    0
+   ],
+   "sprintPerp": [
+    0,
+    10,
+    0
+   ],
+   "attack": [
+    2.5,
+    20,
+    0
+   ],
+   "climb": [
+    0,
+    25,
+    0
+   ]
+  },
+  {
+   "id": "s5101-21",
+   "cond": "D",
+   "stay": [
+    0,
+    0,
+    0
+   ],
+   "walkAway": [
+    2.5,
+    33.17,
+    1
+   ],
+   "sprintAway": [
+    5,
+    32.83,
+    1
+   ],
+   "sprintPerp": [
+    0,
+    27,
+    1
+   ],
+   "attack": [
+    5,
+    7.5,
+    0
+   ],
+   "climb": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s5101-23",
+   "cond": "L",
+   "stay": [
+    5,
+    33.83,
+    1
+   ],
+   "walkAway": [
+    0,
+    27.5,
+    0
+   ],
+   "sprintAway": [
+    0,
+    25,
+    0
+   ],
+   "sprintPerp": [
+    4,
+    21.5,
+    0
+   ],
+   "attack": [
+    7.5,
+    25,
+    0
+   ],
+   "climb": [
+    5,
+    30,
+    0
+   ]
+  },
+  {
+   "id": "s5101-24",
+   "cond": "L",
+   "stay": [
+    0,
+    0,
+    0
+   ],
+   "walkAway": [
+    0,
+    0,
+    0
+   ],
+   "sprintAway": [
+    0,
+    0,
+    0
+   ],
+   "sprintPerp": [
+    4,
+    4,
+    0
+   ],
+   "attack": [
+    0,
+    18.33,
+    0
+   ],
+   "climb": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s5101-27",
+   "cond": "L",
+   "stay": [
+    5,
+    33.67,
+    1
+   ],
+   "walkAway": [
+    2,
+    9.5,
+    0
+   ],
+   "sprintAway": [
+    0,
+    10,
+    0
+   ],
+   "sprintPerp": [
+    8,
+    15.5,
+    0
+   ],
+   "attack": [
+    10,
+    33.83,
+    1
+   ],
+   "climb": [
+    5,
+    20,
+    0
+   ]
+  }
+ ],
+ "scoredAt": "2026-11-30T04:16:09.743Z",
+ "input": "C:/Users/hrisch/Documents/minecraft-mind/sandbox/acp/main/trials.jsonl"
+}
