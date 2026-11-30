@@ -74,7 +74,7 @@ const SET_ASIDE_MS = 2 * 60 * 1000;
 // collected or gone / the block at that side changed), the body said ok:false, HOLD_MS passed, or a hostile is within HOLD_SAFE.
 // The hand Survive reflex floor always pre-empts. It never chooses an act: it only lets the chosen one finish. Unset: unchanged.
 const HOLD_GATHER = () => (process.env.OPTION_HOLD || '').trim().toLowerCase() === 'gather';
-const HOLD_MS = 10000;
+const HOLD_MS = 15000; // bare-hand stone took > 10 s in sanity probe 2
 const HOLD_SAFE = 10;
 
 /** An act as a model layer's menu key (brain/modelLayers.js menuFor), or 'nothing'. */
@@ -470,6 +470,7 @@ function createLayerStack({
       const aff = (lastObs && lastObs.affordances) || {};
       held = { key: keyOf(lastAct), since: lastAt, shadow: { ...lastAct.shadow.gather },
         name: lastAct.type === 'dig' && lastAct.at ? (aff.digNames || {})[lastAct.at] || null : null,
+        cell: lastAct.type === 'dig' && lastAct.at ? (lastAct.cell || (aff.digCells || {})[lastAct.at] || null) : null, dir: lastAct.at || null,
         pos: lastAct.target && lastAct.target.position ? lastAct.target.position : null, item: lastAct.type === 'pickup' && lastAct.target ? lastAct.target.name : null };
       if (lastAct.result && lastAct.result.ok === false) { held = null; out.holdEnd = 'failed'; return null; }
       return holdNow(o, proposals, avoid, out);
@@ -491,8 +492,10 @@ function createLayerStack({
       const lg = (o.nearbyBlocks || []).find((b) => isLog(b.name) && b.position && near(b.position, held.pos, 0.5));
       if (lg) act = { type: 'dig', target: lg };
     } else if (held.key.startsWith('dig ')) {
-      const dir = held.key.slice(4);
-      if ((aff.canDig || []).includes(dir) && (held.name == null || (aff.digNames || {})[dir] === held.name)) act = { type: 'dig', at: dir };
+      // The ABSOLUTE cell the model chose, wherever it now lies around the body (digging turns the head: sanity probe 2).
+      const same = (p, q) => !!(p && q) && p.x === q.x && p.y === q.y && p.z === q.z;
+      if (held.cell) { const d = (aff.canDig || []).find((x) => same((aff.digCells || {})[x], held.cell)); if (d && (held.name == null || (aff.digNames || {})[d] === held.name)) act = { type: 'dig', at: held.dir, cell: { ...held.cell } }; }
+      else if ((aff.canDig || []).includes(held.dir) && (held.name == null || (aff.digNames || {})[held.dir] === held.name)) act = { type: 'dig', at: held.dir };
     }
     if (!act) return end('resolved');
     out.shadow.gather = { ...held.shadow, held: true, heldMs: now() - held.since };

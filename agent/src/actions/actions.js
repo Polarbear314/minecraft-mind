@@ -132,8 +132,9 @@ function isDiggingAt(bot, block) {
 }
 
 /** Break the block in a body-relative direction. */
-function digAt(bot, at) {
-  const p = resolve(bot, at);
+function digAt(bot, at, cell = null) {
+  // Loop rethink A1: a held option re-issues the ABSOLUTE cell the model chose (digging turns the head, so `at` drifts).
+  const p = cell && Number.isFinite(cell.x) ? { x: cell.x, y: cell.y, z: cell.z } : resolve(bot, at);
   if (!p) return fail(`I could not tell where "${at}" was`);
   const block = blockAtXYZ(bot, p);
   if (isEmpty(block)) return fail(`there was only air ${at === 'below' ? 'under me' : at === 'above' ? 'over my head' : at}`);
@@ -558,7 +559,7 @@ async function execute(bot, action) {
       // ("below", "above", "ahead-up"...). Complete, not purposeful: any
       // reachable block, including under the feet — what that is for is
       // for experience to teach.
-      if (action.at) return digAt(bot, action.at);
+      if (action.at) return digAt(bot, action.at, action.cell || null);
       // TARGETED (older form): break the nearest interesting block, walking
       // to it first if it's out of reach. NOT awaited — the mind keeps ticking.
       if (!action.target || !action.target.position) return fail('there was nothing there to break');

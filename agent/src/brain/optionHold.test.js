@@ -17,7 +17,7 @@ const drives = { hunger: 10, fear: 0, curiosity: 50, dominant: () => 'curiosity'
 const day = (extra = {}, aff = {}) => ({
   ts: '2026-11-30T12:00:00.000Z', isDay: true, timeOfDay: 6000, health: 20, food: 20, position: { x: 0, y: 64, z: 0 },
   inventory: [], inventoryFood: [], craftable: [], placeableMade: [], nearbyEntities: [], nearbyItems: [], nearbyBlocks: [], nearbyCrops: [],
-  affordances: { roof: false, skyOverhead: true, walls: 1, enclosed: false, canDigBelow: true, canDig: ['below', 'ahead'], canPlace: [], placeable: [], digNames: { below: 'dirt', ahead: 'grass_block' }, ...aff },
+  affordances: { roof: false, skyOverhead: true, walls: 1, enclosed: false, canDigBelow: true, canDig: ['below', 'ahead'], canPlace: [], placeable: [], digNames: { below: 'dirt', ahead: 'grass_block' }, digCells: { below: { x: 0, y: 63, z: 0 }, ahead: { x: 0, y: 64, z: 1 }, left: { x: 1, y: 64, z: 0 }, right: { x: -1, y: 64, z: 0 }, 'behind-down': { x: 0, y: 63, z: -1 } }, ...aff },
   ...extra,
 });
 
@@ -78,10 +78,10 @@ function creature(answers, { hold = 'gather', names = 'on' } = {}) {
     ans.survival = prefer('nothing'); ans.gather = prefer('break the');
     const c = creature(ans); await c.step(day()); await c.step(day());
     ans.survival = prefer('go looking'); await c.step(day());
-    c.advance(4000); const a1 = await c.step(day());
-    c.advance(6500); const a2 = await c.step(day());
-    ok('hold on: still held at 4 s', a1.layer === 'gather' && a1.shadow.gather.held, a1);
-    ok('hold on: released after 10 s', a2.layer === 'survival', a2);
+    c.advance(12000); const a1 = await c.step(day());
+    c.advance(3500); const a2 = await c.step(day());
+    ok('hold on: still held at 12 s', a1.layer === 'gather' && a1.shadow.gather.held, a1);
+    ok('hold on: released after 15 s (bare-hand stone needs > 10 s, sanity probe 2)', a2.layer === 'survival', a2);
   }
   { // the block named at that side changed -> it is not the same option
     ans.survival = prefer('nothing'); ans.gather = prefer('break the');
@@ -101,6 +101,38 @@ function creature(answers, { hold = 'gather', names = 'on' } = {}) {
     ok('hold on: executable-but-not-offered side dig stays held', first.at === 'behind-down' && a.layer === 'gather' && a.at === 'behind-down' && a.shadow.gather.held, a);
     const b = await c.step(day({}, { canDig: ['below', 'ahead'], digNames: { below: 'dirt', ahead: 'grass_block' } }));
     ok('hold on: the end reason is in the journaled shadow (shadow.hold.end)', b.layer === 'survival' && b.shadow.hold && b.shadow.hold.end === 'resolved', b.shadow);
+  }
+  { // sanity probe 2 (16:29Z): digging turns the head, so a body-relative direction points at another cell next tick. The held dig is
+    // the ABSOLUTE cell the model chose: still held when that cell now lies "left", re-issued with that cell; released once it is gone.
+    ans.survival = prefer('nothing'); ans.gather = prefer('break the');
+    const c = creature(ans); await c.step(day()); const first = await c.step(day());
+    ans.survival = prefer('go looking'); await c.step(day());
+    const turned = day({}, { canDig: ['below', 'left'], digNames: { below: 'dirt', left: 'grass_block' }, digCells: { below: { x: 0, y: 63, z: 0 }, left: { x: 0, y: 64, z: 1 } } });
+    const a = await c.step(turned);
+    ok('hold on: body turned, the chosen cell is now "left" -> still held, same cell re-issued', first.at === 'ahead' && a.layer === 'gather' && a.at === 'ahead' && a.cell && a.cell.z === 1 && a.cell.x === 0 && a.shadow.gather.held, a);
+    const gone = day({}, { canDig: ['below', 'left'], digNames: { below: 'dirt', left: 'grass_block' }, digCells: { below: { x: 0, y: 63, z: 0 }, left: { x: 2, y: 64, z: 0 } } });
+    const b = await c.step(gone);
+    ok('hold on: the chosen cell is no longer diggable (broken) -> released', b.layer === 'survival' && b.shadow.hold && b.shadow.hold.end === 'resolved', b);
+  }
+  { // the tracker attributes a held dig by its fixed cell (one attempt), not by the drifting body-relative direction
+    const { createGatherOutcome } = require('./gatherOutcome');
+    let k = 0; const cells = [{ x: 0, y: 64, z: 1 }, { x: 1, y: 64, z: 0 }];
+    const bot = { on() {}, inventory: { items: () => [] }, entities: {}, blockAt: () => ({ name: 'grass_block' }) };
+    const tr = createGatherOutcome({ bot, write: () => {}, resolveAt: () => cells[Math.min(k, 1)], episode: () => 'e1' });
+    const sh = { gather: { pick: 'dig ahead', p: 0.9, q: 'q1' } };
+    tr.noteTick({ action: { type: 'dig', at: 'ahead', layer: 'gather', learned: 'gather', shadow: sh, result: { ok: true } } }); k = 1;
+    tr.noteTick({ action: { type: 'dig', at: 'ahead', cell: cells[0], layer: 'gather', learned: 'gather', shadow: { gather: { ...sh.gather, held: true } }, result: { ok: true } } });
+    ok('tracker: held tick with the fixed cell continues the SAME attempt although the direction now resolves elsewhere', tr.openCount() === 1, tr.openCount());
+  }
+  { // the motor digs the given cell
+    process.env.DIG_NAMES = 'on';
+    const { Vec3 } = require('vec3'); const { act: doAct } = (() => { try { return { act: require('../actions/actions').execute }; } catch (_) { return {}; } })();
+    const dug = []; const bot = { entity: { position: new Vec3(0.5, 64, 0.5), yaw: 0 }, inventory: { items: () => [] }, targetDigBlock: null,
+      blockAt: (p) => ({ name: 'dirt', position: new Vec3(Math.floor(p.x), Math.floor(p.y), Math.floor(p.z)), boundingBox: 'block', diggable: true }), dig: (b) => { dug.push(b.position); return Promise.resolve(); } };
+    const actions = require('../actions/actions');
+    const fn = actions.digAt || null;
+    if (fn) { fn(bot, 'ahead', { x: 5, y: 64, z: 5 }); ok('motor: digAt(bot, at, cell) digs the fixed cell', dug.length === 1 && dug[0].x === 5 && dug[0].z === 5, dug); }
+    else ok('motor: digAt exported for the cell check', false, Object.keys(actions));
   }
   { // Survive reflex floor always pre-empts
     ans.survival = prefer('nothing'); ans.gather = prefer('break the');

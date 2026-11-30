@@ -28,7 +28,7 @@ function createGatherOutcome({ bot, write, now = () => Date.now(), timeoutMs = 2
     if (action.type === 'dig' && action.target && action.target.position) return { pos: action.target.position, name: action.target.name || null, how: 'target' };
     if (action.type === 'dig' && action.at) {
       // the body-relative cell as the body resolves it (bodyFrame.resolve), else the block mineflayer is digging
-      let pos = null; try { pos = resolveAt ? resolveAt(bot, action.at) : null; } catch (_) { pos = null; }
+      let pos = action.cell && Number.isFinite(action.cell.x) ? { ...action.cell } : null; if (!pos) { try { pos = resolveAt ? resolveAt(bot, action.at) : null; } catch (_) { pos = null; } } // a held dig carries its fixed cell (loop rethink A1)
       const b = bot.targetDigBlock; if (!pos && b) pos = b.position;
       let name = null; try { const bl = pos && bot.blockAt ? bot.blockAt(pos) : null; name = bl ? bl.name : (b ? b.name : null); } catch (_) { /* */ }
       return { pos, name, how: `at:${action.at}` };
