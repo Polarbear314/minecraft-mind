@@ -1,0 +1,19 @@
+{
+ "frozenAt": "2026-11-30T21:23:21.016Z",
+ "candidate": "gather-lr1.pt",
+ "candidateSha": "255d99b153e8868a7a107f61fd2f268f6bcb1cb449fb9c83b19593ef192ddf8c",
+ "parent": {
+  "gather-v5.pt": "e04be66a4f263b6fa478cd49c366680ad0c20e7ee69c011d6a9ffb33191e3fd4",
+  "gather-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+ },
+ "shas": {
+  "score_lr.js": "50c94ca46856f44477c899efd1b8d7ae9ed62888d965318de8495a34995fa3d4",
+  "plans/fresh.json": "ec6f62d73638d047a654eac4a9de479b9e0694a7b0954781b5929706c71a813d",
+  "preserve_lr.js": "f90255abf1c6a08b3ff4d24504a6473a2a0ad46ef93b75fbe5c0e3a96af260de",
+  "../gather-own-consequence/water_goc.py": "52f1008c6a2ff5202a484dbd3ad8a7a8827283a90a077a43df2b71df3e4df9f9",
+  "../gather-own-consequence/preserve/confirm-manifest.json": "0bd797f6e440f903a395551d40e9e832b0ef4e344d9d45da0c20783599f4fe59",
+  "../gather-own-consequence/rows.js": "d2c8f44bd7b94b9c5bed5bae4c45d34b215e4ff816795e4a92f29e4759e1318e",
+  "../gather-own-consequence/funnel.js": "5fa05fd79237458217a2bdad37ac0eb271347c365b0c552e81ae5829e5b3b552",
+  "C:\\Users\\hrisch\\Documents\\minecraft-mind\\sandbox\\lr\\code\\logs\\layers\\patches\\gather-lr1.pt": "255d99b153e8868a7a107f61fd2f268f6bcb1cb449fb9c83b19593ef192ddf8c"
+ }
+}

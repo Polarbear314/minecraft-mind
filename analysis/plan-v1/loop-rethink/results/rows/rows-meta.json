@@ -1,0 +1,55 @@
+{
+ "builtAt": "2026-11-30T21:03:54.990Z",
+ "excluded": {
+  "noEpisode": 2,
+  "preempted": 70,
+  "acquired_under_other_layer": 40,
+  "ambiguous_drop": 13
+ },
+ "counts": {
+  "train": {
+   "n": 230,
+   "r1": 143,
+   "episodes": 79,
+   "byKind": {
+    "dig side": {
+     "n": 140,
+     "r1": 63
+    },
+    "dig log": {
+     "n": 14,
+     "r1": 4
+    },
+    "pickup": {
+     "n": 76,
+     "r1": 76
+    }
+   },
+   "byProv": {
+    "explored": 51,
+    "model": 179
+   },
+   "sha": "37d3f864ad2dd6e648d5fe07f3d0a6e5c1ce873034e9fba92514d130b6aae54e"
+  },
+  "dev": {
+   "n": 94,
+   "r1": 53,
+   "episodes": 30,
+   "byKind": {
+    "dig side": {
+     "n": 68,
+     "r1": 27
+    },
+    "pickup": {
+     "n": 26,
+     "r1": 26
+    }
+   },
+   "byProv": {
+    "model": 72,
+    "explored": 22
+   },
+   "sha": "2f83ebb8be7971e68c73f813a68b7b10b40c82adbe6abd58baa52f7d1bbd249c"
+  }
+ }
+}
