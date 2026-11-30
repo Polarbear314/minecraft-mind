@@ -1,0 +1,16 @@
+FAIL B1 stepDir into a wall: ok=false with measured displacement < 0.3 (was ok:true "walked"): {"ok":true,"did":"walked +x for half a second"}
+FAIL nativeStep +x on open ground: ok, moved >= 1, dy reported: undefined
+FAIL nativeStep -z into a wall: ok=false, blocked, moved < 0.3: undefined
+FAIL nativeStep stay: ok, no look: undefined
+FAIL nativeRaw: zombie dy = +4 (above), dx = +3: undefined
+FAIL nativeRaw dirs: +x step, -x wall, +z drop2, -z open; headroom open; facing +z: undefined
+C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\native3d\agent\src\brain\native.test.js:67
+    const s = ml.nativeSituation(n);
+                 ^
+
+TypeError: ml.nativeSituation is not a function
+    at C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\native3d\agent\src\brain\native.test.js:67:18
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processTimers (node:internal/timers:615:9)
+
+Node.js v26.13.1

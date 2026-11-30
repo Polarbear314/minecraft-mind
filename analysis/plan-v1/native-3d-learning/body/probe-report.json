@@ -1,0 +1,313 @@
+{
+ "at": "2026-11-30T00:37:20.386Z",
+ "course": [
+  -191,
+  150,
+  640
+ ],
+ "probes": [
+  {
+   "name": "open +x",
+   "act": {
+    "type": "nativeStep",
+    "dir": "+x"
+   },
+   "facts": {
+    "+x": "open",
+    "-x": "open",
+    "+z": "open",
+    "-z": "open"
+   },
+   "result": {
+    "ok": true,
+    "did": "walked +x: moved 1.51 blocks",
+    "moved": 1.51,
+    "dy": 0
+   },
+   "server": {
+    "moved": 1.64,
+    "dy": 0
+   },
+   "expect": {},
+   "resultMatchesServer": true,
+   "pass": true
+  },
+  {
+   "name": "open -x",
+   "act": {
+    "type": "nativeStep",
+    "dir": "-x"
+   },
+   "facts": {
+    "+x": "open",
+    "-x": "open",
+    "+z": "open",
+    "-z": "open"
+   },
+   "result": {
+    "ok": true,
+    "did": "walked -x: moved 1.51 blocks",
+    "moved": 1.51,
+    "dy": 0
+   },
+   "server": {
+    "moved": 1.64,
+    "dy": 0
+   },
+   "expect": {},
+   "resultMatchesServer": true,
+   "pass": true
+  },
+  {
+   "name": "open +z",
+   "act": {
+    "type": "nativeStep",
+    "dir": "+z"
+   },
+   "facts": {
+    "+x": "open",
+    "-x": "open",
+    "+z": "open",
+    "-z": "open"
+   },
+   "result": {
+    "ok": true,
+    "did": "walked +z: moved 1.51 blocks",
+    "moved": 1.51,
+    "dy": 0
+   },
+   "server": {
+    "moved": 1.64,
+    "dy": 0
+   },
+   "expect": {},
+   "resultMatchesServer": true,
+   "pass": true
+  },
+  {
+   "name": "open -z",
+   "act": {
+    "type": "nativeStep",
+    "dir": "-z"
+   },
+   "facts": {
+    "+x": "open",
+    "-x": "open",
+    "+z": "open",
+    "-z": "open"
+   },
+   "result": {
+    "ok": true,
+    "did": "walked -z: moved 1.44 blocks",
+    "moved": 1.44,
+    "dy": 0
+   },
+   "server": {
+    "moved": 1.56,
+    "dy": 0
+   },
+   "expect": {},
+   "resultMatchesServer": true,
+   "pass": true
+  },
+  {
+   "name": "wall +x (blocked)",
+   "act": {
+    "type": "nativeStep",
+    "dir": "+x"
+   },
+   "facts": {
+    "+x": "wall",
+    "-x": "open",
+    "+z": "open",
+    "-z": "open"
+   },
+   "result": {
+    "ok": false,
+    "reason": "blocked: tried to walk +x but moved only 0.2 blocks",
+    "moved": 0.2,
+    "dy": 0,
+    "blocked": true
+   },
+   "server": {
+    "moved": 0.2,
+    "dy": 0
+   },
+   "expect": {},
+   "resultMatchesServer": true,
+   "pass": true
+  },
+  {
+   "name": "step -x (climb by walking+jump)",
+   "act": {
+    "type": "nativeStep",
+    "dir": "-x"
+   },
+   "facts": {
+    "+x": "open",
+    "-x": "step",
+    "+z": "open",
+    "-z": "open"
+   },
+   "result": {
+    "ok": true,
+    "did": "walked -x: moved 1.47 blocks, up 1",
+    "moved": 1.47,
+    "dy": 1
+   },
+   "server": {
+    "moved": 1.49,
+    "dy": 1
+   },
+   "expect": {},
+   "resultMatchesServer": true,
+   "pass": true
+  },
+  {
+   "name": "drop +z (2 blocks)",
+   "act": {
+    "type": "nativeStep",
+    "dir": "+z"
+   },
+   "facts": {
+    "+x": "open",
+    "-x": "open",
+    "+z": "drop2",
+    "-z": "open"
+   },
+   "result": {
+    "ok": true,
+    "did": "walked +z: moved 1.35 blocks",
+    "moved": 1.35,
+    "dy": -0.32
+   },
+   "server": {
+    "moved": 1.77,
+    "dy": -2
+   },
+   "expect": {},
+   "resultMatchesServer": false,
+   "pass": true
+  },
+  {
+   "name": "shaft +x (blocked)",
+   "act": {
+    "type": "nativeStep",
+    "dir": "+x"
+   },
+   "facts": {
+    "+x": "wall",
+    "-x": "wall",
+    "+z": "wall",
+    "-z": "wall"
+   },
+   "result": {
+    "ok": false,
+    "reason": "blocked: tried to walk +x but moved only 0.2 blocks",
+    "moved": 0.2,
+    "dy": 0.08,
+    "blocked": true
+   },
+   "server": {
+    "moved": 0.2,
+    "dy": 0
+   },
+   "expect": {},
+   "resultMatchesServer": true,
+   "pass": true
+  },
+  {
+   "name": "shaft -z (blocked)",
+   "act": {
+    "type": "nativeStep",
+    "dir": "-z"
+   },
+   "facts": {
+    "+x": "wall",
+    "-x": "wall",
+    "+z": "wall",
+    "-z": "wall"
+   },
+   "result": {
+    "ok": false,
+    "reason": "blocked: tried to walk -z but moved only 0.2 blocks",
+    "moved": 0.2,
+    "dy": 0,
+    "blocked": true
+   },
+   "server": {
+    "moved": 0.2,
+    "dy": 0
+   },
+   "expect": {},
+   "resultMatchesServer": true,
+   "pass": true
+  },
+  {
+   "name": "shaft stay",
+   "act": {
+    "type": "nativeStep",
+    "dir": "stay"
+   },
+   "facts": {
+    "+x": "wall",
+    "-x": "wall",
+    "+z": "wall",
+    "-z": "wall"
+   },
+   "result": {
+    "ok": true,
+    "did": "stood still for half a second",
+    "moved": 0,
+    "dy": 0
+   },
+   "server": {
+    "moved": 0,
+    "dy": 0
+   },
+   "expect": {},
+   "resultMatchesServer": true,
+   "pass": true
+  },
+  {
+   "name": "shaft climb (stepUp x16, facing +x)",
+   "calls": [
+    "breaking the dirt ahead at head height to step up",
+    "breaking the stone ahead at head height to step up",
+    "still breaking the stone ahead at head height",
+    "still breaking the stone ahead at head height",
+    "still breaking the stone ahead at head height",
+    "still breaking the stone ahead at head height",
+    "still breaking the stone ahead at head height",
+    "still breaking the stone ahead at head height",
+    "still breaking the stone ahead at head height",
+    "still breaking the stone ahead at head height",
+    "still breaking the stone ahead at head height",
+    "still breaking the stone ahead at head height",
+    "the world did not confirm the block ahead at head height was gone",
+    "the world did not confirm the block ahead at head height was gone",
+    "the world did not confirm the block ahead at head height was gone",
+    "the world did not confirm the block ahead at head height was gone"
+   ],
+   "server": {
+    "dy": -89
+   },
+   "pass": false
+  }
+ ],
+ "perception": [
+  {
+   "name": "zombie on the rim above the shaft",
+   "zombie": {
+    "name": "zombie",
+    "dx": 2,
+    "dy": 3,
+    "dz": 0,
+    "dist": 3.6
+   },
+   "headroom": "open",
+   "pass": true
+  }
+ ],
+ "allPass": false
+}

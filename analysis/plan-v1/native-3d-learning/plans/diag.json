@@ -1,0 +1,104 @@
+{
+ "name": "diag",
+ "purpose": "A6 diagnostic (development only, never training or evidence)",
+ "jobs": [
+  {
+   "id": "diag-1",
+   "arm": "P",
+   "view": "survivals1",
+   "sample": true,
+   "encounters": [
+    {
+     "id": "diag-000",
+     "phase": "diag",
+     "cond": "L",
+     "x": -188.9,
+     "z": 587.7,
+     "bearing": 164,
+     "dist": 4.4
+    },
+    {
+     "id": "diag-001",
+     "phase": "diag",
+     "cond": "D",
+     "x": -166,
+     "z": 615.3,
+     "bearing": 12,
+     "dist": 6.9
+    },
+    {
+     "id": "diag-002",
+     "phase": "diag",
+     "cond": "D",
+     "x": -199.8,
+     "z": 627.2,
+     "bearing": 169.8,
+     "dist": 4.2
+    },
+    {
+     "id": "diag-003",
+     "phase": "diag",
+     "cond": "L",
+     "x": -184.3,
+     "z": 605.8,
+     "bearing": 105.7,
+     "dist": 6.2
+    },
+    {
+     "id": "diag-004",
+     "phase": "diag",
+     "cond": "D",
+     "x": -172.1,
+     "z": 623.7,
+     "bearing": 222.5,
+     "dist": 4.3
+    },
+    {
+     "id": "diag-005",
+     "phase": "diag",
+     "cond": "D",
+     "x": -191.7,
+     "z": 598.7,
+     "bearing": 290.6,
+     "dist": 5.7
+    },
+    {
+     "id": "diag-006",
+     "phase": "diag",
+     "cond": "D",
+     "x": -214.6,
+     "z": 613.8,
+     "bearing": 287.9,
+     "dist": 5
+    },
+    {
+     "id": "diag-007",
+     "phase": "diag",
+     "cond": "D",
+     "x": -173.5,
+     "z": 592.8,
+     "bearing": 21.6,
+     "dist": 7.7
+    },
+    {
+     "id": "diag-008",
+     "phase": "diag",
+     "cond": "D",
+     "x": -174.7,
+     "z": 627.6,
+     "bearing": 264.7,
+     "dist": 7.5
+    },
+    {
+     "id": "diag-009",
+     "phase": "diag",
+     "cond": "D",
+     "x": -209.2,
+     "z": 593.4,
+     "bearing": 352.3,
+     "dist": 6.2
+    }
+   ]
+  }
+ ]
+}

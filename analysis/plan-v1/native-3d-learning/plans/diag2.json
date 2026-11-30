@@ -1,0 +1,104 @@
+{
+ "name": "diag2",
+ "purpose": "A6 diagnostic after the set-aside repair (development only)",
+ "jobs": [
+  {
+   "id": "diag2-1",
+   "arm": "P",
+   "view": "survivals1",
+   "sample": true,
+   "encounters": [
+    {
+     "id": "diag-000",
+     "phase": "diag",
+     "cond": "L",
+     "x": -184.1,
+     "z": 623.3,
+     "bearing": 177.3,
+     "dist": 7
+    },
+    {
+     "id": "diag-001",
+     "phase": "diag",
+     "cond": "D",
+     "x": -216.4,
+     "z": 604.4,
+     "bearing": 196.7,
+     "dist": 6.2
+    },
+    {
+     "id": "diag-002",
+     "phase": "diag",
+     "cond": "D",
+     "x": -204.3,
+     "z": 583.8,
+     "bearing": 301.5,
+     "dist": 5.7
+    },
+    {
+     "id": "diag-003",
+     "phase": "diag",
+     "cond": "L",
+     "x": -203.1,
+     "z": 600.3,
+     "bearing": 285.2,
+     "dist": 5.9
+    },
+    {
+     "id": "diag-004",
+     "phase": "diag",
+     "cond": "D",
+     "x": -194.7,
+     "z": 596.9,
+     "bearing": 157.2,
+     "dist": 5.8
+    },
+    {
+     "id": "diag-005",
+     "phase": "diag",
+     "cond": "L",
+     "x": -181.6,
+     "z": 591.9,
+     "bearing": 274.8,
+     "dist": 4.4
+    },
+    {
+     "id": "diag-006",
+     "phase": "diag",
+     "cond": "L",
+     "x": -185.4,
+     "z": 584.4,
+     "bearing": 32.4,
+     "dist": 4.8
+    },
+    {
+     "id": "diag-007",
+     "phase": "diag",
+     "cond": "D",
+     "x": -188.1,
+     "z": 603.6,
+     "bearing": 232.3,
+     "dist": 8
+    },
+    {
+     "id": "diag-008",
+     "phase": "diag",
+     "cond": "D",
+     "x": -216.4,
+     "z": 632.3,
+     "bearing": 22.2,
+     "dist": 5.8
+    },
+    {
+     "id": "diag-009",
+     "phase": "diag",
+     "cond": "L",
+     "x": -180.5,
+     "z": 604.7,
+     "bearing": 105.1,
+     "dist": 5.9
+    }
+   ]
+  }
+ ]
+}
