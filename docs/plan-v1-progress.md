@@ -3,7 +3,13 @@ Owner: the Plan v1 session (branch `claude/recursing-colden-0f7e92`, merged into
 Plan: `docs/plan-v1.md` (current version v1.3). Every heading time comes from `date -u`.
 Engineering repairs, weight learning and gameplay results are reported separately.
 
-> **CURRENT AUTHORITATIVE SCOPE (since 2026-11-30 02:59Z):** action-consequence probe (brief `C:/Users/hrisch/Documents/mindbot-action-consequence-probe-execution-20261129.md`): ONE sandbox matched-start forced-action DIAGNOSTIC (stay / walk-away / sprint-away / sprint-perpendicular / attack / climb, fixed world axes, 6 s + 20 s health endpoints, design frozen 03:09:54Z after a dev body check) plus a read-only Gather eligibility/attribution check. No training, no model asked, no live change. Work in `analysis/plan-v1/action-consequence-probe/`; sandbox `sandbox/acp`; primitive `nativeSprint` on `claude/native3d` 8376c4c (never live). The native 3-D STOP (B3(c) p = .373) is preserved and terminal.
+> **CURRENT AUTHORITATIVE SCOPE (since 2026-11-30 04:25Z):** Gather own-consequence learning (brief `C:/Users/hrisch/Documents/mindbot-gather-own-consequence-execution-20261129.md`): ONE bounded SANDBOX Gather attempt from the actual parent Gather v5+a0 (gather-v5.pt e04be66a.. + gather-a0-empty.pt 77265102.., bytes verified = live). Stage A: sandbox-only action-owned break/drop/pickup attribution (`brain/gatherOutcome.js`, GATHER_OUTCOME=on, observes only), RED fixtures + real-server validation, real model opportunity funnel. Stage B (one fit) and C (fresh parent-vs-descendant + old Gather water/safety/restraint preservation) ONLY if A yields a valid own-experience signal with independent support. Code branch `claude/gather-oc` (never live); work in `analysis/plan-v1/gather-own-consequence/`; sandbox `sandbox/goc`. No live change, deployment, promotion or hold release even on PASS. Any arbiter/exploration change is a decision-policy intervention, not logging; explored second choices never count as model preference. Survival probe and native 3-D lines are TERMINAL (not iterated).
+>
+> **OWNER HANDOFF (2026-11-30 06:30Z):** owner role passes to the successor session "MindBot — overnight continuation 2026-11-30" (session id local_a6ec8259-3b16-40e0-96e5-cfdb322b120a, name mindbot-overnight, started 06:3xZ in this same worktree, branch claude/recursing-colden-0f7e92; continuation handle: wake on its turn end) (handoff `C:/Users/hrisch/Documents/mindbot-overnight-owner-handoff-20261130.md` = `analysis/plan-v1/gather-own-consequence/OWNER-HANDOFF-20261130.md`). The old owner stays caretaker ONLY of the running collect worker (PID 27800, `sandbox/goc/run.lock`), until the trigger: state-collect.json finished + run.lock removed by the runner (about 08:15-08:30Z). After that the successor alone runs rows → signal (once) → one fit → fresh C. write.lock stays `gather-own-consequence` throughout. Live :25565/:3010/agent DOWN since the 06:02Z Windows shutdown attempt (not restarted).
+>
+> **MILESTONES (Gather own-consequence):** 08:05Z B3 signal INVALID (train 60<100; dev p=1.0) -> STOPPED before fit, no candidate; 04:32-04:43Z tracker server validation 11/11 (after 2 real fixes: client-predicted breaks, stale status); 05:16Z diag funnel: GATE-A PASS (117 model-own attempts/h, acquisition 0.75, pickup 13/13 vs dig side 8/15, 9/12 episodes) but genuine model authority 27.8 % of all ticks; 05:27:30Z PROTOCOL + code FROZEN; 05:27Z own-experience collection started (parent v5+a0, 72 episodes, train west seed 6101 then dev seed 6201). **06:02:42Z PAUSED by a machine restart/shutdown started from the Windows Start menu** (System log: User32 1074 06:02:42Z, shutdown attempt failed 06:03:48Z): all node/java processes ended, incl. the LIVE server and agent (not restarted by this session: outside scope) and the sandbox runner/service. Collection state resumable: 2 of 9 jobs done (16 of 72 train episodes, 0 errors); write.lock released (renamed *-paused-*); nothing scored or looked at.
+>
+> **PREVIOUS SCOPE (terminal):** action-consequence probe (brief `C:/Users/hrisch/Documents/mindbot-action-consequence-probe-execution-20261129.md`): ONE sandbox matched-start forced-action DIAGNOSTIC (stay / walk-away / sprint-away / sprint-perpendicular / attack / climb, fixed world axes, 6 s + 20 s health endpoints, design frozen 03:09:54Z after a dev body check) plus a read-only Gather eligibility/attribution check. No training, no model asked, no live change. Work in `analysis/plan-v1/action-consequence-probe/`; sandbox `sandbox/acp`; primitive `nativeSprint` on `claude/native3d` 8376c4c (never live). The native 3-D STOP (B3(c) p = .373) is preserved and terminal.
 >
 > **RESULT 2026-11-30 04:16Z: CAUSAL EFFECT DETECTED, NOT ACTIONABLE BY RULE.** 66 gameplay-min, 168 trials, 32 invalid (19.0 %), 21 complete starts (support 20). Attack raised 20-s harm vs stay by +10.6 (CI 4.7-16.8, Holm sig); at 6 s attack +3.7 and sprintPerp +2.4 (Holm sig); no arm significantly reduced harm (climb -0.5, CI -3.8..2.8); walk/sprint calls 69-81 % blocked. The frozen omnibus check is degenerate (one trial per arm per start, p = 1 by construction), disclosed. No fit and no learning proposal. Gather feasibility NOT JUSTIFIED. Survival iteration stopped; ONE user decision: logging-only Gather instrumentation plus >= 2 fixed-policy live days. Report `C:/Users/hrisch/Documents/mindbot-action-consequence-probe-result-20261129.md`.
 >
@@ -782,3 +788,30 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - Fixtures RED first, then 22/22; border 11/11 and brain suites pass; simulate.js unchanged (388 OK, same one pre-existing failure); H decisions identical to 7cdf4cb on 400 seeded scenarios.
 - 01:22 Eastern live restart: the live server dropped the bot on a keep-alive timeout at 06:21:34Z, 2 s before my overnight sandbox setup finished copying the live world/vault (06:18:12-06:21:36Z); the supervisor `windows/start-agent.ps1` reconnected it at 06:21:59Z at the same position. Likely caused by that copy (not proven). The overnight report's "nothing changed live" is corrected: no code/config/weights/world change, but one automatic agent restart.
 
+
+## 2026-11-30 06:31Z: successor acknowledgement (session local_a6ec8259-3b16-40e0-96e5-cfdb322b120a, "mindbot-overnight")
+- **Read in full:** the overnight brief, the owner handoff, the Gather own-consequence brief, PROTOCOL.md, PROTOCOL-C-ADDENDUM.md, PREFLIGHT.md, PROTOCOL-FROZEN.json.
+- **Verified independently (06:30Z):**
+  - PID 27800 alive = `node goc.js --plan collect`; `sandbox/goc/run.lock` = `27800 collect 2026-11-30T06:06:58.576Z`; state-collect.json done t6101-j1..j3, j4 running (episode t6101-026 done 06:30:31Z).
+  - `logs/layers/write/write.lock` = by gather-own-consequence (ts 06:06:18Z).
+  - Sandbox service :3016 = PID 17784, /health `gathera v5+a0, survivala a0, makea a0`, gatherl null. Sandbox MC :25569 listening.
+  - All 9 frozen shas equal PROTOCOL-FROZEN.json.
+  - Live :3010 down, :25565 not listening (not restarted by me).
+- **Ownership:** I own everything except PID 27800, which the old owner keeps until the trigger (state-collect finished + run.lock removed by the runner). I start no worker, server, GPU job or second runner before then.
+
+## 2026-11-30 08:06Z: Gather own-consequence STOPPED at the B3 signal gate (no fit; owner local_a6ec8259)
+- **Trigger:** 08:04:56Z (collect finished 9/9 jobs, 72 episodes, errors [] everywhere; run.lock removed by the runner; PID 27800 exited). The interrupted job-3 folder holds no attempt/question files, so it gave 0 rows.
+- **Rows** (frozen rows.js, 08:05:22Z): train 60 (r1 35), dev 33 (r1 22).
+  - Pickup 40/40 owned; dig side 17/47; dig log 0/6.
+  - Excluded: pre-empted 121, hand 31, acquired under another layer 21, no episode 3.
+  - shas: train 3c7ff039…, dev 882be516….
+- **Signal** (frozen signal.js, run ONCE 08:05:25Z): **INVALID**.
+  - (a) train 60 < 100: FAIL.
+  - (b) both outcomes present: PASS.
+  - (c) dev within-episode p = 1.0 (only 5 informative episodes): FAIL.
+  - Result: STOP before the fit. No candidate, no stage C, no preservation scoring. No second collection, no relabel.
+- **Collection authority** (funnel.js, 5,738 ticks, parent weights): genuine argmax 58.4 % (FAIL > 70 %), explored 8.1 %, hand 33.1 %. Survival pre-empted 90 of 122 pre-empted Gather attempts.
+- **Locks and services:** write.lock released 08:05:52Z (`write.lock.gather-own-consequence-released-20261130T080552Z`); sandbox :3016 (PID 17784) stopped. The eat-feasibility trial (session local_06c2f9b0, branch claude/eat-feasibility, own ports 25568/3017) took write.lock at 08:06:51Z.
+- **Live** :25565/:3010/agent still DOWN since 06:02Z; nothing live touched.
+- **Report:** `C:/Users/hrisch/Documents/mindbot-gather-own-consequence-result-20261129.md`.
+- **Next decision** (user): ONE new pre-registered, larger Gather collection on the C1 body (only if the C1 trial is safe), or stop the Gather line.

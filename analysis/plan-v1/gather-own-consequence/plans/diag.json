@@ -1,0 +1,74 @@
+{
+ "name": "diag",
+ "note": "Stage A opportunity funnel: live-equivalent creature (Survival a0, Gather v5+a0, Make a0, EXPLORE 0.2, GATHER_RULE off as live), day held, no hostiles, empty inventory, 12 seeded surface starts x 120 s. Diagnostic only, never training rows.",
+ "jobs": [
+  {
+   "id": "diag-1",
+   "episodeSec": 120,
+   "clearInventory": true,
+   "env": {},
+   "episodes": [
+    {
+     "id": "d6001-000",
+     "x": -188.3,
+     "z": 613.3
+    },
+    {
+     "id": "d6001-001",
+     "x": -178.3,
+     "z": 624.3
+    },
+    {
+     "id": "d6001-002",
+     "x": -173.4,
+     "z": 615.5
+    },
+    {
+     "id": "d6001-003",
+     "x": -165.7,
+     "z": 607.1
+    },
+    {
+     "id": "d6001-004",
+     "x": -201.5,
+     "z": 599.7
+    },
+    {
+     "id": "d6001-005",
+     "x": -186.1,
+     "z": 597.9
+    },
+    {
+     "id": "d6001-006",
+     "x": -178.1,
+     "z": 621.1
+    },
+    {
+     "id": "d6001-007",
+     "x": -207.4,
+     "z": 611.2
+    },
+    {
+     "id": "d6001-008",
+     "x": -176.6,
+     "z": 610
+    },
+    {
+     "id": "d6001-009",
+     "x": -207.7,
+     "z": 593.7
+    },
+    {
+     "id": "d6001-010",
+     "x": -179.1,
+     "z": 586.5
+    },
+    {
+     "id": "d6001-011",
+     "x": -193.2,
+     "z": 612.4
+    }
+   ]
+  }
+ ]
+}
