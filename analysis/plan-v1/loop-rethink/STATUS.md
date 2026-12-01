@@ -1,4 +1,4 @@
-# Learning-loop rethink: STATUS (TERMINAL, 2026-12-01 01:03Z)
+# Learning-loop rethink: STATUS (TERMINAL 2026-12-01 01:03Z; RELINQUISHED 01:23Z: user redirected to cumulative Survival, new owner/brief mindbot-survival-cumulative-mission-20261130.md)
 
 **Result: NOT LEARNED.**
 - Candidate gather-lr1 vs parent: owned acquisitions per episode −0.33 [−0.79, +0.13], p = 0.19; all acquisitions −0.79 [−1.25, −0.31].

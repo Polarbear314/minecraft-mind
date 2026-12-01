@@ -854,3 +854,18 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - **Locks:** write.lock released 01:03:01Z. Nothing running. Live is still down, untouched.
 - **Result:** `C:/Users/hrisch/Documents/mindbot-learning-loop-rethink-result-20261130.md`.
 - **Next decision (user):** ONE new pre-registered fit on the same A1 train rows with an option-aware baseline, on new fresh seeds; or redirect to Survival's arbitration choice.
+
+## 2026-12-01 01:23Z: learning-loop rethink RELINQUISHED (user redirect to cumulative Survival; new brief `C:/Users/hrisch/Documents/mindbot-survival-cumulative-mission-20261130.md`)
+- **Scope:** the Gather loop-rethink scope is TERMINAL and history only. No Gather refit or any other experiment will be launched from it. The new Survival owner is a new session.
+- **Final ownership snapshot (verified 01:22Z):**
+  - no active `logs/layers/write/write.lock` (released 01:03:01Z as `write.lock.loop-rethink-released-2026-12-01T010301793Z`);
+  - no `sandbox/lr` pipeline lock, service.pid or children;
+  - no java/node MindBot processes;
+  - ports 3010 / 3018 / 25565 / 25569 / 25579 not listening.
+  - Live is untouched and still DOWN.
+- **Branches and checkpoints:**
+  - docs/runner: `claude/recursing-colden-0f7e92` @ this commit (after 00094e9). It holds analysis/plan-v1/loop-rethink, the candidate gather-lr1.pt (255d99b1, sandbox-only, never served live), rows, verdicts and preservation outputs.
+  - agent code: `claude/loop-rethink` @ 6da9d14 (worktree `.claude/worktrees/loop-rethink`, clean; flags OPTION_HOLD / DIG_NAMES default off).
+  - Neither is merged or pushed.
+- **Sandbox data:** `sandbox/lr/` (collect, fresh, sanity probes, superseded agent/code copies kept with commit suffixes).
+- **Dirty / untracked:** only the pre-existing other-session files (`agent/src/cortex/__pycache__/`, `analysis/plan-v1/v112/adapters-c2/`, `analysis/plan-v1/v115/measure-audit.json`), left untouched.
