@@ -130,6 +130,13 @@ const JOB = {
   survival: 'I am the part of MindBot that keeps it alive: finding food and eating when it is needed, and at dusk digging in, sealing the roof and the open sides, lying in a bed, and staying put until morning.',
 };
 const NOTHING = 'nothing: this is not for me right now (let another part of me act)';
+// MINDBOT_ACTS=atomic: job texts without a prescribed strategy (DEV smoke 2026-12-01: 'digging in ... staying put until morning' made a0 answer
+// 'stay' at p~1 every evening). Identical in every atomic arm; the live texts above are unchanged.
+const JOB_ATOMIC = {
+  survival: 'I am the part of MindBot that keeps it alive and well: its health, its food and its safety, by day and by night.',
+  gather: 'I am the part of MindBot that gathers: picking up what lies about, and breaking wood and blocks to carry.',
+};
+const jobOf = (layer) => (ATOMIC() && JOB_ATOMIC[layer]) || JOB[layer];
 const GATHER_SAFE = 10; // Gather's model is asked only by day with no hostile this close
 const ITEM_RANGE = 8;
 const CROP_REACH = 16;
@@ -293,7 +300,7 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
         for (let i = order.length - 1; i > 0; i--) { const k = Math.floor(random() * (i + 1)); [order[i], order[k]] = [order[k], order[i]]; }
         const res = await fetchImpl(`${endpoint}/choose`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(10000),
-          body: JSON.stringify({ layer: SERVICE[layer] || layer, view: VIEW[layer] || layer, ...(SCORING[layer] ? { scoring: SCORING[layer] } : {}), job: JOB[layer], situation, memories, acts: order.map((m) => m.text) }),
+          body: JSON.stringify({ layer: SERVICE[layer] || layer, view: VIEW[layer] || layer, ...(SCORING[layer] ? { scoring: SCORING[layer] } : {}), job: jobOf(layer), situation, memories, acts: order.map((m) => m.text) }),
         });
         if (!res.ok) throw new Error(`service ${res.status}`);
         const j = await res.json();
@@ -311,7 +318,7 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
       // model saw, so a lesson is fitted to real prompts, not reconstructions.
       if (logQuestion) {
         try {
-          logQuestion({ ...(v2 ? { obs: 'v2' } : {}), ts: st.answer.q, layer, job: JOB[layer], situation, memories, keys: menu.map((m) => m.key), acts: menu.map((m) => m.text), probs: Object.fromEntries(menu.map((m) => [m.key, Math.round(total[m.key] * 1000) / 1000])), patch });
+          logQuestion({ ...(v2 ? { obs: 'v2' } : {}), ts: st.answer.q, layer, job: jobOf(layer), situation, memories, keys: menu.map((m) => m.key), acts: menu.map((m) => m.text), probs: Object.fromEntries(menu.map((m) => [m.key, Math.round(total[m.key] * 1000) / 1000])), patch });
         } catch (_) { /* logging must never stop a layer */ }
       }
     } catch (_) {

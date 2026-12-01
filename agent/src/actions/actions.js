@@ -73,6 +73,9 @@ function entityByName(bot, name) {
 // never left its own footprints. Now explore/seekFood commit to a point.
 const wanders = new WeakMap(); // bot -> { x, z, setAt }
 const WANDER_ARRIVE = 3; // blocks: close enough counts as arrived
+const WALK_WAIT_MS = 3000; // MINDBOT_ACTS=atomic walk: completes before the next decision (bounded)
+const DIG_WAIT_MS = 3000; // MINDBOT_ACTS=atomic dig at a cell: wait this long for the block to break before the next decision
+const ATOMIC_BODY = () => (process.env.MINDBOT_ACTS || '').trim().toLowerCase() === 'atomic';
 const WANDER_STALE_MS = 25000; // stuck safety: re-roll if a point takes too long
 
 /**
@@ -133,7 +136,7 @@ function isDiggingAt(bot, block) {
 }
 
 /** Break the block in a body-relative direction. */
-function digAt(bot, at) {
+async function digAt(bot, at) {
   const p = resolve(bot, at);
   if (!p) return fail(`I could not tell where "${at}" was`);
   const block = blockAtXYZ(bot, p);
@@ -147,6 +150,12 @@ function digAt(bot, at) {
   if (isDiggingAt(bot, block)) return done(`still breaking the ${pretty(block.name)} ${at}`);
   // Stand still while breaking what's under or over me.
   if (bot.pathfinder && typeof bot.pathfinder.setGoal === 'function') bot.pathfinder.setGoal(null);
+  if (ATOMIC_BODY()) {
+    // Atomic body: the dig completes (or DIG_WAIT_MS passes, then it goes on breaking unless the next choice differs) before the next decision.
+    let broke = false; const pr = bot.dig(block).then(() => { broke = true; }, () => {});
+    await Promise.race([pr, new Promise((r) => setTimeout(r, DIG_WAIT_MS))]);
+    return done(broke ? `broke the ${pretty(block.name)} ${at}` : `breaking the ${pretty(block.name)} ${at}`);
+  }
   fireAndForget(bot.dig(block));
   return done(`breaking the ${pretty(block.name)} ${at}`);
 }
@@ -608,8 +617,22 @@ async function execute(bot, action) {
       if (!V) return fail(`I did not know the way "${action.dir}"`);
       if (!pos || !goals) return fail('my legs would not answer');
       wanders.delete(bot);
-      setGoal(bot, goalXZ(bot, pos.x + V[0] * 4, pos.z + V[1] * 4));
-      return done(`walking ${action.dir}`);
+      const g = goalXZ(bot, pos.x + V[0] * 4, pos.z + V[1] * 4);
+      setGoal(bot, g);
+      // The walk runs to completion before the next decision (DEV smoke 2026-12-01: the next tick's choice stopped it before it moved):
+      // wait until within 1 block of the goal, the pathfinder gives up, or WALK_WAIT_MS passes. Reports the distance actually moved.
+      const from = pos.clone ? pos.clone() : { x: pos.x, z: pos.z };
+      const t0 = Date.now(); let started = false;
+      while (Date.now() - t0 < WALK_WAIT_MS) {
+        await new Promise((r) => setTimeout(r, 100));
+        const p = bot.entity && bot.entity.position; if (!p) break;
+        if (Math.hypot(p.x - g.x, p.z - g.z) <= 1) break;
+        const moving = bot.pathfinder && typeof bot.pathfinder.isMoving === 'function' ? bot.pathfinder.isMoving() : true;
+        if (moving) started = true; else if (started || Date.now() - t0 > 800) break;
+      }
+      const p1 = (bot.entity && bot.entity.position) || from; const moved = Math.round(Math.hypot(p1.x - from.x, p1.z - from.z) * 10) / 10;
+      if (moved < 0.5) return fail(`I could not get ${action.dir}`);
+      return done(`walked ${moved} blocks ${action.dir}`);
     }
 
     case 'climb':
