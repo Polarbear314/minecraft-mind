@@ -1,0 +1,42 @@
+{
+ "name": "pilot",
+ "split": "pilot",
+ "needFrozen": "PILOT-FROZEN.json",
+ "harmStop": {
+  "arm": "A",
+  "ref": "H",
+  "max": 8
+ },
+ "episodes": [
+  {
+   "id": "p-1201311-A",
+   "seed": "1201311",
+   "arm": "A"
+  },
+  {
+   "id": "p-1201311-H",
+   "seed": "1201311",
+   "arm": "H"
+  },
+  {
+   "id": "p-1201312-H",
+   "seed": "1201312",
+   "arm": "H"
+  },
+  {
+   "id": "p-1201312-A",
+   "seed": "1201312",
+   "arm": "A"
+  },
+  {
+   "id": "p-1201313-A",
+   "seed": "1201313",
+   "arm": "A"
+  },
+  {
+   "id": "p-1201313-H",
+   "seed": "1201313",
+   "arm": "H"
+  }
+ ]
+}

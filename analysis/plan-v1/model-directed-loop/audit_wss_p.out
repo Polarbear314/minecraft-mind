@@ -1,0 +1,9 @@
+k-1201101 509 {"hand_other":2,"model_sample":254,"hand_wander_fallback":18,"none":8,"model_argmax":7,"held_option":31,"hand_emergency":189} night 332 enc 35 deaths 8 harm 144.00000000000003 cells 228
+  top survive:flee=188 survival:idle=122 survival:dig=71 survival:seekFood=70 wander:explore=14 survival:stepUp=12 survival:place=9 gather:dig=8 undefined:undefined=8 wander:jump=3
+k-1201102 487 {"hand_other":1,"model_sample":385,"hand_wander_fallback":23,"held_option":73,"model_argmax":5} night 331 enc 31 deaths 0 harm 2.6999999999999993 cells 35
+  top survival:idle=191 survival:dig=119 survival:stepUp=57 survival:seekFood=52 survival:place=23 wander:explore=19 survival:swingAt=16 gather:dig=5 wander:dig=3 wander:jump=1
+k-1201103 501 {"hand_other":1,"model_sample":292,"hand_wander_fallback":23,"model_argmax":8,"held_option":48,"hand_emergency":127,"none":2} night 332 enc 39 deaths 2 harm 52.599999999999994 cells 172
+  top survival:idle=144 survive:flee=127 survival:seekFood=70 survival:dig=66 survival:place=45 wander:explore=19 survival:stepUp=15 gather:dig=6 wander:dig=3 gather:pickup=3
+k-1201104 506 {"hand_other":1,"model_sample":262,"hand_wander_fallback":15,"model_argmax":4,"held_option":14,"hand_emergency":204,"none":6} night 332 enc 16 deaths 6 harm 126.5 cells 245
+  top survive:flee=204 survival:idle=129 survival:seekFood=65 survival:dig=41 survival:place=21 survival:stepUp=20 wander:explore=14 undefined:undefined=6 gather:dig=3 gather:pickup=2
+POOLED 2003 {"hand_other":5,"model_sample":1193,"hand_wander_fallback":79,"none":16,"model_argmax":24,"held_option":166,"hand_emergency":520}

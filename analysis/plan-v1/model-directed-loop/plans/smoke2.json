@@ -1,0 +1,12 @@
+{
+ "name": "smoke2",
+ "split": "smoke",
+ "needFrozen": null,
+ "episodes": [
+  {
+   "id": "s2-A-1201302",
+   "seed": "1201302",
+   "arm": "A"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "frozenAt": "2026-12-01T21:07:03.493Z",
+ "files": {
+  "PILOT.md": "de73b6f6c3fb63ebe18593f45e001b3714e6779033f1c4c7d2d84f668c28c35b",
+  "mdl.js": "9cd83f8d46b021da4f106bfac40d1b05d162d41e8f259282c3dee316c87ac7e8",
+  "mdl_score.js": "794d91784844a94639126c27e68a3a1ea934f578d7273f89f0a9005e67611065",
+  "plans/pilot.json": "3ced22b1b14d67a7daa1099cb4f456970fec113878a50e0214bb477570acd864",
+  "DESIGN.md": "41655a75ba1f237134dc491d49ecfc8b1a7eb0e84c28462ad16017ac5a276b38"
+ },
+ "agentCommit": "7d25fc3d5041f9b10917ecfddd045ef3e8cff907",
+ "agentTreeSha": "623e30213eab83d7367dd3bc5f53a3d0e2398ab5991455a606216901b7f46ebc",
+ "patches": {
+  "gather-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a",
+  "gather-v5.pt": "e04be66a4f263b6fa478cd49c366680ad0c20e7ee69c011d6a9ffb33191e3fd4",
+  "make-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a",
+  "survival-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+ },
+ "worlds": {
+  "1201311": {
+   "sha": "49d2ff9e3a19da967b2300d1e2dbe7492a4e89ca27234992a10e0ba8009edf3e",
+   "center": [
+    -80,
+    -16
+   ]
+  },
+  "1201312": {
+   "sha": "ed558de8456e59c2068171ad3948b022a043df703551254f9bdccd1ccc9230a8",
+   "center": [
+    275,
+    237
+   ]
+  },
+  "1201313": {
+   "sha": "80e14df6afc0919ea50c123b81d56eb5ba350f2cb9217af511c5fb44ff1ad0c2",
+   "center": [
+    -80,
+    -16
+   ]
+  }
+ },
+ "note": "Frozen after smokes s1 (pre-fix) and s2 (7d25fc3), before any pilot episode. Smoke s2 (DEV): authority .752, model stay .407, 13 deaths."
+}
