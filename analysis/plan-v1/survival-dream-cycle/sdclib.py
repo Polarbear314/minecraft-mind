@@ -31,7 +31,10 @@ A.rewards = sdc_rewards  # awrlib's mc_returns / lambda_returns read the module-
 
 
 def lava_flags(raw):
-    return raw.get("lava") or [0, 0, 0, 0]
+    """Hazard-in-path flags = obs2 slots 8..11: lava flags on lava layouts, cobweb flags on web layouts (Amendment 1;
+    no layout has both, so the elementwise max is exactly the active hazard)."""
+    lv = raw.get("lava") or [0, 0, 0, 0]; wb = raw.get("web") or [0, 0, 0, 0]
+    return [max(a, b) for a, b in zip(lv, wb)]
 
 
 def lava_decision(raw):
@@ -53,9 +56,12 @@ def situation_text(raw):
     base = L.situation_text(raw)
     fl = [NAMES[i] for i, b in enumerate(raw.get("fire") or []) if b]
     lv = [NAMES[i] for i, b in enumerate(raw.get("lava") or []) if b]
+    wb = [NAMES[i] for i, b in enumerate(raw.get("web") or []) if b]
     return (base + (f" Fire is in my path within 2 blocks to the {', '.join(fl)}." if fl else "")
             + (f" Lava is in my path within 2 blocks to the {', '.join(lv)}." if lv else "")
-            + (" I am in lava." if raw.get("inLava") else "") + (" I am on fire." if raw.get("burning") else ""))
+            + (" I am in lava." if raw.get("inLava") else "")
+            + (f" A cobweb is in my path within 2 blocks to the {', '.join(wb)}." if wb else "") + (" I am in a cobweb." if raw.get("inWeb") else "")
+            + (" I am on fire." if raw.get("burning") else ""))
 
 
 def sha(f):

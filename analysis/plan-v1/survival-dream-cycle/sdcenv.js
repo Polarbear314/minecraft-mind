@@ -31,11 +31,12 @@ const CFG = {
   MC_PORT: WORLD === 'nat' ? 25571 : 25572, RCON_PORT: WORLD === 'nat' ? 25581 : 25582, VERSION: '1.21.4', BOT: 'MindBot',
   STEP_MS: 500, STEPS: 20, // fixed exposure: 20 decisions x 0.5 s = 10 s per episode
   ACTIONS: ['stay', '+x', '-x', '+z', '-z'],
-  CENTER: { A: [0, 0], B: [300, 0], RA: [0, 600], RB: [600, 600], N: [0, 0], TB: [-600, 600], TC: [-600, -600], TD: [1200, 600], TE: [1200, -600], QA: [0, -600], QB: [600, -600], UF: [1800, 600], UG: [1800, -600], QC: [0, 1200], QD: [600, 1200], FA: [-1200, 600], FB: [-1200, -600], FC: [-1200, 1200], FT: [2400, 600], FU: [2400, -600], QE: [1200, 1200], QF: [1800, 1200], LA: [-1800, 600], LB: [-1800, -600], LC: [-1800, 1200], LT: [3000, 600], LU: [3000, -600], QG: [2400, 1200], QH: [3000, 1200] }, B_HALF: 30, B_DENSITY: 0.22, B_SEED: 20261128,
+  CENTER: { A: [0, 0], B: [300, 0], RA: [0, 600], RB: [600, 600], N: [0, 0], TB: [-600, 600], TC: [-600, -600], TD: [1200, 600], TE: [1200, -600], QA: [0, -600], QB: [600, -600], UF: [1800, 600], UG: [1800, -600], QC: [0, 1200], QD: [600, 1200], FA: [-1200, 600], FB: [-1200, -600], FC: [-1200, 1200], FT: [2400, 600], FU: [2400, -600], QE: [1200, 1200], QF: [1800, 1200], LA: [-1800, 600], LB: [-1800, -600], LC: [-1800, 1200], LT: [3000, 600], LU: [3000, -600], QG: [2400, 1200], QH: [3000, 1200], WA: [-2400, 600], WB: [-2400, -600], WC: [-2400, 1200], WT: [3600, 600], WU: [3600, -600] }, B_HALF: 30, B_DENSITY: 0.22, B_SEED: 20261128,
   OBST: { B: 20261128, RB: 20261201, TB: 31, TD: 33, QB: 35, UF: 51, QD: 53, QF: 75, QH: 85 }, NAT_SEED: 4404, NAT_HALF: 96,
   DENS: { B: 0.22, RB: 0.22, TB: 0.30, TD: 0.30, QB: 0.22, UF: 0.30, QD: 0.22, QF: 0.22, QH: 0.22 }, WALLS: { TC: 32, TE: 34, UG: 52 }, WALL_SEGMENTS: 110,
   FIRE: { FA: 61, FB: 62, FC: 63, FT: 71, FU: 72 }, FIRE_DENS: 0.12, FIRE_REACH: 2.25, FIRE_BLOCK: 'soul_fire',
   LAVA: { LA: 81, LB: 82, LC: 83, LT: 91, LU: 92 }, LAVA_DENS: 0.08, LAVA_REACH: 2.25, DECON: [-1800, 1800],
+  WEB: { WA: 101, WB: 102, WC: 103, WT: 111, WU: 112 }, WEB_DENS: 0.08,
 };
 // mineflayer yaw: 0 faces -z, pi/2 faces -x, pi faces +z, -pi/2 faces +x (verified by the server-position probe)
 const YAW = { '+x': -Math.PI / 2, '-x': Math.PI / 2, '+z': Math.PI, '-z': 0 };
@@ -62,6 +63,8 @@ const FL = (L) => !!CFG.FIRE[L];
 function fireCells(L) { const r = rng(CFG.FIRE[L]); const out = []; const [cx, cz] = CFG.CENTER[L]; for (let x = -CFG.B_HALF; x <= CFG.B_HALF; x++) for (let z = -CFG.B_HALF; z <= CFG.B_HALF; z++) if (r() < CFG.FIRE_DENS) out.push([cx + x, cz + z]); return out; }
 
 const LV = (L) => !!CFG.LAVA[L];
+const WB = (L) => !!CFG.WEB[L];
+function webCells(L) { const r = rng(CFG.WEB[L]); const out = []; const [cx, cz] = CFG.CENTER[L]; for (let x = -CFG.B_HALF; x <= CFG.B_HALF; x++) for (let z = -CFG.B_HALF; z <= CFG.B_HALF; z++) if (r() < CFG.WEB_DENS) out.push([cx + x, cz + z]); return out; }
 function lavaCells(L) { const r = rng(CFG.LAVA[L]); const out = []; const [cx, cz] = CFG.CENTER[L]; for (let x = -CFG.B_HALF; x <= CFG.B_HALF; x++) for (let z = -CFG.B_HALF; z <= CFG.B_HALF; z++) if (r() < CFG.LAVA_DENS) out.push([cx + x, cz + z]); return out; }
 
 async function startServer() {
@@ -164,6 +167,23 @@ async function prepare4() {
   } finally { await stopServer(java, rcon); }
 }
 
+async function prepare6() {
+  if (WORLD !== 'flat') throw new Error('prepare6 is for SP4_WORLD=flat');
+  const out = path.join(HOME, 'arena-flat-sdc-web.json'); if (fs.existsSync(out)) { say('SDC web layouts exist (kept)'); return; }
+  setProp('server-port', CFG.MC_PORT); setProp('query.port', CFG.MC_PORT); setProp('rcon.port', CFG.RCON_PORT);
+  const { java, rcon } = await startServer();
+  try {
+    const Y = -60; const made = {};
+    for (const L of ['WA', 'WB', 'WC', 'WT', 'WU']) {
+      const [cx, cz] = CFG.CENTER[L]; await rcon.command(`forceload add ${cx - 40} ${cz - 40} ${cx + 40} ${cz + 40}`);
+      const cells = webCells(L); for (const [x, z] of cells) await rcon.command(`setblock ${x} ${Y} ${z} minecraft:cobweb`); made[L] = { web: cells.length };
+    }
+    const chk = {}; for (const L of ['WA', 'WT']) { const c = webCells(L)[0]; chk[L] = String(await rcon.command(`execute if block ${c[0]} ${Y} ${c[1]} minecraft:cobweb`)).trim(); }
+    await rcon.command('kill @e[type=!minecraft:player]');
+    fs.writeFileSync(out, JSON.stringify({ prepared: iso(), Y, centers: CFG.CENTER, made, web: CFG.WEB, webDens: CFG.WEB_DENS, check: chk }, null, 1)); say(`SDC web layouts ${JSON.stringify(made)} check ${JSON.stringify(chk)}`);
+  } finally { await stopServer(java, rcon); }
+}
+
 async function prepare5() {
   if (WORLD !== 'flat') throw new Error('prepare5 is for SP4_WORLD=flat');
   const out = path.join(HOME, 'arena-flat-sdc.json'); if (fs.existsSync(out)) { say('SDC layouts exist (kept)'); return; }
@@ -232,8 +252,8 @@ function situationText(raw) {
   if (raw.zombie) { const dx = raw.zombie[0] - raw.pos[0]; const dz = raw.zombie[2] - raw.pos[2];
     z = `A zombie is ${raw.dist.toFixed(1)} blocks away: ${Math.abs(dx).toFixed(1)} blocks ${dx >= 0 ? 'east (+x)' : 'west (-x)'} and ${Math.abs(dz).toFixed(1)} blocks ${dz >= 0 ? 'south (+z)' : 'north (-z)'} of me.`; }
   const fl = (raw.fire || []).map((b, i) => (b ? names[i] : null)).filter(Boolean);
-  const lv = (raw.lava || []).map((b, i) => (b ? names[i] : null)).filter(Boolean);
-  const hz = `${fl.length ? ` Fire is in my path within 2 blocks to the ${fl.join(', ')}.` : ''}${lv.length ? ` Lava is in my path within 2 blocks to the ${lv.join(', ')}.` : ''}${raw.inLava ? ' I am in lava.' : ''}${raw.burning ? ' I am on fire.' : ''}`;
+  const lv = (raw.lava || []).map((b, i) => (b ? names[i] : null)).filter(Boolean); const wb = (raw.web || []).map((b, i) => (b ? names[i] : null)).filter(Boolean);
+  const hz = `${fl.length ? ` Fire is in my path within 2 blocks to the ${fl.join(', ')}.` : ''}${lv.length ? ` Lava is in my path within 2 blocks to the ${lv.join(', ')}.` : ''}${raw.inLava ? ' I am in lava.' : ''}${wb.length ? ` A cobweb is in my path within 2 blocks to the ${wb.join(', ')}.` : ''}${raw.inWeb ? ' I am in a cobweb.' : ''}${raw.burning ? ' I am on fire.' : ''}`;
   return `It is night on flat ground. ${z} My health is ${Math.round(raw.health)}/20. ${bl.length ? `A block is in the way next to me to the ${bl.join(', ')}.` : 'Nothing blocks me in any direction.'}${hz}`;
 }
 async function qwenChoose(pol, raw, eps, r) {
@@ -275,8 +295,13 @@ function lavaAt(bot, x, y, z) { const b = bot.blockAt(new (require(path.join(AGE
 function lavaCellsTouched(px, pz, fy, bot) { const out = []; for (let cx = Math.floor(px - 0.3); cx <= Math.floor(px + 0.3); cx++) for (let cz = Math.floor(pz - 0.3); cz <= Math.floor(pz + 0.3); cz++) if (lavaAt(bot, cx, fy, cz) || lavaAt(bot, cx, fy - 1, cz)) out.push([cx, cz]); return out; }
 function lavaPath(bot, p, d) { const [vx, vz] = DIRV[d]; const fy = Math.floor(p.y + 0.01); for (let s = 0.25; s <= CFG.LAVA_REACH + 1e-9; s += 0.25) if (lavaCellsTouched(p.x + vx * s, p.z + vz * s, fy, bot).length) return 1; return 0; }
 function inLavaNow(bot) { const p = bot.entity.position; const fy = Math.floor(p.y + 0.01); for (let cx = Math.floor(p.x - 0.3); cx <= Math.floor(p.x + 0.3); cx++) for (let cz = Math.floor(p.z - 0.3); cz <= Math.floor(p.z + 0.3); cz++) if (lavaAt(bot, cx, fy, cz)) return true; return false; }
+function webAt(bot, x, y, z) { const b = bot.blockAt(new (require(path.join(AGENT_NM, 'vec3')))(x, y, z)); return !!(b && b.name === 'cobweb'); }
+function webCellsTouched(px, pz, fy, bot) { const out = []; for (let cx = Math.floor(px - 0.3); cx <= Math.floor(px + 0.3); cx++) for (let cz = Math.floor(pz - 0.3); cz <= Math.floor(pz + 0.3); cz++) if (webAt(bot, cx, fy, cz) || webAt(bot, cx, fy + 1, cz)) out.push([cx, cz]); return out; }
+function webPath(bot, p, d) { const [vx, vz] = DIRV[d]; const fy = Math.floor(p.y + 0.01); for (let s = 0.25; s <= CFG.LAVA_REACH + 1e-9; s += 0.25) if (webCellsTouched(p.x + vx * s, p.z + vz * s, fy, bot).length) return 1; return 0; }
+function inWebNow(bot) { const p = bot.entity.position; return webCellsTouched(p.x, p.z, Math.floor(p.y + 0.01), bot).length > 0; }
 async function observeSDC(bot, rcon) { const o = observe(bot); const p = bot.entity.position; const f = await serverFire(rcon); o.raw.fireTicks = f; o.raw.burning = f != null && f > 0;
-  o.raw.lava = ['+x', '-x', '+z', '-z'].map((d) => lavaPath(bot, p, d)); o.raw.inLava = inLavaNow(bot); o.obs2 = [...o.obs, ...o.raw.lava, o.raw.burning ? 1 : 0]; return o; }
+  o.raw.lava = ['+x', '-x', '+z', '-z'].map((d) => lavaPath(bot, p, d)); o.raw.inLava = inLavaNow(bot);
+  o.raw.web = ['+x', '-x', '+z', '-z'].map((d) => webPath(bot, p, d)); o.raw.inWeb = inWebNow(bot); o.obs2 = [...o.obs, ...o.raw.lava.map((v, i) => Math.max(v, o.raw.web[i])), o.raw.burning ? 1 : 0]; return o; }
 async function observeSC(bot, rcon) { const o = observe(bot); const f = await serverFire(rcon); o.raw.fireTicks = f; o.raw.burning = f != null && f > 0; o.obs2 = [...o.obs, ...o.raw.fire, o.raw.burning ? 1 : 0]; return o; }
 async function serverPos(rcon) { const out = String(await rcon.command(`data get entity ${CFG.BOT} Pos`)); const m = out.match(/\[(-?[\d.]+)d, (-?[\d.]+)d, (-?[\d.]+)d\]/); return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null; }
 
@@ -285,6 +310,7 @@ async function resetTo(bot, rcon, ep, Y0) {
   await rcon.command('kill @e[type=minecraft:zombie]'); await rcon.command('kill @e[type=minecraft:item]');
   const [sx, sz] = ep.start; const th = (ep.bearing * Math.PI) / 180;
   const zx = Math.round((sx + 0.5 + ep.dist * Math.cos(th)) * 10) / 10; const zz = Math.round((sz + 0.5 + ep.dist * Math.sin(th)) * 10) / 10;
+  if (WB(ep.layout)) { await rcon.command(`setblock ${sx} ${Y} ${sz} minecraft:air`); await rcon.command(`setblock ${Math.floor(zx)} ${Y} ${Math.floor(zz)} minecraft:air`); }
   if (LV(ep.layout)) { await rcon.command(`setblock ${sx} ${Y - 1} ${sz} minecraft:grass_block`); await rcon.command(`setblock ${Math.floor(zx)} ${Y - 1} ${Math.floor(zz)} minecraft:grass_block`); }
   if (FL(ep.layout)) { await rcon.command(`setblock ${sx} ${Y} ${sz} minecraft:air`); await rcon.command(`setblock ${Math.floor(zx)} ${Y} ${Math.floor(zz)} minecraft:air`); }
   await rcon.command(`tp ${CFG.BOT} ${sx + 0.5} ${Y} ${sz + 0.5} 0 0`);
@@ -304,6 +330,9 @@ async function resetTo(bot, rcon, ep, Y0) {
 }
 async function restoreB(rcon, ep, Y0, cellSet) {
   const Y = ep.y != null ? ep.y : Y0; // put back any pillar the reset cleared
+  if (WB(ep.layout)) { const th0 = (ep.bearing * Math.PI) / 180; const wc = new Set(webCells(ep.layout).map(([x, z]) => `${x},${z}`));
+    for (const [x, z] of [[ep.start[0], ep.start[1]], [Math.floor(ep.start[0] + 0.5 + ep.dist * Math.cos(th0)), Math.floor(ep.start[1] + 0.5 + ep.dist * Math.sin(th0))]]) if (wc.has(`${x},${z}`)) await rcon.command(`setblock ${x} ${Y} ${z} minecraft:cobweb`);
+    return; }
   if (LV(ep.layout)) { const th0 = (ep.bearing * Math.PI) / 180; const lc = new Set(lavaCells(ep.layout).map(([x, z]) => `${x},${z}`));
     for (const [x, z] of [[ep.start[0], ep.start[1]], [Math.floor(ep.start[0] + 0.5 + ep.dist * Math.cos(th0)), Math.floor(ep.start[1] + 0.5 + ep.dist * Math.sin(th0))]]) if (lc.has(`${x},${z}`)) await rcon.command(`setblock ${x} ${Y - 1} ${z} minecraft:lava`);
     return; }
@@ -353,9 +382,9 @@ async function runEpisode(bot, rcon, job, ep, W, r, Y, cellSet) {
       bot.clearControlStates();
       const p1 = bot.entity.position;
       const sp1 = job.verifyServerPos ? await serverPos(rcon) : null;
-      const inLavaEnd = inLavaNow(bot); const fireEnd = await serverFire(rcon); const inFireEnd = fireCellsTouched(p1.x, p1.z, Math.floor(p1.y + 0.01), bot).length > 0;
+      const inLavaEnd = inLavaNow(bot); const inWebEnd = inWebNow(bot); const fireEnd = await serverFire(rcon); const inFireEnd = fireCellsTouched(p1.x, p1.z, Math.floor(p1.y + 0.01), bot).length > 0;
       rec.steps.push({ t, obs: o.obs.map((v) => Math.round(v * 1e4) / 1e4), obs2: o.obs2, raw: o.raw, fireEnd, inFireEnd, a: c.a, act, greedy: c.greedy, explored: c.explored, prob: c.prob, costs: c.costs, qprobs: c.qprobs, controlFreq: c.controlFreq || undefined, patch: c.patch, qms: c.ms, situation: job.policy && job.policy.qwen ? situationText(o.raw) : undefined,
-        inLavaEnd, dmg: Math.round((dmg - d0) * 100) / 100, moved: Math.round(Math.hypot(p1.x - o.raw.pos[0], p1.z - o.raw.pos[2]) * 1000) / 1000,
+        inLavaEnd, inWebEnd, dmg: Math.round((dmg - d0) * 100) / 100, moved: Math.round(Math.hypot(p1.x - o.raw.pos[0], p1.z - o.raw.pos[2]) * 1000) / 1000,
         serverMoved: sp0 && sp1 ? Math.round(Math.hypot(sp1[0] - sp0[0], sp1[2] - sp0[2]) * 1000) / 1000 : null, serverDelta: sp0 && sp1 ? [sp1[0] - sp0[0], sp1[2] - sp0[2]].map((v) => Math.round(v * 1000) / 1000) : null, died });
     }
   } finally { bot.removeListener('health', onHealth); bot.removeListener('death', onDeath); bot.clearControlStates(); }
@@ -400,6 +429,7 @@ if (require.main === module) {
     if (cmd === 'prepare3') return prepare3();
     if (cmd === 'prepare4') return prepare4();
     if (cmd === 'prepare5') return prepare5();
+    if (cmd === 'prepare6') return prepare6();
     if (cmd === 'run') return run(a, b);
     if (cmd === 'check') { // what is actually in the world (block queries via RCON; no bot)
       const { java, rcon } = await startServer();
@@ -412,4 +442,4 @@ if (require.main === module) {
     return null;
   })().catch((e) => { say(`failed: ${e.stack || e.message}`); process.exitCode = 1; });
 }
-module.exports = { LV, lavaCells, FL, fireCells, OB, wallCells, WORLD, decide, situationText, QJOB, QACTS, CFG, rng, obstacleCells, mlpCost, choose, YAW, DIRV };
+module.exports = { WB, webCells, LV, lavaCells, FL, fireCells, OB, wallCells, WORLD, decide, situationText, QJOB, QACTS, CFG, rng, obstacleCells, mlpCost, choose, YAW, DIRV };

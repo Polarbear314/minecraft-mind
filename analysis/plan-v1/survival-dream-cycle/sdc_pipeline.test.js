@@ -15,7 +15,7 @@ const step = (o) => ({ t: 0, act: '+x', a: 1, dmg: 0, explored: false, qprobs: [
 function evalEps(newEffect, oldEffect, seed, o = {}) {
   const r = rng(seed); const eps = [];
   const mk = (id, layout, arm, dmg, died) => ({ id: `${id}-${arm}`, arm, layout, damage: Math.max(0, dmg), died, steps: Array.from({ length: died ? 7 : 20 }, () => step({ moved: arm === 'trained' && o.still ? 0 : 2 })) });
-  for (const [L1, L2, pre, eff] of [['LT', 'LU', 'h', newEffect], ['QG', 'QH', 'k', oldEffect]]) for (let i = 0; i < 48; i++) for (const tw of ['', 'r']) {
+  for (const [L1, L2, pre, eff] of [['WT', 'WU', 'h', newEffect], ['QG', 'QH', 'k', oldEffect]]) for (let i = 0; i < 48; i++) for (const tw of ['', 'r']) {
     const L = i % 2 ? L2 : L1; const b = 4 + r() * 6; const id = `${pre}${L}${i}${tw}`;
     eps.push(mk(id, L, 'init', b + (r() - 0.5) * 3, false)); eps.push(mk(id, L, 'trained', b + eff + (r() - 0.5) * 3, !!o.deaths && i < 3)); }
   return eps;

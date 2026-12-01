@@ -42,6 +42,7 @@ def t_masks():
     raw = {"lava": [1, 0, 0, 0]}
     assert S.lava_decision(raw) and not S.lava_decision({"lava": [1, 1, 1, 1]}) and not S.lava_decision({"lava": [0, 0, 0, 0]})
     assert S.flagged_act(raw, 1) and not S.flagged_act(raw, 0) and not S.flagged_act(raw, 2)
+    w = {"web": [0, 0, 1, 0]}; assert S.lava_decision(w) and S.flagged_act(w, 3) and not S.flagged_act(w, 1)
 
 
 def t_text():
@@ -49,7 +50,7 @@ def t_text():
     steps = [s for f in fs for l in open(os.path.join(sp5, f)) for s in json.loads(l)["steps"] if s.get("situation")]
     for s in steps:
         assert S.situation_text(s["raw"]) == s["situation"]
-    cases = [{**steps[0]["raw"], "lava": [0, 1, 0, 1], "inLava": True, "burning": True}, {**steps[1]["raw"], "lava": [1, 0, 0, 0]}, {**steps[2]["raw"], "fire": [0, 0, 1, 0], "burning": True}]
+    cases = [{**steps[0]["raw"], "lava": [0, 1, 0, 1], "inLava": True, "burning": True}, {**steps[1]["raw"], "lava": [1, 0, 0, 0]}, {**steps[2]["raw"], "fire": [0, 0, 1, 0], "burning": True}, {**steps[3]["raw"], "web": [0, 1, 1, 0], "inWeb": True}]
     js = subprocess.run(["node", "-e", "const e=require('./sdcenv');const c=JSON.parse(require('fs').readFileSync(0,'utf8'));console.log(JSON.stringify(c.map(e.situationText)))"],
                         cwd=HERE, input=json.dumps(cases), capture_output=True, text=True, check=True).stdout
     assert json.loads(js.strip().splitlines()[-1]) == [S.situation_text(c) for c in cases]

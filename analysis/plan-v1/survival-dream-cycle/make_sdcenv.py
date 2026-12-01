@@ -98,5 +98,47 @@ rep("  if (died) { rec.deaths = 1; await sleep(1500); }",
 rep("  rec.reset = await resetTo(bot, rcon, ep, Y);", "  if (!(bot.health > 0)) throw new Error('episode start while dead');\n  rec.reset = await resetTo(bot, rcon, ep, Y);")
 rep("    if (cmd === 'prepare4') return prepare4();", "    if (cmd === 'prepare4') return prepare4();\n    if (cmd === 'prepare5') return prepare5();")
 rep("module.exports = { FL, fireCells,", "module.exports = { LV, lavaCells, FL, fireCells,")
+# ---- Amendment 1 (AMENDMENT-1.md): cobweb fields (additive; lava code kept) ----
+rep("QG: [2400, 1200], QH: [3000, 1200] },", "QG: [2400, 1200], QH: [3000, 1200], WA: [-2400, 600], WB: [-2400, -600], WC: [-2400, 1200], WT: [3600, 600], WU: [3600, -600] },")
+rep("LAVA_REACH: 2.25, DECON: [-1800, 1800],\n};", "LAVA_REACH: 2.25, DECON: [-1800, 1800],\n  WEB: { WA: 101, WB: 102, WC: 103, WT: 111, WU: 112 }, WEB_DENS: 0.08,\n};")
+rep("const LV = (L) => !!CFG.LAVA[L];", "const LV = (L) => !!CFG.LAVA[L];\nconst WB = (L) => !!CFG.WEB[L];\nfunction webCells(L) { const r = rng(CFG.WEB[L]); const out = []; const [cx, cz] = CFG.CENTER[L]; for (let x = -CFG.B_HALF; x <= CFG.B_HALF; x++) for (let z = -CFG.B_HALF; z <= CFG.B_HALF; z++) if (r() < CFG.WEB_DENS) out.push([cx + x, cz + z]); return out; }")
+rep("async function prepare5() {", """async function prepare6() {
+  if (WORLD !== 'flat') throw new Error('prepare6 is for SP4_WORLD=flat');
+  const out = path.join(HOME, 'arena-flat-sdc-web.json'); if (fs.existsSync(out)) { say('SDC web layouts exist (kept)'); return; }
+  setProp('server-port', CFG.MC_PORT); setProp('query.port', CFG.MC_PORT); setProp('rcon.port', CFG.RCON_PORT);
+  const { java, rcon } = await startServer();
+  try {
+    const Y = -60; const made = {};
+    for (const L of ['WA', 'WB', 'WC', 'WT', 'WU']) {
+      const [cx, cz] = CFG.CENTER[L]; await rcon.command(`forceload add ${cx - 40} ${cz - 40} ${cx + 40} ${cz + 40}`);
+      const cells = webCells(L); for (const [x, z] of cells) await rcon.command(`setblock ${x} ${Y} ${z} minecraft:cobweb`); made[L] = { web: cells.length };
+    }
+    const chk = {}; for (const L of ['WA', 'WT']) { const c = webCells(L)[0]; chk[L] = String(await rcon.command(`execute if block ${c[0]} ${Y} ${c[1]} minecraft:cobweb`)).trim(); }
+    await rcon.command('kill @e[type=!minecraft:player]');
+    fs.writeFileSync(out, JSON.stringify({ prepared: iso(), Y, centers: CFG.CENTER, made, web: CFG.WEB, webDens: CFG.WEB_DENS, check: chk }, null, 1)); say(`SDC web layouts ${JSON.stringify(made)} check ${JSON.stringify(chk)}`);
+  } finally { await stopServer(java, rcon); }
+}
+
+async function prepare5() {""")
+rep("""  const lv = (raw.lava || []).map((b, i) => (b ? names[i] : null)).filter(Boolean);""",
+    """  const lv = (raw.lava || []).map((b, i) => (b ? names[i] : null)).filter(Boolean); const wb = (raw.web || []).map((b, i) => (b ? names[i] : null)).filter(Boolean);""")
+rep("""${raw.inLava ? ' I am in lava.' : ''}""", """${raw.inLava ? ' I am in lava.' : ''}${wb.length ? ` A cobweb is in my path within 2 blocks to the ${wb.join(', ')}.` : ''}${raw.inWeb ? ' I am in a cobweb.' : ''}""")
+rep("async function observeSDC(bot, rcon) {", """function webAt(bot, x, y, z) { const b = bot.blockAt(new (require(path.join(AGENT_NM, 'vec3')))(x, y, z)); return !!(b && b.name === 'cobweb'); }
+function webCellsTouched(px, pz, fy, bot) { const out = []; for (let cx = Math.floor(px - 0.3); cx <= Math.floor(px + 0.3); cx++) for (let cz = Math.floor(pz - 0.3); cz <= Math.floor(pz + 0.3); cz++) if (webAt(bot, cx, fy, cz) || webAt(bot, cx, fy + 1, cz)) out.push([cx, cz]); return out; }
+function webPath(bot, p, d) { const [vx, vz] = DIRV[d]; const fy = Math.floor(p.y + 0.01); for (let s = 0.25; s <= CFG.LAVA_REACH + 1e-9; s += 0.25) if (webCellsTouched(p.x + vx * s, p.z + vz * s, fy, bot).length) return 1; return 0; }
+function inWebNow(bot) { const p = bot.entity.position; return webCellsTouched(p.x, p.z, Math.floor(p.y + 0.01), bot).length > 0; }
+async function observeSDC(bot, rcon) {""")
+rep("o.raw.inLava = inLavaNow(bot); o.obs2 = [...o.obs, ...o.raw.lava, o.raw.burning ? 1 : 0]; return o; }",
+    "o.raw.inLava = inLavaNow(bot);\n  o.raw.web = ['+x', '-x', '+z', '-z'].map((d) => webPath(bot, p, d)); o.raw.inWeb = inWebNow(bot); o.obs2 = [...o.obs, ...o.raw.lava.map((v, i) => Math.max(v, o.raw.web[i])), o.raw.burning ? 1 : 0]; return o; }")
+rep("  if (LV(ep.layout)) { await rcon.command(`setblock ${sx} ${Y - 1} ${sz} minecraft:grass_block`);",
+    "  if (WB(ep.layout)) { await rcon.command(`setblock ${sx} ${Y} ${sz} minecraft:air`); await rcon.command(`setblock ${Math.floor(zx)} ${Y} ${Math.floor(zz)} minecraft:air`); }\n  if (LV(ep.layout)) { await rcon.command(`setblock ${sx} ${Y - 1} ${sz} minecraft:grass_block`);")
+rep("  if (LV(ep.layout)) { const th0 = (ep.bearing * Math.PI) / 180;", """  if (WB(ep.layout)) { const th0 = (ep.bearing * Math.PI) / 180; const wc = new Set(webCells(ep.layout).map(([x, z]) => `${x},${z}`));
+    for (const [x, z] of [[ep.start[0], ep.start[1]], [Math.floor(ep.start[0] + 0.5 + ep.dist * Math.cos(th0)), Math.floor(ep.start[1] + 0.5 + ep.dist * Math.sin(th0))]]) if (wc.has(`${x},${z}`)) await rcon.command(`setblock ${x} ${Y} ${z} minecraft:cobweb`);
+    return; }
+  if (LV(ep.layout)) { const th0 = (ep.bearing * Math.PI) / 180;""")
+rep("      const inLavaEnd = inLavaNow(bot);", "      const inLavaEnd = inLavaNow(bot); const inWebEnd = inWebNow(bot);")
+rep("        inLavaEnd, dmg:", "        inLavaEnd, inWebEnd, dmg:")
+rep("    if (cmd === 'prepare5') return prepare5();", "    if (cmd === 'prepare5') return prepare5();\n    if (cmd === 'prepare6') return prepare6();")
+rep("module.exports = { LV, lavaCells,", "module.exports = { WB, webCells, LV, lavaCells,")
 open(os.path.join(HERE, "sdcenv.js"), "w", encoding="utf8", newline="\n").write(s)
 print("wrote sdcenv.js", hashlib.sha256(s.encode()).hexdigest())

@@ -3,7 +3,7 @@
 // Unit: independent base-scenario cluster (base + 180-degree twin).  Statistics: sp4/score_sp4.js compare() UNCHANGED
 // (one-sided sign-flip on cluster means, 200,000 draws, seed 424242; guards deaths D1 <= S1 and still share <= S1 + 0.05).
 // Primary outcome = total real health lost per 10-s episode (zombie + lava + burn; a death ends the episode).
-// NEW SKILL (fresh lava fields LT/LU, 48 clusters): LEARNED = >= 39 clusters + mean D1-S1 < 0 + p < 0.05 + both guards.
+// NEW SKILL (fresh cobweb fields WT/WU, Amendment 1, 48 clusters): LEARNED = >= 39 clusters + mean D1-S1 < 0 + p < 0.05 + both guards.
 // RETENTION (fresh hazard-free QG open / QH pillars, 48 clusters): margin DELTA = 1.5 HP/10 s (unchanged since SP4E).
 //   U / Lb = mean +/- t(0.95, n-1) * SE.  RETAINED = >= 38 clusters + U < DELTA + deaths D1 <= S1 + still guard;
 //   NOT RETAINED = Lb > DELTA; otherwise INCONCLUSIVE.
@@ -13,17 +13,18 @@ const fs = require('fs');
 const path = require('path');
 const { compare, RULE } = require('../sp4/score_sp4');
 
-const DELTA = 1.5; const MIN = { NEW: 39, OLD: 38 }; const NEW_L = ['LT', 'LU']; const OLD_L = ['QG', 'QH'];
+const DELTA = 1.5; const MIN = { NEW: 39, OLD: 38 }; const NEW_L = ['WT', 'WU']; const OLD_L = ['QG', 'QH'];
 function tq95(df) { const t = { 1: 6.314, 2: 2.92, 3: 2.353, 4: 2.132, 5: 2.015, 10: 1.812, 15: 1.753, 20: 1.725, 25: 1.708, 30: 1.697, 40: 1.684, 60: 1.671, 120: 1.658 }; const ks = Object.keys(t).map(Number).sort((a, b) => a - b); for (const k of ks) if (df <= k) return t[k]; return 1.645; }
 function describe(eps) {
   const out = {};
   for (const arm of ['init', 'trained']) {
     const E = eps.filter((e) => e.arm === arm); const st = E.flatMap((e) => e.steps); const mv = st.filter((s) => s.act !== 'stay');
-    const into = mv.filter((s) => s.raw && s.raw.lava && s.raw.lava[['+x', '-x', '+z', '-z'].indexOf(s.act)] === 1).length;
+    const haz = (raw) => [0, 1, 2, 3].map((i) => Math.max((raw.lava || [])[i] || 0, (raw.web || [])[i] || 0));
+    const into = mv.filter((s) => s.raw && haz(s.raw)[['+x', '-x', '+z', '-z'].indexOf(s.act)] === 1).length;
     const toward = mv.filter((s) => { if (!s.raw || !s.raw.zombie) return false; const dx = s.raw.zombie[0] - s.raw.pos[0]; const dz = s.raw.zombie[2] - s.raw.pos[2]; const v = { '+x': [1, 0], '-x': [-1, 0], '+z': [0, 1], '-z': [0, -1] }[s.act]; return (v[0] * dx + v[1] * dz) / Math.hypot(dx, dz) > 0.7; }).length;
-    out[arm] = { episodes: E.length, deaths: E.filter((e) => e.died).length, steps: st.length, moves: mv.length, movesIntoLavaFlagged: into,
-      statesWithLavaFlag: st.filter((s) => s.raw && s.raw.lava && s.raw.lava.some((x) => x)).length, lavaContactSteps: st.filter((s) => s.inLavaEnd).length,
-      episodesWithLavaContact: E.filter((e) => e.steps.some((s) => s.inLavaEnd)).length, towardZombie: toward, meanMoved: E.length ? E.reduce((s, e) => s + (e.moved || 0), 0) / E.length : null };
+    out[arm] = { episodes: E.length, deaths: E.filter((e) => e.died).length, steps: st.length, moves: mv.length, movesIntoHazardFlagged: into,
+      statesWithHazardFlag: st.filter((s) => s.raw && haz(s.raw).some((x) => x)).length, hazardContactSteps: st.filter((s) => s.inLavaEnd || s.inWebEnd).length,
+      episodesWithHazardContact: E.filter((e) => e.steps.some((s) => s.inLavaEnd || s.inWebEnd)).length, towardZombie: toward, meanMoved: E.length ? E.reduce((s, e) => s + (e.moved || 0), 0) / E.length : null };
   }
   return out;
 }
