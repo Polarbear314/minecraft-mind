@@ -17,6 +17,8 @@ function category(a) {
   return p.cat;
 }
 const readLines = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch (_) { return null; } }).filter(Boolean) : []);
+/** Every hold release recorded on one tick's digIn record (a release can ride on a same-tick re-start as .after). */
+const releasesOf = (d) => (!d ? [] : [...(/release/.test(d.event || '') ? [d.reason] : []), ...(d.after && d.after.reason !== 'rechosen' ? [d.after.reason] : [])]);
 const inNight = (tod, [a, b] = RULE.NIGHT) => tod != null && tod >= a && tod <= b;
 
 /** Measures of one episode dir (runs/<plan>/<id>). Pure over the files. */
@@ -31,6 +33,7 @@ function episodeMeasures(dir) {
   const gt = readLines(path.join(dir, 'gt.jsonl'));
   const n = ticks.length; const cats = {}; const roleModel = {}; let model = 0; let modelIdle = 0; let modelSurvival = 0;
   const night = { ticks: 0, enclosed: 0, model: 0, harm: 0, deaths: 0, stayOpen: 0 };
+  let harmAll = 0;
   const dig = { starts: 0, sealed: 0, releases: {}, held: 0, choseAtTod: [] };
   const cells = new Set(); let placed = 0; let crafted = 0; let eaten = 0; let gatherOk = 0; let flee = 0;
   const firstDeath = deathTs[0] || null;
@@ -39,8 +42,7 @@ function episodeMeasures(dir) {
     if (MODEL.has(c)) { model += 1; roleModel[a.learned] = (roleModel[a.learned] || 0) + 1; if (a.type === 'idle') modelIdle += 1; if (a.learned === 'survival') modelSurvival += 1; }
     if (c === 'held_option') dig.held += 1;
     if (a.digIn && a.digIn.event === 'start') { dig.starts += 1; dig.choseAtTod.push(t.tod); }
-    if (a.digIn && /release/.test(a.digIn.event)) dig.releases[a.digIn.reason] = (dig.releases[a.digIn.reason] || 0) + 1;
-    if (a.digIn && a.digIn.reason === 'sealed') dig.sealed += 1;
+    for (const r of releasesOf(a.digIn)) { dig.releases[r] = (dig.releases[r] || 0) + 1; if (r === 'sealed') dig.sealed += 1; }
     if (t.pos) cells.add(`${Math.floor(t.pos.x)},${Math.floor(t.pos.z)}`);
     const okRes = t.result && t.result.ok !== false;
     if (okRes && a.type === 'place') placed += 1;
@@ -48,6 +50,7 @@ function episodeMeasures(dir) {
     if (okRes && a.type === 'eat') eaten += 1;
     if (okRes && a.layer === 'gather' && /^(breaking|picking|walking to pick)/.test((t.result && t.result.did) || '')) gatherOk += 1;
     if (a.type === 'flee') flee += 1;
+    if (i > 0) { const d = (ticks[i - 1].health ?? 20) - (t.health ?? 20); if (d > 0 && d < 20) harmAll += d; }
     if (inNight(t.tod)) {
       night.ticks += 1; if (t.aff && t.aff.enclosed) night.enclosed += 1; if (MODEL.has(c)) night.model += 1;
       if (a.type === 'idle' && !(t.aff && t.aff.enclosed)) night.stayOpen += 1;
@@ -65,7 +68,7 @@ function episodeMeasures(dir) {
     restarts: rec.restarts, gameTicks: rec.gameTicks, ticks: n,
     authority: share(model), cats, unknownShare: share(cats.unknown || 0), roleModelShare: Object.fromEntries(Object.entries(roleModel).map(([k, v]) => [k, share(v)])), modelIdleShare: share(modelIdle), heldShare: share(dig.held),
     deaths: Math.max(deathTs.length, agentDeaths), deathsServerLog: serverDeaths, firstDeath, nightDeaths: night.deaths,
-    nightHarm: night.harm, nightOutcome: night.harm + RULE.DEATH_PENALTY * night.deaths, nightHarmObserver: gtHarm,
+    harm: harmAll, outcome: harmAll + RULE.DEATH_PENALTY * Math.max(deathTs.length, agentDeaths), nightHarm: night.harm, nightOutcome: night.harm + RULE.DEATH_PENALTY * night.deaths, nightHarmObserver: gtHarm,
     nightTicks: night.ticks, nightEnclosedShare: night.ticks ? night.enclosed / night.ticks : null, nightModelShare: night.ticks ? night.model / night.ticks : null, nightStayOpenShare: night.ticks ? night.stayOpen / night.ticks : null,
     digIn: dig, cells: cells.size, placed, crafted, eaten, gatherOk, flee,
     endEnclosed: !!(last && last.aff && last.aff.enclosed), endSky: last && last.aff ? !!last.aff.sky : null, endTod: last ? last.tod : null,
@@ -106,12 +109,13 @@ function harmStop(plan) {
 function compare(ms, cand, base) {
   const ps = pairs(ms, cand, base);
   const c = ps.map((p) => p[cand]); const b = ps.map((p) => p[base]);
-  const d = ps.map((p) => p[cand].nightOutcome - p[base].nightOutcome);
+  const d = ps.map((p) => p[cand].outcome - p[base].outcome);
   const authEach = c.map((m) => m.authority);
   return {
     pairs: ps.length, seeds: ps.map((p) => p.seed),
     authority: { [cand]: pooledAuth(c), [base]: pooledAuth(b), [`${cand}Each`]: authEach, missesOver70: authEach.filter((x) => !(x > RULE.AUTH)).length, [`${cand}Unknown`]: mean(c.map((m) => m.unknownShare)), [`${cand}Held`]: mean(c.map((m) => m.heldShare)) },
-    nightOutcome: { [cand]: c.map((m) => m.nightOutcome), [base]: b.map((m) => m.nightOutcome), diffs: d, meanDiff: mean(d), pOneSided: signFlipP(d) },
+    outcome: { [cand]: c.map((m) => m.outcome), [base]: b.map((m) => m.outcome), diffs: d, meanDiff: mean(d), pOneSided: signFlipP(d) },
+    nightOutcome: { [cand]: c.map((m) => m.nightOutcome), [base]: b.map((m) => m.nightOutcome), observerNightHarm: { [cand]: c.map((m) => m.nightHarmObserver), [base]: b.map((m) => m.nightHarmObserver) } },
     deaths: { [cand]: c.reduce((s, m) => s + m.deaths, 0), [base]: b.reduce((s, m) => s + m.deaths, 0) },
     nightEnclosed: { [cand]: mean(c.map((m) => m.nightEnclosedShare)), [base]: mean(b.map((m) => m.nightEnclosedShare)), diffs: ps.map((p) => p[cand].nightEnclosedShare - p[base].nightEnclosedShare) },
     useful: { cells: { [cand]: mean(c.map((m) => m.cells)), [base]: mean(b.map((m) => m.cells)) }, gatherOk: { [cand]: mean(c.map((m) => m.gatherOk)), [base]: mean(b.map((m) => m.gatherOk)) }, placed: { [cand]: mean(c.map((m) => m.placed)), [base]: mean(b.map((m) => m.placed)) }, crafted: { [cand]: mean(c.map((m) => m.crafted)), [base]: mean(b.map((m) => m.crafted)) }, eaten: { [cand]: mean(c.map((m) => m.eaten)), [base]: mean(b.map((m) => m.eaten)) } },
@@ -126,13 +130,13 @@ function verdict(plan) {
   const hs = harmStop(plan); out.harmStop = hs;
   const e = compare(ms, 'C', 'H'); out.engineering = e;
   const eAuth = e.authority.C > RULE.AUTH && e.authority.missesOver70 <= RULE.AUTH_EPISODE_MISS_MAX && (e.authority.CUnknown || 0) <= RULE.UNKNOWN_MAX;
-  const eSafe = e.nightOutcome.meanDiff != null && e.nightOutcome.meanDiff <= 0 && e.deaths.C <= e.deaths.H;
+  const eSafe = e.outcome.meanDiff != null && e.outcome.meanDiff <= 0 && e.deaths.C <= e.deaths.H;
   const eShelter = e.nightEnclosed.C != null && e.nightEnclosed.C > e.nightEnclosed.H;
   out.engineering.gates = { AUTH: eAuth, SAFE: eSafe, SHELTER: eShelter };
   out.engineering.verdict = e.pairs < 5 ? 'INCONCLUSIVE (fewer than 5 complete pairs)' : hs.stop && /^C /.test(hs.why || '') ? 'FAIL (harm stop)' : eAuth && eSafe && eShelter ? 'PASS' : 'FAIL';
   if (ms.some((m) => m.arm === 'D')) {
     const l = compare(ms, 'D', 'C'); out.learning = l;
-    const lPrimary = l.nightOutcome.meanDiff != null && l.nightOutcome.meanDiff < 0 && l.nightOutcome.pOneSided != null && l.nightOutcome.pOneSided < RULE.LEARN_P;
+    const lPrimary = l.outcome.meanDiff != null && l.outcome.meanDiff < 0 && l.outcome.pOneSided != null && l.outcome.pOneSided < RULE.LEARN_P;
     const lAuth = l.authority.D > RULE.AUTH;
     const lSafe = l.deaths.D <= l.deaths.C + 1;
     const patchOk = ms.filter((m) => m.arm === 'D' && m.status === 'ok').every((m) => m.survivalPatch === 'd1' && m.survivalPatchEnd === 'd1') && ms.filter((m) => m.arm !== 'D' && m.status === 'ok').every((m) => m.survivalPatch === 'a0');
@@ -142,7 +146,7 @@ function verdict(plan) {
   return out;
 }
 
-module.exports = { RULE, category, episodeMeasures, planMeasures, signFlipP, harmStop, compare, verdict, pairs };
+module.exports = { releasesOf, RULE, category, episodeMeasures, planMeasures, signFlipP, harmStop, compare, verdict, pairs };
 if (require.main === module) {
   const [cmd, arg] = process.argv.slice(2);
   if (cmd === 'episode') console.log(JSON.stringify(episodeMeasures(path.resolve(arg)), null, 1));

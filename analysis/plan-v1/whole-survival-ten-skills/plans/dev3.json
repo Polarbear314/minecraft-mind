@@ -1,0 +1,22 @@
+{
+ "name": "dev3",
+ "split": "dev-smoke",
+ "needFrozen": null,
+ "episodes": [
+  {
+   "id": "d7-C-1201002",
+   "seed": "1201002",
+   "arm": "C"
+  },
+  {
+   "id": "d8-P-1201001",
+   "seed": "1201001",
+   "arm": "P"
+  },
+  {
+   "id": "d9-H-1201002",
+   "seed": "1201002",
+   "arm": "H"
+  }
+ ]
+}

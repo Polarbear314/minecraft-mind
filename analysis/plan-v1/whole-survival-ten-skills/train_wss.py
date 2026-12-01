@@ -1,13 +1,13 @@
 """Whole-creature survival: the ONE conditional Survival dream (PROTOCOL.md §5.3). Runs only if GATE.json says GO.
 Parent: survival-a0-empty.pt (the creature's served Survival, B = 0), loaded TRAINABLE on Qwen3-1.7B (4-bit, as served).
 Objective (own outcomes, no labels, no teacher):
-  F rows (exposed-evening decisions, 'dig in' on the menu, train seeds only): target t(a) ∝ p0(a)·exp(-Q(a)/BETA), where p0 is a0's own
-      logged probability for that exact question and Q(a) the self-normalised inverse-propensity mean 120-s harm of choosing a in the
-      creature's own train episodes (acts chosen < MIN_ACT times: Q = the F mean, i.e. no reweighting).
+  F rows (dusk/night decisions, train seeds only): target t(a) ∝ p0(a)·exp(-Q(a, enclosed)/2), computed ONCE by gate_wss.js
+      (rows/train-targets.jsonl): p0 = a0's own logged probability for that exact question, Q = the self-normalised inverse-propensity
+      mean 120-s harm of choosing a in that enclosure state in the creature's own train episodes.
   Anchor rows (every other Survival question, train seeds): target = a0's own logged probabilities (retention anchor).
   Loss = KL(t || p_theta) over the answer letters, menu shuffled per row (as the service shuffles), batch 4 F + 4 anchor.
 Recipe (SP3/SDC): LoRA r16/a32/8 blocks (a0's config), AdamW lr 2e-4, wd 0, 300 steps, clip 1.0, seed 0, final step kept, 45-min cap.
-Validity (not a skill claim): sha differs from a0; finite; gradient on every step; on DEV F rows mean P(dig in) rises >= +0.10;
+Validity (not a skill claim): sha differs from a0; finite; gradient on every step; on DEV F rows the mean TV to the (train-critic) targets falls by >= 25 % relative to a0;
 on DEV anchor rows mean TV vs a0 <= 0.10. Fail -> the candidate is REJECTED (not evaluated).
 Takes logs/layers/write/write.lock (by whole-survival).    python train_wss.py
 """
@@ -19,8 +19,11 @@ HERE = os.path.dirname(os.path.abspath(__file__)); GATE = os.path.join(HERE, "GA
 WLOCK = os.path.join(M, "logs", "layers", "write", "write.lock")
 PARENT = os.path.join(PATCHES, "survival-a0-empty.pt"); PARENT_SHA = "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
 NAME = "survival-wss-d1.pt"
-STEPS, BATCH, LR, SEED, MAX_SECS, BETA, MIN_ACT = 300, 8, 2e-4, 0, 45 * 60, 2.0, 10
-VALID_DIGIN_RISE, VALID_ANCHOR_TV = 0.10, 0.10
+SELFTEST = "--selftest" in sys.argv  # plumbing only: DEV-smoke rows, 3 steps, written to sandbox/wss/selftest, never served, no gate
+if SELFTEST:
+    ROWS = os.path.join(HOME, "selftest-rows"); OUT = os.path.join(HOME, "selftest")
+STEPS, BATCH, LR, SEED, MAX_SECS = 300, 8, 2e-4, 0, 45 * 60
+VALID_TOWARD, VALID_ANCHOR_TV = 0.25, 0.10
 P_CLIP = 0.05
 
 
@@ -33,20 +36,12 @@ def rows(name):
     return [json.loads(l) for l in open(p, encoding="utf8") if l.strip()] if os.path.exists(p) else []
 
 
-def q_values(F):
-    """Self-normalised IPW mean harm per chosen act (own-distribution propensities, clipped)."""
-    num, den, cnt = {}, {}, {}
-    for r in F:
-        k = r["key"]; p = min(1 - P_CLIP, max(P_CLIP, r["p0"].get(k, 0.0)))
-        num[k] = num.get(k, 0.0) + r["harm"] / p; den[k] = den.get(k, 0.0) + 1 / p; cnt[k] = cnt.get(k, 0) + 1
-    base = sum(r["harm"] for r in F) / max(1, len(F))
-    return {k: (num[k] / den[k] if cnt[k] >= MIN_ACT else base) for k in num}, base, cnt
+def targets(name):
+    return {r["id"]: r["target"] for r in rows(name)}
 
 
-def target(r, Q, base):
-    keys = r["q"]["keys"]; p0 = [max(1e-6, r["q"]["probs"].get(k, 0.0)) for k in keys]
-    w = [p * math.exp(-Q.get(k, base) / BETA) for p, k in zip(p0, keys)]; z = sum(w)
-    return [x / z for x in w]
+def tv(P, Q):
+    return sum(0.5 * sum(abs(a - b) for a, b in zip(p, q)) for p, q in zip(P, Q)) / max(1, len(P))
 
 
 def lock():
@@ -104,27 +99,31 @@ class Scorer:
 def evaluate(S, F, A):
     out = {"F": [], "A": []}
     for r in F:
-        p = S.probs(r["q"]); out["F"].append(p[r["q"]["keys"].index("dig in")])
+        out["F"].append(S.probs(r["q"]))
     for r in A:
         out["A"].append(S.probs(r["q"]))
     return out
 
 
 if __name__ == "__main__":
-    gate = json.load(open(GATE))
-    assert gate["verdict"] == "GO", f"gate verdict {gate['verdict']}: no fit"
-    rep_rows = json.load(open(os.path.join(ROWS, "rows-report.json")))
-    assert rep_rows["sha"] == gate["rowsSha"], "rows changed after the gate"
+    if SELFTEST:
+        gate = {"verdict": "SELFTEST", "rowsSha": None}; STEPS = 3
+    else:
+        gate = json.load(open(GATE))
+        assert gate["verdict"] == "GO", f"gate verdict {gate['verdict']}: no fit"
+        rep_rows = json.load(open(os.path.join(ROWS, "rows-report.json")))
+        assert rep_rows["sha"] == gate["rowsSha"], "rows changed after the gate"
     assert sha(PARENT) == PARENT_SHA, "parent a0 bytes changed"
     os.makedirs(OUT, exist_ok=True)
-    if os.path.exists(os.path.join(OUT, "fit-report.json")):
+    if os.path.exists(os.path.join(OUT, "fit-report.json")) and not SELFTEST:
         raise SystemExit("fit-report.json exists: the ONE fit already ran")
     random.seed(SEED)
     F, Fd, A, Ad_ = rows("train.jsonl"), rows("dev.jsonl"), rows("anchors-train.jsonl"), rows("anchors-dev.jsonl")
-    Q, base, cnt = q_values(F)
+    T, Td = targets("train-targets.jsonl"), targets("dev-targets.jsonl")
+    assert all(r["id"] in T for r in F) and all(r["id"] in Td for r in Fd), "targets missing for some rows"
+    Tdev = [Td[r["id"]] for r in Fd]
     rep = {"parent": {"file": PARENT, "sha": PARENT_SHA}, "gate": {"verdict": gate["verdict"], "rowsSha": gate["rowsSha"]},
-           "config": {"steps": STEPS, "batch": BATCH, "lr": LR, "seed": SEED, "beta": BETA, "minAct": MIN_ACT, "pClip": P_CLIP},
-           "Q": Q, "Qbase": base, "chosenCounts": cnt, "rows": {"F": len(F), "Fdev": len(Fd), "anchors": len(A), "anchorsDev": len(Ad_)}}
+           "config": {"steps": STEPS, "batch": BATCH, "lr": LR, "seed": SEED, "targets": "gate_wss.js critic (frozen in GATE.json)"}, "rows": {"F": len(F), "Fdev": len(Fd), "anchors": len(A), "anchorsDev": len(Ad_)}}
     random.Random(SEED).shuffle(Ad_); Ad_ = Ad_[:200]  # dev anchors scored: a fixed seeded 200 (declared)
     print("data", json.dumps({k: v for k, v in rep.items()}), flush=True)
     lock()
@@ -135,9 +134,9 @@ if __name__ == "__main__":
         sys.path.insert(0, CORTEX); import adapter as ad
         Ada = ad.load(S.model, PARENT, name="survivala", trainable=True)
         S.model.eval(); pre = evaluate(S, Fd, Ad_)
-        rep["a0"] = {"devDigInMean": sum(pre["F"]) / max(1, len(pre["F"]))}
+        rep["a0"] = {"devTVtoTarget": tv(pre["F"], Tdev)}
         print("a0", json.dumps(rep["a0"]), "secs", round(time.time() - t0), flush=True)
-        tgt = {r["id"]: target(r, Q, base) for r in F}
+        tgt = T
         opt = torch.optim.AdamW(Ada.parameters(), lr=LR, weight_decay=0.0); S.model.train(); curve = []; stopped = None; gsteps = 0
         for step in range(1, STEPS + 1):
             if time.time() - t0 > MAX_SECS:
@@ -160,14 +159,14 @@ if __name__ == "__main__":
         Ada.save(f, {"note": "whole-survival D1: a0 + ONE own-outcome dream (IPW harm-reweighted soft targets on exposed-evening decisions, a0 anchor) — sandbox only, never promoted", "parentSha": PARENT_SHA})
         rep["adapter"] = {"file": f, "sha": sha(f), "norm": round(Ada.norm(), 4)}
         post = evaluate(S, Fd, Ad_)
-        rise = sum(post["F"]) / max(1, len(post["F"])) - rep["a0"]["devDigInMean"]
-        tv = sum(0.5 * sum(abs(a - b) for a, b in zip(p, q)) for p, q in zip(pre["A"], post["A"])) / max(1, len(pre["A"]))
-        finite = all(math.isfinite(x) for x in post["F"]) and all(math.isfinite(x) for p in post["A"] for x in p)
-        rep["d1"] = {"devDigInMean": sum(post["F"]) / max(1, len(post["F"]))}
+        toward = 1 - tv(post["F"], Tdev) / max(1e-9, rep["a0"]["devTVtoTarget"])
+        atv = tv(pre["A"], post["A"])
+        finite = all(math.isfinite(x) for p in post["F"] for x in p) and all(math.isfinite(x) for p in post["A"] for x in p)
+        rep["d1"] = {"devTVtoTarget": tv(post["F"], Tdev)}
         rep["validity"] = {"shaChanged": rep["adapter"]["sha"] != PARENT_SHA, "finite": finite, "gradAllSteps": gsteps == STEPS and stopped is None,
-                           "devDigInRise": round(rise, 4), "devAnchorTV": round(tv, 4), "rise>=0.10": rise >= VALID_DIGIN_RISE, "anchorTV<=0.10": tv <= VALID_ANCHOR_TV}
-        rep["validity"]["PASS"] = all(rep["validity"][k] for k in ("shaChanged", "finite", "gradAllSteps", "rise>=0.10", "anchorTV<=0.10"))
-        if rep["validity"]["PASS"]:
+                           "devTowardTarget": round(toward, 4), "devAnchorTV": round(atv, 4), "toward>=0.25": toward >= VALID_TOWARD, "anchorTV<=0.10": atv <= VALID_ANCHOR_TV}
+        rep["validity"]["PASS"] = all(rep["validity"][k] for k in ("shaChanged", "finite", "gradAllSteps", "toward>=0.25", "anchorTV<=0.10"))
+        if rep["validity"]["PASS"] and not SELFTEST:
             shutil.copyfile(f, os.path.join(PATCHES, NAME)); rep["servedCopySha"] = sha(os.path.join(PATCHES, NAME))
         json.dump(rep, open(os.path.join(OUT, "fit-report.json"), "w"), indent=1)
         print("validity", json.dumps(rep["validity"]), flush=True)

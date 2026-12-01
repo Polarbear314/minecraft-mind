@@ -66,8 +66,11 @@ async function startServer(logFile) {
   const java = spawn('java', ['-Xms1G', '-Xmx2G', '-jar', 'server.jar', 'nogui'], { cwd: SERVER, stdio: ['pipe', out, out], windowsHide: true });
   const up = await waitFor(async () => /Done \(/.test(fs.readFileSync(logFile, 'utf8')) && portOpen(CFG.RCON_PORT), 300000);
   if (!up) { killTree(java.pid); throw new Error('server did not start in 5 minutes'); }
-  return { java, rcon: createRcon({ port: CFG.RCON_PORT, password: rconPassword() }) };
+  return { java, rcon: serialRcon(createRcon({ port: CFG.RCON_PORT, password: rconPassword() })) };
 }
+// RCON replies are not matched to requests: every command goes through ONE queue (DEV 18:25Z: the observer's 'daytime' reply was
+// read as the episode clock's 'gametime', ending d1 early). Exported for the fixture.
+function serialRcon(r) { let q = Promise.resolve(); return { ...r, command: (c) => { const p = q.then(() => r.command(c)); q = p.catch(() => {}); return p; } }; }
 async function stopServer(java, rcon) {
   if (rcon) { await rcon.command('save-all flush').catch(() => {}); await rcon.command('stop').catch(() => {}); }
   try { java.stdin.write('stop\n'); } catch (_) { /* closed */ }
@@ -185,16 +188,21 @@ async function runEpisode(ep, plan) {
     const q = async (c) => String(await rcon.command(c).catch((e) => `error ${e.message}`));
     rec.startState = { health: await q(`data get entity ${CFG.BOT} Health`), food: await q(`data get entity ${CFG.BOT} foodLevel`), pos: await q(`data get entity ${CFG.BOT} Pos`), inventory: await q(`data get entity ${CFG.BOT} Inventory`), spawnCenter: center };
     await rcon.command(`time set ${CFG.START_TIME}`).catch((e) => rec.errors.push(`rcon time: ${e.message}`));
-    const gt = async () => Number((String(await rcon.command('time query gametime').catch(() => '')).match(/(\d+)/) || [])[1]);
+    const gt = async () => { const r = String(await rcon.command('time query gametime').catch(() => '')); return /^The time is \d+/.test(r.trim()) ? Number(r.match(/(\d+)/)[1]) : NaN; };
     const g0 = await gt(); rec.playStart = iso();
     const gtf = path.join(dir, 'gt.jsonl');
     const num = (s) => { const m = String(s).match(/(-?\d+(?:\.\d+)?)[fd]?\s*$/); return m ? Number(m[1]) : null; };
     const pos = (s) => { const m = String(s).match(/\[(-?[\d.]+)d, (-?[\d.]+)d, (-?[\d.]+)d\]/); return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null; };
-    const observe = async () => { try { const t = String(await rcon.command('time query daytime').catch(() => '')); fs.appendFileSync(gtf, JSON.stringify({ ts: iso(), tod: num(t), health: num(await q(`data get entity ${CFG.BOT} Health`)), food: num(await q(`data get entity ${CFG.BOT} foodLevel`)), pos: pos(await q(`data get entity ${CFG.BOT} Pos`)) }) + '\n'); } catch (_) { /* observer gap */ } };
+    const observe = async () => { try { const t = String(await rcon.command('time query daytime').catch(() => '')); if (!/^The time is \d+/.test(t.trim())) return; fs.appendFileSync(gtf, JSON.stringify({ ts: iso(), tod: num(t), health: num(await q(`data get entity ${CFG.BOT} Health`)), food: num(await q(`data get entity ${CFG.BOT} foodLevel`)), pos: pos(await q(`data get entity ${CFG.BOT} Pos`)) }) + '\n'); } catch (_) { /* observer gap */ } };
     await observe(); gtTimer = setInterval(observe, CFG.GT_EVERY_MS);
     say(`${plan.name} ${ep.id} (seed ${ep.seed}, arm ${ep.arm}, survival ${arm.survival}) playing ${CFG.GAME_TICKS} game ticks from ${CFG.START_TIME}`);
-    const end = Date.now() + CFG.WALL_CAP_MIN * 60000; let g = g0;
-    while (Date.now() < end) { await sleep(10000); if (agent.exitCode !== null) { rec.restarts += 1; rec.errors.push(`agent exited ${agent.exitCode} at ${iso()}`); await sleep(5000); startAgent(); } g = await gt(); if (Number.isFinite(g) && Number.isFinite(g0) && g - g0 >= CFG.GAME_TICKS) break; }
+    const end = Date.now() + CFG.WALL_CAP_MIN * 60000; let g = g0; const w0 = Date.now();
+    while (Date.now() < end) {
+      await sleep(10000); if (agent.exitCode !== null) { rec.restarts += 1; rec.errors.push(`agent exited ${agent.exitCode} at ${iso()}`); await sleep(5000); startAgent(); }
+      const gn = await gt(); if (!Number.isFinite(gn)) continue;
+      if (gn - g0 > (Date.now() - w0) / 50 * 1.25 + 200) { rec.errors.push(`implausible gametime ${gn} (start ${g0}) ignored at ${iso()}`); continue; } // > 25 tps: not a real clock reading
+      g = gn; if (Number.isFinite(g0) && g - g0 >= CFG.GAME_TICKS) break;
+    }
     rec.gameTicks = Number.isFinite(g) && Number.isFinite(g0) ? g - g0 : null; rec.playEnd = iso();
     clearInterval(gtTimer); gtTimer = null; await observe();
     rec.endState = { inventory: await q(`data get entity ${CFG.BOT} Inventory`), pos: await q(`data get entity ${CFG.BOT} Pos`) };
@@ -239,4 +247,4 @@ async function main() {
   else console.log('usage: node wss.js --setup | --gen | --run <plan.json> | --status');
 }
 if (require.main === module) main().catch((e) => { say(`FATAL ${e.stack || e.message}`); dropLock(); process.exit(1); });
-module.exports = { CFG, SEEDS, ARMS, ADAPTER, HOME, RUNS, M };
+module.exports = { serialRcon, CFG, SEEDS, ARMS, ADAPTER, HOME, RUNS, M };

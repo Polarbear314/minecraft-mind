@@ -39,6 +39,7 @@ ok('cat: no prov -> unknown', S.category({ type: 'idle' }) === 'unknown');
   ok('held share 2/8', Math.abs(m.heldShare - 2 / 8) < 1e-9, m.heldShare);
   ok('night harm = 2 + 8 (respawn rise ignored, day ignored)', m.nightHarm === 10, m.nightHarm);
   ok('one night death -> nightOutcome = 10 + 20', m.nightDeaths === 1 && m.nightOutcome === 30, m);
+  ok('whole-episode outcome counts the day drop too: 10 + 15 (day 20->5) + 20', m.harm === 25 && m.outcome === 45, { h: m.harm, o: m.outcome });
   ok('enclosed night share 1/7', Math.abs(m.nightEnclosedShare - 1 / 7) < 1e-9, m.nightEnclosedShare);
   ok('dig-in starts 1, sealed 1', m.digIn.starts === 1 && m.digIn.sealed === 1, m.digIn);
   ok('unknown share 1/8', Math.abs(m.unknownShare - 1 / 8) < 1e-9, m.unknownShare); }
@@ -58,7 +59,7 @@ ok('signflip: symmetric -> about half', S.signFlipP([-1, 1]) === 0.75);
     ms.push(S.episodeMeasures(ep(`c${s}`, 'C', String(s), good)), S.episodeMeasures(ep(`h${s}`, 'H', String(s), bad)));
   }
   const e = S.compare(ms, 'C', 'H');
-  ok('compare: 5 pairs, C harm 0 vs H 5 each (20->16 then 16->15) -> mean diff -5, p = 1/32', e.pairs === 5 && e.nightOutcome.meanDiff === -5 && Math.abs(e.nightOutcome.pOneSided - 1 / 32) < 1e-12, e.nightOutcome);
+  ok('compare: 5 pairs, C harm 0 vs H 5 each (20->16 then 16->15) -> mean diff -5, p = 1/32', e.pairs === 5 && e.outcome.meanDiff === -5 && Math.abs(e.outcome.pOneSided - 1 / 32) < 1e-12, e.outcome);
   ok('compare: authority C 1.0, H 0.5', e.authority.C === 1 && e.authority.H === 0.5, e.authority);
   ok('compare: enclosed C 1 vs H 0', e.nightEnclosed.C === 1 && e.nightEnclosed.H === 0, e.nightEnclosed);
   const fails = ms.map((m) => (m.id === 'c1' ? { ...m, status: 'failed' } : m));

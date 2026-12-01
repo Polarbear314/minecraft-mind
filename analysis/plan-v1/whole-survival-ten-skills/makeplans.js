@@ -5,6 +5,10 @@ const w = (n, x) => fs.writeFileSync(path.join(P, `${n}.json`), JSON.stringify(x
 const ep = (id, seed, arm) => ({ id, seed, arm });
 // DEV smoke (unscored, never rows, never evidence): body/option/observer/provenance plumbing in all three bodies.
 w('dev', { name: 'dev', split: 'dev-smoke', needFrozen: null, episodes: [ep('d1-C-1201001', '1201001', 'C'), ep('d2-P-1201002', '1201002', 'P'), ep('d3-H-1201002', '1201002', 'H')] });
+// DEV smoke 2 (after the 18:20Z depth fix and the 18:25Z RCON serialisation fix; dev plan stopped after d1): fixed C, P, H.
+w('dev2', { name: 'dev2', split: 'dev-smoke', needFrozen: null, episodes: [ep('d4-C-1201002', '1201002', 'C'), ep('d5-P-1201001', '1201001', 'P'), ep('d6-H-1201002', '1201002', 'H')] });
+// DEV smoke 3 (after DEV fix 2, 4a69670): fixed body, C / P / H.
+w('dev3', { name: 'dev3', split: 'dev-smoke', needFrozen: null, episodes: [ep('d7-C-1201002', '1201002', 'C'), ep('d8-P-1201001', '1201001', 'P'), ep('d9-H-1201002', '1201002', 'H')] });
 // COLLECTION (Survival own experience on the candidate body, own-distribution sampling): train 1201101-112, dev 1201113-118.
 const col = Array.from({ length: 18 }, (_, i) => String(1201101 + i));
 w('collect', { name: 'collect', split: 'collect', needFrozen: 'PROTOCOL-FROZEN.json', episodes: col.map((s) => ep(`k-${s}`, s, 'P')) });
