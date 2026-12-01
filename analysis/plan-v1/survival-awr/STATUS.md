@@ -8,3 +8,4 @@
 - 15:38:00Z gate run 1 (fa96c92): GO false (G2 dev R2 −0.37 V overfit; G4 shift −0.078). Preserved `feasibility-run1-FAILED.json` ba2d7a3d….
 - 15:38:54Z gate A1 (d47ccaf, single declared amendment: cross-fitted V, gates unchanged): GO false — G3 −0.53 [−1.08,+0.07], G4 −0.088. `feasibility-A1.json` 31e5179d…. **STOP: no fit, no gameplay, no further amendment.**
 - TERMINAL. No process/lock/port held; 0 GPU-min; 0 gameplay-min; S1 3706c477… unchanged; live pointer survivala a0 unchanged. Result: `RESULT.md` = `C:/Users/hrisch/Documents/mindbot-survival-awr-result-20261201.md`.
+- 16:19Z RELINQUISHED to the dream-cycle owner (brief mindbot-dream-cycle-execution-20261201.md); see OWNER-HANDOFF-20261201.md. Nothing held.
