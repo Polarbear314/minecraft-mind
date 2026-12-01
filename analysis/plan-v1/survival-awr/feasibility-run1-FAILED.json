@@ -1,0 +1,83 @@
+{
+ "ranAt": "2026-12-01T15:38:00Z",
+ "data": {
+  "episodes": 160,
+  "train": 120,
+  "dev": 40,
+  "steps": 3086
+ },
+ "estimator": {
+  "gamma": 0.8,
+  "lambda": 0.95,
+  "wMax": 20.0,
+  "vRounds": 3,
+  "beta": 0.9901821332815797
+ },
+ "valueFit": [
+  {
+   "round": 0,
+   "n": 2188,
+   "mse": 0.7766598486383209,
+   "yVar": 5.009577550300977
+  },
+  {
+   "round": 1,
+   "n": 2188,
+   "mse": 0.7447953809896262,
+   "yVar": 4.993206144869132
+  },
+  {
+   "round": 2,
+   "n": 2188,
+   "mse": 0.7714405886014859,
+   "yVar": 5.218616985594674
+  }
+ ],
+ "G1": {
+  "badSteps": 0,
+  "pass": true
+ },
+ "G2": {
+  "devR2": -0.37051288712826547,
+  "pass": false
+ },
+ "G3": {
+  "nFlagged": 46,
+  "nFree": 70,
+  "meanAflagged": -0.6859937202863161,
+  "meanAfree": 0.412389489745303,
+  "ci95": [
+   -1.9848196355503345,
+   -0.06913181735479959
+  ],
+  "diff": -1.098383210031619,
+  "pass": true
+ },
+ "G4": {
+  "train": {
+   "n": 1502,
+   "S1rotMassFlagged": 0.2915093209054594,
+   "behaviourFlaggedShare": 0.2929427430093209,
+   "rhoOnlyFlaggedShare(=S1 consistency check)": 0.27305688275186957,
+   "awrTargetFlaggedMass": 0.2135463084764418,
+   "shift": -0.0779630124290176
+  },
+  "dev(descriptive)": {
+   "n": 520,
+   "S1rotMassFlagged": 0.2790592307692308,
+   "behaviourFlaggedShare": 0.3038461538461538,
+   "rhoOnlyFlaggedShare(=S1 consistency check)": 0.28353393379919434,
+   "awrTargetFlaggedMass": 0.1544060942596528,
+   "shift": -0.12465313650957799
+  },
+  "pass": false
+ },
+ "G5": {
+  "trainRows": 2188,
+  "trainFireDecisionRows": 1502,
+  "essShare": 0.2873826829524096,
+  "clippedShare": 0.005027422303473492,
+  "pass": true
+ },
+ "GO": false
+}

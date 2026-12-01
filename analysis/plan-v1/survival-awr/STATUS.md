@@ -5,3 +5,6 @@
 - 15:50Z skill choice evidence (CPU, S1's logged own experience):
   - Obstacle (sp4/collect2, S1 behaviour, 160 eps): on uniform-exploration moves a BLOCKED move costs the same 4-step damage as a free one overall (1.99 vs 1.98) and LESS when the zombie is >3 blocks away (H4 −0.39 [−0.75,−0.02], H8 −1.16 [−1.99,−0.32]); same in sp5 S2 data. A damage-grounded return would reward walking into walls (= pausing). REJECTED as target.
   - Fire (sc/collect, S1 behaviour, 160 eps): validated causal signal (dev H4 +0.90 [0.17,1.68], train +1.53 [1.05,1.98]); S1 still steps into flagged directions; the earlier failure was diagnosed at the critic soft-target transmission (target shift 0.03). CHOSEN, conditional on the pre-fit AWR support gate in `feasibility.py`.
+- 15:38:00Z gate run 1 (fa96c92): GO false (G2 dev R2 −0.37 V overfit; G4 shift −0.078). Preserved `feasibility-run1-FAILED.json` ba2d7a3d….
+- 15:38:54Z gate A1 (d47ccaf, single declared amendment: cross-fitted V, gates unchanged): GO false — G3 −0.53 [−1.08,+0.07], G4 −0.088. `feasibility-A1.json` 31e5179d…. **STOP: no fit, no gameplay, no further amendment.**
+- TERMINAL. No process/lock/port held; 0 GPU-min; 0 gameplay-min; S1 3706c477… unchanged; live pointer survivala a0 unchanged. Result: `RESULT.md` = `C:/Users/hrisch/Documents/mindbot-survival-awr-result-20261201.md`.

@@ -1,0 +1,96 @@
+{
+ "ranAt": "2026-12-01T15:38:54Z",
+ "data": {
+  "episodes": 160,
+  "train": 120,
+  "dev": 40,
+  "steps": 3086
+ },
+ "amendment": "A1 cross-fitted V {\"h\": 32, \"epochs\": 60, \"wd\": 0.001, \"K\": 5}",
+ "estimator": {
+  "gamma": 0.8,
+  "lambda": 0.95,
+  "wMax": 20.0,
+  "vRounds": 3,
+  "beta": 1.8612765242908456
+ },
+ "valueFit": [
+  {
+   "fold": 0,
+   "n": 1757,
+   "trainMse": 2.5999212981653694,
+   "yVar": 4.291572928932861
+  },
+  {
+   "fold": 1,
+   "n": 1755,
+   "trainMse": 2.4247422091180755,
+   "yVar": 4.344778413118516
+  },
+  {
+   "fold": 2,
+   "n": 1760,
+   "trainMse": 2.5725434297051093,
+   "yVar": 4.237756487577853
+  },
+  {
+   "fold": 3,
+   "n": 1740,
+   "trainMse": 2.542795218152357,
+   "yVar": 4.723888937837033
+  },
+  {
+   "fold": 4,
+   "n": 1740,
+   "trainMse": 2.5269595723058846,
+   "yVar": 4.54832803109909
+  }
+ ],
+ "G1": {
+  "badSteps": 0,
+  "pass": true
+ },
+ "G2": {
+  "devR2": 0.268643430076441,
+  "pass": true
+ },
+ "G3": {
+  "nFlagged": 46,
+  "nFree": 70,
+  "meanAflagged": -0.28359808203020564,
+  "meanAfree": 0.24325075894903933,
+  "ci95": [
+   -1.0802184772129406,
+   0.07276525435481734
+  ],
+  "diff": -0.526848840979245,
+  "pass": false
+ },
+ "G4": {
+  "train": {
+   "n": 1502,
+   "S1rotMassFlagged": 0.2915093209054594,
+   "behaviourFlaggedShare": 0.2929427430093209,
+   "rhoOnlyFlaggedShare(=S1 consistency check)": 0.27305688275186957,
+   "awrTargetFlaggedMass": 0.20331330220209073,
+   "shift": -0.08819601870336866
+  },
+  "dev(descriptive)": {
+   "n": 520,
+   "S1rotMassFlagged": 0.2790592307692308,
+   "behaviourFlaggedShare": 0.3038461538461538,
+   "rhoOnlyFlaggedShare(=S1 consistency check)": 0.28353393379919434,
+   "awrTargetFlaggedMass": 0.1848919000888559,
+   "shift": -0.09416733068037489
+  },
+  "pass": false
+ },
+ "G5": {
+  "trainRows": 2188,
+  "trainFireDecisionRows": 1502,
+  "essShare": 0.4308889116480142,
+  "clippedShare": 0.0004570383912248629,
+  "pass": true
+ },
+ "GO": false
+}
