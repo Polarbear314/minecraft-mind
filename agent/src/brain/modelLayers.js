@@ -53,7 +53,7 @@ const controlModel = () => (process.env.MINDBOT_CONTROL || '').trim().toLowerCas
 // drawn once per answer from the model's own averaged probabilities over the acts still on the current menu (logged model_sample).
 const DIG_IN = () => (process.env.SHELTER_OPTION || '').trim().toLowerCase() === 'digin';
 const SURVIVAL_SAMPLE = () => (process.env.SURVIVAL_SAMPLE || '').trim().toLowerCase() === 'on';
-const DIG_IN_TEXT = 'dig in for the night: dig down two blocks where I stand and seal a block over my head';
+const DIG_IN_TEXT = 'dig in for the night: dig down three blocks where I stand and seal a block over my head';
 const MEMORIES = 3;
 const MAKE_CHOICES = 6; // craftable things offered to Make at once (besides planks / table / bread)
 const PASSES = 2; // each question asked this many times, options shuffled, probabilities averaged

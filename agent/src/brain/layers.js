@@ -80,7 +80,9 @@ const SET_ASIDE_MS = 2 * 60 * 1000;
 // (dig below until two below where it began, then set a carried block over the head, then any open side) until the body is
 // enclosed, a reflex (Survive) needs the body, it is day, nothing more can be done, or DIG_IN_MAX_MS passes. Held ticks are
 // logged prov.cat = 'held_option' (scaffolding, NOT model choices); only the choosing tick is the model's.
-const DIG_IN_DEPTH = 2;
+const DIG_IN_DEPTH = 3; // DEV 2026-12-01 18:20Z: at 2 deep the head is level with the ground and the cell over it has no side to hold a roof (the hand reflex's DIG_DEPTH is 3 for this reason)
+// Falling blocks (sand, gravel, concrete powder) are never set over the head: they would fall onto it.
+const FALLS = (n) => /^(sand|red_sand|gravel|.*_concrete_powder|suspicious_sand|suspicious_gravel)$/.test(n);
 const DIG_IN_MAX_MS = 30000;
 const DIG_IN_MAX_STEPS = 24;
 /** The next physical step of a held dig-in, or { release: reason }. Pure (exported for fixtures). */
@@ -95,7 +97,9 @@ function digInStep(o, hold, nowMs) {
   if (depth < 0) return { release: 'moved_up' };
   if (depth < DIG_IN_DEPTH && a.canDigBelow) return { type: 'dig', at: 'below' };
   const blocks = (a.placeable || []).length > 0;
-  if (!a.roof && blocks && (a.canPlace || []).includes('above')) return { type: 'place', at: 'above' };
+  const roofBlock = (a.placeable || []).find((n) => !FALLS(n));
+  if (!a.roof && roofBlock && (a.canPlace || []).includes('above')) return { type: 'place', at: 'above', item: roofBlock };
+  if (!a.roof && depth >= DIG_IN_DEPTH && !roofBlock) return { release: 'no_roof_block' };
   const side = (a.canPlace || []).find((d) => ['ahead', 'behind', 'left', 'right', 'ahead-up', 'behind-up', 'left-up', 'right-up'].includes(d));
   if ((a.walls || 0) < 4 && blocks && side) return { type: 'place', at: side };
   return { release: blocks ? 'cannot_seal' : 'no_blocks' };

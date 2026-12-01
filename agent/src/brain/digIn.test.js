@@ -51,14 +51,17 @@ async function stack(env, sv, { random = () => 0.99 } = {}) {
   { const { layers } = fresh({ SHELTER_OPTION: 'digin' }); const S = layers.digInStep; const h = { startY: 64, since: 0, steps: 0 };
     ok('step: depth 0 -> dig below', S(dusk(), h, 1000).type === 'dig' && S(dusk(), h, 1000).at === 'below', S(dusk(), h, 1000));
     ok('step: depth 1 -> dig below', S(dusk({ position: { x: 0.5, y: 63, z: 0.5 } }), h, 1000).at === 'below', null);
-    const deep = dusk({ position: { x: 0.5, y: 62, z: 0.5 } }, { walls: 4, canPlace: ['above'], placeable: ['dirt'] });
-    ok('step: depth 2, blocks -> place above', S(deep, h, 1000).type === 'place' && S(deep, h, 1000).at === 'above', S(deep, h, 1000));
-    const roofed = dusk({ position: { x: 0.5, y: 62, z: 0.5 } }, { roof: true, walls: 3, canPlace: ['left'], placeable: ['dirt'] });
+    ok('step: depth 2 -> dig below (depth 3 needed for a roof)', S(dusk({ position: { x: 0.5, y: 62, z: 0.5 } }, { walls: 4, canPlace: ['above'], placeable: ['dirt'] }), h, 1000).at === 'below', null);
+    ok('step: depth 3, only sand -> release no_roof_block (never a falling block overhead)', S(dusk({ position: { x: 0.5, y: 61, z: 0.5 } }, { walls: 4, canPlace: ['above'], placeable: ['sand'] }), h, 1000).release === 'no_roof_block', null);
+    ok('step: depth 3, sand + dirt -> roof with dirt', S(dusk({ position: { x: 0.5, y: 61, z: 0.5 } }, { walls: 4, canPlace: ['above'], placeable: ['sand', 'dirt'] }), h, 1000).item === 'dirt', null);
+    const deep = dusk({ position: { x: 0.5, y: 61, z: 0.5 } }, { walls: 4, canPlace: ['above'], placeable: ['dirt'] });
+    ok('step: depth 3, blocks -> place above', S(deep, h, 1000).type === 'place' && S(deep, h, 1000).at === 'above', S(deep, h, 1000));
+    const roofed = dusk({ position: { x: 0.5, y: 61, z: 0.5 } }, { roof: true, walls: 3, canPlace: ['left'], placeable: ['dirt'] });
     ok('step: roofed, 3 walls -> place open side', S(roofed, h, 1000).at === 'left', S(roofed, h, 1000));
     ok('step: enclosed -> release sealed', S(dusk({}, { enclosed: true, roof: true, walls: 4 }), h, 1000).release === 'sealed', null);
     ok('step: day -> release day', S(dusk({ isDay: true, timeOfDay: 2000 }), h, 1000).release === 'day', null);
     ok('step: > 30 s -> release timeout', S(dusk(), h, 31001).release === 'timeout', null);
-    ok('step: depth 2, no blocks -> release no_blocks', S(dusk({ position: { x: 0.5, y: 62, z: 0.5 } }, { walls: 4, canPlace: ['above'] }), h, 1000).release === 'no_blocks', null);
+    ok('step: depth 3, no blocks -> release no_roof_block', S(dusk({ position: { x: 0.5, y: 61, z: 0.5 } }, { walls: 4, canPlace: ['above'] }), h, 1000).release === 'no_roof_block', null);
     ok('step: body went up -> release moved_up', S(dusk({ position: { x: 0.5, y: 65, z: 0.5 } }), h, 1000).release === 'moved_up', null); }
 
   // 3. Whole stack under M: model chooses dig in -> this tick is the MODEL's (dig below, model_argmax);
@@ -71,9 +74,10 @@ async function stack(env, sv, { random = () => 0.99 } = {}) {
     pick = mass([['stay where I am', 0.8]]); await sleep(5);
     const a2 = decide(drives, dusk({ position: { x: 0.5, y: 63, z: 0.5 } })); await sleep(20);
     ok('M+digin: next tick held (dig below), prov held_option, not learned', a2.type === 'dig' && a2.at === 'below' && a2.prov.cat === 'held_option' && !a2.learned && a2.held && a2.held.replaced, a2);
-    const a3 = decide(drives, dusk({ position: { x: 0.5, y: 62, z: 0.5 } }, { walls: 4, canPlace: ['above'], placeable: ['dirt'] }));
-    ok('M+digin: depth 2 -> held place above', a3.type === 'place' && a3.at === 'above' && a3.prov.cat === 'held_option', a3);
-    const a4 = decide(drives, dusk({ position: { x: 0.5, y: 62, z: 0.5 } }, { enclosed: true, roof: true, walls: 4 }));
+    decide(drives, dusk({ position: { x: 0.5, y: 62, z: 0.5 } })); await sleep(5);
+    const a3 = decide(drives, dusk({ position: { x: 0.5, y: 61, z: 0.5 } }, { walls: 4, canPlace: ['above'], placeable: ['dirt'] }));
+    ok('M+digin: depth 3 -> held place above', a3.type === 'place' && a3.at === 'above' && a3.prov.cat === 'held_option', a3);
+    const a4 = decide(drives, dusk({ position: { x: 0.5, y: 61, z: 0.5 } }, { enclosed: true, roof: true, walls: 4 }));
     ok('M+digin: enclosed -> hold released (sealed), the model acts again', a4.digIn && a4.digIn.event === 'release' && a4.digIn.reason === 'sealed' && a4.prov.cat !== 'held_option', a4); }
   { const { decide } = await stack({ MINDBOT_CONTROL: 'model', SHELTER_OPTION: 'digin' }, mass([[DIGIN, 0.7]]));
     decide(drives, dusk()); await sleep(20); decide(drives, dusk());
