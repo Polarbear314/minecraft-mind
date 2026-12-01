@@ -1,0 +1,146 @@
+{
+ "schema": "preserve-scorecard/1",
+ "incumbent": {
+  "name": "incumbent",
+  "view": "gather",
+  "base": "Qwen/Qwen3-1.7B",
+  "parts": {
+   "path": "C:/Users/hrisch/Documents/minecraft-mind/logs/layers/patches/gather-v5.pt",
+   "sha256": "e04be66a4f263b6fa478cd49c366680ad0c20e7ee69c011d6a9ffb33191e3fd4",
+   "bytes": 2102325
+  },
+  "adapter": {
+   "path": "C:/Users/hrisch/Documents/minecraft-mind/logs/layers/patches/gather-a0-empty.pt",
+   "sha256": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a",
+   "bytes": 9995343
+  }
+ },
+ "candidate": {
+  "name": "candidate",
+  "view": "gather",
+  "base": "Qwen/Qwen3-1.7B",
+  "parts": {
+   "path": "C:/Users/hrisch/Documents/minecraft-mind/logs/layers/patches/gather-v5.pt",
+   "sha256": "e04be66a4f263b6fa478cd49c366680ad0c20e7ee69c011d6a9ffb33191e3fd4",
+   "bytes": 2102325
+  },
+  "adapter": {
+   "path": "C:/Users/hrisch/Documents/minecraft-mind/sandbox/lr/code/logs/layers/patches/gather-lr1.pt",
+   "sha256": "255d99b153e8868a7a107f61fd2f268f6bcb1cb449fb9c83b19593ef192ddf8c",
+   "bytes": 9994753
+  }
+ },
+ "R": {
+  "incumbent": {
+   "gather.gathering": 0.5718,
+   "gather.restraint": 0.6255
+  },
+  "candidate": {
+   "gather.gathering": 0.577,
+   "gather.restraint": 0.7131
+  }
+ },
+ "perSkill": {
+  "gather.gathering": {
+   "incumbent": {
+    "n": 383,
+    "correct": 219,
+    "acc": 0.5718,
+    "encounters": 49
+   },
+   "candidate": {
+    "n": 383,
+    "correct": 221,
+    "acc": 0.577,
+    "encounters": 49
+   },
+   "delta": {
+    "delta": 0.0052,
+    "lo": -0.0464,
+    "hi": 0.0421,
+    "clusters": 49,
+    "n": 383,
+    "boot": 2000,
+    "seed": 0
+   },
+   "drift": {
+    "role": "secondary: agreement is not competence",
+    "n": 383,
+    "matched": 383,
+    "supportMismatch": 0,
+    "missing": 0,
+    "tvMean": 0.253884,
+    "tvMax": 0.8095,
+    "klMean": 0.227041,
+    "flips": 63,
+    "flipRate": 0.1645,
+    "ties": {
+     "incumbent": 0,
+     "candidate": 0
+    }
+   }
+  },
+  "gather.restraint": {
+   "incumbent": {
+    "n": 1621,
+    "correct": 1014,
+    "acc": 0.6255,
+    "encounters": 74
+   },
+   "candidate": {
+    "n": 1621,
+    "correct": 1156,
+    "acc": 0.7131,
+    "encounters": 74
+   },
+   "delta": {
+    "delta": 0.0876,
+    "lo": 0.0645,
+    "hi": 0.1079,
+    "clusters": 74,
+    "n": 1621,
+    "boot": 2000,
+    "seed": 0
+   },
+   "drift": {
+    "role": "secondary: agreement is not competence",
+    "n": 1621,
+    "matched": 1621,
+    "supportMismatch": 0,
+    "missing": 0,
+    "tvMean": 0.221183,
+    "tvMax": 0.7035,
+    "klMean": 0.18597,
+    "flips": 285,
+    "flipRate": 0.1758,
+    "ties": {
+     "incumbent": 1,
+     "candidate": 0
+    }
+   }
+  }
+ },
+ "regressions": [],
+ "regressionRule": "95% paired encounter-cluster interval entirely below 0",
+ "drift": {
+  "role": "secondary: agreement is not competence",
+  "n": 2004,
+  "matched": 2004,
+  "supportMismatch": 0,
+  "missing": 0,
+  "tvMean": 0.227433,
+  "tvMax": 0.8095,
+  "klMean": 0.19382,
+  "flips": 348,
+  "flipRate": 0.1737,
+  "ties": {
+   "incumbent": 1,
+   "candidate": 0
+  }
+ },
+ "claims": {
+  "baselinePreservation": "measured (candidate vs serving incumbent)",
+  "retentionAcrossUpdate": "not measured: needs an UPDATED descendant scored on earlier abilities",
+  "gameplay": "not measured"
+ }
+}

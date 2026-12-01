@@ -838,3 +838,19 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
   - Probe 4 PASSED: pre-empted 3/18, projected train rows 264.
   - PROTOCOL frozen 16:51:45Z. The pipeline (pid 36396) has been running collect since 16:51:52Z; write.lock = loop-rethink.
   - See `analysis/plan-v1/loop-rethink/STATUS.md`.
+
+## 2026-12-01 01:05Z: learning-loop rethink TERMINAL: NOT LEARNED (A1 loop worked end to end; credit design failed)
+- **Collection:** 120 episodes, 0 errors; train 230 / dev 94 rows (goc had 60 / 33); pre-empted 0.16 (goc 0.52).
+- **Signal VALID:** dev soft 0.65 vs hard 0.07, cluster CI [0.39, 0.74].
+- **ONE fit:** gather-lr1.pt 255d99b1 (18.6 min).
+- **Fresh** (48 paired starts): owned acquisitions per episode P 1.625 vs C 1.292 (−0.33 [−0.79, 0.13], p = 0.19) → NOT LEARNED. All acquisitions are worse (−0.79 [−1.25, −0.31]).
+- **Mechanism:** a constant baseline (b = 0.62, pushed up by 76/76 pickups) gave every dig a negative advantage, so the candidate learned "dig less", not "dig the right block".
+- **Preservation:** RETAINED (restraint +0.088, gathering +0.005, water 0.905 vs 0.757). Applied by the rule after a disclosed bucket-key bug.
+- **Authority:** P 0.628 / C 0.554: FAIL > 70 %.
+- **Disclosed:**
+  - the fresh scorer regex bug (zero-data verdict kept; one-line fix before any outcome was read);
+  - the preserve key bug;
+  - sanity probes 1–3 drove 3 plumbing fixes before the freeze.
+- **Locks:** write.lock released 01:03:01Z. Nothing running. Live is still down, untouched.
+- **Result:** `C:/Users/hrisch/Documents/mindbot-learning-loop-rethink-result-20261130.md`.
+- **Next decision (user):** ONE new pre-registered fit on the same A1 train rows with an option-aware baseline, on new fresh seeds; or redirect to Survival's arbitration choice.

@@ -1,0 +1,75 @@
+W1130 19:55:03.391000 54556 Lib\site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<05:03,  1.02it/s]Loading weights:   1%|          | 2/311 [00:03<10:59,  2.13s/it]Loading weights:   1%|▏         | 4/311 [00:04<04:21,  1.18it/s]Loading weights:   2%|▏         | 5/311 [00:04<03:09,  1.61it/s]Loading weights:   3%|▎         | 10/311 [00:04<01:03,  4.77it/s]Loading weights:   5%|▍         | 15/311 [00:04<00:36,  8.10it/s]Loading weights:   6%|▌         | 18/311 [00:04<00:34,  8.50it/s]Loading weights:   7%|▋         | 23/311 [00:04<00:22, 12.91it/s]Loading weights:   8%|▊         | 26/311 [00:05<00:20, 13.67it/s]Loading weights:   9%|▉         | 29/311 [00:05<00:22, 12.52it/s]Loading weights:  12%|█▏        | 37/311 [00:05<00:12, 21.09it/s]Loading weights:  13%|█▎        | 41/311 [00:05<00:13, 20.23it/s]Loading weights:  15%|█▌        | 48/311 [00:05<00:10, 25.95it/s]Loading weights:  17%|█▋        | 52/311 [00:06<00:10, 25.34it/s]Loading weights:  19%|█▉        | 59/311 [00:06<00:08, 29.95it/s]Loading weights:  20%|██        | 63/311 [00:06<00:08, 28.66it/s]Loading weights:  23%|██▎       | 70/311 [00:06<00:08, 29.23it/s]Loading weights:  24%|██▍       | 74/311 [00:06<00:10, 23.62it/s]Loading weights:  26%|██▌       | 81/311 [00:07<00:08, 28.35it/s]Loading weights:  27%|██▋       | 85/311 [00:07<00:09, 24.60it/s]Loading weights:  29%|██▉       | 90/311 [00:07<00:07, 28.10it/s]Loading weights:  30%|███       | 94/311 [00:07<00:11, 19.53it/s]Loading weights:  32%|███▏      | 101/311 [00:07<00:07, 26.83it/s]Loading weights:  34%|███▍      | 105/311 [00:08<00:09, 21.36it/s]Loading weights:  37%|███▋      | 114/311 [00:08<00:06, 28.85it/s]Loading weights:  38%|███▊      | 118/311 [00:08<00:08, 22.16it/s]Loading weights:  40%|████      | 125/311 [00:08<00:07, 25.14it/s]Loading weights:  41%|████▏     | 129/311 [00:09<00:07, 24.48it/s]Loading weights:  44%|████▎     | 136/311 [00:09<00:05, 30.69it/s]Loading weights:  46%|████▌     | 142/311 [00:09<00:04, 35.80it/s]Loading weights:  48%|████▊     | 149/311 [00:09<00:04, 40.06it/s]Loading weights:  51%|█████     | 159/311 [00:09<00:03, 48.87it/s]Loading weights:  54%|█████▍    | 169/311 [00:09<00:02, 56.41it/s]Loading weights:  57%|█████▋    | 176/311 [00:09<00:02, 58.29it/s]Loading weights:  59%|█████▉    | 183/311 [00:09<00:02, 54.64it/s]Loading weights:  62%|██████▏   | 192/311 [00:10<00:02, 58.14it/s]Loading weights:  65%|██████▍   | 202/311 [00:10<00:01, 64.08it/s]Loading weights:  67%|██████▋   | 209/311 [00:10<00:01, 64.87it/s]Loading weights:  69%|██████▉   | 216/311 [00:10<00:01, 58.86it/s]Loading weights:  72%|███████▏  | 225/311 [00:10<00:01, 62.45it/s]Loading weights:  76%|███████▌  | 235/311 [00:10<00:01, 65.60it/s]Loading weights:  78%|███████▊  | 243/311 [00:10<00:01, 67.89it/s]Loading weights:  80%|████████  | 250/311 [00:11<00:00, 62.43it/s]Loading weights:  83%|████████▎ | 258/311 [00:11<00:00, 63.74it/s]Loading weights:  86%|████████▌ | 268/311 [00:11<00:00, 66.95it/s]Loading weights:  89%|████████▊ | 276/311 [00:11<00:00, 68.41it/s]Loading weights:  91%|█████████ | 283/311 [00:11<00:00, 64.29it/s]Loading weights:  94%|█████████▎| 291/311 [00:11<00:00, 63.88it/s]Loading weights:  97%|█████████▋| 301/311 [00:11<00:00, 68.99it/s]Loading weights:  99%|█████████▉| 309/311 [00:11<00:00, 69.26it/s]Loading weights: 100%|██████████| 311/311 [00:11<00:00, 26.19it/s]
+{
+ "at": "2026-12-01T01:02:39.893Z",
+ "rule": "PROTOCOL-C-ADDENDUM §3: bucket RETAINED iff not in the scorecard regressions (paired encounter bootstrap delta CI hi < 0) AND point delta >= -0.05; water: candidate picked-nothing >= parent - 0.05",
+ "scorecardError": null,
+ "restraint": "NOT ESTABLISHED",
+ "gathering": "NOT ESTABLISHED",
+ "water": "RETAINED",
+ "waterDetail": {
+  "set": "189 water questions 2026-11-23 21:58-22:03Z (schema v1; regression evidence)",
+  "n": 189,
+  "parent": {
+   "n": 189,
+   "pickedNothing": 0.7566,
+   "meanPNothing": 0.5908
+  },
+  "candidate": {
+   "n": 189,
+   "pickedNothing": 0.9048,
+   "meanPNothing": 0.5825
+  },
+  "candidateSha": "255d99b153e8868a7a107f61fd2f268f6bcb1cb449fb9c83b19593ef192ddf8c",
+  "retained": true
+ },
+ "perSkill": {
+  "gather.gathering": {
+   "incumbent": {
+    "n": 383,
+    "correct": 219,
+    "acc": 0.5718,
+    "encounters": 49
+   },
+   "candidate": {
+    "n": 383,
+    "correct": 221,
+    "acc": 0.577,
+    "encounters": 49
+   },
+   "delta": {
+    "delta": 0.0052,
+    "lo": -0.0464,
+    "hi": 0.0421,
+    "clusters": 49,
+    "n": 383,
+    "boot": 2000,
+    "seed": 0
+   }
+  },
+  "gather.restraint": {
+   "incumbent": {
+    "n": 1621,
+    "correct": 1014,
+    "acc": 0.6255,
+    "encounters": 74
+   },
+   "candidate": {
+    "n": 1621,
+    "correct": 1156,
+    "acc": 0.7131,
+    "encounters": 74
+   },
+   "delta": {
+    "delta": 0.0876,
+    "lo": 0.0645,
+    "hi": 0.1079,
+    "clusters": 74,
+    "n": 1621,
+    "boot": 2000,
+    "seed": 0
+   }
+  }
+ },
+ "retained": false
+}

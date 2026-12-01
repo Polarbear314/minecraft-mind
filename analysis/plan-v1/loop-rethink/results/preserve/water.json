@@ -1,0 +1,16 @@
+{
+ "set": "189 water questions 2026-11-23 21:58-22:03Z (schema v1; regression evidence)",
+ "n": 189,
+ "parent": {
+  "n": 189,
+  "pickedNothing": 0.7566,
+  "meanPNothing": 0.5908
+ },
+ "candidate": {
+  "n": 189,
+  "pickedNothing": 0.9048,
+  "meanPNothing": 0.5825
+ },
+ "candidateSha": "255d99b153e8868a7a107f61fd2f268f6bcb1cb449fb9c83b19593ef192ddf8c",
+ "retained": true
+}

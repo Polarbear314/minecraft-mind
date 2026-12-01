@@ -1,0 +1,29 @@
+{
+ "spec": {
+  "name": "candidate",
+  "view": "gather",
+  "base": "Qwen/Qwen3-1.7B",
+  "parts": {
+   "path": "C:/Users/hrisch/Documents/minecraft-mind/logs/layers/patches/gather-v5.pt",
+   "sha256": "e04be66a4f263b6fa478cd49c366680ad0c20e7ee69c011d6a9ffb33191e3fd4",
+   "bytes": 2102325
+  },
+  "adapter": {
+   "path": "C:/Users/hrisch/Documents/minecraft-mind/sandbox/lr/code/logs/layers/patches/gather-lr1.pt",
+   "sha256": "255d99b153e8868a7a107f61fd2f268f6bcb1cb449fb9c83b19593ef192ddf8c",
+   "bytes": 9994753
+  }
+ },
+ "manifest": "C:/Users/hrisch/Documents/minecraft-mind/.claude/worktrees/recursing-colden-0f7e92/analysis/plan-v1/gather-own-consequence/preserve/confirm-manifest.json",
+ "manifestHash": "d5d63842860a8ba6283e03cde57d15d100468a1e01b196ffb8c19268aaad4228",
+ "cases": 2004,
+ "droppedTrainedDays": 0,
+ "readout": "letters, steer_trial.score_case, PASSES=2 orders per case seeded by id",
+ "base": "Qwen/Qwen3-1.7B",
+ "files": [
+  "C:\\Users\\hrisch\\Documents\\minecraft-mind\\.claude\\worktrees\\recursing-colden-0f7e92\\analysis\\plan-v1\\loop-rethink\\results\\preserve\\candidate.jsonl"
+ ],
+ "secs": 458,
+ "gpuMemGB": 2.35,
+ "ts": "2026-12-01T01:02:38Z"
+}

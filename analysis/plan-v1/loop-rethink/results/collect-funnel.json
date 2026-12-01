@@ -1,0 +1,204 @@
+{
+ "ticks": 9643,
+ "categories": {
+  "hand_reflex": 35,
+  "hand_other": 2782,
+  "model_argmax": 5798,
+  "explored": 1027,
+  "unknown": 1
+ },
+ "shares": {
+  "hand_reflex": 0.004,
+  "hand_other": 0.288,
+  "model_argmax": 0.601,
+  "explored": 0.107,
+  "unknown": 0
+ },
+ "byLayer": {
+  "survive": 35,
+  "gather": 1227,
+  "survival": 5583,
+  "wander": 2781,
+  "make": 16,
+  "undefined": 1
+ },
+ "authority": {
+  "modelOwnTop": 0.6012651664419786,
+  "modelIncludingExplored": 0.7077672923364098
+ },
+ "roles": {
+  "answersOnTicks": {
+   "survival": 9625,
+   "gather": 9625,
+   "make": 9642
+  },
+  "nonNothingAnswers": {
+   "survival": 8584,
+   "gather": 4441,
+   "make": 193
+  },
+  "wins": {
+   "survival": 5583,
+   "gather": 1226,
+   "make": 16
+  }
+ },
+ "gather": {
+  "questions": 9001,
+  "questionsMenu2plus": 9001,
+  "menuKeys": {
+   "dig ahead": 2625,
+   "dig right": 1345,
+   "nothing": 9001,
+   "dig ahead-down": 3029,
+   "dig behind-down": 1193,
+   "dig behind": 1272,
+   "dig left": 1507,
+   "dig left-down": 815,
+   "dig right-down": 671,
+   "pickup": 1497,
+   "dig log": 553,
+   "dig ahead-up": 450,
+   "dig right-up": 414,
+   "dig left-up": 474,
+   "dig behind-up": 207
+  },
+  "answersOnTicks": 9625,
+  "gated": 0,
+  "gone": 2747,
+  "exploredAnswers": 1781,
+  "pickNonNothing": 4441,
+  "confidentOwnPick": 1608,
+  "confidentLostTo": {
+   "survival": 690,
+   "survive": 3,
+   "wander": 2,
+   "make": 1
+  },
+  "arbitrationWins": 1226,
+  "winsExplored": 314,
+  "winsResultOk": 942,
+  "answerAgeMsMedian": 1010
+ },
+ "attempts": {
+  "n": 449,
+  "byStatus": {
+   "preempted": 72,
+   "acquired": 236,
+   "broken_no_drop": 59,
+   "client_only_break": 26,
+   "ambiguous_drop": 13,
+   "drop_not_collected": 43
+  },
+  "byProvStatus": {
+   "hand:preempted": 1,
+   "explored:acquired": 37,
+   "model:preempted": 58,
+   "explored:broken_no_drop": 26,
+   "explored:client_only_break": 8,
+   "model:acquired": 199,
+   "model:client_only_break": 18,
+   "model:ambiguous_drop": 9,
+   "model:drop_not_collected": 30,
+   "model:broken_no_drop": 33,
+   "explored:drop_not_collected": 13,
+   "explored:preempted": 13,
+   "explored:ambiguous_drop": 4
+  },
+  "ownModel": 347,
+  "ownModelAcquired": 199,
+  "ownModelServerBreak": 172,
+  "independentOwnAcquisitions": 199,
+  "episodesWithAttempts": 116,
+  "keyByStatus": {
+   "pickup": {
+    "preempted": 33,
+    "acquired": 99
+   },
+   "dig log": {
+    "client_only_break": 5,
+    "acquired": 3,
+    "drop_not_collected": 3,
+    "preempted": 3
+   },
+   "dig right-up": {
+    "client_only_break": 1,
+    "acquired": 2
+   },
+   "dig ahead": {
+    "client_only_break": 3,
+    "acquired": 21,
+    "drop_not_collected": 3,
+    "broken_no_drop": 8,
+    "ambiguous_drop": 3,
+    "preempted": 1
+   },
+   "dig ahead-down": {
+    "acquired": 19,
+    "ambiguous_drop": 1,
+    "broken_no_drop": 15,
+    "drop_not_collected": 10,
+    "preempted": 10,
+    "client_only_break": 1
+   },
+   "dig right": {
+    "acquired": 12,
+    "ambiguous_drop": 2,
+    "drop_not_collected": 3,
+    "preempted": 2,
+    "client_only_break": 1
+   },
+   "dig left": {
+    "acquired": 13,
+    "broken_no_drop": 3,
+    "client_only_break": 1,
+    "drop_not_collected": 5
+   },
+   "dig left-down": {
+    "acquired": 5,
+    "broken_no_drop": 1,
+    "drop_not_collected": 1,
+    "preempted": 2,
+    "client_only_break": 2
+   },
+   "dig behind-down": {
+    "preempted": 4,
+    "broken_no_drop": 5,
+    "acquired": 8,
+    "ambiguous_drop": 1,
+    "client_only_break": 1,
+    "drop_not_collected": 1
+   },
+   "dig ahead-up": {
+    "acquired": 4,
+    "ambiguous_drop": 2,
+    "broken_no_drop": 1
+   },
+   "dig behind": {
+    "preempted": 1,
+    "acquired": 7,
+    "client_only_break": 3,
+    "drop_not_collected": 1
+   },
+   "dig right-down": {
+    "drop_not_collected": 3,
+    "acquired": 4
+   },
+   "dig left-up": {
+    "acquired": 2,
+    "preempted": 2
+   }
+  },
+  "acquiredItems": {
+   "explored:dirt": 34,
+   "explored:oak_log": 4,
+   "model:dirt": 197,
+   "model:oak_log": 3,
+   "explored:oak_stairs": 1,
+   "model:rotten_flesh": 3,
+   "model:oak_planks": 1,
+   "model:sand": 2,
+   "model:oak_fence": 2
+  }
+ }
+}

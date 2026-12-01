@@ -1,23 +1,13 @@
-# Learning-loop rethink: STATUS
+# Learning-loop rethink: STATUS (TERMINAL, 2026-12-01 01:03Z)
 
-**Current stage:** PIPELINE RUNNING since 2026-11-30T16:51:52Z: stage `collect` (15 jobs × 8 episodes × 120 s; about 4.75 h wall).
-- **Handles:** pipeline pid 36396 (`sandbox/lr/pipeline.lock`); service pid in `sandbox/lr/service.pid`; java/agent pids in `sandbox/lr/children.json`.
-- **Logs:** `sandbox/lr/pipeline.out`, `sandbox/lr/lr.log`.
-- **Development:** sanity probes 1–3 FAILED and each fixed a plumbing defect; probe 4 PASSED (`results/sanity4-pass.json`). PROTOCOL frozen at 16:51:45Z (`PROTOCOL-FROZEN.json`, agent 6da9d14).
-- The `error` field in `pipeline.json` dated 16:08 is the deliberate pre-freeze refusal test.
+**Result: NOT LEARNED.**
+- Candidate gather-lr1 vs parent: owned acquisitions per episode −0.33 [−0.79, +0.13], p = 0.19; all acquisitions −0.79 [−1.25, −0.31].
+- Preservation RETAINED (restraint +0.088, gathering +0.005, water ok).
+- Genuine model share P 0.628 / C 0.554: the > 70 % criterion FAILS.
+- Full report: `RESULT.md` (= `C:/Users/hrisch/Documents/mindbot-learning-loop-rethink-result-20261130.md`).
 
-**Owner:** session "MindBot — learning-loop rethink 2026-11-30", worktree `recursing-colden-0f7e92`.
+**Runtime:** nothing running. write.lock released 01:03:01Z. Pipeline terminal (`sandbox/lr/pipeline.json`). Live untouched and still down.
 
-**Locks:** `logs/layers/write/write.lock` = loop-rethink (taken 16:06:33Z).
+**Code:** `claude/loop-rethink` @ 6da9d14 (sandbox flags, unmerged).
 
-**Code:** `claude/loop-rethink` @ 6da9d14 (A1 + 3 probe fixes, sandbox flags).
-
-**Live:** untouched and still down.
-
-## How to continue (runnable)
-```
-cd analysis/plan-v1/loop-rethink
-node lr.js --status          # pipeline stages, lock, child pids
-node lr.js --pipeline        # resumes: collect -> rows -> signal (once) -> fit (once) -> freezeFresh -> fresh -> score (once) -> preserve (once)
-```
-The pipeline refuses to start while another pipeline pid is alive, and refuses if write.lock is held by anyone else. It never reruns a done stage, signal, fit or score. A dead pid's lock is set aside, and the pipeline resumes at the first unfinished job.
+**Next:** one user decision (RESULT.md §e). The runner never reruns a fit or a score: `lr.js --pipeline` now refuses (scorer sha changed) and the pipeline is terminal.

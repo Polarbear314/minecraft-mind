@@ -1,0 +1,28 @@
+{
+ "at": "2026-12-01T01:03:01.768Z",
+ "what": "preserve_lr.js looked up buckets \"restraint\"/\"gathering\" but the scorecard names them \"gather.restraint\"/\"gather.gathering\", so it printed NOT ESTABLISHED by a key miss. The unchanged ADDENDUM §3 rule applied to the actual keys (no re-scoring, no threshold change):",
+ "restraint": "RETAINED",
+ "gathering": "RETAINED",
+ "water": "RETAINED",
+ "deltas": {
+  "restraint": {
+   "delta": 0.0876,
+   "lo": 0.0645,
+   "hi": 0.1079,
+   "clusters": 74,
+   "n": 1621,
+   "boot": 2000,
+   "seed": 0
+  },
+  "gathering": {
+   "delta": 0.0052,
+   "lo": -0.0464,
+   "hi": 0.0421,
+   "clusters": 49,
+   "n": 383,
+   "boot": 2000,
+   "seed": 0
+  }
+ },
+ "retained": true
+}
