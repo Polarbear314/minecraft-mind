@@ -65,3 +65,19 @@ Flagged − free real damage, by horizon:
 
 - The fire penalty of a single move does **not** grow beyond C3's 4-step horizon.
 - A longer-horizon critic is therefore **not** an evidence-supported alternative route. It would only add noise; this is recorded before any CD outcome.
+
+## 06:51:38Z: scored once (terminal)
+- **CD verdict: NOT USEFUL.** C3 − S1 = −1.10 HP [−3.27, +1.15], p = .17, 48 clusters.
+  - Still guard failed: 0.081 vs 0.
+  - Deaths 0 vs 0.
+  - TRANSFER-GO = false.
+- `verdict-cd.json` sha a67a57c5…
+- 24/24 jobs, 0 errors, provenance clean.
+
+## About 07:00Z: branch rule B → STOP
+- No fit, no S5, no evaluation.
+- Post-hoc descriptive (labelled as such): into-flagged share on mixed states, C3 0.148 vs S1 0.136.
+- Manifest `DATA-MANIFEST-CD.json`: 56 files, runner shas match.
+- Clean state: no processes, ports, locks or GPU use. Live pointer still a0.
+- `RESULT.md` written, plus `C:/Users/hrisch/Documents/mindbot-survival-critic-overnight-result-20261201.md`.
+- **Ownership:** this session has finished. Nothing is running and nothing is pending except the user's next decision.

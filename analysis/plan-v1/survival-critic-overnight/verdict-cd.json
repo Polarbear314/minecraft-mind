@@ -1,0 +1,86 @@
+{
+ "rule": {
+  "MIN": 39,
+  "ALPHA": 0.05,
+  "DRAWS": 200000,
+  "SEED": 424242,
+  "BOOT": 20000,
+  "BSEED": 515151,
+  "STILL": 0.05,
+  "NOTUSEFUL_LB": -1,
+  "GO": -2
+ },
+ "verdict": "NOT USEFUL",
+ "transferGo": false,
+ "clusters": 48,
+ "pairs": 96,
+ "support": true,
+ "meanDiff": -1.0989583333333333,
+ "boot95": [
+  -3.2673958333333335,
+  1.1475
+ ],
+ "signFlipP": 0.17046914765426172,
+ "sdCluster": 7.8645356653949685,
+ "better": 26,
+ "worse": 21,
+ "tied": 1,
+ "guards": {
+  "deaths": true,
+  "still": false
+ },
+ "arms": {
+  "c3": {
+   "episodes": 96,
+   "meanDamage": 9.003437499999999,
+   "deaths": 0,
+   "zeroDamage": 19,
+   "stillShare": 0.08125,
+   "blockedMoveShare": 0,
+   "meanMovedPerEp": 33.74343749999999,
+   "steps": 1920,
+   "moves": 1573,
+   "stays": 347,
+   "actionShare": {
+    "+z": 0.135,
+    "stay": 0.181,
+    "+x": 0.309,
+    "-x": 0.063,
+    "-z": 0.312
+   },
+   "movesIntoFire": 288,
+   "fireContactSteps": 446,
+   "ignitedSteps": 300,
+   "towardZombie": 34,
+   "tieSteps": 0,
+   "agreeWithS1Greedy": 0.4427083333333333
+  },
+  "S1": {
+   "episodes": 96,
+   "meanDamage": 10.102395833333334,
+   "deaths": 0,
+   "zeroDamage": 14,
+   "stillShare": 0,
+   "blockedMoveShare": 0,
+   "meanMovedPerEp": 40.545416666666675,
+   "steps": 1920,
+   "moves": 1920,
+   "stays": 0,
+   "actionShare": {
+    "-x": 0.298,
+    "+z": 0.224,
+    "-z": 0.357,
+    "+x": 0.12
+   },
+   "movesIntoFire": 295,
+   "fireContactSteps": 555,
+   "ignitedSteps": 415,
+   "towardZombie": 6,
+   "tieSteps": 0,
+   "agreeWithS1Greedy": null
+  }
+ },
+ "files": 24,
+ "episodes": 192,
+ "scoredAt": "2026-12-01T06:51:38.816Z"
+}

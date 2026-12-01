@@ -1,0 +1,26 @@
+{
+ "note": "POST-HOC descriptive, not gating, computed after the single score",
+ "at": "2026-12-01T06:52:05.589Z",
+ "out": {
+  "c3": {
+   "mixedStates": 1165,
+   "intoFlaggedShareOfMixed": 0.148,
+   "stayShareOfMixed": 0.156,
+   "noFlagStates": 633,
+   "stayShareNoFlag": 0.25,
+   "dmgPerStepZombieWithin3": 0.478,
+   "stepsZombieWithin3": 23,
+   "burningStartShare": 0.141
+  },
+  "init": {
+   "mixedStates": 1174,
+   "intoFlaggedShareOfMixed": 0.136,
+   "stayShareOfMixed": 0,
+   "noFlagStates": 611,
+   "stayShareNoFlag": 0,
+   "dmgPerStepZombieWithin3": 1.4,
+   "stepsZombieWithin3": 5,
+   "burningStartShare": 0.2
+  }
+ }
+}
