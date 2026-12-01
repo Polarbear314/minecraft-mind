@@ -18,3 +18,4 @@
 | 16:44 | Web code (2e27ea6): env, jobs, need check, scorer. Fixtures 8/8, 7/7, 15/15. prepare6 and the WC physical probe started. |
 | 16:53 | **Cobweb physical-support criterion FAILED.** Contact after a flagged move 81 % (≥ 20 % needed), but the 4-step HP gap is only +0.35 (≥ +1.0 needed). Webs trap the body and also hinder the zombie. |
 | ~17:00 | **TERMINAL.** Per AMENDMENT-1: STOP; no need check, no further target change, no fit. See RESULT.md. No process, port or lock held; live untouched. |
+| handoff | Relinquished to the whole-creature ten-skill owner (OWNER-HANDOFF-20261201.md). Nothing held or running. |
