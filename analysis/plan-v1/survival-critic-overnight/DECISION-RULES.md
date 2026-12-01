@@ -1,6 +1,6 @@
 # Branch rules after the CD score (written 05:55Z, while the diagnostic runs; no CD outcome has been seen)
 
-During the run, only the runner's progress lines were seen. Block 1 printed one job mean per arm in the progress state. Those values do not enter any rule here, and there is no interim stopping.
+During the run, only the runner's progress lines were seen. Block 1 printed one job mean per arm in the progress state, and I saw it before writing this file: 8 episodes each, S1 8.75 vs c3 11.88. Those values are one block of 12, are not scored, and do not enter any rule here. There is no interim stopping.
 
 ## A. TRANSFER-GO (USEFUL and mean ≤ −2.0 HP) → ONE candidate S5, pre-specified now
 **Evidence for the mechanism:**
