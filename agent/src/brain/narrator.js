@@ -22,7 +22,9 @@ function situationWords(o, drives) {
   parts.push(`Health ${Math.round(o.health ?? 20)}/20, food ${o.food ?? '?'}/20.`);
   if (drives) parts.push(`Hunger ${Math.round(drives.hunger)}, fear ${Math.round(drives.fear)}, curiosity ${Math.round(drives.curiosity)} (of 100).`);
   const a = o.affordances;
-  if (a) parts.push(a.enclosed ? 'I am closed in on every side, with a roof.' : `${a.roof ? 'Something is over my head' : 'Open sky above'}, ${a.walls || 0} of 4 sides closed.`);
+  // Whole-survival DEV fact fix (2026-12-01 18:55Z, all arms): "Open sky above" only when the sky IS open over the head
+  // (affordances.skyOverhead); a covered shaft with an air gap under its roof said "Open sky above" (d7, after digging below inside).
+  if (a) parts.push(a.enclosed ? 'I am closed in on every side, with a roof.' : `${a.roof ? 'Something is over my head' : a.skyOverhead === false ? 'No sky over me: something covers me higher up' : 'Open sky above'}, ${a.walls || 0} of 4 sides closed.`);
   const hostile = (o.nearbyEntities || []).filter((e) => e.hostile).slice(0, 3).map((e) => `${e.name} ${Math.round(e.distance)} blocks away`);
   if (hostile.length) parts.push(`Hostile: ${hostile.join(', ')}.`);
   const others = (o.nearbyEntities || []).filter((e) => !e.hostile).slice(0, 4).map((e) => `${e.isPlayer ? 'a person' : e.name} ${Math.round(e.distance)} blocks away`);

@@ -108,6 +108,10 @@ async function stack(env, sv, { random = () => 0.99 } = {}) {
     const a = decide(drives, dusk());
     ok('no sample flag: argmax stay, model_argmax', a.type === 'idle' && a.prov.cat === 'model_argmax', a.prov); }
 
+  // 4b. Fact fix (all arms): covered shaft with an air gap under its roof is not "Open sky above".
+  { const { situationWords } = require('./narrator');
+    ok('words: open sky only when the sky is open', /Open sky above/.test(situationWords(dusk({}, { skyOverhead: true }), null)) && !/Open sky above/.test(situationWords(dusk({}, { skyOverhead: false, roof: false, walls: 4 }), null)) && /something covers me higher up/.test(situationWords(dusk({}, { skyOverhead: false, roof: false, walls: 4 }), null)), null); }
+
   // 5. H (all flags off) unchanged by the new code: no digIn info, no held_option.
   { const { decide } = await stack({}, mass([['stay where I am', 0.8]]));
     decide(drives, dusk()); await sleep(20); const a = decide(drives, dusk());
