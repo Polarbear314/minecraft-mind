@@ -1,0 +1,93 @@
+{
+ "parent": {
+  "file": "C:/Users/hrisch/Documents/minecraft-mind\\sandbox\\sp4\\frozen\\C1-critic-trained.json",
+  "sha": "3150ffffcafd8cf7b8f70106f1357576381c5ba53d2da5c7fbd55179d8503a28"
+ },
+ "hp": {
+  "H": 4,
+  "hidden": 64,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "epochs": 400,
+  "batch": 256,
+  "patience": 40,
+  "cost_scale": 10.0
+ },
+ "initGapVsC1": 0.0,
+ "new": "C:\\Users\\hrisch\\Documents\\minecraft-mind\\sandbox\\sc\\collect\\collect-all.jsonl",
+ "newSha": "03a0ecd63881fd188255289e07234b87f32b3ce54c55d612f424b5d78ddc6b3f",
+ "old": "C:/Users/hrisch/Documents/minecraft-mind\\sandbox\\sp4\\frozen\\C1-train-data-collect-1.jsonl",
+ "oldSha": "5df3dc33c026b89753e1957fc3e84938e95c87b324b619ded619f67836976ba0",
+ "rows": {
+  "trainNew": 2308,
+  "trainOld": 2400,
+  "valNew": 778,
+  "valOld": 800
+ },
+ "valEpisodesNew": [
+  "f003",
+  "f006",
+  "f012",
+  "f014",
+  "f016",
+  "f019",
+  "f020",
+  "f021",
+  "f022",
+  "f027",
+  "f029",
+  "f032",
+  "f039",
+  "f046",
+  "f047",
+  "f050",
+  "f054",
+  "f058",
+  "f067",
+  "f068",
+  "f073",
+  "f074",
+  "f082",
+  "f088",
+  "f095",
+  "f097",
+  "f099",
+  "f104",
+  "f106",
+  "f108",
+  "f109",
+  "f112",
+  "f114",
+  "f121",
+  "f126",
+  "f132",
+  "f144",
+  "f148",
+  "f150",
+  "f155"
+ ],
+ "mseStart": {
+  "all": 0.08487768471240997,
+  "new": 0.14609578251838684,
+  "old": 0.025343094021081924
+ },
+ "mseBest": {
+  "all": 0.03782371059060097,
+  "new": 0.04889959096908569,
+  "old": 0.027052417397499084
+ },
+ "epochs": 65,
+ "C3sha": "2006f1a5dd90cc3943f243cfc7a0f242636d8302b72f060866e697f4fbb0bb7d",
+ "fireOnNewVal": {
+  "flagged": {
+   "n": 263,
+   "pred": 4.677,
+   "obs": 4.838
+  },
+  "free": {
+   "n": 397,
+   "pred": 2.986,
+   "obs": 3.227
+  }
+ }
+}

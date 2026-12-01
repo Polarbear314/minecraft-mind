@@ -1,0 +1,41 @@
+{
+ "rule": {
+  "H": 4,
+  "MIN": 20,
+  "B": 10000,
+  "SEED": 515,
+  "unit": "dev episode cluster",
+  "support": "explored (uniform) moves only"
+ },
+ "devEpisodes": 40,
+ "explored": {
+  "nFlagged": 81,
+  "nFree": 99,
+  "episodes": 40,
+  "meanFlagged": 4.619382716049383,
+  "meanFree": 3.728888888888889,
+  "diff": 0.8904938271604941,
+  "ci95": [
+   0.1711278287461777,
+   1.618603703703704
+  ],
+  "contactFlagged": 0.7530864197530864,
+  "contactFree": 0.35353535353535354
+ },
+ "allExecutedDescriptive": {
+  "nFlagged": 263,
+  "nFree": 397,
+  "episodes": 40,
+  "meanFlagged": 4.837908745247148,
+  "meanFree": 3.2267254408060446,
+  "diff": 1.6111833044411035,
+  "ci95": [
+   1.1448227478326434,
+   2.0657139742751274
+  ],
+  "contactFlagged": 0.752851711026616,
+  "contactFree": 0.4105793450881612
+ },
+ "VALID": true,
+ "at": "2026-12-01T02:45:44.319Z"
+}

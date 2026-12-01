@@ -3,7 +3,9 @@ Owner: the Plan v1 session (branch `claude/recursing-colden-0f7e92`, merged into
 Plan: `docs/plan-v1.md` (current version v1.3). Every heading time comes from `date -u`.
 Engineering repairs, weight learning and gameplay results are reported separately.
 
-> **CURRENT AUTHORITATIVE SCOPE (since 2026-12-01 01:15Z): Survival-first cumulative learning** (user direction; brief `C:/Users/hrisch/Documents/mindbot-survival-cumulative-mission-20261130.md`). Owner: session "MindBot — cumulative Survival" (this worktree, branch `claude/recursing-colden-0f7e92`; sole runtime/GPU owner). ONE bounded SANDBOX phase: from the retained learned Survival parent S1 (3706c477..), add a SECOND Survival skill (hazard-aware evasion in fire fields) with ONE conditional weight update S4 (teacher C3 = C1 continued on S1's own fire-field experience), fresh matched S4-vs-S1 new-skill test and a separate fresh behavioural retention test of the old avoidance. Work in `analysis/plan-v1/survival-cumulative/` (RETROSPECTIVE, DESIGN, PROTOCOL, STATUS); sandbox `sandbox/sc` (MC 25572/25582, service :3018). No live change, restart, promotion, Codex or external teacher. The learning-loop rethink (Gather) is TERMINAL and its option-aware Gather refit is DEFERRED (not authorised); Gather v5+a0 / Make a0 weights are protected and not trained in this phase.
+> **RESULT 2026-12-01 05:05Z: Survival-cumulative TERMINAL, FAIL.** S4 (d7d3be47) NOT LEARNED on fresh fire fields (−0.39 dmg, p .32); retention of S1 avoidance INCONCLUSIVE (+0.73, U 1.79 > δ 1.5); full creature not run; >70 % not measured. Diagnosis: C3 learned the fire cost and the randomised signal was VALID, but the softmax(−C3) targets asked only a ~0.03 probability shift from S1. Awaiting ONE user decision (C3-direct dev diagnostic, or end the line). Report `C:/Users/hrisch/Documents/mindbot-survival-cumulative-result-20261130.md`.
+>
+> **SCOPE (since 2026-12-01 01:15Z; now terminal): Survival-first cumulative learning** (user direction; brief `C:/Users/hrisch/Documents/mindbot-survival-cumulative-mission-20261130.md`). Owner: session "MindBot — cumulative Survival" (this worktree, branch `claude/recursing-colden-0f7e92`; sole runtime/GPU owner). ONE bounded SANDBOX phase: from the retained learned Survival parent S1 (3706c477..), add a SECOND Survival skill (hazard-aware evasion in fire fields) with ONE conditional weight update S4 (teacher C3 = C1 continued on S1's own fire-field experience), fresh matched S4-vs-S1 new-skill test and a separate fresh behavioural retention test of the old avoidance. Work in `analysis/plan-v1/survival-cumulative/` (RETROSPECTIVE, DESIGN, PROTOCOL, STATUS); sandbox `sandbox/sc` (MC 25572/25582, service :3018). No live change, restart, promotion, Codex or external teacher. The learning-loop rethink (Gather) is TERMINAL and its option-aware Gather refit is DEFERRED (not authorised); Gather v5+a0 / Make a0 weights are protected and not trained in this phase.
 >
 > **PREVIOUS SCOPE (terminal, history only; was "current" 2026-11-30 04:25Z):** Gather own-consequence learning (brief `C:/Users/hrisch/Documents/mindbot-gather-own-consequence-execution-20261129.md`): ONE bounded SANDBOX Gather attempt from the actual parent Gather v5+a0 (gather-v5.pt e04be66a.. + gather-a0-empty.pt 77265102.., bytes verified = live). Stage A: sandbox-only action-owned break/drop/pickup attribution (`brain/gatherOutcome.js`, GATHER_OUTCOME=on, observes only), RED fixtures + real-server validation, real model opportunity funnel. Stage B (one fit) and C (fresh parent-vs-descendant + old Gather water/safety/restraint preservation) ONLY if A yields a valid own-experience signal with independent support. Code branch `claude/gather-oc` (never live); work in `analysis/plan-v1/gather-own-consequence/`; sandbox `sandbox/goc`. No live change, deployment, promotion or hold release even on PASS. Any arbiter/exploration change is a decision-policy intervention, not logging; explored second choices never count as model preference. Survival probe and native 3-D lines are TERMINAL (not iterated).
 >
@@ -890,4 +892,19 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
   - Python port 400/400;
   - pipeline/scorer/gate 13/13;
   - C3 and S4 builders preflighted on dev data. The preflight fixed an over-strict support rule; it is now S2's unchanged rule.
+
+## 2026-12-01 05:06Z: Survival-cumulative TERMINAL: FAIL (new skill NOT LEARNED; retention INCONCLUSIVE)
+- **Run:** protocol frozen 01:54:20Z (e669da3), then:
+  - collection: 160 eps, 0 errors, sha 03a0ecd6;
+  - C3 2006f1a5, which learned the fire cost (dev predicted 4.68 vs 2.99);
+  - signal gate VALID on randomised moves only (+0.89 [0.17, 1.62]);
+  - ONE fit, S4 d7d3be47 (16.5 GPU-min, validity PASS);
+  - 384 held-out episodes, 0 errors, provenance clean.
+- **Scored once at 05:05:15Z:**
+  - new skill: S4 − S1 = −0.39 [−2.04, 1.27], p = .32 → NOT LEARNED; moves into fire 300 vs 303;
+  - retention: +0.73, bounds [−0.33, 1.79] vs δ 1.5 → INCONCLUSIVE; still share worse; S4's repertoire narrowed toward +z.
+- **Diagnosis:** the targets requested only a ~0.03 shift (target p(fire acts) 0.368 vs S1 0.392; target argmax into fire 29.5 %).
+- **Not run:** full creature (c), per protocol. > 70 % authority not measured.
+- **State:** no locks, no processes; live untouched and still down.
+- **Next (user):** a C3-direct dev diagnostic (no fit), or end the line with S1 as the Survival result.
 

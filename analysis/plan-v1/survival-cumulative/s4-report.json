@@ -1,0 +1,191 @@
+{
+ "parent": {
+  "file": "C:/Users/hrisch/Documents/minecraft-mind\\sandbox\\sp4\\frozen\\S1-survival-sp3-a1.pt",
+  "sha": "3706c477aebb98cdda4fc6c23563216c0e7ae6e4b98993eddb9982d742f2973c"
+ },
+ "teacher": {
+  "C3sha": "2006f1a5dd90cc3943f243cfc7a0f242636d8302b72f060866e697f4fbb0bb7d",
+  "parentCritic": {
+   "file": "C:/Users/hrisch/Documents/minecraft-mind\\sandbox\\sp4\\frozen\\C1-critic-trained.json",
+   "sha": "3150ffffcafd8cf7b8f70106f1357576381c5ba53d2da5c7fbd55179d8503a28"
+  }
+ },
+ "beta": 1.0,
+ "config": {
+  "steps": 300,
+  "batch": 8,
+  "lr": 0.0002,
+  "seed": 0,
+  "replayShareOld": 0.5
+ },
+ "states": {
+  "newTrain": 1881,
+  "newDev": 657,
+  "oldTrain": 1098,
+  "oldVal": 361
+ },
+ "skippedLowSupport": 1353,
+ "startNorm": 1.8576,
+ "S1": {
+  "newDev": {
+   "n": 657,
+   "ce": 1.5379,
+   "agree": 0.589,
+   "argmax": {
+    "-x": 140,
+    "+z": 126,
+    "-z": 294,
+    "+x": 97
+   },
+   "pFireActs": 0.3922,
+   "nFireRows": 556,
+   "argmaxIntoFire": 0.3255
+  },
+  "oldVal": {
+   "n": 361,
+   "ce": 1.5487,
+   "agree": 0.352,
+   "argmax": {
+    "-z": 104,
+    "+x": 53,
+    "-x": 188,
+    "+z": 16
+   },
+   "pFireActs": 0.0,
+   "nFireRows": 0,
+   "argmaxIntoFire": 0.0
+  }
+ },
+ "curve": [
+  {
+   "step": 25,
+   "loss": 1.5804,
+   "gradNorm": 1.851,
+   "norm": 1.977,
+   "secs": 320
+  },
+  {
+   "step": 50,
+   "loss": 1.6156,
+   "gradNorm": 1.534,
+   "norm": 2.063,
+   "secs": 380
+  },
+  {
+   "step": 75,
+   "loss": 1.5562,
+   "gradNorm": 1.476,
+   "norm": 2.155,
+   "secs": 440
+  },
+  {
+   "step": 100,
+   "loss": 1.5484,
+   "gradNorm": 1.132,
+   "norm": 2.222,
+   "secs": 501
+  },
+  {
+   "step": 125,
+   "loss": 1.5753,
+   "gradNorm": 0.867,
+   "norm": 2.294,
+   "secs": 561
+  },
+  {
+   "step": 150,
+   "loss": 1.5037,
+   "gradNorm": 1.192,
+   "norm": 2.375,
+   "secs": 622
+  },
+  {
+   "step": 175,
+   "loss": 1.6192,
+   "gradNorm": 2.107,
+   "norm": 2.439,
+   "secs": 682
+  },
+  {
+   "step": 200,
+   "loss": 1.5276,
+   "gradNorm": 0.641,
+   "norm": 2.53,
+   "secs": 743
+  },
+  {
+   "step": 225,
+   "loss": 1.5064,
+   "gradNorm": 1.08,
+   "norm": 2.601,
+   "secs": 803
+  },
+  {
+   "step": 250,
+   "loss": 1.5465,
+   "gradNorm": 0.511,
+   "norm": 2.654,
+   "secs": 866
+  },
+  {
+   "step": 275,
+   "loss": 1.5392,
+   "gradNorm": 1.637,
+   "norm": 2.727,
+   "secs": 926
+  },
+  {
+   "step": 300,
+   "loss": 1.5133,
+   "gradNorm": 1.286,
+   "norm": 2.817,
+   "secs": 987
+  }
+ ],
+ "stopped": null,
+ "trainSecs": 987,
+ "stepsWithGradient": 300,
+ "adapter": {
+  "file": "C:/Users/hrisch/Documents/minecraft-mind\\sandbox\\sc\\s4\\survival-sc-S4.pt",
+  "sha": "d7d3be47aed8590f662313131ce2613682b748f53b58ce8a0080053ac810e612",
+  "norm": 2.8167
+ },
+ "S4": {
+  "newDev": {
+   "n": 657,
+   "ce": 1.5235,
+   "agree": 0.591,
+   "argmax": {
+    "+z": 148,
+    "-x": 119,
+    "-z": 305,
+    "+x": 85
+   },
+   "pFireActs": 0.3852,
+   "nFireRows": 556,
+   "argmaxIntoFire": 0.3255
+  },
+  "oldVal": {
+   "n": 361,
+   "ce": 1.5377,
+   "agree": 0.537,
+   "argmax": {
+    "-z": 118,
+    "+x": 12,
+    "+z": 216,
+    "-x": 15
+   },
+   "pFireActs": 0.0,
+   "nFireRows": 0,
+   "argmaxIntoFire": 0.0
+  }
+ },
+ "validity": {
+  "shaChanged": true,
+  "finite": true,
+  "gradAllSteps": true,
+  "meanTV_vs_S1_newDev": 0.0414,
+  "moved": true,
+  "PASS": true
+ }
+}

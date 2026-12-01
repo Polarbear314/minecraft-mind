@@ -1,0 +1,609 @@
+{
+ "created": "2026-12-01T01:54:32.391Z",
+ "jobs": "2026-12-01T01:54:32.528Z",
+ "collectDone": {
+  "collect-0.json": {
+   "at": "2026-12-01T02:07:55.299Z",
+   "secs": 764,
+   "episodes": 40,
+   "outSha": "a101c44b5f660b6cec41a4202c89c614a8c15102e46822fca9bb1ffacf1251f4"
+  },
+  "collect-1.json": {
+   "at": "2026-12-01T02:20:54.452Z",
+   "secs": 779,
+   "episodes": 40,
+   "outSha": "27c4f307cdc4370e2ae023c30b41521ad629a1d9b219c5fcfa58a5f1c49a8773"
+  },
+  "collect-2.json": {
+   "at": "2026-12-01T02:33:14.473Z",
+   "secs": 740,
+   "episodes": 40,
+   "outSha": "9269c76e3c00e0cc92dfed80b5b1183869eabd7748a020264f66b5cd4ce27b20"
+  },
+  "collect-3.json": {
+   "at": "2026-12-01T02:45:25.583Z",
+   "secs": 731,
+   "episodes": 40,
+   "outSha": "d73e93167cf16af62cfd86b6e718e567edfbbe36e2bafb52aaeed506460d328d"
+  }
+ },
+ "collectSha": "03a0ecd63881fd188255289e07234b87f32b3ce54c55d612f424b5d78ddc6b3f",
+ "c3": {
+  "at": "2026-12-01T02:45:43.969Z",
+  "sha": "2006f1a5dd90cc3943f243cfc7a0f242636d8302b72f060866e697f4fbb0bb7d",
+  "rows": {
+   "trainNew": 2308,
+   "trainOld": 2400,
+   "valNew": 778,
+   "valOld": 800
+  },
+  "mseStart": {
+   "all": 0.08487768471240997,
+   "new": 0.14609578251838684,
+   "old": 0.025343094021081924
+  },
+  "mseBest": {
+   "all": 0.03782371059060097,
+   "new": 0.04889959096908569,
+   "old": 0.027052417397499084
+  },
+  "fireOnNewVal": {
+   "flagged": {
+    "n": 263,
+    "pred": 4.677,
+    "obs": 4.838
+   },
+   "free": {
+    "n": 397,
+    "pred": 2.986,
+    "obs": 3.227
+   }
+  }
+ },
+ "signal": {
+  "at": "2026-12-01T02:45:44.334Z",
+  "VALID": true,
+  "explored": {
+   "nFlagged": 81,
+   "nFree": 99,
+   "episodes": 40,
+   "meanFlagged": 4.619382716049383,
+   "meanFree": 3.728888888888889,
+   "diff": 0.8904938271604941,
+   "ci95": [
+    0.1711278287461777,
+    1.618603703703704
+   ],
+   "contactFlagged": 0.7530864197530864,
+   "contactFree": 0.35353535353535354
+  },
+  "line": "SIGNAL {\"VALID\":true,\"explored\":{\"nFlagged\":81,\"nFree\":99,\"episodes\":40,\"meanFlagged\":4.619382716049383,\"meanFree\":3.728888888888889,\"diff\":0.8904938271604941,\"ci95\":[0.1711278287461777,1.618603703703704],\"contactFlagged\":0.7530864197530864,\"contactFree\":0.35353535353535354}}"
+ },
+ "s4": {
+  "at": "2026-12-01T03:06:06.005Z",
+  "validity": {
+   "shaChanged": true,
+   "finite": true,
+   "gradAllSteps": true,
+   "meanTV_vs_S1_newDev": 0.0414,
+   "moved": true,
+   "PASS": true
+  },
+  "adapter": {
+   "file": "C:/Users/hrisch/Documents/minecraft-mind\\sandbox\\sc\\s4\\survival-sc-S4.pt",
+   "sha": "d7d3be47aed8590f662313131ce2613682b748f53b58ce8a0080053ac810e612",
+   "norm": 2.8167
+  },
+  "trainSecs": 987,
+  "states": {
+   "newTrain": 1881,
+   "newDev": 657,
+   "oldTrain": 1098,
+   "oldVal": 361
+  },
+  "S1": {
+   "newDev": {
+    "n": 657,
+    "ce": 1.5379,
+    "agree": 0.589,
+    "argmax": {
+     "-x": 140,
+     "+z": 126,
+     "-z": 294,
+     "+x": 97
+    },
+    "pFireActs": 0.3922,
+    "nFireRows": 556,
+    "argmaxIntoFire": 0.3255
+   },
+   "oldVal": {
+    "n": 361,
+    "ce": 1.5487,
+    "agree": 0.352,
+    "argmax": {
+     "-z": 104,
+     "+x": 53,
+     "-x": 188,
+     "+z": 16
+    },
+    "pFireActs": 0,
+    "nFireRows": 0,
+    "argmaxIntoFire": 0
+   }
+  },
+  "S4": {
+   "newDev": {
+    "n": 657,
+    "ce": 1.5235,
+    "agree": 0.591,
+    "argmax": {
+     "+z": 148,
+     "-x": 119,
+     "-z": 305,
+     "+x": 85
+    },
+    "pFireActs": 0.3852,
+    "nFireRows": 556,
+    "argmaxIntoFire": 0.3255
+   },
+   "oldVal": {
+    "n": 361,
+    "ce": 1.5377,
+    "agree": 0.537,
+    "argmax": {
+     "-z": 118,
+     "+x": 12,
+     "+z": 216,
+     "-x": 15
+    },
+    "pFireActs": 0,
+    "nFireRows": 0,
+    "argmaxIntoFire": 0
+   }
+  }
+ },
+ "s4Sha": "d7d3be47aed8590f662313131ce2613682b748f53b58ce8a0080053ac810e612",
+ "evalJobs": {
+  "at": "2026-12-01T03:06:06.246Z",
+  "n": 48,
+  "sha": {
+   "newT-000-init.json": "d99c2edd44197101c3433c8fcdb274dc5d6b3f8c47807f5f3cb7bd12e6179e6d",
+   "newT-001-trained.json": "efb5368b213663134f9c1ae4b6a50af3b2ada9e8571f29e7d2427f6bb288560b",
+   "newT-010-trained.json": "585e61bde1cd704925eb2ae1d5a16f3d8793c98426610107ebd1bc93446aa66d",
+   "newT-011-init.json": "9be88581d8b065a91f6ce36411d24be957e58b1e6565c848ed2fe4bbdb3bc5d2",
+   "newT-020-init.json": "ef1712e4c9e80f0ac562925740fb13990564f3304bf612dbd556451f20179404",
+   "newT-021-trained.json": "18561974496d896d445c607061623788168ed60c7542f1ca6e65b4cc854173dc",
+   "newT-030-trained.json": "dafe65ac53dc777b808a1392f5fa776ff0356cef59a79c75737450bf22aa9c6d",
+   "newT-031-init.json": "0ae72451dc7eb3308c56d9b5fd7696a16f76390918be0ec822bed09bde9d6cf9",
+   "newT-040-init.json": "29a1f6388e223893aef6e012deb402a8b9345617eba3c951cf03dfef3bb673d3",
+   "newT-041-trained.json": "3a68216b23b19f2f38954e92ae13a6dd3adbd15cd63c8de623c7895ab6ca6315",
+   "newT-050-trained.json": "46db4d9439b16cc41c7659ac92ecac4d15e326af9ff285b46b94df9d7373bafb",
+   "newT-051-init.json": "0c3456788f5de350ef8605f2fe381e381f6a6a849833eabcafa269b63ee478d0",
+   "newT-060-init.json": "c9925fe9095efda8bf82bddbe72cccc296d8d192c41f53f644377e4807c95148",
+   "newT-061-trained.json": "57dd97266fe1cb6511241357fb1949e1839cda1ad99663117125f0004a17f096",
+   "newT-070-trained.json": "da8783d135bbc59001453141d388e0a6ced5a7e43f4ac51a9d921d133aa795b3",
+   "newT-071-init.json": "372a08810c90789046dd9bbd3228975db7568146a126297bf9bb1eab25bb4d1d",
+   "newT-080-init.json": "47e1971419d8e448a492764911bbe99266b15ffe5ccd509266b9719e43ab8fe3",
+   "newT-081-trained.json": "36a55c07d6fad5b25226fdccec113eccd900e06aca5334fcc458ef80adb1f191",
+   "newT-090-trained.json": "69e1259c08900dcbd94536fd09411134394db5673e0923a9d8e573840be7dd5a",
+   "newT-091-init.json": "b4da297cd8f41c7144049b5ba6de3b829d261cc2d073b1c3e2506013afbf673a",
+   "newT-100-init.json": "145cac7f981e011910e48d1ba0090acecdaf791806514d058df2b94c31480f67",
+   "newT-101-trained.json": "7fc83025fbb84b06e833b0cc06efc086e9517597689daa6a2a7769cac4ca3a37",
+   "newT-110-trained.json": "1f594afcee0796349bd0b5285a4d761d60f8a9968dab9394dfa792bbe74ec5df",
+   "newT-111-init.json": "b4c37c1464e2b7674cf4f96a4a0891041391a04f65db13931529e42547fcef2b",
+   "oldT-000-init.json": "d5b1134be301c6b09540d4c387cad84b2b95bc4c0620054d6f526f207684604e",
+   "oldT-001-trained.json": "b74c42e02a8ce68ee17f5f5afbfca811dcc8f601451513989a7b35ea5d40eebe",
+   "oldT-010-trained.json": "0ecb57e045fbe5a8c02081f0b117e771f7fedb105a5ae40fad66f3b80dc564d7",
+   "oldT-011-init.json": "f2b5518637eab9b75e2914f54ed6752a3c6c903dc160ca5c5dc9b488c7c409ea",
+   "oldT-020-init.json": "44f58e89bf0883cb999810f1d5d01ebd0d81c23e704d998bcc0a7f563b39d411",
+   "oldT-021-trained.json": "1992ae562fb02fea549797e4c257ed0f45f3018e81fdff308a026ed6c6e1d257",
+   "oldT-030-trained.json": "c688c5912a26aba2daeaa8e4028ebd255d3ab7742e9013c70febe6e586741141",
+   "oldT-031-init.json": "364c17ff9319a859c2140ed6e2094e78da257e1b0ec0e49b88f41397866b58cf",
+   "oldT-040-init.json": "a0bbeeed0ec003cb33af0fa3b778852cea62a7baab03784f31a4873d82d00a3c",
+   "oldT-041-trained.json": "70106ee35e756ca069c300b32ea9024768729d672a4ede7d310bb86d247ffeba",
+   "oldT-050-trained.json": "5bc7cb9a39916f304b34154bcf86c5bd8b2e5eca06aca5964b7f04bda43791a1",
+   "oldT-051-init.json": "a60d694945641650fa7f1351f8aa987d951f41f4a2677648646710f28d51ae6b",
+   "oldT-060-init.json": "59f16272c2c477bfc94c47bbe487baae0857ca47af533edb0a258345e554b5e9",
+   "oldT-061-trained.json": "8d9ffb406b7775b129cb1ad2012e16a6548e63c5556018fc5b79b2ad8594abb1",
+   "oldT-070-trained.json": "fb35ce478baca84194fdcf3b5b1d4ea6e5bd88b3ee87b30d82f0dba6cd7e71be",
+   "oldT-071-init.json": "eefdd64d40ebf9652172019b0cdfa7db1e13eca5cd86a56253bdae2a782d6d9b",
+   "oldT-080-init.json": "e0c247cda45d189163d04f59126e1ccd4cb6c4c036f67eb55e2523dcbfea47c5",
+   "oldT-081-trained.json": "58b9caa0eff9cc86d682d3965a877014625d712f020f903725839e282759edc0",
+   "oldT-090-trained.json": "72c466be0f8689223cb7846844671ced77dc72929ca8588ae21efd6c817ed01d",
+   "oldT-091-init.json": "741410d05cab65849ee0df8360f249024e798775f911cecdc77b148be2336ce4",
+   "oldT-100-init.json": "d8a7b48134c091d982e9cb0bd54c814d0909350f9b3ffb309a479eb3e3f61605",
+   "oldT-101-trained.json": "75004b11b221325c0518c61ee18d60071a48845105f7eedd388458a44d40e17b",
+   "oldT-110-trained.json": "7bb4034e3a8099e7c25f9560f6e05428adb988fc914691c4bd6887d9029a7e17",
+   "oldT-111-init.json": "ffcc6146a368dcbc63a64eb59bc968e1756ef143ca01352a521a6cddd18e2852"
+  }
+ },
+ "evalDone": {
+  "newT-000-init.json": {
+   "at": "2026-12-01T03:09:46.010Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 173,
+   "episodes": 8,
+   "outSha": "52e60526b50ca0ffecded52283bfaee9c9dd4d501025ed17ad8e815ad165ae59"
+  },
+  "newT-001-trained.json": {
+   "at": "2026-12-01T03:12:16.565Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 150,
+   "episodes": 8,
+   "outSha": "1f4aa7438e490b9385a5c9551d19f297abfd0e9c2f579ea3d2c388e0d09f67cb"
+  },
+  "newT-010-trained.json": {
+   "at": "2026-12-01T03:15:07.916Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 171,
+   "episodes": 8,
+   "outSha": "3a64553ecf8e6836a6ec7801028f774f26a7c3ede2001e58c21fa00e0a75de71"
+  },
+  "newT-011-init.json": {
+   "at": "2026-12-01T03:17:55.700Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 168,
+   "episodes": 8,
+   "outSha": "793f6a7926811622831830ad3e6ce2f6967ac4329100b1805ced47402a7ff937"
+  },
+  "newT-020-init.json": {
+   "at": "2026-12-01T03:20:27.777Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 152,
+   "episodes": 8,
+   "outSha": "5f4ebe227b419110dc132f542582b741c26983e1a1c22d23141ac6eb9445697f"
+  },
+  "newT-021-trained.json": {
+   "at": "2026-12-01T03:22:56.935Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 149,
+   "episodes": 8,
+   "outSha": "b0354c0e07260f4a4d24bc1d649643bff6869bac93590ce5c2b7cf186a10bf1f"
+  },
+  "newT-030-trained.json": {
+   "at": "2026-12-01T03:25:30.359Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 153,
+   "episodes": 8,
+   "outSha": "fc0016808635cf5d30c27d288655838464be3a4b8d9d6b891c6537c704d91017"
+  },
+  "newT-031-init.json": {
+   "at": "2026-12-01T03:28:01.172Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 151,
+   "episodes": 8,
+   "outSha": "73b0e388f1ba2700cb7954c25fc0ea92a22c840907a1968ee19ef3d6bd543229"
+  },
+  "newT-040-init.json": {
+   "at": "2026-12-01T03:30:42.985Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 162,
+   "episodes": 8,
+   "outSha": "ace95bcbec5ccee9788b5ad7a7c6ac8cc1ac00b356ecced62382f859faa1db1f"
+  },
+  "newT-041-trained.json": {
+   "at": "2026-12-01T03:33:14.175Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 151,
+   "episodes": 8,
+   "outSha": "33e46e8e1cf5265fd915c1dce36103a93486cd6bea5d4d41fd6fa6abd1afa7ea"
+  },
+  "newT-050-trained.json": {
+   "at": "2026-12-01T03:35:38.577Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 144,
+   "episodes": 8,
+   "outSha": "7a036a585f27ce7d8270b3924c2a2f5a9609d2b2012073116dd68b883a783abe"
+  },
+  "newT-051-init.json": {
+   "at": "2026-12-01T03:38:10.930Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 152,
+   "episodes": 8,
+   "outSha": "61fd615c31f37eb79788b3b75e960baffd22ebcf9ec32987881db98ac58c4a37"
+  },
+  "newT-060-init.json": {
+   "at": "2026-12-01T03:40:47.543Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 156,
+   "episodes": 8,
+   "outSha": "c3463872f94f37799889adda6facb22308c3df1f4cd8318b5a76db9a720c3d7a"
+  },
+  "newT-061-trained.json": {
+   "at": "2026-12-01T03:43:20.415Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 153,
+   "episodes": 8,
+   "outSha": "42c6eb7b1d8ce05ea903b2597c5ed43589c4dece4b205bf6253d3183f8949d65"
+  },
+  "newT-070-trained.json": {
+   "at": "2026-12-01T03:46:00.941Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 160,
+   "episodes": 8,
+   "outSha": "627f36b50916010e817bac977f668035286b52b1bbdf84bc1d2ec7df270c7938"
+  },
+  "newT-071-init.json": {
+   "at": "2026-12-01T03:48:26.881Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 146,
+   "episodes": 8,
+   "outSha": "ee30184b334d06523c02bdc6ad1b02e6863b18e012384c81024285abf998fdaa"
+  },
+  "newT-080-init.json": {
+   "at": "2026-12-01T03:51:05.628Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 159,
+   "episodes": 8,
+   "outSha": "786ad29d95daa7298e07fa1984a925f9eec6c925d0c6f923eee55bfa088adb9b"
+  },
+  "newT-081-trained.json": {
+   "at": "2026-12-01T03:53:42.206Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 156,
+   "episodes": 8,
+   "outSha": "a7e2a92b55eff367d47f05d1afdce12511e8e235e381fd2ab3bb979e4e2cb7b6"
+  },
+  "newT-090-trained.json": {
+   "at": "2026-12-01T03:56:10.180Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 148,
+   "episodes": 8,
+   "outSha": "2030b5d40ee50dd53d5235786641b66646bc7e04ba9e14b37b90f8bd659435a1"
+  },
+  "newT-091-init.json": {
+   "at": "2026-12-01T03:58:33.228Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 142,
+   "episodes": 8,
+   "outSha": "87c25cbaa386756d277d0faad3edc232ff10f01b6bfafe239e0bf6ef7723031b"
+  },
+  "newT-100-init.json": {
+   "at": "2026-12-01T04:01:10.872Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 157,
+   "episodes": 8,
+   "outSha": "c10e59ed8cd04fd41e6e3fef604673f8fd7b3d4007cef4b3778f521b1f476ee3"
+  },
+  "newT-101-trained.json": {
+   "at": "2026-12-01T04:03:45.023Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 154,
+   "episodes": 8,
+   "outSha": "c6a4a15878bda5fd7df9ca1f97dcf98ab3c016feb38deed3c9c291162166e512"
+  },
+  "newT-110-trained.json": {
+   "at": "2026-12-01T04:06:18.782Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 154,
+   "episodes": 8,
+   "outSha": "cbd310a2de71f3e5460c06b14318062f67f511a487dd566543313f75207c1680"
+  },
+  "newT-111-init.json": {
+   "at": "2026-12-01T04:08:47.848Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 148,
+   "episodes": 8,
+   "outSha": "d3564cd415202fdf1b0aeb869c30bc334ba420d8d4fd5da304cd4b166b3a7552"
+  },
+  "oldT-000-init.json": {
+   "at": "2026-12-01T04:11:08.475Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 140,
+   "episodes": 8,
+   "outSha": "bc5adc330b5fcbac2429359b30e04cfbcfbea99650e56a4a47475be1c14c495f"
+  },
+  "oldT-001-trained.json": {
+   "at": "2026-12-01T04:13:29.443Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 141,
+   "episodes": 8,
+   "outSha": "ac9765e0ba1721b8da6c3e5164455c9355917315d1f921bec7c0991e5d41492f"
+  },
+  "oldT-010-trained.json": {
+   "at": "2026-12-01T04:15:50.227Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 141,
+   "episodes": 8,
+   "outSha": "20f42010af6e6d97b98d7cb9a25d431e993844320f482ffae6c101abfb55c085"
+  },
+  "oldT-011-init.json": {
+   "at": "2026-12-01T04:18:10.111Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 140,
+   "episodes": 8,
+   "outSha": "47be0609163c02677bf2b9d1ebbfc8cbaf17a560f7b221ce1825fee75ae5eeea"
+  },
+  "oldT-020-init.json": {
+   "at": "2026-12-01T04:20:32.722Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 142,
+   "episodes": 8,
+   "outSha": "b803822e3ee973a3783fada609874a02d6b263cd114e86b55cd06274250339dd"
+  },
+  "oldT-021-trained.json": {
+   "at": "2026-12-01T04:22:53.217Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 140,
+   "episodes": 8,
+   "outSha": "ab2ce4a7b6446c78abf7b8fb89ffc4c59be65cd48a4936b853398929e6853268"
+  },
+  "oldT-030-trained.json": {
+   "at": "2026-12-01T04:25:14.549Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 141,
+   "episodes": 8,
+   "outSha": "9d7441d480e7ee8ae0d0ce37c6b0b3b9b4f238128f6b9871ee138ca73ef47e32"
+  },
+  "oldT-031-init.json": {
+   "at": "2026-12-01T04:27:34.742Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 140,
+   "episodes": 8,
+   "outSha": "a740599db7989bdb513eaf7a96a15952dd3834df7ff77defb98ea3683cf311bc"
+  },
+  "oldT-040-init.json": {
+   "at": "2026-12-01T04:29:55.311Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 140,
+   "episodes": 8,
+   "outSha": "39c501b5ae40497beab3bf6a8e83ba0c89453cf591a2e8ff15112d3077f0157f"
+  },
+  "oldT-041-trained.json": {
+   "at": "2026-12-01T04:32:16.544Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 141,
+   "episodes": 8,
+   "outSha": "0a190069f6541571c2b8929f6bc59b34968d6496882a6b09036281ba0d3b27be"
+  },
+  "oldT-050-trained.json": {
+   "at": "2026-12-01T04:34:39.185Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 142,
+   "episodes": 8,
+   "outSha": "ce55f8ace022e97dcb2c3f0b7caff2966ebf0d991fc3e58b92ce495e2b2294bc"
+  },
+  "oldT-051-init.json": {
+   "at": "2026-12-01T04:37:00.640Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 141,
+   "episodes": 8,
+   "outSha": "b0539e9bd8fa17ea64fe9bdf9624b162cae095e0e601df7f46376842b7f3fc4d"
+  },
+  "oldT-060-init.json": {
+   "at": "2026-12-01T04:39:23.902Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 143,
+   "episodes": 8,
+   "outSha": "f3e121175707409ebe65bcb921efa89370e981a60e1e8455ce16350cbb4d8bf8"
+  },
+  "oldT-061-trained.json": {
+   "at": "2026-12-01T04:41:46.933Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 143,
+   "episodes": 8,
+   "outSha": "4014989d5782d38e19217b67b0094529ca2823f9cae4f98c28a1155beecdef9b"
+  },
+  "oldT-070-trained.json": {
+   "at": "2026-12-01T04:44:10.482Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 143,
+   "episodes": 8,
+   "outSha": "dc11605d6a642daad91e1668862805634c0037303c6592ed154494cfcb5edd83"
+  },
+  "oldT-071-init.json": {
+   "at": "2026-12-01T04:46:32.363Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 142,
+   "episodes": 8,
+   "outSha": "9c25f349d442e61c1d48d5c2baf1061a1501bf48881483a105ee11d745415be4"
+  },
+  "oldT-080-init.json": {
+   "at": "2026-12-01T04:48:53.640Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 141,
+   "episodes": 8,
+   "outSha": "dea3ce95aafa3e2c7c57f6e5c937ecdce3df57f298ed2a03c16db7bbfe35ace5"
+  },
+  "oldT-081-trained.json": {
+   "at": "2026-12-01T04:51:13.906Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 140,
+   "episodes": 8,
+   "outSha": "8feb62807ba6ff08822423841e6848ca75924ef3e7b4a124bb3dcb065cb4736f"
+  },
+  "oldT-090-trained.json": {
+   "at": "2026-12-01T04:53:33.040Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 139,
+   "episodes": 8,
+   "outSha": "ec23ff31e0e408f09130ba72a3d6f205b17a53f979e87e57878d780661017a26"
+  },
+  "oldT-091-init.json": {
+   "at": "2026-12-01T04:55:52.186Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 139,
+   "episodes": 8,
+   "outSha": "3e3e0d239be086f4af00537599aac12d749f3f8156665806bab4538c3e16be47"
+  },
+  "oldT-100-init.json": {
+   "at": "2026-12-01T04:58:11.803Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 139,
+   "episodes": 8,
+   "outSha": "d2ba9b5a3c68ea1388a631dee384811c0e26ff0c2f77f7871bf81f5be0386a4c"
+  },
+  "oldT-101-trained.json": {
+   "at": "2026-12-01T05:00:32.543Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 141,
+   "episodes": 8,
+   "outSha": "ba31f79a1afe18e7b9efa0a3ac72ece8398bc1d6117a4e742365360aeb865b68"
+  },
+  "oldT-110-trained.json": {
+   "at": "2026-12-01T05:02:52.120Z",
+   "arm": "trained",
+   "patch": "S4",
+   "secs": 139,
+   "episodes": 8,
+   "outSha": "c8e897440d3bd3e9d432c8931baed9235dee3bcc5837777924d993f1c2a71996"
+  },
+  "oldT-111-init.json": {
+   "at": "2026-12-01T05:05:11.574Z",
+   "arm": "init",
+   "patch": "S1",
+   "secs": 139,
+   "episodes": 8,
+   "outSha": "946b7b3db0f2edc3aaa3bb7209bc4a5edb50ec4f9adc800944bb725baa9e3dd7"
+  }
+ },
+ "score": "2026-12-01T05:05:15.445Z",
+ "verdict": "VERDICT {\"scAB\":\"FAIL\",\"newSkill\":{\"verdict\":\"NOT LEARNED\",\"mean\":-0.3870833333333333,\"p\":0.3245833770831146,\"clusters\":48,\"guards\":{\"deaths\":true,\"still\":true}},\"retention\":{\"verdict\":\"INCONCLUSIVE\",\"mean\":0.7309375,\"upper95\":1.793379741031784,\"lower95\":-0.33150474103178396,\"clusters\":48},\"matrix\":{\"S1\":{\"old\":2.4375,\"new\":9.977395833333333},\"S4\":{\"old\":3.1684375,\"new\":9.590312500000001}}}",
+ "finished": "2026-12-01T05:05:15.508Z"
+}
