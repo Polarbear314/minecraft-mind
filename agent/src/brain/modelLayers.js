@@ -46,6 +46,14 @@ const SURE = 0.35; // in 'on' mode, below this the layer stays quiet
 // tick to the hand-written wander; a pick no longer on the current menu is replaced by the answer's highest-ranked
 // option that IS on it (logged as valid_argmax). 'nothing' still yields. Read when the layers are created.
 const controlModel = () => (process.env.MINDBOT_CONTROL || '').trim().toLowerCase() === 'model';
+// Whole-creature survival increment (analysis/plan-v1/whole-survival-ten-skills/DESIGN.md; SANDBOX ONLY, default off = unchanged):
+// SHELTER_OPTION=digin offers Survival ONE option-level shelter act in the evening: "dig in for the night". Survival's model chooses
+// it (or not); its motor steps (dig below to two deep, then seal over the head / an open side) are executed by layers.js as a HELD
+// option, logged as held_option ticks (never counted as model choices). SURVIVAL_SAMPLE=on (collection only): Survival's acting pick is
+// drawn once per answer from the model's own averaged probabilities over the acts still on the current menu (logged model_sample).
+const DIG_IN = () => (process.env.SHELTER_OPTION || '').trim().toLowerCase() === 'digin';
+const SURVIVAL_SAMPLE = () => (process.env.SURVIVAL_SAMPLE || '').trim().toLowerCase() === 'on';
+const DIG_IN_TEXT = 'dig in for the night: dig down two blocks where I stand and seal a block over my head';
 const MEMORIES = 3;
 const MAKE_CHOICES = 6; // craftable things offered to Make at once (besides planks / table / bread)
 const PASSES = 2; // each question asked this many times, options shuffled, probabilities averaged
@@ -115,6 +123,7 @@ function menuFor(layer, o, { planStep = null } = {}) {
   const add = (key, text, act) => out.push({ key, text, act });
   const shelterActs = () => {
     if (a.canDigBelow) add('dig below', 'dig down where I stand', { type: 'dig', at: 'below' });
+    if (DIG_IN() && isEvening(o) && !a.enclosed && a.canDigBelow) add('dig in', DIG_IN_TEXT, { type: 'digIn' });
     // Plan v1.6 candidate (ACT_STEP_UP=on; default off, so the live menu is unchanged): one staircase step up,
     // offered whenever the body could physically take it; the model decides when.
     if (STEP_UP && a.canStepUp) add('step up', 'dig a step and climb one block up', { type: 'stepUp' });
@@ -271,6 +280,23 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
   function actForModel(answer) {
     if (answer.unsafe) { answer.yieldWhy = 'unsafe'; return null; }
     let key = answer.key; let how = 'argmax'; let p = answer.p; let tie = !!answer.tie;
+    if (answer.layer === 'survival' && SURVIVAL_SAMPLE()) {
+      // Own-distribution sample, drawn ONCE per answer over the acts still on the current menu (renormalised).
+      if (answer.sampledKey === undefined) {
+        const valid = (answer.ranked || []).filter((r) => !answer.current || r.key in answer.current);
+        const z = valid.reduce((t, r) => t + r.p, 0);
+        let u = random() * z; answer.sampledKey = valid.length ? valid[valid.length - 1].key : null;
+        for (const r of valid) { u -= r.p; if (u <= 0) { answer.sampledKey = r.key; break; } }
+      }
+      const sk = answer.sampledKey;
+      if (sk == null || (answer.current && !(sk in answer.current))) { answer.yieldWhy = 'gone'; return null; }
+      if (sk === 'nothing') { answer.yieldWhy = 'nothing'; return null; }
+      const r = (answer.ranked || []).find((x) => x.key === sk);
+      const act = answer.current ? answer.current[sk] : r && r.act;
+      if (!act) { answer.yieldWhy = 'nothing'; return null; }
+      answer.pickInfo = { how: 'sample', key: sk, argmax: answer.key, p: r ? r.p : null, tie: false };
+      return { ...act };
+    }
     if (answer.current && !(key in answer.current)) {
       const valid = (answer.ranked || []).filter((r) => r.key in answer.current);
       if (!valid.length) { answer.yieldWhy = 'gone'; return null; }
@@ -328,4 +354,4 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
   };
 }
 
-module.exports = { createModelLayers, menuFor, gatherSafe, itemsWords, liquidWords, JOB, EVERY, NOTHING, SERVICE };
+module.exports = { DIG_IN_TEXT, createModelLayers, menuFor, gatherSafe, itemsWords, liquidWords, JOB, EVERY, NOTHING, SERVICE };

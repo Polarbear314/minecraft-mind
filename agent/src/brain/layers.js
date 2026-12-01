@@ -75,6 +75,31 @@ const PREP_FOOD = 18; // eat up to this before dark, if carrying food
 // with the body out in the open; before that, digs at air and impossible placements).
 const REFUSALS = 5;
 const SET_ASIDE_MS = 2 * 60 * 1000;
+// Whole-creature survival increment (SHELTER_OPTION=digin, SANDBOX ONLY; analysis/plan-v1/whole-survival-ten-skills/DESIGN.md):
+// once Survival's MODEL chose "dig in" (modelLayers.js), the option is HELD: each tick the body takes the next physical step
+// (dig below until two below where it began, then set a carried block over the head, then any open side) until the body is
+// enclosed, a reflex (Survive) needs the body, it is day, nothing more can be done, or DIG_IN_MAX_MS passes. Held ticks are
+// logged prov.cat = 'held_option' (scaffolding, NOT model choices); only the choosing tick is the model's.
+const DIG_IN_DEPTH = 2;
+const DIG_IN_MAX_MS = 30000;
+const DIG_IN_MAX_STEPS = 24;
+/** The next physical step of a held dig-in, or { release: reason }. Pure (exported for fixtures). */
+function digInStep(o, hold, nowMs) {
+  if (!isEvening(o)) return { release: 'day' };
+  if (nowMs - hold.since > DIG_IN_MAX_MS) return { release: 'timeout' };
+  if (hold.steps >= DIG_IN_MAX_STEPS) return { release: 'steps' };
+  const a = o.affordances;
+  if (!a || !o.position) return { release: 'no_body' };
+  if (a.enclosed) return { release: 'sealed' };
+  const depth = hold.startY - Math.floor(o.position.y);
+  if (depth < 0) return { release: 'moved_up' };
+  if (depth < DIG_IN_DEPTH && a.canDigBelow) return { type: 'dig', at: 'below' };
+  const blocks = (a.placeable || []).length > 0;
+  if (!a.roof && blocks && (a.canPlace || []).includes('above')) return { type: 'place', at: 'above' };
+  const side = (a.canPlace || []).find((d) => ['ahead', 'behind', 'left', 'right', 'ahead-up', 'behind-up', 'left-up', 'right-up'].includes(d));
+  if ((a.walls || 0) < 4 && blocks && side) return { type: 'place', at: side };
+  return { release: blocks ? 'cannot_seal' : 'no_blocks' };
+}
 
 /** An act as a model layer's menu key (brain/modelLayers.js menuFor), or 'nothing'. */
 const keyOf = (p) => (!p ? 'nothing' : p.plan ? 'plan step' : p.type === 'idle' ? 'stay'
@@ -116,6 +141,7 @@ function createLayerStack({
   // Refusals: what the body said about the last act (loop.js puts it on the act as .result).
   let lastAct = null;
   const refused = new Map(); // act key -> { n, until, reason }
+  let digHold = null; // SHELTER_OPTION=digin: { startY, since, steps, startTs }
   function noteRefusals() {
     if (!lastAct || !lastAct.result || lastAct.layer === 'survive') return;
     const k = keyOf(lastAct);
@@ -370,6 +396,7 @@ function createLayerStack({
     const proposed = {};
     for (const [n, pr] of Object.entries(proposals)) if (pr) proposed[n] = keyOf(pr);
     const base = { control: modelLayers && modelLayers.control || 'hybrid', proposed, preempted: voices.slice(1), roles: out.roles };
+    if (act.held) return { ...base, cat: 'held_option', role: layer, option: act.held.option, step: act.held.step };
     if (act.learned) {
       const i = out.info[layer];
       if (!i) return { ...base, cat: 'unknown', role: layer };
@@ -478,6 +505,31 @@ function createLayerStack({
     act.voices = voices;
     if (Object.keys(learnedOut.shadow).length) act.shadow = learnedOut.shadow;
     if (learnedOut.learnedBy.includes(layer)) act.learned = layer;
+    // SHELTER_OPTION=digin: start / continue / end a held dig-in (a reflex always wins and ends it).
+    let holdInfo = null;
+    if (act.type === 'digIn') {
+      const pos = o.position;
+      if (layer === 'survival' && act.learned === 'survival' && pos) {
+        digHold = { startY: Math.floor(pos.y), since: now(), steps: 0, startTs: new Date(now()).toISOString() };
+        const st = digInStep(o, digHold, now());
+        if (st.release) { holdInfo = { option: 'dig in', event: 'start_release', reason: st.release }; digHold = null; delete act.type; Object.assign(act, { type: 'idle' }); }
+        else { digHold.steps += 1; holdInfo = { option: 'dig in', event: 'start', startY: digHold.startY }; Object.assign(act, st); }
+      } else { Object.assign(act, { type: 'idle' }); }
+    } else if (digHold) {
+      if (layer === 'survive') { holdInfo = { option: 'dig in', event: 'release', reason: 'survive', ms: now() - digHold.since, steps: digHold.steps }; digHold = null; }
+      else {
+        const st = digInStep(o, digHold, now());
+        if (st.release) { holdInfo = { option: 'dig in', event: 'release', reason: st.release, ms: now() - digHold.since, steps: digHold.steps }; digHold = null; }
+        else {
+          digHold.steps += 1;
+          const replaced = { layer: act.layer, type: act.type, at: act.at || null, learned: act.learned || null };
+          for (const k of Object.keys(act)) if (!['voices', 'shadow'].includes(k)) delete act[k];
+          Object.assign(act, st, { layer: 'survival', voices, held: { option: 'dig in', step: digHold.steps, since: digHold.startTs, replaced } });
+          if (learnedOut.shadow && Object.keys(learnedOut.shadow).length) act.shadow = learnedOut.shadow;
+        }
+      }
+    }
+    if (holdInfo) act.digIn = holdInfo;
     act.prov = provenance(act, layer, voices, proposals, learnedOut);
     // A plan step keeps source 'plan': the plan runner only advances steps it
     // recognises as its own (planRunner.afterTick).
@@ -527,4 +579,4 @@ function learnedLoader(dir, { layers = ['forage', 'wander'] } = {}) {
   };
 }
 
-module.exports = { createLayerStack, learnedLoader, keyOf, ORDER, ORDER_THREE, RANK };
+module.exports = { digInStep, createLayerStack, learnedLoader, keyOf, ORDER, ORDER_THREE, RANK };
