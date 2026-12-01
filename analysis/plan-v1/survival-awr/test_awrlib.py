@@ -66,6 +66,18 @@ def test_value_fit_learns():
     assert all(r["t"] != 5 for r in rows), "censored last step must not be a regression row"
 
 
+def test_crossfit_never_sees_own_episode():
+    eps = []
+    for i in range(10):
+        e = ep([1 if i % 2 else 0] * 6); e["id"] = f"e{i}"; eps.append(e)
+    per, avg, hist = A.fit_value_crossfit(eps, cfg={"h": 8, "epochs": 5, "wd": 1e-3, "K": 5})
+    ids = sorted(e["id"] for e in eps); folds = [ids[k::5] for k in range(5)]
+    for k, f in enumerate(folds):
+        for i in f:
+            assert per[i] is avg.ms[k], "episode must map to the fold model that held it out"
+    assert all(h["n"] == 8 * 5 for h in hist)  # 8 training episodes x 5 non-censored rows
+
+
 def test_split():
     eps = [{"id": f"f{i:03d}"} for i in range(10)]; tr, dv = A.split(eps, ["f001", "f005"])
     assert {e["id"] for e in dv} == {"f001", "f005"} and not ({e["id"] for e in tr} & {e["id"] for e in dv}) and len(tr) == 8

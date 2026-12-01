@@ -129,6 +129,54 @@ def fit_value(train_eps, seed=0):
     return Vm, hist
 
 
+class AvgV:
+    """Mean of several fitted V models (used for DEV / held-out states under cross-fitting)."""
+    def __init__(self, ms):
+        self.ms = ms
+
+    def predict(self, X):
+        return sum(m.predict(X) for m in self.ms) / len(self.ms)
+
+
+# Amendment A1 (declared 2026-12-01 before re-running the gate; run-1 FAILED kept): smaller, regularised V, fewer
+# epochs, and K-fold CROSS-FITTING over train episodes so that a train row's advantage never uses a V that saw it.
+A1 = {"h": 32, "epochs": 60, "wd": 1e-3, "K": 5}
+
+
+def fit_value_crossfit(train_eps, seed=0, cfg=A1):
+    """Returns (per_episode_V: dict ep_id -> model that did NOT train on that episode, avg model for other states, hist).
+    Each fold model is the same 3-round MC -> TD(lambda) procedure as fit_value, on the other K-1 folds."""
+    ids = sorted(e["id"] for e in train_eps); folds = [ids[k::cfg["K"]] for k in range(cfg["K"])]
+    per, models, hist = {}, [], []
+    for k, fold in enumerate(folds):
+        fit_on = [e for e in train_eps if e["id"] not in set(fold)]
+        Vm = None
+        for rnd in range(V_ROUNDS):
+            X, y = [], []
+            for ep in fit_on:
+                if Vm is None:
+                    R = mc_returns(ep)
+                else:
+                    c = Vm.predict([vfeat(ep, t) for t in range(len(ep["steps"]))]); ix = {id(s): t for t, s in enumerate(ep["steps"])}
+                    R = lambda_returns(ep, lambda s, c=c, ix=ix: float(c[ix[id(s)]]))
+                for t, Rt in enumerate(R):
+                    if Rt is not None:
+                        X.append(vfeat(ep, t)); y.append(Rt)
+            Vm = MLPV(len(X[0]), seed=seed + k, h=cfg["h"]).fit(X, y, epochs=cfg["epochs"], seed=seed + k, wd=cfg["wd"])
+        hist.append({"fold": k, "n": len(y), "trainMse": float(np.mean((Vm.predict(X) - np.asarray(y)) ** 2)), "yVar": float(np.var(y))})
+        models.append(Vm)
+        for i in fold:
+            per[i] = Vm
+    return per, AvgV(models), hist
+
+
+def advantages_crossfit(eps, per, avg):
+    out = []
+    for ep in eps:
+        out += advantages([ep], per.get(ep["id"], avg))
+    return out
+
+
 def advantages(eps, Vm):
     """Rows (one per executed, non-censored step) with return, V, advantage and provenance."""
     rows = []
