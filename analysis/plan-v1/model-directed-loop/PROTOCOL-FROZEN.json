@@ -1,0 +1,209 @@
+{
+ "frozenAt": "2026-12-01T22:38:51.912Z",
+ "files": {
+  "PROTOCOL.md": "e43de71fb8eff68cf7bc011c7a6417c39905e937264560db8e831366da43d871",
+  "DESIGN.md": "41655a75ba1f237134dc491d49ecfc8b1a7eb0e84c28462ad16017ac5a276b38",
+  "gate_mdl.js": "02157b7902ef23005c651a314ba42eeefaec838a2f28bf0cd594ac10488385a2",
+  "gate_mdl.test.js": "648fa4b63a2d35044a48b90e7d4898fb56f6b084d7f5b3e3a80635fe946601d2",
+  "train_mdl.py": "c0ba89b9f63d07d73f4002b5f5a5d74ffcc28b3a3e10022393530ebd4413a697",
+  "mdl_score.js": "794d91784844a94639126c27e68a3a1ea934f578d7273f89f0a9005e67611065",
+  "mdl.js": "9cd83f8d46b021da4f106bfac40d1b05d162d41e8f259282c3dee316c87ac7e8",
+  "plans/collect.json": "7715ea3e2604179bcec29b9678b8232d991787da929d26d10f72fc627ea205bf",
+  "plans/eval.json": "1f35882a111f4eb1e5d6831cc8cd48f9eb6814cfd980f81f9d2162afa74d8b19",
+  "PILOT-FROZEN.json": "f17cc9786de6271ffd9bd2579d48785d67a09d8ae2e82c5e48ef1012d5b9394c",
+  "pilot-score.json": "0d49997c59ec92f81fe5a68fc1a5f259d1a6dad74cc63e116da3be77614dac26"
+ },
+ "agentCommit": "7d25fc3d5041f9b10917ecfddd045ef3e8cff907",
+ "agentTreeSha": "623e30213eab83d7367dd3bc5f53a3d0e2398ab5991455a606216901b7f46ebc",
+ "patches": {
+  "gather-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a",
+  "gather-v5.pt": "e04be66a4f263b6fa478cd49c366680ad0c20e7ee69c011d6a9ffb33191e3fd4",
+  "make-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a",
+  "survival-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+ },
+ "arms": {
+  "H": {
+   "env": {},
+   "survival": "a0"
+  },
+  "A": {
+   "env": {
+    "MINDBOT_CONTROL": "model",
+    "MINDBOT_ACTS": "atomic"
+   },
+   "survival": "a0"
+  },
+  "AP": {
+   "env": {
+    "MINDBOT_CONTROL": "model",
+    "MINDBOT_ACTS": "atomic",
+    "SURVIVAL_SAMPLE": "on"
+   },
+   "survival": "a0"
+  },
+  "D": {
+   "env": {
+    "MINDBOT_CONTROL": "model",
+    "MINDBOT_ACTS": "atomic"
+   },
+   "survival": "d1"
+  }
+ },
+ "worlds": {
+  "1201321": {
+   "sha": "d4d7fb3f35d6142a52387a6233ea4eda438db3d70028bf535dccdafcc65a86f0",
+   "center": [
+    -48,
+    -32
+   ]
+  },
+  "1201322": {
+   "sha": "74f21c6326fa33d3590f8c605c75d3717432ccc646ace26cb980bac5d1283947",
+   "center": [
+    48,
+    32
+   ]
+  },
+  "1201323": {
+   "sha": "acc597e005dfd714184ed77e04ae944598300818162882dc499313480b512724",
+   "center": [
+    -128,
+    -400
+   ]
+  },
+  "1201324": {
+   "sha": "1656bc0c4db044363e7196036d57a693d9602750486b42d0880797c5e630109d",
+   "center": [
+    192,
+    208
+   ]
+  },
+  "1201325": {
+   "sha": "919649a2d054138fb208a6c98edccc12b8b5c48a42b7fae5bae3a2c4129e6aef",
+   "center": [
+    0,
+    0
+   ]
+  },
+  "1201326": {
+   "sha": "24dbbf006bb31c26845c28270de6ee524d6ef06fb7111e1d0be97948a540f15c",
+   "center": [
+    -32,
+    128
+   ]
+  },
+  "1201327": {
+   "sha": "f4e3342a9806b71fd1ee0032c8201a42a741d791d2606b817d05f4c3a1d222d4",
+   "center": [
+    64,
+    48
+   ]
+  },
+  "1201328": {
+   "sha": "96849280cfecf8f1a9f633761c57fa09798d6114998bf0dd7781f3ac5fa25cf0",
+   "center": [
+    0,
+    0
+   ]
+  },
+  "1201329": {
+   "sha": "eeaa3133f619e0d99c3d1ca5c11d19ddd7b054a5805540f634c1f3998d7bc1f5",
+   "center": [
+    32,
+    -160
+   ]
+  },
+  "1201330": {
+   "sha": "6f91c5c8a1bf14845297a36776230a727dc4b9e54d8d641b8782b0e38385692c",
+   "center": [
+    0,
+    0
+   ]
+  },
+  "1201331": {
+   "sha": "9c65d0675be11f6ae75ed9ece5feb78d900ebfa56cd26e78942cce5893713fbc",
+   "center": [
+    -96,
+    128
+   ]
+  },
+  "1201332": {
+   "sha": "3e10e153f693eb2656184f75135786784fd36dbaaf685d8957dae1400638a44f",
+   "center": [
+    0,
+    0
+   ]
+  },
+  "1201341": {
+   "sha": "553857b7e96e996c5ca8f77b6cbb4827cd01d866556a28f1fb9b52b9c2bebbad",
+   "center": [
+    -128,
+    32
+   ]
+  },
+  "1201342": {
+   "sha": "3d10047a1f8e0001c1f9c1d1f45d10fd738b3a6de165451ec3fca59516251e01",
+   "center": [
+    0,
+    0
+   ]
+  },
+  "1201343": {
+   "sha": "edb28be9c4f0a51500f62373e52192163c720b64c1075406fc1a4ea75fe44d0a",
+   "center": [
+    128,
+    16
+   ]
+  },
+  "1201344": {
+   "sha": "250fe78811a865546020356a5b2f5d3e91c1c26a7fad7e08f1e1b68b952528e9",
+   "center": [
+    16,
+    400
+   ]
+  },
+  "1201345": {
+   "sha": "b624bb733a8468505c3bc94a271fb39b93df32b22cc65eb242f6a607a373078c",
+   "center": [
+    0,
+    0
+   ]
+  },
+  "1201346": {
+   "sha": "d477ddef7b806990fe9384c9121d1b774c4b1c9f90773b09e486b1cb23593eba",
+   "center": [
+    0,
+    0
+   ]
+  },
+  "1201347": {
+   "sha": "5b82e58f20ffc12da01241925ef33be9a7d74af21133a9db138a64651fd7bdd6",
+   "center": [
+    0,
+    0
+   ]
+  },
+  "1201348": {
+   "sha": "785834ffeaedecdb7a42ed786004ddf60023d17e29a53b6cc4816524c8495635",
+   "center": [
+    -32,
+    0
+   ]
+  },
+  "1201349": {
+   "sha": "b2a3a056f0721fc88be92f8a4a02673b34cebb67d52edd9cf02b2e0bcf91d842",
+   "center": [
+    0,
+    10
+   ]
+  },
+  "1201350": {
+   "sha": "263398c07795b048d9c82f839cf4ca6612ac14e6bbaf7c11969b4bceceb47de2",
+   "center": [
+    0,
+    0
+   ]
+  }
+ },
+ "note": "Frozen after the pilot (PILOT FAIL on authority/safe/useful, recorded in STATUS) and before the first collection episode."
+}

@@ -2,6 +2,13 @@
 
 **Freeze rule.** `PROTOCOL-FROZEN.json` records the sha of this file and of every listed script. It is written before the first collection episode. After the freeze, the only allowed edit is an amendment appended at the end, with its time and reason, made before the data it affects.
 
+**Pilot context (written before the freeze).** The frozen pilot failed all three of its parts:
+- A pooled authority was .740, but one episode was .678;
+- A had 16 deaths vs H 8;
+- walks moved the body on only .58 of attempts.
+
+The body and the code are unchanged after the pilot. Per PILOT.md §Use, collection proceeds. The eval gates SAFE, USEFUL and AUTH carry the burden.
+
 ## 1. Code, weights, world
 **Agent:** `claude/model-directed` @ 7d25fc3, copied byte-exact to `sandbox/mdl/code`, with the tree sha in the manifest.
 - The atomic body is DESIGN §2.
