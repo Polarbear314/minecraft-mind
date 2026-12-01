@@ -1,4 +1,4 @@
-# Branch rules after the CD score (written about 05:58Z, while the diagnostic runs; no CD outcome has been seen)
+# Branch rules after the CD score (written 05:55Z, while the diagnostic runs; no CD outcome has been seen)
 
 During the run, only the runner's progress lines were seen. Block 1 printed one job mean per arm in the progress state. Those values do not enter any rule here, and there is no interim stopping.
 
