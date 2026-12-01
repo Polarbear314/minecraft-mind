@@ -1,0 +1,39 @@
+{
+ "frozenAt": "2026-12-01T05:48:03.158Z",
+ "by": "MindBot — overnight Survival critic 2026-12-01",
+ "code": {
+  "PROTOCOL-FROZEN.md": "2e23403af69d372c82e1d960d045a6e60c79e2f1b95fdff693dc85d531d54ef0",
+  "make_cdenv.py": "a2c07544d0a0bd8a3f7587635715bc55998c8148d63f375e17a7544f7ca3e3ee",
+  "cdenv.js": "8993d61ebcaf5c477bc58f2499269687e8ee1b3b58d29aa8cd7829ea18eae673",
+  "jobs_cd.js": "8a86d0826d0762542007721e07a3970652edf93139279204c632ad71485dccd0",
+  "run_cd.js": "bda558ba8df8191c34d1a5ceb55e1a54c9c24803f12c15fc8a5b5ee77f55e4fb",
+  "score_cd.js": "815b4b2ed3af0439f05397fbcb64431e548199447c9dc2f71e665b602048919d",
+  "cd.test.js": "b71d2029b9ebce96aff7c0cb4007142e88b6d2dd75b5db26739437d0f78115f3",
+  "fixture_c3.py": "811df38250e8056ec2568c881b0f80f24c0fcd9f45803d74aec0e271dfb992d8",
+  "../survival-cumulative/scenv.js": "ea8c5e86565b1a7585401ebac74a8db06dccf12927444408b4b7d6675f6a2c45",
+  "../survival-cumulative/jobs_sc.js": "87c74673050cf804f038b38f14580e37486b35fd7fc171dc1ec61d55dfd2c19c",
+  "../sp4/score_sp4.js": "09adb14ac8a4bcbeb11a3f1c41fb4db5a352d4fb5aae01dc986a14e49f55d018"
+ },
+ "identities": {
+  "S1": {
+   "file": "C:\\Users\\hrisch\\Documents\\minecraft-mind\\sandbox\\sp4\\frozen\\S1-survival-sp3-a1.pt",
+   "sha": "3706c477aebb98cdda4fc6c23563216c0e7ae6e4b98993eddb9982d742f2973c",
+   "verified": true
+  },
+  "S1served": {
+   "file": "C:\\Users\\hrisch\\Documents\\minecraft-mind\\sandbox\\sco\\code\\logs\\layers\\patches\\survival-sp4-S1.pt",
+   "sha": "3706c477aebb98cdda4fc6c23563216c0e7ae6e4b98993eddb9982d742f2973c",
+   "verified": true
+  },
+  "C3": {
+   "file": "C:\\Users\\hrisch\\Documents\\minecraft-mind\\sandbox\\sc\\c3\\C3.json",
+   "sha": "2006f1a5dd90cc3943f243cfc7a0f242636d8302b72f060866e697f4fbb0bb7d",
+   "verified": true
+  },
+  "service": {
+   "file": "C:\\Users\\hrisch\\Documents\\minecraft-mind\\sandbox\\sco\\code\\agent\\src\\cortex\\layer_service.py",
+   "sha": "4eca88fc59a0011b194cf9fe14725fda292aae7a928cea2622b5cdfca1a7383c",
+   "verified": true
+  }
+ }
+}
