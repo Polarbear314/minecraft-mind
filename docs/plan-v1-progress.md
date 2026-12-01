@@ -3,7 +3,9 @@ Owner: the Plan v1 session (branch `claude/recursing-colden-0f7e92`, merged into
 Plan: `docs/plan-v1.md` (current version v1.3). Every heading time comes from `date -u`.
 Engineering repairs, weight learning and gameplay results are reported separately.
 
-> **CURRENT AUTHORITATIVE SCOPE (since 2026-11-30 04:25Z):** Gather own-consequence learning (brief `C:/Users/hrisch/Documents/mindbot-gather-own-consequence-execution-20261129.md`): ONE bounded SANDBOX Gather attempt from the actual parent Gather v5+a0 (gather-v5.pt e04be66a.. + gather-a0-empty.pt 77265102.., bytes verified = live). Stage A: sandbox-only action-owned break/drop/pickup attribution (`brain/gatherOutcome.js`, GATHER_OUTCOME=on, observes only), RED fixtures + real-server validation, real model opportunity funnel. Stage B (one fit) and C (fresh parent-vs-descendant + old Gather water/safety/restraint preservation) ONLY if A yields a valid own-experience signal with independent support. Code branch `claude/gather-oc` (never live); work in `analysis/plan-v1/gather-own-consequence/`; sandbox `sandbox/goc`. No live change, deployment, promotion or hold release even on PASS. Any arbiter/exploration change is a decision-policy intervention, not logging; explored second choices never count as model preference. Survival probe and native 3-D lines are TERMINAL (not iterated).
+> **CURRENT AUTHORITATIVE SCOPE (since 2026-12-01 01:15Z): Survival-first cumulative learning** (user direction; brief `C:/Users/hrisch/Documents/mindbot-survival-cumulative-mission-20261130.md`). Owner: session "MindBot — cumulative Survival" (this worktree, branch `claude/recursing-colden-0f7e92`; sole runtime/GPU owner). ONE bounded SANDBOX phase: from the retained learned Survival parent S1 (3706c477..), add a SECOND Survival skill (hazard-aware evasion in fire fields) with ONE conditional weight update S4 (teacher C3 = C1 continued on S1's own fire-field experience), fresh matched S4-vs-S1 new-skill test and a separate fresh behavioural retention test of the old avoidance. Work in `analysis/plan-v1/survival-cumulative/` (RETROSPECTIVE, DESIGN, PROTOCOL, STATUS); sandbox `sandbox/sc` (MC 25572/25582, service :3018). No live change, restart, promotion, Codex or external teacher. The learning-loop rethink (Gather) is TERMINAL and its option-aware Gather refit is DEFERRED (not authorised); Gather v5+a0 / Make a0 weights are protected and not trained in this phase.
+>
+> **PREVIOUS SCOPE (terminal, history only; was "current" 2026-11-30 04:25Z):** Gather own-consequence learning (brief `C:/Users/hrisch/Documents/mindbot-gather-own-consequence-execution-20261129.md`): ONE bounded SANDBOX Gather attempt from the actual parent Gather v5+a0 (gather-v5.pt e04be66a.. + gather-a0-empty.pt 77265102.., bytes verified = live). Stage A: sandbox-only action-owned break/drop/pickup attribution (`brain/gatherOutcome.js`, GATHER_OUTCOME=on, observes only), RED fixtures + real-server validation, real model opportunity funnel. Stage B (one fit) and C (fresh parent-vs-descendant + old Gather water/safety/restraint preservation) ONLY if A yields a valid own-experience signal with independent support. Code branch `claude/gather-oc` (never live); work in `analysis/plan-v1/gather-own-consequence/`; sandbox `sandbox/goc`. No live change, deployment, promotion or hold release even on PASS. Any arbiter/exploration change is a decision-policy intervention, not logging; explored second choices never count as model preference. Survival probe and native 3-D lines are TERMINAL (not iterated).
 >
 > **OWNER HANDOFF (2026-11-30 06:30Z):** owner role passes to the successor session "MindBot — overnight continuation 2026-11-30" (session id local_a6ec8259-3b16-40e0-96e5-cfdb322b120a, name mindbot-overnight, started 06:3xZ in this same worktree, branch claude/recursing-colden-0f7e92; continuation handle: wake on its turn end) (handoff `C:/Users/hrisch/Documents/mindbot-overnight-owner-handoff-20261130.md` = `analysis/plan-v1/gather-own-consequence/OWNER-HANDOFF-20261130.md`). The old owner stays caretaker ONLY of the running collect worker (PID 27800, `sandbox/goc/run.lock`), until the trigger: state-collect.json finished + run.lock removed by the runner (about 08:15-08:30Z). After that the successor alone runs rows → signal (once) → one fit → fresh C. write.lock stays `gather-own-consequence` throughout. Live :25565/:3010/agent DOWN since the 06:02Z Windows shutdown attempt (not restarted).
 >
@@ -869,3 +871,23 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
   - Neither is merged or pushed.
 - **Sandbox data:** `sandbox/lr/` (collect, fresh, sanity probes, superseded agent/code copies kept with commit suffixes).
 - **Dirty / untracked:** only the pre-existing other-session files (`agent/src/cortex/__pycache__/`, `analysis/plan-v1/v112/adapters-c2/`, `analysis/plan-v1/v115/measure-audit.json`), left untouched.
+
+## 2026-12-01 01:45Z: Survival-first cumulative phase STARTED (new owner "MindBot — cumulative Survival")
+- **Takeover verified (~01:15Z):**
+  - no MindBot/java/service process (only the unrelated Hermes python);
+  - GPU idle;
+  - no active write.lock;
+  - no matching scheduled task.
+- **Live pointers:** Survival a0 7726510…, Gather v5 e04be66a… + a0, Make a0. Untouched.
+- **S1 lineage by bytes:** S1 3706c477, S2 424e332d, S3 cbf46005, C1 3150ffff, C2 891502b6; service copy 4eca88fc.
+- **Retrospective and design:** `analysis/plan-v1/survival-cumulative/RETROSPECTIVE.md` and `DESIGN.md`. The chosen second skill is hazard-aware evasion in fire fields, with an immediate, act-attributable cost and S1's unchanged menu, body and read-out. The text is a strict superset (hazard-free text byte-identical; 960/960 logged SP5 situations).
+- **Sandbox `sandbox/sc`:**
+  - a byte copy of the SP5 world and service;
+  - layouts FA/FB (train), FC (dev), FT/FU (new-skill test), QE/QF (retention test).
+- **Dev probe with ordinary fire:** flags truthful (contact 60 % vs 2.7 %) but weak (0.6 HP per flagged move). Switched to soul fire (2 HP per contact) before any model data; v0 world and probe archived as `*-fire-v0`.
+- **Fixtures:**
+  - env 6/6;
+  - Python port 400/400;
+  - pipeline/scorer/gate 13/13;
+  - C3 and S4 builders preflighted on dev data. The preflight fixed an over-strict support rule; it is now S2's unchanged rule.
+
