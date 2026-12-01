@@ -47,3 +47,21 @@
   - C3 argmin walks into a flagged direction on 14.6 % of mixed dev states.
   - Prognosis: no large C3 advantage expected.
 - **Smoke incident (my bug).** The first smoke run hung because of a temporal-dead-zone error in `smoke_cd.js`; the spawned service kept node alive. It was killed, the code fixed, and the smoke rerun. No data existed.
+
+## 05:48Z: frozen, then launched
+- `PROTOCOL-FROZEN.json` written at 05:48:03Z; commit 3fb208b.
+- Smoke on training layout FA (never scored): provenance 0 bad in both arms; S1 latency about 200 ms in both arms; C3 agreed with the S1 shadow on 13/40 steps.
+- Runner `run_cd.js` launched about 05:49Z under a bounded relaunch loop (≤ 4 launches; the runner counts errors and stops at 3).
+
+## 05:52Z: offline horizon probe (dev / train randomised moves only; no fit; `sandbox/sco/dev/horizon-probe.json`)
+Flagged − free real damage, by horizon:
+
+| Horizon H | Train | Dev |
+|---|---|---|
+| 4 | +1.53 [1.05, 1.98] | +0.90 [0.17, 1.68] |
+| 8 | +1.36 | +1.22 |
+| 12 | +1.10 | +1.28 |
+| 16 | +0.38 [−1.34, 2.07] | +0.45 |
+
+- The fire penalty of a single move does **not** grow beyond C3's 4-step horizon.
+- A longer-horizon critic is therefore **not** an evidence-supported alternative route. It would only add noise; this is recorded before any CD outcome.
