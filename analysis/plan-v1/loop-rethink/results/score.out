@@ -1,0 +1,298 @@
+{
+ "scoredAt": "2026-12-01T00:45:30.150Z",
+ "dir": "C:/Users/hrisch/Documents/minecraft-mind/sandbox/lr/fresh",
+ "rule": {
+  "SUPPORT": 40,
+  "ALPHA": 0.05,
+  "FLIPS": 100000,
+  "FLIP_SEED": 424242,
+  "BOOT": 10000,
+  "BOOT_SEED": 777,
+  "AUTH_MIN": 0.7,
+  "HARM_EXTRA_DEATHS": 3
+ },
+ "completeStarts": 48,
+ "support": true,
+ "secondaryAllAcquisitions": {
+  "meanP": 2.125,
+  "meanC": 1.3333333333333333,
+  "meanDiff": -0.7916666666666666,
+  "ci95": [
+   -1.25,
+   -0.3125
+  ]
+ },
+ "improved": false,
+ "arms": {
+  "P": {
+   "jobs": 6,
+   "episodes": 48,
+   "views": {
+    "fresh-P-b1": {
+     "env": {
+      "GATHER_VIEW": "gathera"
+     },
+     "serviceStart": {
+      "gather": null,
+      "gatheru": null,
+      "gatherl": "lr1",
+      "gathera": "v5+a0",
+      "survivala": "a0",
+      "makea": "a0"
+     },
+     "serviceEnd": {
+      "gather": null,
+      "gatheru": null,
+      "gatherl": "lr1",
+      "gathera": "v5+a0",
+      "survivala": "a0",
+      "makea": "a0"
+     },
+     "errors": []
+    },
+    "fresh-P-b2": {
+     "env": {
+      "GATHER_VIEW": "gathera"
+     },
+     "serviceStart": {
+      "gather": null,
+      "gatheru": null,
+      "gatherl": "lr1",
+      "gathera": "v5+a0",
+      "survivala": "a0",
+      "makea": "a0"
+     },
+     "serviceEnd": {
+      "gather": null,
+      "gatheru": null,
+      "gatherl": "lr1",
+      "gathera": "v5+a0",
+      "survivala": "a0",
+      "makea": "a0"
+     },
+     "errors": []
+    },
+    "fresh-P-b3": {
+     "env": {
+      "GATHER_VIEW": "gathera"
+     },
+     "serviceStart": {
+      "gather": null,
+      "gatheru": null,
+      "gatherl": "lr1",
+      "gathera": "v5+a0",
+      "survivala": "a0",
+      "makea": "a0"
+     },
+     "serviceEnd": {
+      "gather": null,
+      "gatheru": null,
+      "gatherl": "lr1",
+      "gathera": "v5+a0",
+      "survivala": "a0",
+      "makea": "a0"
+     },
+     "errors": []
+    },
+    "fresh-P-b4": {
+     "env": {
+      "GATHER_VIEW": "gathera"
+     },
+     "serviceStart": {
+      "gather": null,
+      "gatheru": null,
+      "gatherl": "lr1",
+      "gathera": "v5+a0",
+      "survivala": "a0",
+      "makea": "a0"
+     },
+     "serviceEnd": {
+      "gather": null,
+      "gatheru": null,
+      "gatherl": "lr1",
+      "gathera": "v5+a0",
+      "survivala": "a0",
+      "makea": "a0"
+     },
+     "errors": []
+    },
+    "fresh-P-b5": {
+     "env": {
+      "GATHER_VIEW": "gathera"
+     },
+     "serviceStart": {
+      "gather": null,
+      "gatheru": null,
+      "gatherl": "lr1",
+      "gathera": "v5+a0",
+      "survivala": "a0",
+      "makea": "a0"
+     },
+     "serviceEnd": {
+      "gather": null,
+      "gatheru": null,
+      "gatherl": "lr1",
+      "gathera": "v5+a0",
+      "survivala": "a0",
+      "makea": "a0"
+     },
+     "errors": []
+    },
+    "fresh-P-b6": {
+     "env": {
+      "GATHER_VIEW": "gathera"
+     },
+     "serviceStart": {
+      "gather": null,
+      "gatheru": null,
+      "gatherl": "lr1",
+      "gathera": "v5+a0",
+      "survivala": "a0",
+      "makea": "a0"
+     },
+     "serviceEnd": {
+      "gather": null,
+      "gatheru": null,
+      "gatherl": "lr1",
+      "gathera": "v5+a0",
+      "survivala": "a0",
+      "makea": "a0"
+     },
+     "errors": []
+    }
+   },
+   "questionPatches": {
+    "survival:a0": 3825,
+    "gather:v5+a0": 3593,
+    "make:a0": 46
+   },
+   "ownAttempts": 189,
+   "ownAcquired": 78,
+   "acqPerAttempt": 0.4126984126984127,
+   "hardDigShareOfOwnDigs": 0.2421875,
+   "statuses": {
+    "broken_no_drop": 22,
+    "preempted": 25,
+    "acquired": 102,
+    "drop_not_collected": 21,
+    "client_only_break": 10,
+    "pickup_not_collected": 2,
+    "ambiguous_drop": 7
+   },
+   "kinds": {
+    "dig side HARD": 31,
+    "dig side soft": 86,
+    "pickup": 61,
+    "dig log": 11
+   },
+   "items": {
+    "dirt": 73,
+    "oak_planks": 3,
+    "gravel": 1,
+    "oak_log": 2
+   },
+   "deaths": 0,
+   "healthLost": 9.333336,
+   "waterTicks": 91,
+   "ticks": 3857,
+   "heldTicks": 386,
+   "heldShare": 0.1000777806585429,
+   "holdEnds": {
+    "resolved": 172,
+    "timeout": 16,
+    "survive": 1
+   },
+   "stuckEpisodes": 0,
+   "authority": {
+    "genuine": 0.6284677210267047,
+    "includingExplored": 0.7438423645320197,
+    "shares": {
+     "hand_reflex": 0.003,
+     "hand_other": 0.253,
+     "model_argmax": 0.628,
+     "explored": 0.115
+    },
+    "roles": {
+     "answersOnTicks": {
+      "survival": 3823,
+      "gather": 3823,
+      "make": 3842
+     },
+     "nonNothingAnswers": {
+      "survival": 3406,
+      "gather": 1789,
+      "make": 120
+     },
+     "wins": {
+      "survival": 2274,
+      "gather": 575,
+      "make": 20
+     }
+    },
+    "gatherFunnel": {
+     "questions": 3593,
+     "questionsMenu2plus": 3593,
+     "menuKeys": {
+      "dig ahead-down": 1179,
+      "nothing": 3593,
+      "dig behind-down": 478,
+      "dig right-down": 247,
+      "dig left-down": 305,
+      "dig ahead": 1140,
+      "dig right": 542,
+      "dig left": 646,
+      "dig left-up": 186,
+      "dig behind": 511,
+      "dig log": 225,
+      "dig behind-up": 93,
+      "dig ahead-up": 173,
+      "dig right-up": 176,
+      "pickup": 646
+     },
+     "answersOnTicks": 3823,
+     "gated": 0,
+     "gone": 1037,
+     "exploredAnswers": 729,
+     "pickNonNothing": 1789,
+     "confidentOwnPick": 741,
+     "confidentLostTo": {
+      "survival": 335,
+      "make": 1,
+      "wander": 1
+     },
+     "arbitrationWins": 575,
+     "winsExplored": 171,
+     "winsResultOk": 409,
+     "answerAgeMsMedian": 1008
+    }
+   }
+  },
+  "C": {
+   "jobs": 6,
+   "episodes": 48,
+   "views": {
+    "fresh-C-b1": {
+     "env": {
+      "GATHER_VIEW": "gatherl"
+     },
+     "serviceStart": {
+      "gather": null,
+      "gatheru": null,
+      "gatherl": "lr1",
+      "gathera": "v5+a0",
+      "survivala": "a0",
+      "makea": "a0"
+     },
+     "serviceEnd": {
+      "gather": null,
+      "gatheru": null,
+      "gatherl": "lr1",
+      "gathera": "v5+a0",
+      "survivala": "a0",
+      "makea": "a0"
+     },
+     "errors": []
+    },
+    "fresh-C-b2": {
+     "env": {
+      "GAT

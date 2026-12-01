@@ -1,0 +1,145 @@
+{
+ "scoredAt": "2026-12-01T00:44:43.408Z",
+ "dir": "C:/Users/hrisch/Documents/minecraft-mind/sandbox/lr/fresh",
+ "rule": {
+  "SUPPORT": 40,
+  "ALPHA": 0.05,
+  "FLIPS": 100000,
+  "FLIP_SEED": 424242,
+  "BOOT": 10000,
+  "BOOT_SEED": 777,
+  "AUTH_MIN": 0.7,
+  "HARM_EXTRA_DEATHS": 3
+ },
+ "completeStarts": 0,
+ "support": false,
+ "primary": null,
+ "secondaryAllAcquisitions": null,
+ "improved": false,
+ "arms": {
+  "P": {
+   "jobs": 0,
+   "episodes": 0,
+   "views": {},
+   "questionPatches": {},
+   "ownAttempts": 0,
+   "ownAcquired": 0,
+   "acqPerAttempt": null,
+   "hardDigShareOfOwnDigs": null,
+   "statuses": {},
+   "kinds": {},
+   "items": {},
+   "deaths": 0,
+   "healthLost": 0,
+   "waterTicks": 0,
+   "ticks": 0,
+   "heldTicks": 0,
+   "heldShare": null,
+   "holdEnds": {},
+   "stuckEpisodes": 0,
+   "authority": {
+    "genuine": null,
+    "includingExplored": null,
+    "shares": {},
+    "roles": {
+     "answersOnTicks": {
+      "survival": 0,
+      "gather": 0,
+      "make": 0
+     },
+     "nonNothingAnswers": {
+      "survival": 0,
+      "gather": 0,
+      "make": 0
+     },
+     "wins": {
+      "survival": 0,
+      "gather": 0,
+      "make": 0
+     }
+    },
+    "gatherFunnel": {
+     "questions": 0,
+     "questionsMenu2plus": 0,
+     "menuKeys": {},
+     "answersOnTicks": 0,
+     "gated": 0,
+     "gone": 0,
+     "exploredAnswers": 0,
+     "pickNonNothing": 0,
+     "confidentOwnPick": 0,
+     "confidentLostTo": {},
+     "arbitrationWins": 0,
+     "winsExplored": 0,
+     "winsResultOk": 0,
+     "answerAgeMsMedian": null
+    }
+   }
+  },
+  "C": {
+   "jobs": 0,
+   "episodes": 0,
+   "views": {},
+   "questionPatches": {},
+   "ownAttempts": 0,
+   "ownAcquired": 0,
+   "acqPerAttempt": null,
+   "hardDigShareOfOwnDigs": null,
+   "statuses": {},
+   "kinds": {},
+   "items": {},
+   "deaths": 0,
+   "healthLost": 0,
+   "waterTicks": 0,
+   "ticks": 0,
+   "heldTicks": 0,
+   "heldShare": null,
+   "holdEnds": {},
+   "stuckEpisodes": 0,
+   "authority": {
+    "genuine": null,
+    "includingExplored": null,
+    "shares": {},
+    "roles": {
+     "answersOnTicks": {
+      "survival": 0,
+      "gather": 0,
+      "make": 0
+     },
+     "nonNothingAnswers": {
+      "survival": 0,
+      "gather": 0,
+      "make": 0
+     },
+     "wins": {
+      "survival": 0,
+      "gather": 0,
+      "make": 0
+     }
+    },
+    "gatherFunnel": {
+     "questions": 0,
+     "questionsMenu2plus": 0,
+     "menuKeys": {},
+     "answersOnTicks": 0,
+     "gated": 0,
+     "gone": 0,
+     "exploredAnswers": 0,
+     "pickNonNothing": 0,
+     "confidentOwnPick": 0,
+     "confidentLostTo": {},
+     "arbitrationWins": 0,
+     "winsExplored": 0,
+     "winsResultOk": 0,
+     "answerAgeMsMedian": null
+    }
+   }
+  }
+ },
+ "authorityPass": {
+  "P": false,
+  "C": false
+ },
+ "harmStop": false,
+ "verdict": "INCONCLUSIVE (support)"
+}

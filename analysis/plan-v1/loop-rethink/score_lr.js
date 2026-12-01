@@ -9,7 +9,7 @@ const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
 function flipP(d) { const r = prng(RULE.FLIP_SEED); const m = Math.abs(mean(d)); let ge = 0; for (let k = 0; k < RULE.FLIPS; k++) { let s = 0; for (const x of d) s += r() < 0.5 ? -x : x; if (Math.abs(s / d.length) >= m - 1e-12) ge += 1; } return (ge + 1) / (RULE.FLIPS + 1); }
 function bootCI(d) { const r = prng(RULE.BOOT_SEED); const ms = []; for (let k = 0; k < RULE.BOOT; k++) { let s = 0; for (let i = 0; i < d.length; i++) s += d[Math.floor(r() * d.length)]; ms.push(s / d.length); } ms.sort((a, b) => a - b); return [ms[Math.floor(0.025 * RULE.BOOT)], ms[Math.floor(0.975 * RULE.BOOT) - 1]]; }
 function armData(dir, arm) {
-  const jobs = fs.readdirSync(dir).filter((d) => new RegExp(`^fresh-${arm}-b\d+$`).test(d)).map((d) => path.join(dir, d));
+  const jobs = fs.readdirSync(dir).filter((d) => new RegExp(`^fresh-${arm}-b[0-9]+$`).test(d)).map((d) => path.join(dir, d));
   const per = {}; const perAll = {}; const att = []; let deaths = 0; let hpLost = 0; let waterTicks = 0; let ticks = 0; let stuck = 0; let held = 0; const holdEnds = {}; const eps = new Set(); const views = {}; const qPatches = {};
   for (const D of jobs) {
     const job = JSON.parse(fs.readFileSync(path.join(D, 'job.json'), 'utf8')); views[path.basename(D)] = { env: job.envOverride, serviceStart: job.serviceStart && job.serviceStart.patches, serviceEnd: job.serviceEnd && job.serviceEnd.patches, errors: job.errors };

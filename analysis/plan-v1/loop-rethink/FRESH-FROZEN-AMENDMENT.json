@@ -1,0 +1,6 @@
+{
+ "at": "2026-12-01T00:45:21.339Z",
+ "what": "score_lr.js arm-job filter: the template literal held d, which JS reads as d, so /^fresh-P-bd+$/ matched 0 of 12 job dirs and the one frozen score read NO data (verdict INCONCLUSIVE(support) with 0 jobs/0 episodes per arm). Fixed to [0-9]+ only; no statistic, threshold, rule, data or seed changed. The invalid verdict is kept as results/fresh-verdict-INVALID-zero-jobs-matched.json and the frozen script as results/score_lr.frozen-buggy.js. No P-vs-C outcome was read by anyone before this fix.",
+ "frozenSha": "50c94ca46856f44477c899efd1b8d7ae9ed62888d965318de8495a34995fa3d4",
+ "fixedSha": "f2c1debff5c380e3f783692ecd8c784502960c1c9c53c1037891db66ee4d2fb5"
+}
