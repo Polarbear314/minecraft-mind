@@ -1,0 +1,11 @@
+{
+ "status": "INTERRUPTED (user direction), not PASS/FAIL",
+ "at": "2026-12-01T20:25:53Z",
+ "reason": "User correction: the model-chosen dig-in option embeds a handwritten dig-3/seal behavioural policy; not the requested primarily model-weight-directed action/learning loop. New brief: C:/Users/hrisch/Documents/mindbot-model-directed-loop-execution-20261201.md",
+ "stopObserved": "wss.log 20:25:50.710Z 'STOP file present: stopping before the next episode'; 20:25:53.930Z 'plan collect finished'",
+ "collectCompleted": ["k-1201101", "k-1201102", "k-1201103", "k-1201104"],
+ "collectPlanned": 18,
+ "notRun": ["rows", "gate", "fit", "EVAL-FROZEN", "eval", "score"],
+ "doNotResume": "Do not run gate_wss.js, train_wss.py, wss.js --run (collect/eval) from this protocol. sandbox/wss/STOP is left in place on purpose.",
+ "owner": "relinquished to the model-directed-loop session (OWNER-HANDOFF-20261201.md)"
+}
