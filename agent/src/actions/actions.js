@@ -601,6 +601,17 @@ async function execute(bot, action) {
       return done(`stepped ${dir}`);
     }
 
+    case 'walk': {
+      // Model-directed loop (MINDBOT_ACTS=atomic): walk 4 blocks in a model-chosen compass direction (north = -z, east = +x).
+      // One goal, pulled inside the border; the pathfinder only resolves the physics (steps, jumps, going round a block).
+      const V = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] }[action.dir];
+      if (!V) return fail(`I did not know the way "${action.dir}"`);
+      if (!pos || !goals) return fail('my legs would not answer');
+      wanders.delete(bot);
+      setGoal(bot, goalXZ(bot, pos.x + V[0] * 4, pos.z + V[1] * 4));
+      return done(`walking ${action.dir}`);
+    }
+
     case 'climb':
       // Up one block out of a hole (jump + a block under the feet); a roof first.
       return climbUp(bot);

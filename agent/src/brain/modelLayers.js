@@ -54,6 +54,70 @@ const controlModel = () => (process.env.MINDBOT_CONTROL || '').trim().toLowerCas
 const DIG_IN = () => (process.env.SHELTER_OPTION || '').trim().toLowerCase() === 'digin';
 const SURVIVAL_SAMPLE = () => (process.env.SURVIVAL_SAMPLE || '').trim().toLowerCase() === 'on';
 const DIG_IN_TEXT = 'dig in for the night: dig down three blocks where I stand and seal a block over my head';
+// Model-directed loop (analysis/plan-v1/model-directed-loop/DESIGN.md; SANDBOX ONLY, default off = unchanged):
+// MINDBOT_ACTS=atomic replaces Survival's and Gather's menus with single physical acts the model's weights choose one at a time:
+// walk a compass direction WALK blocks, dig / place one adjacent block, climb one block, eat, attack or hunt one named creature,
+// pick up one item, break one named log, stay. No "dig in" option, no "go looking for food" random walk, no Gather when-rule.
+// Situation words add compass bearings (facts) of hostiles, animals and the nearest log.
+const ATOMIC = () => (process.env.MINDBOT_ACTS || '').trim().toLowerCase() === 'atomic';
+const WALK = 4;
+const COMPASS = ['north', 'south', 'east', 'west'];
+/** Compass bearing of a point from the body (north = -z, east = +x), 8-way, or null. */
+function bearingOf(o, p) {
+  if (!o.position || !p) return null;
+  const dx = p.x - o.position.x; const dz = p.z - o.position.z;
+  if (Math.hypot(dx, dz) < 0.5) return 'here';
+  const ang = (Math.atan2(dx, -dz) * 180) / Math.PI; // 0 = north, 90 = east
+  const names = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+  return names[((Math.round(ang / 45) % 8) + 8) % 8];
+}
+function compassWords(o) {
+  const out = [];
+  const where = (e) => { const b = bearingOf(o, e.position); return `${e.name.replace(/_/g, ' ')} ${Math.round(e.distance)} blocks ${b === 'here' ? 'right here' : `to the ${b}`}`; };
+  const hs = (o.nearbyEntities || []).filter((e) => e.hostile && e.position && e.distance != null).sort((x, y) => x.distance - y.distance).slice(0, 3);
+  if (hs.length) out.push(`Hostile where: ${hs.map(where).join(', ')}.`);
+  const an = (o.nearbyEntities || []).filter((e) => !e.hostile && !e.isPlayer && e.position && e.distance != null).sort((x, y) => x.distance - y.distance).slice(0, 3);
+  if (an.length) out.push(`Animals where: ${an.map(where).join(', ')}.`);
+  const log = (o.nearbyBlocks || []).filter((b) => isLog(b.name) && b.position && b.distance != null).sort((x, y) => x.distance - y.distance)[0];
+  if (log) out.push(`Nearest wood: ${where(log)}.`);
+  return out.length ? ' ' + out.join(' ') : '';
+}
+/** MINDBOT_ACTS=atomic: one-block / one-target physical acts (each a single motor primitive, actions.js). */
+function atomicMenu(layer, o, add) {
+  const a = o.affordances || {};
+  const placeable = (a.placeable || []).length > 0;
+  const walks = () => { for (const d of COMPASS) add(`walk ${d}`, `walk ${WALK} blocks ${d}`, { type: 'walk', dir: d }); };
+  const sides = (a.canDig || []).filter((d) => ['ahead', 'behind', 'left', 'right'].includes(d));
+  if (layer === 'survival') {
+    walks();
+    if (a.canDigBelow) add('dig below', 'break the block under my feet', { type: 'dig', at: 'below' });
+    if ((a.canDig || []).includes('above')) add('dig above', 'break the block over my head', { type: 'dig', at: 'above' });
+    for (const d of sides.slice(0, 2)) add(`dig ${d}`, `break the block ${d} of me`, { type: 'dig', at: d });
+    if (placeable && (a.canPlace || []).includes('above')) add('place above', 'set a block over my head', { type: 'place', at: 'above' });
+    for (const d of (a.canPlace || []).filter((x) => ['ahead', 'behind', 'left', 'right'].includes(x)).slice(0, 2)) if (placeable) add(`place ${d}`, `set a block on my open side ${d}`, { type: 'place', at: d });
+    if (placeable) add('climb', 'jump and set a block under my feet (one block up)', { type: 'climb' });
+    if (STEP_UP && a.canStepUp) add('step up', 'dig a step and climb one block up', { type: 'stepUp' });
+    const food = (o.inventoryFood || [])[0];
+    if (food && (o.food == null || o.food < 20)) add('eat', `eat a ${food.name.replace(/_/g, ' ')} I carry`, { type: 'eat', item: food.name });
+    const drop = (o.nearbyItems || []).find((i) => FOOD_DROPS.includes(i.name) && (i.distance == null || i.distance <= ITEM_RANGE) && canReach(o, i));
+    if (drop) add('pickup', `pick up the ${drop.name.replace(/_/g, ' ')} lying nearby`, { type: 'pickup', target: drop });
+    const crop = (o.nearbyCrops || []).find((c) => c.ripe && c.position && (c.distance == null || c.distance <= CROP_REACH));
+    if (crop) add('harvest', `harvest the ripe ${crop.name.replace(/_/g, ' ')}`, { type: 'dig', target: crop, harvest: crop.name });
+    const prey = (o.nearbyEntities || []).filter((e) => FOOD_ANIMALS.includes(e.name) && e.distance != null && e.distance <= PREY_RANGE && canReach(o, e)).sort((x, y) => x.distance - y.distance)[0];
+    if (prey) add('hunt', `hit the ${prey.name.replace(/_/g, ' ')} ${Math.round(prey.distance)} blocks away`, { type: 'swingAt', target: prey });
+    const foe = (o.nearbyEntities || []).filter((e) => e.hostile && e.distance != null && e.distance <= 6).sort((x, y) => x.distance - y.distance)[0];
+    if (foe) add('attack', `hit the ${foe.name.replace(/_/g, ' ')} ${Math.round(foe.distance)} blocks away`, { type: 'swingAt', target: foe, hostile: true });
+    if (a.bed && a.bed.distance <= 24) add('use bed', 'go and lie in the bed', { type: 'use', target: 'bed' });
+    add('stay', a.enclosed ? 'stay where I am, closed in' : 'stay where I am', { type: 'idle' });
+  } else if (layer === 'gather') {
+    const item = (o.nearbyItems || []).find((i) => i.distance == null || i.distance <= ITEM_RANGE);
+    if (item) add('pickup', `pick up the ${item.name.replace(/_/g, ' ')} lying nearby`, { type: 'pickup', target: item });
+    const log = (o.nearbyBlocks || []).filter((b) => isLog(b.name) && b.position && (b.distance == null || b.distance <= 16)).sort((x, y) => (x.distance || 0) - (y.distance || 0))[0];
+    if (log) add('dig log', `break the ${log.name.replace(/_/g, ' ')} ${Math.round(log.distance || 0)} blocks away`, { type: 'dig', target: log });
+    for (const d of sides.slice(0, 2)) add(`dig ${d}`, `break the block ${d} of me to carry it`, { type: 'dig', at: d });
+    walks();
+  }
+}
 const MEMORIES = 3;
 const MAKE_CHOICES = 6; // craftable things offered to Make at once (besides planks / table / bread)
 const PASSES = 2; // each question asked this many times, options shuffled, probabilities averaged
@@ -136,7 +200,9 @@ function menuFor(layer, o, { planStep = null } = {}) {
     // (2026-11-17: untested, the 3B model chose "stay closed in" at sunny midday).
     if (isEvening(o) || a.enclosed) add('stay', a.enclosed ? 'stay where I am, closed in' : 'stay where I am', { type: 'idle' });
   };
-  if (layer === 'shelter') {
+  if (ATOMIC() && (layer === 'survival' || layer === 'gather')) {
+    atomicMenu(layer, o, add);
+  } else if (layer === 'shelter') {
     shelterActs();
   } else if (layer === 'survival') {
     // Shelter's acts and Forage's, the slower half of staying alive (the reflexes
@@ -208,10 +274,10 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
     try {
       const menu = menuFor(layer, o, extra);
       if (menu.length < 2) { st.answer = { key: 'nothing', p: 1, act: null, at: now(), menuSize: 1 }; return; }
-      if (layer === 'gather' && gatherRule && !gatherSafe(o)) { st.answer = { key: 'nothing', p: 1, act: null, at: now(), menuSize: menu.length, gated: true }; return; }
+      if (layer === 'gather' && gatherRule && !ATOMIC() && !gatherSafe(o)) { st.answer = { key: 'nothing', p: 1, act: null, at: now(), menuSize: menu.length, gated: true }; return; }
       const v2 = OBS_V2() && layer === 'gather';
       const digSide = v2 ? (((o.affordances || {}).canDig || []).find((d) => d !== 'below' && d !== 'above') || null) : null;
-      const situation = situationWords(o, drives) + (isEvening(o) ? ' Evening is here or coming.' : '') + (layer === 'gather' || layer === 'survival' ? itemsWords(o) : '') + (v2 ? liquidWords(o, digSide) : '');
+      const situation = situationWords(o, drives) + (isEvening(o) ? ' Evening is here or coming.' : '') + (layer === 'gather' || layer === 'survival' ? itemsWords(o) : '') + (v2 ? liquidWords(o, digSide) : '') + (ATOMIC() && layer !== 'make' ? compassWords(o) : '');
       let memories = [];
       if (memory) {
         try { memories = (await memory.retrieve(situation, { layer, k: MEMORIES, ...(memoryKinds ? { kinds: memoryKinds } : {}) })).map((h) => `${h.title}: ${h.text.replace(/\s+/g, ' ').slice(0, 160)}`); } catch (_) { /* none */ }
@@ -271,7 +337,7 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
     // by the last tick's dig or the body moved since the question).
     try {
       a.current = Object.fromEntries(menuFor(layer, o, extra).map((m) => [m.key, m.act]));
-      a.unsafe = layer === 'gather' && gatherRule && !gatherSafe(o);
+      a.unsafe = layer === 'gather' && gatherRule && !ATOMIC() && !gatherSafe(o);
     } catch (_) { a.current = null; a.unsafe = false; }
     return a;
   }
@@ -354,4 +420,4 @@ function createModelLayers({ endpoint = 'http://127.0.0.1:3010', memory = null, 
   };
 }
 
-module.exports = { DIG_IN_TEXT, createModelLayers, menuFor, gatherSafe, itemsWords, liquidWords, JOB, EVERY, NOTHING, SERVICE };
+module.exports = { ATOMIC, bearingOf, compassWords, atomicMenu, WALK, DIG_IN_TEXT, createModelLayers, menuFor, gatherSafe, itemsWords, liquidWords, JOB, EVERY, NOTHING, SERVICE };

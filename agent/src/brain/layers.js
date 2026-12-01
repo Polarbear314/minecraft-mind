@@ -67,6 +67,10 @@ const SURVIVE_FLEE_OFF = (process.env.SURVIVE_FLEE || '').trim().toLowerCase() =
 // stay clamped BORDER_KEEP_IN (6) inside (actions.js, unchanged). Unset = unchanged (BORDER_MARGIN 4). SANDBOX ONLY.
 const BORDER_HARD_MODE = (process.env.MINDBOT_BORDER || '').trim().toLowerCase() === 'hard';
 const BORDER_HARD = 1.0;
+// Model-directed loop (MINDBOT_ACTS=atomic, SANDBOX ONLY): no hand-written policy layer acts (Shelter, Forage, Make, Gather, Wander
+// proposals are null; nobody acting = idle, logged 'idle_no_model_act'); the Survive floor keeps border, creeper, hostile-on-top at
+// night (<=3 blocks), hazard and starving/heal eating, but NOT the fear flee from 10 blocks (that choice is Survival's model's).
+const ATOMIC = () => (process.env.MINDBOT_ACTS || '').trim().toLowerCase() === 'atomic';
 const BORDER_TRIGGER = BORDER_HARD_MODE ? BORDER_HARD : BORDER_MARGIN;
 const PREP_TICKS = 2400; // game ticks before DUSK (2 minutes of game time)
 const PREP_FOOD = 18; // eat up to this before dark, if carrying food
@@ -116,7 +120,7 @@ const keyOf = (p) => (!p ? 'nothing' : p.plan ? 'plan step' : p.type === 'idle' 
   : p.type === 'craft' ? `craft ${String(p.item || '').replace(/^.*_planks$/, 'planks').replace('crafting_table', 'table')}`
     : p.type === 'dig' && p.harvest ? 'harvest'
       : p.type === 'dig' && p.target && /_(log|stem)$/.test(p.target.name || '') ? 'dig log'
-        : p.type === 'swingAt' ? 'hunt' : p.type === 'seekFood' ? 'look for food' : p.type === 'stepUp' ? 'step up'
+        : p.type === 'swingAt' ? (p.hostile ? 'attack' : 'hunt') : p.type === 'walk' ? `walk ${p.dir}` : p.type === 'seekFood' ? 'look for food' : p.type === 'stepUp' ? 'step up'
           : p.type === 'place' && p.item === 'crafting_table' ? 'place table' : `${p.type}${p.at ? ` ${p.at}` : p.target && p.target === 'bed' ? ' bed' : ''}`);
 
 const count = (o, test) => (o.inventory || []).filter((i) => test(i.name)).reduce((n, i) => n + (i.count || 1), 0);
@@ -178,7 +182,7 @@ function createLayerStack({
     if (!SURVIVE_FLEE_OFF && isEvening(o) && !(o.affordances && o.affordances.enclosed) && hostileWithin(o, HOSTILE_ON_TOP)) {
       return { type: 'flee', target: o.nearestHostile };
     }
-    if (!SURVIVE_FLEE_OFF && drives.fear > FEAR_THRESHOLD && hostileWithin(o, FLEE_RANGE) && !(isEvening(o) && o.affordances && o.affordances.enclosed)) {
+    if (!SURVIVE_FLEE_OFF && !ATOMIC() && drives.fear > FEAR_THRESHOLD && hostileWithin(o, FLEE_RANGE) && !(isEvening(o) && o.affordances && o.affordances.enclosed)) {
       return { type: 'flee', target: o.nearestHostile };
     }
     const hazard = (o.nearbyBlocks || []).find(
@@ -415,6 +419,11 @@ function createLayerStack({
     }
     if (layer === 'survive') return { ...base, cat: ['returnInside', 'flee', 'avoid'].includes(act.type) || act.reflex ? 'hand_emergency' : 'hand_survive' };
     if (layer === 'wander') {
+      if (ATOMIC() && !proposals.wander) {
+        const rs0 = ['survival', 'make', 'gather'].map((n) => out.roles[n]).filter(Boolean);
+        const w0 = rs0.map((r) => (r.inhibited ? 'inhibited' : r.status !== 'answered' ? r.status : r.yieldWhy || 'other'));
+        return { ...base, cat: 'idle_no_model_act', reason: w0.length && w0.every((w) => w === 'nothing') ? 'all_nothing' : w0.find((w) => w !== 'nothing') || 'none' };
+      }
       const rs = ['survival', 'make', 'gather'].map((n) => out.roles[n]).filter(Boolean);
       const why = (r) => (r.inhibited ? 'inhibited' : r.status !== 'answered' ? r.status : r.yieldWhy || 'other');
       const ws = rs.map(why);
@@ -432,8 +441,9 @@ function createLayerStack({
     const avoid = setAside();
     const proposals = {};
     proposals.survive = survive(drives, o, rx);
-    proposals.shelter = shelter(drives, avoid.length ? { ...o, avoid } : o, rx);
-    proposals.forage = forage(drives, o, rx);
+    const handOff = ATOMIC();
+    proposals.shelter = handOff ? null : shelter(drives, avoid.length ? { ...o, avoid } : o, rx);
+    proposals.forage = handOff ? null : forage(drives, o, rx);
     const learnedOut = { shadow: {}, learnedBy: [], info: {}, roles: {} };
     // provenance (behaviour-neutral): each model role's state this tick
     const noteRole = (name, ans) => {
@@ -486,7 +496,7 @@ function createLayerStack({
       drives.hunger > HUNGER_URGENT || foodChance;
     for (const name of ORDER) {
       if (name === 'shelter' || name === 'survive' || name === 'forage') continue;
-      proposals[name] = LAYERS[name](drives, o, rx, { inhibited, foodChance });
+      proposals[name] = handOff ? null : LAYERS[name](drives, o, rx, { inhibited, foodChance });
     }
     if (anyLearned) applyLearned('wander', proposals, drives, o, rx, x, learnedOut);
     if (modelLayers) {
