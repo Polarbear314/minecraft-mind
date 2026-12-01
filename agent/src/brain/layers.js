@@ -85,7 +85,11 @@ const DIG_IN_DEPTH = 3; // DEV 2026-12-01 18:20Z: at 2 deep the head is level wi
 const FALLS = (n) => /^(sand|red_sand|gravel|.*_concrete_powder|suspicious_sand|suspicious_gravel)$/.test(n);
 const DIG_IN_MAX_MS = 30000;
 const DIG_IN_MAX_STEPS = 24;
-/** The next physical step of a held dig-in, or { release: reason }. Pure (exported for fixtures). */
+// DEV 2026-12-01 18:30Z: only a solid full block seals (sugar cane is a "block" item but cannot close a cell) — a physical fact.
+const SOLID = (n) => /^(dirt|coarse_dirt|rooted_dirt|grass_block|podzol|mycelium|mud|packed_mud|clay|moss_block|cobblestone|cobbled_deepslate|stone|deepslate|andesite|diorite|granite|tuff|calcite|sandstone|red_sandstone|netherrack|snow_block|terracotta|.*_terracotta|.*_planks|.*_log|.*_wood|stripped_.*|bricks|.*_bricks|blackstone|basalt|.*_wool|crafting_table)$/.test(n) && !FALLS(n);
+/** The next physical step of a held dig-in, or { release: reason }. Pure (exported for fixtures).
+ *  Seal as soon as the cell can be sealed (4 sides closed and a roof can be set); otherwise dig down (at most DIG_IN_DEPTH from where
+ *  the option began); never dig on in a closed shaft with nothing to seal it (DEV 18:30Z: a re-chosen dig-in kept digging down). */
 function digInStep(o, hold, nowMs) {
   if (!isEvening(o)) return { release: 'day' };
   if (nowMs - hold.since > DIG_IN_MAX_MS) return { release: 'timeout' };
@@ -95,14 +99,16 @@ function digInStep(o, hold, nowMs) {
   if (a.enclosed) return { release: 'sealed' };
   const depth = hold.startY - Math.floor(o.position.y);
   if (depth < 0) return { release: 'moved_up' };
+  const solid = (a.placeable || []).filter(SOLID);
+  const roofOk = !a.roof && solid.length && (a.canPlace || []).includes('above');
+  const walls = a.walls || 0;
+  if (roofOk && walls >= 4) return { type: 'place', at: 'above', item: solid[0] };
+  if (walls >= 4 && !a.roof && !solid.length) return { release: 'no_roof_block' };
   if (depth < DIG_IN_DEPTH && a.canDigBelow) return { type: 'dig', at: 'below' };
-  const blocks = (a.placeable || []).length > 0;
-  const roofBlock = (a.placeable || []).find((n) => !FALLS(n));
-  if (!a.roof && roofBlock && (a.canPlace || []).includes('above')) return { type: 'place', at: 'above', item: roofBlock };
-  if (!a.roof && depth >= DIG_IN_DEPTH && !roofBlock) return { release: 'no_roof_block' };
+  if (roofOk) return { type: 'place', at: 'above', item: solid[0] };
   const side = (a.canPlace || []).find((d) => ['ahead', 'behind', 'left', 'right', 'ahead-up', 'behind-up', 'left-up', 'right-up'].includes(d));
-  if ((a.walls || 0) < 4 && blocks && side) return { type: 'place', at: side };
-  return { release: blocks ? 'cannot_seal' : 'no_blocks' };
+  if (walls < 4 && solid.length && side) return { type: 'place', at: side, item: solid[0] };
+  return { release: solid.length ? 'cannot_seal' : 'no_roof_block' };
 }
 
 /** An act as a model layer's menu key (brain/modelLayers.js menuFor), or 'nothing'. */
@@ -511,13 +517,25 @@ function createLayerStack({
     if (learnedOut.learnedBy.includes(layer)) act.learned = layer;
     // SHELTER_OPTION=digin: start / continue / end a held dig-in (a reflex always wins and ends it).
     let holdInfo = null;
+    // (holdInfo may record a release that precedes a re-start in the same tick)
+    // A hold whose own next step is a release this tick is ended first (so a re-choice in the same tick never hides it).
+    let prevHold = null;
+    if (digHold && act.type === 'digIn') {
+      const st0 = digInStep(o, digHold, now());
+      if (st0.release) { holdInfo = { option: 'dig in', event: 'release', reason: st0.release, ms: now() - digHold.since, steps: digHold.steps }; digHold = null; }
+      else prevHold = digHold;
+    }
     if (act.type === 'digIn') {
+      const prevRelease = holdInfo;
       const pos = o.position;
       if (layer === 'survival' && act.learned === 'survival' && pos) {
-        digHold = { startY: Math.floor(pos.y), since: now(), steps: 0, startTs: new Date(now()).toISOString() };
+        // Chosen again while its hold still runs: the SAME option goes on (same start depth), this tick being the model's.
+        digHold = prevHold || { startY: Math.floor(pos.y), since: now(), steps: 0, startTs: new Date(now()).toISOString() };
+        const ev = prevHold ? 'continue' : 'start';
         const st = digInStep(o, digHold, now());
-        if (st.release) { holdInfo = { option: 'dig in', event: 'start_release', reason: st.release }; digHold = null; delete act.type; Object.assign(act, { type: 'idle' }); }
-        else { digHold.steps += 1; holdInfo = { option: 'dig in', event: 'start', startY: digHold.startY }; Object.assign(act, st); }
+        if (st.release) { holdInfo = { option: 'dig in', event: `${ev}_release`, reason: st.release, ms: now() - digHold.since, steps: digHold.steps }; digHold = null; Object.assign(act, { type: 'idle' }); }
+        else { digHold.steps += 1; holdInfo = { option: 'dig in', event: ev, startY: digHold.startY }; Object.assign(act, st); }
+        if (prevRelease) holdInfo.after = { reason: prevRelease.reason, ms: prevRelease.ms, steps: prevRelease.steps };
       } else { Object.assign(act, { type: 'idle' }); }
     } else if (digHold) {
       if (layer === 'survive') { holdInfo = { option: 'dig in', event: 'release', reason: 'survive', ms: now() - digHold.since, steps: digHold.steps }; digHold = null; }

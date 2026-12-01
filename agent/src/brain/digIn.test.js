@@ -51,7 +51,11 @@ async function stack(env, sv, { random = () => 0.99 } = {}) {
   { const { layers } = fresh({ SHELTER_OPTION: 'digin' }); const S = layers.digInStep; const h = { startY: 64, since: 0, steps: 0 };
     ok('step: depth 0 -> dig below', S(dusk(), h, 1000).type === 'dig' && S(dusk(), h, 1000).at === 'below', S(dusk(), h, 1000));
     ok('step: depth 1 -> dig below', S(dusk({ position: { x: 0.5, y: 63, z: 0.5 } }), h, 1000).at === 'below', null);
-    ok('step: depth 2 -> dig below (depth 3 needed for a roof)', S(dusk({ position: { x: 0.5, y: 62, z: 0.5 } }, { walls: 4, canPlace: ['above'], placeable: ['dirt'] }), h, 1000).at === 'below', null);
+    ok('step: depth 2, roof cell unsupported (no above in canPlace) -> dig below', S(dusk({ position: { x: 0.5, y: 62, z: 0.5 } }, { walls: 4, canPlace: ['ahead'], placeable: ['dirt'] }), h, 1000).at === 'below', null);
+    ok('step: depth 2, 4 walls and the roof can be set -> seal now', S(dusk({ position: { x: 0.5, y: 62, z: 0.5 } }, { walls: 4, canPlace: ['above'], placeable: ['dirt'] }), h, 1000).at === 'above', null);
+    ok('step: sugar cane is never used to seal (only solid blocks)', S(dusk({ position: { x: 0.5, y: 61, z: 0.5 } }, { walls: 4, canPlace: ['above'], placeable: ['sugar_cane'] }), h, 1000).release === 'no_roof_block', null);
+    ok('step: closed shaft, nothing solid carried -> release at once, no deeper digging', S(dusk({ position: { x: 0.5, y: 64, z: 0.5 } }, { walls: 4, canPlace: [], placeable: [] }), h, 1000).release === 'no_roof_block', null);
+    ok('step: sugar cane + dirt -> roof with dirt', S(dusk({ position: { x: 0.5, y: 61, z: 0.5 } }, { walls: 4, canPlace: ['above'], placeable: ['sugar_cane', 'dirt'] }), h, 1000).item === 'dirt', null);
     ok('step: depth 3, only sand -> release no_roof_block (never a falling block overhead)', S(dusk({ position: { x: 0.5, y: 61, z: 0.5 } }, { walls: 4, canPlace: ['above'], placeable: ['sand'] }), h, 1000).release === 'no_roof_block', null);
     ok('step: depth 3, sand + dirt -> roof with dirt', S(dusk({ position: { x: 0.5, y: 61, z: 0.5 } }, { walls: 4, canPlace: ['above'], placeable: ['sand', 'dirt'] }), h, 1000).item === 'dirt', null);
     const deep = dusk({ position: { x: 0.5, y: 61, z: 0.5 } }, { walls: 4, canPlace: ['above'], placeable: ['dirt'] });
@@ -84,6 +88,14 @@ async function stack(env, sv, { random = () => 0.99 } = {}) {
     const creeper = { name: 'creeper', hostile: true, distance: 2, position: { x: 2, y: 64, z: 0 } };
     const a = decide(drives, dusk({ nearbyEntities: [creeper], nearestHostile: creeper }));
     ok('M+digin: a reflex (creeper) wins and ends the hold', a.layer === 'survive' && a.digIn && a.digIn.reason === 'survive', a); }
+
+  { const { decide } = await stack({ MINDBOT_CONTROL: 'model', SHELTER_OPTION: 'digin' }, mass([[DIGIN, 0.7]]));
+    decide(drives, dusk()); await sleep(20);
+    const a1 = decide(drives, dusk()); await sleep(20);
+    const a2 = decide(drives, dusk({ position: { x: 0.5, y: 63, z: 0.5 } }));
+    ok('re-chosen while held -> same option continues (same start depth), event continue', a1.digIn.event === 'start' && a2.digIn && a2.digIn.event === 'continue' && a2.digIn.startY === 64 && a2.prov.cat === 'model_argmax', [a1.digIn, a2.digIn]);
+    const a3 = decide(drives, dusk({ position: { x: 0.5, y: 61, z: 0.5 } }, { walls: 4, canPlace: [], placeable: [] }));
+    ok('re-chosen when its own next step is a release -> release logged, then a new start with after', a3.digIn && /release/.test(a3.digIn.event) || (a3.digIn && a3.digIn.after && a3.digIn.after.reason === 'no_roof_block'), a3.digIn); }
 
   // 4. SURVIVAL_SAMPLE=on: a draw from the model's own probabilities, logged model_sample; off -> argmax.
   { const probs = mass([['stay where I am', 0.6], [DIGIN, 0.3]]);
