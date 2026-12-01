@@ -1,0 +1,27 @@
+{
+ "frozenAt": "2026-12-01T19:32:56.434Z",
+ "note": "PROTOCOL frozen after DEV (d1,d4,d7,d8,d9) and before any collection episode. Later edits only as appended amendments.",
+ "files": {
+  "PROTOCOL.md": "c90c0d1ca55197af4468cb1f48e3f805936b51a84f293508cdc8f0a0178476ba",
+  "wss.js": "a1924666e1f936d81d250b77ed48030d17de98c57c56dab370adb4b3711afbd0",
+  "wss_score.js": "2b7180d8c19644fd3a086da914f38e97d3e3b0e7e05e8fe25a3c2e9d2b1dc6d5",
+  "gate_wss.js": "a8278b5982fb86161ac0c76b9114d4d00d4ee8f63084dfca4642baeafc610563",
+  "train_wss.py": "be24aac0a19a317a2c9695314bce3875f21fa6ea5ce53b4d91948d28c37b57a2",
+  "makeplans.js": "83bcce793f7b98c7f27242c3416b24d201f09f436972dc766b27c386315dea1d",
+  "devcheck.js": "139abc3957e538da529882bf268e3bae8d40d825664acb7513cdae86104b8eb5",
+  "parity.py": "370ad8dc874fce72a4979a6162a7cc783580183c05f0eec034105b4331685595",
+  "plans/collect.json": "222f4784bcd73085dd18f306498d3b99f7a2aea030c13a05bae842d8af3d667f",
+  "plans/eval-hc.json": "ac8e5097f70e71b1171fc8f35d58b0f02c9b25c5a87d569511480490cef54373",
+  "plans/eval-hcd.json": "1d6b217268f10e950deb74d55171ba5d980a893eee272f0e63711cf706fd98a8"
+ },
+ "agentCommit": "e745a5f5b68f4e454fd7108770a7e62f86ee7472",
+ "agentTreeSha": "f0101a05567b404877551d22f04b65bde8e137d53af639f6564f5e3f7247655d",
+ "manifestSha": "fb7959ac39b3b6baaf1a9248e2b90b0f309ceb2b49ad7057f80654df94479a94",
+ "worldsHashed": 29,
+ "patches": {
+  "gather-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a",
+  "gather-v5.pt": "e04be66a4f263b6fa478cd49c366680ad0c20e7ee69c011d6a9ffb33191e3fd4",
+  "make-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a",
+  "survival-a0-empty.pt": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+ }
+}

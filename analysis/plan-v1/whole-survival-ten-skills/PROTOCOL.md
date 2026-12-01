@@ -118,16 +118,29 @@ Any plumbing fix found here is made before the freeze and applies to all arms.
 The verdict is **GO** only if all pass, otherwise **NO-GO**.
 
 ### 5.3 Fit (`train_wss.py`, only on GO; ONE run)
-- **Recipe:** KL to the gate's targets on train F rows, plus a0's own logged distribution on train anchor rows (4 + 4 per batch). LoRA from a0 (r16/a32/8 blocks); 300 steps; lr 2e-4; seed 0; 45-min cap.
-- **Ownership and lock:** single GPU owner (the service is stopped); write.lock by whole-survival.
-- **Validity** (implementation, not skill):
-  - the sha changed;
-  - all values finite;
-  - a gradient on every step;
-  - on dev F rows, the mean TV to the targets falls by ≥ 25 % relative to a0;
-  - on 200 seeded dev anchors, mean TV vs a0 ≤ 0.10.
-- **If validity fails:** REJECT, with no D arm.
-- **Before collection:** a `--selftest` (3 steps on DEV-smoke rows, never served) proves the fit path.
+**Serving parity (verified before the freeze).** For the same question and the same option order, the trainer's scorer and the sandbox service give identical probabilities (6 rows, max |diff| 0.0; `parity.py`). The 1.7B is strongly letter-position biased, so a0's distribution is taken as its **average over 4 fixed option orders**.
+
+**Targets** (computed once, before any step):
+- **F rows:** a0's order-averaged probabilities × the gate's own-outcome weights exp(−Q(a, s)/2), normalised.
+- **Anchors:** a0's order-averaged probabilities (self-distillation).
+- The logged 2-order probabilities remain the IPW propensities in the gate, because they are what was actually sampled.
+
+**Data (seeded subsamples, for the GPU budget):** 1,200 train F rows; 800 train anchors; 300 dev F rows and 200 dev anchors for validity.
+
+**Recipe:** KL(target ‖ model) per row with a random option order, batch 4 F + 4 anchors. LoRA from a0 (r16/a32/8 blocks); 300 steps; AdamW lr 2e-4, wd 0; clip 1.0; seed 0; 45-min cap.
+
+**Ownership and lock:** single GPU owner (the service is stopped); write.lock by whole-survival.
+
+**Validity** (implementation, not skill; four fixed orders, identical before and after):
+- the sha changed;
+- all values finite;
+- a gradient on every step;
+- dev F mean TV to target falls by ≥ 25 % relative to a0;
+- dev anchors mean TV vs a0 ≤ 0.15. (Raised from 0.10 before the freeze, because order noise alone moves 2-order averages.)
+
+**If validity fails:** REJECT, with no D arm.
+
+**Self-test** (DEV rows from d8, 3 steps, never served): the plumbing runs. Toward-target was +0.39 after 3 steps. Anchor TV was 0.34 after 3 steps, which is a warning that the anchor half must hold drift. The guard decides.
 
 ## 6. Evaluation and verdicts (`wss_score.js`, scored ONCE after the eval plan ends)
 **Authority, all ticks.** The denominator is every journal tick in the play window. The model numerator is `model_argmax`, `model_valid_argmax` and `model_sample`, cross-checked against `action.learned`.

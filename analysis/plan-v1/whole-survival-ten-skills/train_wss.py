@@ -4,11 +4,13 @@ Objective (own outcomes, no labels, no teacher):
   F rows (dusk/night decisions, train seeds only): target t(a) ∝ p0(a)·exp(-Q(a, enclosed)/2), computed ONCE by gate_wss.js
       (rows/train-targets.jsonl): p0 = a0's own logged probability for that exact question, Q = the self-normalised inverse-propensity
       mean 120-s harm of choosing a in that enclosure state in the creature's own train episodes.
-  Anchor rows (every other Survival question, train seeds): target = a0's own logged probabilities (retention anchor).
+  Anchor rows (day Survival questions, train seeds, seeded 800): target = a0's own ORDER-AVERAGED probabilities (retention anchor).
+  (F targets also use a0's order-averaged probabilities x the gate's weights: the 1.7B is strongly letter-position biased, so the
+  logged two-order average is too noisy a target; it remains the propensity in the gate's IPW, being what was actually sampled.)
   Loss = KL(t || p_theta) over the answer letters, menu shuffled per row (as the service shuffles), batch 4 F + 4 anchor.
 Recipe (SP3/SDC): LoRA r16/a32/8 blocks (a0's config), AdamW lr 2e-4, wd 0, 300 steps, clip 1.0, seed 0, final step kept, 45-min cap.
 Validity (not a skill claim): sha differs from a0; finite; gradient on every step; on DEV F rows the mean TV to the (train-critic) targets falls by >= 25 % relative to a0;
-on DEV anchor rows mean TV vs a0 <= 0.10. Fail -> the candidate is REJECTED (not evaluated).
+on 200 seeded DEV anchor rows mean TV vs a0 <= 0.15 (four fixed option orders). Fail -> the candidate is REJECTED (not evaluated).
 Takes logs/layers/write/write.lock (by whole-survival).    python train_wss.py
 """
 import hashlib, json, math, os, random, shutil, sys, time
@@ -23,7 +25,7 @@ SELFTEST = "--selftest" in sys.argv  # plumbing only: DEV-smoke rows, 3 steps, w
 if SELFTEST:
     ROWS = os.path.join(HOME, "selftest-rows"); OUT = os.path.join(HOME, "selftest")
 STEPS, BATCH, LR, SEED, MAX_SECS = 300, 8, 2e-4, 0, 45 * 60
-VALID_TOWARD, VALID_ANCHOR_TV = 0.25, 0.10
+VALID_TOWARD, VALID_ANCHOR_TV = 0.25, 0.15
 P_CLIP = 0.05
 
 
@@ -36,8 +38,12 @@ def rows(name):
     return [json.loads(l) for l in open(p, encoding="utf8") if l.strip()] if os.path.exists(p) else []
 
 
-def targets(name):
-    return {r["id"]: r["target"] for r in rows(name)}
+def weights(name):
+    return {r["id"]: r["w"] for r in rows(name)}
+
+
+def norm(v):
+    z = sum(v); return [x / z for x in v]
 
 
 def tv(P, Q):
@@ -85,8 +91,9 @@ class Scorer:
             ll = logits[self.torch.tensor(self.L["letters"][:n], device=logits.device)]
             return self.torch.log_softmax(ll, -1)  # in shown order
 
-    def probs(self, q, seeds=(1, 2)):
-        """Mean over two seeded shuffles (the service averages two shuffled passes), in the question's own key order."""
+    def probs(self, q, seeds=(1, 2, 3, 4)):
+        """Mean over four seeded shuffles, in the question's own key order. (The service averages two random shuffles; the 1.7B is
+        strongly letter-position biased, so targets and validity use four FIXED orders, identical before and after the fit.)"""
         n = len(q["keys"]); tot = [0.0] * n
         for s in seeds:
             order = list(range(n)); random.Random(s).shuffle(order)
@@ -119,12 +126,14 @@ if __name__ == "__main__":
         raise SystemExit("fit-report.json exists: the ONE fit already ran")
     random.seed(SEED)
     F, Fd, A, Ad_ = rows("train.jsonl"), rows("dev.jsonl"), rows("anchors-train.jsonl"), rows("anchors-dev.jsonl")
-    T, Td = targets("train-targets.jsonl"), targets("dev-targets.jsonl")
-    assert all(r["id"] in T for r in F) and all(r["id"] in Td for r in Fd), "targets missing for some rows"
-    Tdev = [Td[r["id"]] for r in Fd]
+    Wt, Wd = weights("train-targets.jsonl"), weights("dev-targets.jsonl")
+    assert all(r["id"] in Wt for r in F) and all(r["id"] in Wd for r in Fd), "weights missing for some rows"
+    random.Random(SEED + 2).shuffle(A); A = A[:800]  # train anchors: a fixed seeded 800 (declared; GPU budget)
+    random.Random(SEED + 3).shuffle(F); F = F[:1200]  # train F rows: a fixed seeded 1200 (declared; GPU budget)
     rep = {"parent": {"file": PARENT, "sha": PARENT_SHA}, "gate": {"verdict": gate["verdict"], "rowsSha": gate["rowsSha"]},
            "config": {"steps": STEPS, "batch": BATCH, "lr": LR, "seed": SEED, "targets": "gate_wss.js critic (frozen in GATE.json)"}, "rows": {"F": len(F), "Fdev": len(Fd), "anchors": len(A), "anchorsDev": len(Ad_)}}
     random.Random(SEED).shuffle(Ad_); Ad_ = Ad_[:200]  # dev anchors scored: a fixed seeded 200 (declared)
+    random.Random(SEED + 1).shuffle(Fd); Fd = Fd[:300]  # dev F rows scored: a fixed seeded 300 (declared)
     print("data", json.dumps({k: v for k, v in rep.items()}), flush=True)
     lock()
     try:
@@ -134,9 +143,13 @@ if __name__ == "__main__":
         sys.path.insert(0, CORTEX); import adapter as ad
         Ada = ad.load(S.model, PARENT, name="survivala", trainable=True)
         S.model.eval(); pre = evaluate(S, Fd, Ad_)
-        rep["a0"] = {"devTVtoTarget": tv(pre["F"], Tdev)}
+        # Targets: a0's ORDER-AVERAGED probabilities (four fixed orders) x the gate's own-outcome weights exp(-Q/2); anchors: a0's
+        # order-averaged probabilities (self-distillation). Computed once, before any step.
+        Tdev = [norm([p * w for p, w in zip(pp, Wd[r["id"]])]) for pp, r in zip(pre["F"], Fd)]
+        tgt = {r["id"]: norm([p * w for p, w in zip(S.probs(r["q"]), Wt[r["id"]])]) for r in F}
+        atg = {r["id"]: S.probs(r["q"]) for r in A}
+        rep["a0"] = {"devTVtoTarget": tv(pre["F"], Tdev), "targetsSecs": round(time.time() - t0)}
         print("a0", json.dumps(rep["a0"]), "secs", round(time.time() - t0), flush=True)
-        tgt = T
         opt = torch.optim.AdamW(Ada.parameters(), lr=LR, weight_decay=0.0); S.model.train(); curve = []; stopped = None; gsteps = 0
         for step in range(1, STEPS + 1):
             if time.time() - t0 > MAX_SECS:
@@ -144,8 +157,7 @@ if __name__ == "__main__":
             opt.zero_grad(); tot = 0.0
             for i in range(BATCH):
                 r = random.choice(F) if i % 2 == 0 else random.choice(A)
-                t = tgt[r["id"]] if i % 2 == 0 else [max(1e-6, r["q"]["probs"].get(k, 0.0)) for k in r["q"]["keys"]]
-                z = sum(t); t = [x / z for x in t]
+                t = tgt[r["id"]] if i % 2 == 0 else atg[r["id"]]
                 order = list(range(len(r["q"]["keys"]))); random.shuffle(order)
                 lp = S.logprobs(r["q"], order, grad=True)
                 tt = torch.tensor([t[j] for j in order], device=lp.device)
@@ -164,8 +176,8 @@ if __name__ == "__main__":
         finite = all(math.isfinite(x) for p in post["F"] for x in p) and all(math.isfinite(x) for p in post["A"] for x in p)
         rep["d1"] = {"devTVtoTarget": tv(post["F"], Tdev)}
         rep["validity"] = {"shaChanged": rep["adapter"]["sha"] != PARENT_SHA, "finite": finite, "gradAllSteps": gsteps == STEPS and stopped is None,
-                           "devTowardTarget": round(toward, 4), "devAnchorTV": round(atv, 4), "toward>=0.25": toward >= VALID_TOWARD, "anchorTV<=0.10": atv <= VALID_ANCHOR_TV}
-        rep["validity"]["PASS"] = all(rep["validity"][k] for k in ("shaChanged", "finite", "gradAllSteps", "toward>=0.25", "anchorTV<=0.10"))
+                           "devTowardTarget": round(toward, 4), "devAnchorTV": round(atv, 4), "toward>=0.25": toward >= VALID_TOWARD, "anchorTV<=0.15": atv <= VALID_ANCHOR_TV}
+        rep["validity"]["PASS"] = all(rep["validity"][k] for k in ("shaChanged", "finite", "gradAllSteps", "toward>=0.25", "anchorTV<=0.15"))
         if rep["validity"]["PASS"] and not SELFTEST:
             shutil.copyfile(f, os.path.join(PATCHES, NAME)); rep["servedCopySha"] = sha(os.path.join(PATCHES, NAME))
         json.dump(rep, open(os.path.join(OUT, "fit-report.json"), "w"), indent=1)

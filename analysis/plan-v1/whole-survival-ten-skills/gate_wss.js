@@ -57,6 +57,8 @@ function targetOf(r, C) {
   const b = C.base[r.s] ?? 0; const w = r.q.keys.map((a) => Math.max(1e-6, r.q.probs[a] || 0) * Math.exp(-(C.Q[`${r.s}|${a}`] ?? b) / G.BETA));
   const z = w.reduce((x, y) => x + y, 0); return w.map((x) => x / z);
 }
+/** The own-outcome reweighting factors exp(-Q(a, s)/BETA) over the asked menu (the trainer multiplies a0's order-averaged probs). */
+function weightsOf(r, C) { const b = C.base[r.s] ?? 0; return r.q.keys.map((a) => Math.exp(-(C.Q[`${r.s}|${a}`] ?? b) / G.BETA)); }
 const tv = (p, q) => 0.5 * p.reduce((s, x, i) => s + Math.abs(x - q[i]), 0);
 /** Off-policy (self-normalised importance weights t/p0) mean harm under the targets vs the logged (a0) mean harm, on rows. */
 function offPolicy(rows, C) {
@@ -103,7 +105,7 @@ function buildRows() {
   fs.writeFileSync(path.join(ROWS, 'rows-report.json'), JSON.stringify(rep, null, 1)); return rep;
 }
 
-module.exports = { G, episodeRows, critic, targetOf, offPolicy, clusterBoot, gate };
+module.exports = { G, episodeRows, critic, targetOf, weightsOf, offPolicy, clusterBoot, gate };
 if (require.main === module) {
   const cmd = process.argv[2];
   if (cmd === 'rows') console.log(JSON.stringify(buildRows(), null, 1));
@@ -111,7 +113,7 @@ if (require.main === module) {
     if (fs.existsSync(GATE)) { console.log(`GATE.json exists (run once): ${JSON.parse(fs.readFileSync(GATE, 'utf8')).verdict}`); process.exit(0); }
     const rd = (f) => readLines(path.join(ROWS, f)); const rep = JSON.parse(fs.readFileSync(path.join(ROWS, 'rows-report.json'), 'utf8'));
     const train = rd('train.jsonl'); const g = gate(train, rd('dev.jsonl'), rep.efficacy.train); g.ranAt = new Date().toISOString(); g.rowsSha = rep.sha;
-    for (const [f, rs] of [['train-targets.jsonl', train], ['dev-targets.jsonl', rd('dev.jsonl')]]) fs.writeFileSync(path.join(ROWS, f), rs.map((r) => JSON.stringify({ id: r.id, keys: r.q.keys, target: targetOf(r, g.critic) })).join('\n') + '\n');
+    for (const [f, rs] of [['train-targets.jsonl', train], ['dev-targets.jsonl', rd('dev.jsonl')]]) fs.writeFileSync(path.join(ROWS, f), rs.map((r) => JSON.stringify({ id: r.id, keys: r.q.keys, target: targetOf(r, g.critic), w: weightsOf(r, g.critic) })).join('\n') + '\n');
     fs.writeFileSync(GATE, JSON.stringify(g, null, 1)); console.log(JSON.stringify({ ...g, critic: { Q: g.critic.Q, cells: g.critic.cells } }, null, 1));
   }
 }
