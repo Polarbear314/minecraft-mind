@@ -81,3 +81,6 @@ Flagged − free real damage, by horizon:
 - Clean state: no processes, ports, locks or GPU use. Live pointer still a0.
 - `RESULT.md` written, plus `C:/Users/hrisch/Documents/mindbot-survival-critic-overnight-result-20261201.md`.
 - **Ownership:** this session has finished. Nothing is running and nothing is pending except the user's next decision.
+
+## Handoff (relinquished)
+Ownership handed to the AWR Survival session (brief `mindbot-awr-survival-execution-20261201.md`). See `OWNER-HANDOFF-20261201.md`. Nothing running, no locks held; checkpoints and verdicts preserved; live untouched.
