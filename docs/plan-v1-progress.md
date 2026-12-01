@@ -908,3 +908,10 @@ Full report: `analysis/plan-v1/v116/AUDIT-v116.md`. Development data before 19:4
 - **State:** no locks, no processes; live untouched and still down.
 - **Next (user):** a C3-direct dev diagnostic (no fit), or end the line with S1 as the Survival result.
 
+## 2026-12-01 survival-cumulative owner RELINQUISHED (user requested a new overnight Survival session)
+- **Handoff record:** `analysis/plan-v1/survival-cumulative/OWNER-HANDOFF-20261201.md`.
+- **Verified state:** no processes, ports, write.lock or run_sc.lock; live untouched and still down.
+- **Frozen verdict:** FAIL, kept as is (`sandbox/sc/verdict-sc.json`, sha d9c70e41…).
+- **Checkpoints:** S4 d7d3be47 and C3 2006f1a5 are in `sandbox/sc`.
+- **Not started here:** the C3 diagnostic. It belongs to the new owner under `C:/Users/hrisch/Documents/mindbot-overnight-survival-critic-execution-20261201.md`.
+
