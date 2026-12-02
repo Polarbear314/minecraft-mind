@@ -22,3 +22,8 @@
 - D own T outcomes by class → on-policy critic signal (walk away lowest; dig below / walk toward highest)
 ## 13:18:38Z Stage C design FROZEN (F-FROZEN.json, PROTOCOL §12), commit 0370784; rows built once (582 train / 100 dev F rows,
    1993/399 anchors, 2000/400 replay); fit (train_f.py) and world generation (rg_genf.js) started
+## 13:57Z F1 fit integrity PASS (34 GPU-min), candidate 16b43460… registered (commit 611abff); worlds 1202401–410 generated 13:25Z
+## 14:53Z arena retention f1 (seed 8383) 24/24 jobs; 19:15Z plan f1 20/20 ok, 0 restarts, 0 mismatches
+## 19:15:51Z scored ONCE: retention F1 vs S1 RETAINED (−0.37, upper 0.79 < 1.5, 48 clusters, deaths 0 vs 1);
+   gameplay F vs D NO CLEAR DIFFERENCE (primary −83.7 [−168, +0.7], p2 0.051; D gain KEPT); mechanism toward −0.027 (p2 .023), 1-tick harm −0.27 (p2 .004)
+## TERMINAL. No processes/locks left; live pointers a0 / v5+a0 / a0 unchanged. Result: RESULT.md (= Documents/mindbot-retention-gameplay-result-20261202.md)

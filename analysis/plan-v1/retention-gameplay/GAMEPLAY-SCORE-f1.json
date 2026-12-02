@@ -1,0 +1,1583 @@
+{
+ "plan": "f1",
+ "cand": "F",
+ "ref": "D",
+ "base": null,
+ "gameplay": "NO CLEAR DIFFERENCE F vs D (p2 0.051)",
+ "servingBad": [],
+ "comparisons": {
+  "F-D": {
+   "n": 10,
+   "seeds": [
+    "1202401",
+    "1202402",
+    "1202403",
+    "1202404",
+    "1202405",
+    "1202406",
+    "1202407",
+    "1202408",
+    "1202409",
+    "1202410"
+   ],
+   "metrics": {
+    "primary": {
+     "n": 10,
+     "diffs": [
+      26.4,
+      -54.7,
+      -130.1,
+      -27.8,
+      -144.3,
+      -295,
+      -79.7,
+      -170.9,
+      141.3,
+      -101.8
+     ],
+     "mean": -83.66000000000001,
+     "ci95": [
+      -168.0046872756216,
+      0.6846872756215703
+     ],
+     "p2": 0.05078125
+    },
+    "deaths": {
+     "n": 10,
+     "diffs": [
+      1,
+      -1,
+      -3,
+      -1,
+      -4,
+      -7,
+      -2,
+      -5,
+      3,
+      -3
+     ],
+     "mean": -2.2,
+     "ci95": [
+      -4.273157244398022,
+      -0.12684275560197822
+     ],
+     "p2": 0.0546875
+    },
+    "harm": {
+     "n": 10,
+     "diffs": [
+      6.4,
+      -34.7,
+      -70.1,
+      -7.8,
+      -64.3,
+      -155,
+      -39.7,
+      -70.9,
+      81.3,
+      -41.8
+     ],
+     "mean": -39.660000000000004,
+     "ci95": [
+      -83.37253726909935,
+      4.0525372690993535
+     ],
+     "p2": 0.072265625
+    },
+    "authority": {
+     "n": 10,
+     "diffs": [
+      -0.034,
+      -0.03,
+      0.035,
+      -0.006,
+      0.009,
+      0.081,
+      0.149,
+      0.015,
+      -0.025,
+      0.052
+     ],
+     "mean": 0.024639999999999985,
+     "ci95": [
+      -0.016420796423625327,
+      0.0657007964236253
+     ],
+     "p2": 0.220703125
+    },
+    "effectiveAuthority": {
+     "n": 10,
+     "diffs": [
+      -0.097,
+      -0.105,
+      0.074,
+      -0.025,
+      0.012,
+      0.03,
+      0.004,
+      0.016,
+      -0.062,
+      0.03
+     ],
+     "mean": -0.012363635329779266,
+     "ci95": [
+      -0.054416255269351364,
+      0.029688984609792836
+     ],
+     "p2": 0.529296875
+    },
+    "modelStayShare": {
+     "n": 10,
+     "diffs": [
+      0,
+      -0.003,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "mean": -0.00026,
+     "ci95": [
+      -0.00084812,
+      0.00032812000000000005
+     ],
+     "p2": 1
+    },
+    "cells": {
+     "n": 10,
+     "diffs": [
+      27,
+      -6,
+      63,
+      16,
+      58,
+      -11,
+      -41,
+      34,
+      101,
+      21
+     ],
+     "mean": 26.2,
+     "ci95": [
+      -3.0893820924921513,
+      55.48938209249215
+     ],
+     "p2": 0.07421875
+    },
+    "walkMoved": {
+     "n": 10,
+     "diffs": [
+      -0.052,
+      -0.053,
+      0.085,
+      -0.023,
+      0.013,
+      -0.052,
+      -0.015,
+      -0.016,
+      0.088,
+      -0.001
+     ],
+     "mean": -0.0026000000000000246,
+     "ci95": [
+      -0.03976722907939199,
+      0.034567229079391935
+     ],
+     "p2": 0.875
+    },
+    "actFail": {
+     "n": 10,
+     "diffs": [
+      0.063,
+      0.07,
+      -0.038,
+      0.018,
+      -0.001,
+      0.051,
+      0.148,
+      -0.004,
+      0.037,
+      0.023
+     ],
+     "mean": 0.03677999999999999,
+     "ci95": [
+      0.000023233900659863638,
+      0.07353676609934012
+     ],
+     "p2": 0.04296875
+    },
+    "itemsGained": {
+     "n": 10,
+     "diffs": [
+      -5,
+      -1,
+      -5,
+      -7,
+      2,
+      -18,
+      66,
+      -1,
+      0,
+      1
+     ],
+     "mean": 3.2,
+     "ci95": [
+      -13.117786423409271,
+      19.51778642340927
+     ],
+     "p2": 0.96875
+    },
+    "logsBroken": {
+     "n": 10,
+     "diffs": [
+      0,
+      1,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0
+     ],
+     "mean": 0.2,
+     "ci95": [
+      -0.36424193392551035,
+      0.7642419339255104
+     ],
+     "p2": 0.75
+    },
+    "eats": {
+     "n": 10,
+     "diffs": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "mean": 0.2,
+     "ci95": [
+      -0.25239999999999996,
+      0.6524
+     ],
+     "p2": 1
+    },
+    "crafts": {
+     "n": 10,
+     "diffs": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "mean": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "p2": 1
+    },
+    "survivalFreshShare": {
+     "n": 10,
+     "diffs": [
+      -0.156,
+      -0.055,
+      0.105,
+      -0.017,
+      0.009,
+      0.003,
+      0.086,
+      -0.024,
+      -0.122,
+      0.043
+     ],
+     "mean": -0.012745111702619738,
+     "ci95": [
+      -0.07195336824721184,
+      0.046463144841972365
+     ],
+     "p2": 0.634765625
+    },
+    "gatherFreshShare": {
+     "n": 10,
+     "diffs": [
+      0.122,
+      0.025,
+      -0.07,
+      0.01,
+      0,
+      0.078,
+      0.063,
+      0.039,
+      0.097,
+      0.01
+     ],
+     "mean": 0.03739848512142944,
+     "ci95": [
+      -0.002173253071201059,
+      0.07697022331405994
+     ],
+     "p2": 0.05859375
+    },
+    "makeFreshShare": {
+     "n": 10,
+     "diffs": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "mean": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "p2": 1
+    },
+    "towardShareT": {
+     "n": 9,
+     "diffs": [
+      -0.058,
+      0.017,
+      -0.023,
+      -0.057,
+      0.003,
+      -0.044,
+      -0.014,
+      -0.029,
+      -0.035
+     ],
+     "mean": -0.026731678442485543,
+     "ci95": [
+      -0.046563668098564756,
+      -0.0068996887864063265
+     ],
+     "p2": 0.0234375
+    },
+    "harm1T": {
+     "n": 9,
+     "diffs": [
+      -0.004,
+      -0.036,
+      -0.31,
+      -0.145,
+      -0.498,
+      -0.492,
+      -0.439,
+      -0.217,
+      -0.25
+     ],
+     "mean": -0.2656431193851703,
+     "ci95": [
+      -0.4082594219562683,
+      -0.12302681681407235
+     ],
+     "p2": 0.00390625
+    },
+    "stayShareT": {
+     "n": 9,
+     "diffs": [
+      0,
+      -0.01,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "mean": -0.0011001100110011,
+     "ci95": [
+      -0.0036369636963696373,
+      0.001436743674367437
+     ],
+     "p2": 1
+    },
+    "tDecisions": {
+     "n": 10,
+     "diffs": [
+      9,
+      -37,
+      -2,
+      -14,
+      -18,
+      -6,
+      -70,
+      -10,
+      30,
+      39
+     ],
+     "mean": -7.9,
+     "ci95": [
+      -30.276021899345736,
+      14.476021899345737
+     ],
+     "p2": 0.466796875
+    }
+   }
+  }
+ },
+ "arms": {
+  "F": {
+   "episodes": 10,
+   "ticks": 3967,
+   "authorityPooled": 0.7781699016889337,
+   "perEpisodeAuthority": [
+    [
+     "1202401",
+     0.7944
+    ],
+    [
+     "1202402",
+     0.7932
+    ],
+    [
+     "1202403",
+     0.7877
+    ],
+    [
+     "1202404",
+     0.7626
+    ],
+    [
+     "1202405",
+     0.8105
+    ],
+    [
+     "1202406",
+     0.7256
+    ],
+    [
+     "1202407",
+     0.9377
+    ],
+    [
+     "1202408",
+     0.75
+    ],
+    [
+     "1202409",
+     0.7433
+    ],
+    [
+     "1202410",
+     0.7278
+    ]
+   ],
+   "episodesAtOrBelow70": 0,
+   "shares": {
+    "model_fresh": 0.7782,
+    "idle_no_model_act": 0.0504,
+    "hand_emergency": 0.1686,
+    "tie": 0.0018,
+    "hand_survive": 0.0008,
+    "model_reused": 0.0003
+   },
+   "modelStayShare": 0,
+   "rolesFresh": {
+    "survival": 2774,
+    "gather": 313
+   },
+   "deaths": 59,
+   "harm": 1227.4,
+   "meanPrimary": 240.74,
+   "meanCells": 282.1,
+   "walkMoved": 0.8271000000000001,
+   "logsBroken": 3,
+   "eats": 3,
+   "crafts": 0,
+   "placed": 32,
+   "gained": {
+    "dirt": 1,
+    "rotten_flesh": 3,
+    "clay_ball": 76,
+    "stick": 2,
+    "arrow": 2
+   },
+   "missingQ": 0,
+   "unknown": 0,
+   "mech": {
+    "tDecisions": 1013,
+    "towardShare": 0.030585182246786104,
+    "harm1": 0.3784767353599316,
+    "stayShareT": 0
+   },
+   "effectiveAuthorityPooled": 0.6264179480715906,
+   "servedPatchMismatch": 0,
+   "survivalQuestions": 3971,
+   "truncatedMenuShare": 0.01943582942821927,
+   "missionAuthorityPass": true,
+   "perEpisode": [
+    {
+     "seed": "1202401",
+     "status": "ok",
+     "ticks": 394,
+     "authority": 0.7944,
+     "eff": 0.6345177664974619,
+     "deaths": 5,
+     "harm": 108.3,
+     "primary": 208.3,
+     "cells": 289,
+     "stay": 0,
+     "gained": {},
+     "roles": {
+      "survival": 265,
+      "gather": 48
+     },
+     "mech": {
+      "tDecisions": 115,
+      "towardShare": 0.017391304347826087,
+      "awayShare": 0.6434782608695652,
+      "stayShareT": 0,
+      "attackShareT": 0,
+      "harm1": 0.4643478260869565,
+      "classes": {
+       "walk away": 74,
+       "walk side": 39,
+       "walk toward": 2
+      },
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 313,
+      "idle_no_model_act": 16,
+      "hand_emergency": 65
+     }
+    },
+    {
+     "seed": "1202402",
+     "status": "ok",
+     "ticks": 382,
+     "authority": 0.7932,
+     "eff": 0.6230366492146597,
+     "deaths": 4,
+     "harm": 78.1,
+     "primary": 158.1,
+     "cells": 266,
+     "stay": 0,
+     "gained": {
+      "dirt": 1
+     },
+     "roles": {
+      "survival": 266,
+      "gather": 37
+     },
+     "mech": {
+      "tDecisions": 64,
+      "towardShare": 0.046875,
+      "awayShare": 0.546875,
+      "stayShareT": 0,
+      "attackShareT": 0,
+      "harm1": 0.484375,
+      "classes": {
+       "place side": 1,
+       "walk side": 17,
+       "walk away": 35,
+       "walk toward": 3,
+       "climb": 8
+      },
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 303,
+      "idle_no_model_act": 40,
+      "hand_emergency": 39
+     }
+    },
+    {
+     "seed": "1202403",
+     "status": "ok",
+     "ticks": 457,
+     "authority": 0.7877,
+     "eff": 0.6630196936542669,
+     "deaths": 7,
+     "harm": 133,
+     "primary": 273,
+     "cells": 340,
+     "stay": 0,
+     "gained": {},
+     "roles": {
+      "survival": 343,
+      "gather": 17
+     },
+     "mech": {
+      "tDecisions": 128,
+      "towardShare": 0.0234375,
+      "awayShare": 0.6328125,
+      "stayShareT": 0,
+      "attackShareT": 0,
+      "harm1": 0.3375,
+      "classes": {
+       "walk away": 81,
+       "walk side": 37,
+       "walk toward": 3,
+       "place side": 3,
+       "climb": 4
+      },
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 360,
+      "idle_no_model_act": 7,
+      "hand_emergency": 89,
+      "tie": 1
+     }
+    },
+    {
+     "seed": "1202404",
+     "status": "ok",
+     "ticks": 337,
+     "authority": 0.7626,
+     "eff": 0.6439169139465876,
+     "deaths": 8,
+     "harm": 155,
+     "primary": 315,
+     "cells": 271,
+     "stay": 0,
+     "gained": {},
+     "roles": {
+      "survival": 232,
+      "gather": 25
+     },
+     "mech": {
+      "tDecisions": 117,
+      "towardShare": 0.03418803418803419,
+      "awayShare": 0.6923076923076923,
+      "stayShareT": 0,
+      "attackShareT": 0,
+      "harm1": 0.36324786324786323,
+      "classes": {
+       "walk side": 32,
+       "walk away": 81,
+       "walk toward": 4
+      },
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 257,
+      "hand_emergency": 68,
+      "idle_no_model_act": 12
+     }
+    },
+    {
+     "seed": "1202405",
+     "status": "ok",
+     "ticks": 475,
+     "authority": 0.8105,
+     "eff": 0.728421052631579,
+     "deaths": 8,
+     "harm": 160.1,
+     "primary": 320.1,
+     "cells": 369,
+     "stay": 0,
+     "gained": {
+      "rotten_flesh": 3
+     },
+     "roles": {
+      "survival": 385
+     },
+     "mech": {
+      "tDecisions": 135,
+      "towardShare": 0.02962962962962963,
+      "awayShare": 0.6074074074074074,
+      "stayShareT": 0,
+      "attackShareT": 0,
+      "harm1": 0.44222222222222224,
+      "classes": {
+       "walk away": 82,
+       "walk side": 48,
+       "climb": 1,
+       "walk toward": 4
+      },
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 385,
+      "hand_emergency": 84,
+      "hand_survive": 2,
+      "tie": 4
+     }
+    },
+    {
+     "seed": "1202406",
+     "status": "ok",
+     "ticks": 430,
+     "authority": 0.7256,
+     "eff": 0.6,
+     "deaths": 7,
+     "harm": 142.1,
+     "primary": 282.1,
+     "cells": 321,
+     "stay": 0,
+     "gained": {},
+     "roles": {
+      "survival": 267,
+      "gather": 45
+     },
+     "mech": {
+      "tDecisions": 103,
+      "towardShare": 0.02912621359223301,
+      "awayShare": 0.5533980582524272,
+      "stayShareT": 0,
+      "attackShareT": 0,
+      "harm1": 0.38737864077669903,
+      "classes": {
+       "walk away": 57,
+       "walk side": 34,
+       "walk toward": 3,
+       "climb": 7,
+       "place side": 2
+      },
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 312,
+      "idle_no_model_act": 28,
+      "hand_emergency": 88,
+      "model_reused": 1,
+      "tie": 1
+     }
+    },
+    {
+     "seed": "1202407",
+     "status": "ok",
+     "ticks": 273,
+     "authority": 0.9377,
+     "eff": 0.5970695970695971,
+     "deaths": 0,
+     "harm": 0,
+     "primary": 0,
+     "cells": 87,
+     "stay": 0,
+     "gained": {
+      "clay_ball": 76
+     },
+     "roles": {
+      "survival": 226,
+      "gather": 30
+     },
+     "mech": {
+      "tDecisions": 0,
+      "towardShare": null,
+      "awayShare": null,
+      "stayShareT": null,
+      "attackShareT": null,
+      "harm1": null,
+      "classes": {},
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 256,
+      "idle_no_model_act": 14,
+      "hand_emergency": 2,
+      "tie": 1
+     }
+    },
+    {
+     "seed": "1202408",
+     "status": "ok",
+     "ticks": 336,
+     "authority": 0.75,
+     "eff": 0.6071428571428571,
+     "deaths": 3,
+     "harm": 82.2,
+     "primary": 142.2,
+     "cells": 272,
+     "stay": 0,
+     "gained": {},
+     "roles": {
+      "survival": 227,
+      "gather": 25
+     },
+     "mech": {
+      "tDecisions": 92,
+      "towardShare": 0.05434782608695652,
+      "awayShare": 0.6413043478260869,
+      "stayShareT": 0,
+      "attackShareT": 0,
+      "harm1": 0.14673913043478262,
+      "classes": {
+       "walk side": 28,
+       "walk away": 59,
+       "walk toward": 5
+      },
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 252,
+      "idle_no_model_act": 19,
+      "hand_emergency": 65
+     }
+    },
+    {
+     "seed": "1202409",
+     "status": "ok",
+     "ticks": 409,
+     "authority": 0.7433,
+     "eff": 0.5452322738386308,
+     "deaths": 7,
+     "harm": 152.5,
+     "primary": 292.5,
+     "cells": 247,
+     "stay": 0,
+     "gained": {
+      "stick": 2
+     },
+     "roles": {
+      "survival": 240,
+      "gather": 64
+     },
+     "mech": {
+      "tDecisions": 88,
+      "towardShare": 0.022727272727272728,
+      "awayShare": 0.6136363636363636,
+      "stayShareT": 0,
+      "attackShareT": 0,
+      "harm1": 0.31264367816091954,
+      "classes": {
+       "walk side": 19,
+       "walk away": 54,
+       "climb": 10,
+       "walk toward": 2,
+       "place side": 3
+      },
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 304,
+      "idle_no_model_act": 51,
+      "hand_emergency": 54
+     }
+    },
+    {
+     "seed": "1202410",
+     "status": "ok",
+     "ticks": 474,
+     "authority": 0.7278,
+     "eff": 0.5970464135021097,
+     "deaths": 10,
+     "harm": 216.1,
+     "primary": 416.1,
+     "cells": 359,
+     "stay": 0,
+     "gained": {
+      "arrow": 2
+     },
+     "roles": {
+      "survival": 323,
+      "gather": 22
+     },
+     "mech": {
+      "tDecisions": 171,
+      "towardShare": 0.017543859649122806,
+      "awayShare": 0.6432748538011696,
+      "stayShareT": 0,
+      "attackShareT": 0,
+      "harm1": 0.4678362573099415,
+      "classes": {
+       "walk side": 57,
+       "walk away": 110,
+       "walk toward": 3,
+       "climb": 1
+      },
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 345,
+      "idle_no_model_act": 13,
+      "hand_emergency": 115,
+      "hand_survive": 1
+     }
+    }
+   ]
+  },
+  "D": {
+   "episodes": 10,
+   "ticks": 3901,
+   "authorityPooled": 0.7549346321456037,
+   "perEpisodeAuthority": [
+    [
+     "1202401",
+     0.8283
+    ],
+    [
+     "1202402",
+     0.8231
+    ],
+    [
+     "1202403",
+     0.7522
+    ],
+    [
+     "1202404",
+     0.769
+    ],
+    [
+     "1202405",
+     0.8018
+    ],
+    [
+     "1202406",
+     0.6448
+    ],
+    [
+     "1202407",
+     0.7887
+    ],
+    [
+     "1202408",
+     0.7353
+    ],
+    [
+     "1202409",
+     0.7679
+    ],
+    [
+     "1202410",
+     0.6753
+    ]
+   ],
+   "episodesAtOrBelow70": 2,
+   "shares": {
+    "model_fresh": 0.7549,
+    "hand_emergency": 0.2025,
+    "tie": 0.0028,
+    "idle_no_model_act": 0.0395,
+    "hand_survive": 0.0003
+   },
+   "modelStayShare": 0.0002599333504229685,
+   "rolesFresh": {
+    "survival": 2769,
+    "gather": 176
+   },
+   "deaths": 81,
+   "harm": 1624,
+   "meanPrimary": 324.4,
+   "meanCells": 255.9,
+   "walkMoved": 0.8297000000000001,
+   "logsBroken": 1,
+   "eats": 1,
+   "crafts": 0,
+   "placed": 183,
+   "gained": {
+    "sand": 23,
+    "dirt": 15,
+    "wheat_seeds": 1,
+    "egg": 2,
+    "rotten_flesh": 3,
+    "bamboo": 7,
+    "oak_sapling": 1
+   },
+   "missingQ": 0,
+   "unknown": 0,
+   "mech": {
+    "tDecisions": 1092,
+    "towardShare": 0.05587088890605877,
+    "harm1": 0.6014221549848775,
+    "stayShareT": 0.0009900990099009901
+   },
+   "effectiveAuthorityPooled": 0.6334273263265829,
+   "servedPatchMismatch": 0,
+   "survivalQuestions": 3904,
+   "truncatedMenuShare": 0.10096977466618613,
+   "missionAuthorityPass": true,
+   "perEpisode": [
+    {
+     "seed": "1202401",
+     "status": "ok",
+     "ticks": 332,
+     "authority": 0.8283,
+     "eff": 0.7319277108433735,
+     "deaths": 4,
+     "harm": 101.9,
+     "primary": 181.9,
+     "cells": 262,
+     "stay": 0,
+     "gained": {
+      "sand": 5
+     },
+     "roles": {
+      "survival": 275
+     },
+     "mech": {
+      "tDecisions": 106,
+      "towardShare": 0.07547169811320754,
+      "awayShare": 0.44339622641509435,
+      "stayShareT": 0,
+      "attackShareT": 0,
+      "harm1": 0.4679245283018868,
+      "classes": {
+       "walk away": 47,
+       "place side": 3,
+       "walk side": 28,
+       "walk toward": 8,
+       "dig below": 13,
+       "climb": 5,
+       "dig side": 2
+      },
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 275,
+      "hand_emergency": 57
+     }
+    },
+    {
+     "seed": "1202402",
+     "status": "ok",
+     "ticks": 390,
+     "authority": 0.8231,
+     "eff": 0.7282051282051282,
+     "deaths": 5,
+     "harm": 112.8,
+     "primary": 212.8,
+     "cells": 272,
+     "stay": 0.0026,
+     "gained": {
+      "dirt": 2
+     },
+     "roles": {
+      "survival": 293,
+      "gather": 28
+     },
+     "mech": {
+      "tDecisions": 101,
+      "towardShare": 0.0297029702970297,
+      "awayShare": 0.297029702970297,
+      "stayShareT": 0.009900990099009901,
+      "attackShareT": 0,
+      "harm1": 0.5207920792079209,
+      "classes": {
+       "dig side": 3,
+       "climb": 3,
+       "dig below": 24,
+       "walk side": 23,
+       "walk away": 30,
+       "step up": 2,
+       "place side": 10,
+       "walk toward": 3,
+       "dig above": 2,
+       "stay": 1
+      },
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 321,
+      "hand_emergency": 59,
+      "tie": 3,
+      "idle_no_model_act": 7
+     }
+    },
+    {
+     "seed": "1202403",
+     "status": "ok",
+     "ticks": 448,
+     "authority": 0.7522,
+     "eff": 0.5892857142857143,
+     "deaths": 10,
+     "harm": 203.1,
+     "primary": 403.1,
+     "cells": 277,
+     "stay": 0,
+     "gained": {
+      "wheat_seeds": 1,
+      "dirt": 4
+     },
+     "roles": {
+      "survival": 289,
+      "gather": 48
+     },
+     "mech": {
+      "tDecisions": 130,
+      "towardShare": 0.046153846153846156,
+      "awayShare": 0.36153846153846153,
+      "stayShareT": 0,
+      "attackShareT": 0,
+      "harm1": 0.6476923076923077,
+      "classes": {
+       "walk away": 47,
+       "walk side": 46,
+       "dig below": 20,
+       "place side": 6,
+       "climb": 2,
+       "walk toward": 6,
+       "place above": 1,
+       "step up": 1,
+       "dig side": 1
+      },
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 337,
+      "tie": 1,
+      "idle_no_model_act": 26,
+      "hand_emergency": 84
+     }
+    },
+    {
+     "seed": "1202404",
+     "status": "ok",
+     "ticks": 329,
+     "authority": 0.769,
+     "eff": 0.668693009118541,
+     "deaths": 9,
+     "harm": 162.8,
+     "primary": 342.8,
+     "cells": 255,
+     "stay": 0,
+     "gained": {
+      "dirt": 7
+     },
+     "roles": {
+      "survival": 232,
+      "gather": 21
+     },
+     "mech": {
+      "tDecisions": 131,
+      "towardShare": 0.0916030534351145,
+      "awayShare": 0.3969465648854962,
+      "stayShareT": 0,
+      "attackShareT": 0,
+      "harm1": 0.5084615384615384,
+      "classes": {
+       "walk side": 48,
+       "walk away": 52,
+       "walk toward": 12,
+       "dig side": 5,
+       "place side": 7,
+       "dig below": 6,
+       "climb": 1
+      },
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 253,
+      "hand_emergency": 74,
+      "idle_no_model_act": 2
+     }
+    },
+    {
+     "seed": "1202405",
+     "status": "ok",
+     "ticks": 434,
+     "authority": 0.8018,
+     "eff": 0.716589861751152,
+     "deaths": 12,
+     "harm": 224.4,
+     "primary": 464.4,
+     "cells": 311,
+     "stay": 0,
+     "gained": {
+      "egg": 1
+     },
+     "roles": {
+      "survival": 348
+     },
+     "mech": {
+      "tDecisions": 153,
+      "towardShare": 0.026143790849673203,
+      "awayShare": 0.41830065359477125,
+      "stayShareT": 0,
+      "attackShareT": 0,
+      "harm1": 0.9405228758169933,
+      "classes": {
+       "walk away": 64,
+       "dig side": 4,
+       "walk side": 50,
+       "place side": 10,
+       "climb": 4,
+       "dig below": 17,
+       "walk toward": 4
+      },
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 348,
+      "hand_emergency": 84,
+      "tie": 2
+     }
+    },
+    {
+     "seed": "1202406",
+     "status": "ok",
+     "ticks": 442,
+     "authority": 0.6448,
+     "eff": 0.5701357466063348,
+     "deaths": 14,
+     "harm": 297.1,
+     "primary": 577.1,
+     "cells": 332,
+     "stay": 0,
+     "gained": {
+      "sand": 18
+     },
+     "roles": {
+      "survival": 273,
+      "gather": 12
+     },
+     "mech": {
+      "tDecisions": 109,
+      "towardShare": 0.07339449541284404,
+      "awayShare": 0.3761467889908257,
+      "stayShareT": 0,
+      "attackShareT": 0,
+      "harm1": 0.8788990825688074,
+      "classes": {
+       "place side": 8,
+       "walk away": 41,
+       "dig side": 7,
+       "walk side": 36,
+       "walk toward": 8,
+       "dig below": 9
+      },
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 285,
+      "idle_no_model_act": 6,
+      "hand_emergency": 151
+     }
+    },
+    {
+     "seed": "1202407",
+     "status": "ok",
+     "ticks": 388,
+     "authority": 0.7887,
+     "eff": 0.5927835051546392,
+     "deaths": 2,
+     "harm": 39.7,
+     "primary": 79.7,
+     "cells": 128,
+     "stay": 0,
+     "gained": {
+      "dirt": 1,
+      "rotten_flesh": 2,
+      "bamboo": 7
+     },
+     "roles": {
+      "survival": 288,
+      "gather": 18
+     },
+     "mech": {
+      "tDecisions": 70,
+      "towardShare": 0.04285714285714286,
+      "awayShare": 0.24285714285714285,
+      "stayShareT": 0,
+      "attackShareT": 0,
+      "harm1": 0.21714285714285714,
+      "classes": {
+       "walk away": 17,
+       "walk side": 16,
+       "dig below": 9,
+       "dig side": 10,
+       "place side": 13,
+       "walk toward": 3,
+       "place above": 1,
+       "step up": 1
+      },
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 306,
+      "idle_no_model_act": 58,
+      "hand_emergency": 22,
+      "tie": 2
+     }
+    },
+    {
+     "seed": "1202408",
+     "status": "ok",
+     "ticks": 340,
+     "authority": 0.7353,
+     "eff": 0.5911764705882353,
+     "deaths": 8,
+     "harm": 153.1,
+     "primary": 313.1,
+     "cells": 238,
+     "stay": 0,
+     "gained": {
+      "dirt": 1
+     },
+     "roles": {
+      "survival": 238,
+      "gather": 12
+     },
+     "mech": {
+      "tDecisions": 102,
+      "towardShare": 0.06862745098039216,
+      "awayShare": 0.5,
+      "stayShareT": 0,
+      "attackShareT": 0,
+      "harm1": 0.5852941176470589,
+      "classes": {
+       "walk away": 51,
+       "walk side": 34,
+       "walk toward": 7,
+       "dig below": 5,
+       "climb": 1,
+       "dig side": 3,
+       "place side": 1
+      },
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 250,
+      "hand_emergency": 82,
+      "idle_no_model_act": 6,
+      "tie": 2
+     }
+    },
+    {
+     "seed": "1202409",
+     "status": "ok",
+     "ticks": 336,
+     "authority": 0.7679,
+     "eff": 0.6071428571428571,
+     "deaths": 4,
+     "harm": 71.2,
+     "primary": 151.2,
+     "cells": 146,
+     "stay": 0,
+     "gained": {
+      "egg": 1,
+      "oak_sapling": 1
+     },
+     "roles": {
+      "survival": 238,
+      "gather": 20
+     },
+     "mech": {
+      "tDecisions": 58,
+      "towardShare": 0.05172413793103448,
+      "awayShare": 0.5,
+      "stayShareT": 0,
+      "attackShareT": 0,
+      "harm1": 0.5293103448275862,
+      "classes": {
+       "dig side": 1,
+       "walk away": 29,
+       "place side": 8,
+       "walk side": 10,
+       "place above": 1,
+       "dig below": 5,
+       "walk toward": 3,
+       "climb": 1
+      },
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 258,
+      "idle_no_model_act": 35,
+      "hand_emergency": 42,
+      "tie": 1
+     }
+    },
+    {
+     "seed": "1202410",
+     "status": "ok",
+     "ticks": 462,
+     "authority": 0.6753,
+     "eff": 0.5670995670995671,
+     "deaths": 13,
+     "harm": 257.9,
+     "primary": 517.9,
+     "cells": 338,
+     "stay": 0,
+     "gained": {
+      "rotten_flesh": 1
+     },
+     "roles": {
+      "survival": 295,
+      "gather": 17
+     },
+     "mech": {
+      "tDecisions": 132,
+      "towardShare": 0.05303030303030303,
+      "awayShare": 0.3712121212121212,
+      "stayShareT": 0,
+      "attackShareT": 0,
+      "harm1": 0.7181818181818181,
+      "classes": {
+       "walk away": 49,
+       "walk side": 48,
+       "walk toward": 7,
+       "dig below": 12,
+       "climb": 3,
+       "place side": 11,
+       "dig side": 1,
+       "step up": 1
+      },
+      "missingQ": 0
+     },
+     "cats": {
+      "model_fresh": 312,
+      "idle_no_model_act": 14,
+      "hand_emergency": 135,
+      "hand_survive": 1
+     }
+    }
+   ]
+  }
+ },
+ "ledger": [
+  {
+   "id": "f1-1202401-D",
+   "seed": "1202401",
+   "arm": "D",
+   "status": "ok"
+  },
+  {
+   "id": "f1-1202401-F",
+   "seed": "1202401",
+   "arm": "F",
+   "status": "ok"
+  },
+  {
+   "id": "f1-1202402-D",
+   "seed": "1202402",
+   "arm": "D",
+   "status": "ok"
+  },
+  {
+   "id": "f1-1202402-F",
+   "seed": "1202402",
+   "arm": "F",
+   "status": "ok"
+  },
+  {
+   "id": "f1-1202403-D",
+   "seed": "1202403",
+   "arm": "D",
+   "status": "ok"
+  },
+  {
+   "id": "f1-1202403-F",
+   "seed": "1202403",
+   "arm": "F",
+   "status": "ok"
+  },
+  {
+   "id": "f1-1202404-D",
+   "seed": "1202404",
+   "arm": "D",
+   "status": "ok"
+  },
+  {
+   "id": "f1-1202404-F",
+   "seed": "1202404",
+   "arm": "F",
+   "status": "ok"
+  },
+  {
+   "id": "f1-1202405-D",
+   "seed": "1202405",
+   "arm": "D",
+   "status": "ok"
+  },
+  {
+   "id": "f1-1202405-F",
+   "seed": "1202405",
+   "arm": "F",
+   "status": "ok"
+  },
+  {
+   "id": "f1-1202406-D",
+   "seed": "1202406",
+   "arm": "D",
+   "status": "ok"
+  },
+  {
+   "id": "f1-1202406-F",
+   "seed": "1202406",
+   "arm": "F",
+   "status": "ok"
+  },
+  {
+   "id": "f1-1202407-D",
+   "seed": "1202407",
+   "arm": "D",
+   "status": "ok"
+  },
+  {
+   "id": "f1-1202407-F",
+   "seed": "1202407",
+   "arm": "F",
+   "status": "ok"
+  },
+  {
+   "id": "f1-1202408-D",
+   "seed": "1202408",
+   "arm": "D",
+   "status": "ok"
+  },
+  {
+   "id": "f1-1202408-F",
+   "seed": "1202408",
+   "arm": "F",
+   "status": "ok"
+  },
+  {
+   "id": "f1-1202409-D",
+   "seed": "1202409",
+   "arm": "D",
+   "status": "ok"
+  },
+  {
+   "id": "f1-1202409-F",
+   "seed": "1202409",
+   "arm": "F",
+   "status": "ok"
+  },
+  {
+   "id": "f1-1202410-D",
+   "seed": "1202410",
+   "arm": "D",
+   "status": "ok"
+  },
+  {
+   "id": "f1-1202410-F",
+   "seed": "1202410",
+   "arm": "F",
+   "status": "ok"
+  }
+ ],
+ "mission": {
+  "F": {
+   "authorityPooled": 0.7781699016889337,
+   "effective": 0.6264179480715906,
+   "pass": true,
+   "episodesAtOrBelow70": 0
+  },
+  "D": {
+   "authorityPooled": 0.7549346321456037,
+   "effective": 0.6334273263265829,
+   "pass": true,
+   "episodesAtOrBelow70": 2
+  }
+ },
+ "scoredAt": "2026-12-02T19:15:52.497Z"
+}
