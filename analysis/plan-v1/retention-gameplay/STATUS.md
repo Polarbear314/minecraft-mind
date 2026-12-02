@@ -27,3 +27,4 @@
 ## 19:15:51Z scored ONCE: retention F1 vs S1 RETAINED (−0.37, upper 0.79 < 1.5, 48 clusters, deaths 0 vs 1);
    gameplay F vs D NO CLEAR DIFFERENCE (primary −83.7 [−168, +0.7], p2 0.051; D gain KEPT); mechanism toward −0.027 (p2 .023), 1-tick harm −0.27 (p2 .004)
 ## TERMINAL. No processes/locks left; live pointers a0 / v5+a0 / a0 unchanged. Result: RESULT.md (= Documents/mindbot-retention-gameplay-result-20261202.md)
+| handoff | RG relinquished runtime+GPU ownership to fresh-world replication successor; HANDOFF.md |
