@@ -1,0 +1,58 @@
+{
+ "frozenAt": "2026-12-02T05:42:53.507Z",
+ "files": {
+  "PROTOCOL.md": "e5e3a362f584790c99467f06f6e3607977261ff590d5eaf7a53f266022ef710b",
+  "make_rg.py": "025426d00cda7d86f0407d0d670df51aacdc5ee00a3899a8cb9ecedd7a21d1f5",
+  "rg.js": "cc7b92f1ff302d6d83f867c079298a818cc350de4f5b24e2ba5b21e8ef8b4d6c",
+  "rg_ret.js": "012bfef0f2f842a08547bedf436cef37d738e9e7a713e9ee45b0b83b6cf7ce4a",
+  "rg_sp4env.js": "43af6c76403f2f1d591ef01bb1f35318de5abfd5fe498d141cf1529cb99310b1",
+  "rg_score.js": "5220a8ee380dbd75a7c1321bb20b04fac05c090183f662c2a6f503bf2192cfb4",
+  "smoke_serving.js": "36d9b974dbc2162aa9b7de37e92f73eb27e4b9a9b3a5f0968bc353263fd6b7db",
+  "SMOKE-SERVING.json": "2b2df3161fc7a33e03c9746a41b95def910ab6e909009bd6285aee64b5932b73",
+  "plans/d1.json": "f34ccb87e9a46e8a7da4b13bc18310acb1fa9ecf74616477e0c63a225caa81e1",
+  "freeze.js": "ab59c7659112114e319795b6960302805a55a600ec9760b73d6aee0f4304b885"
+ },
+ "inputs": {
+  "S1": {
+   "path": "sandbox/rg/code/logs/layers/patches/survival-rg-S1.pt",
+   "sha": "3706c477aebb98cdda4fc6c23563216c0e7ae6e4b98993eddb9982d742f2973c"
+  },
+  "D": {
+   "path": "sandbox/rg/code/logs/layers/patches/survival-rg-d1.pt",
+   "sha": "7a3965827fbbd1dc5d48d665dc2577357c12f40ebe16de29871a07996475c965"
+  },
+  "a0": {
+   "path": "sandbox/rg/code/logs/layers/patches/survival-a0-empty.pt",
+   "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+  },
+  "gatherV5": {
+   "path": "sandbox/rg/code/logs/layers/patches/gather-v5.pt",
+   "sha": "e04be66a4f263b6fa478cd49c366680ad0c20e7ee69c011d6a9ffb33191e3fd4"
+  },
+  "retS1": {
+   "path": "sandbox/rg-ret/code/logs/layers/patches/survival-rg-S1.pt",
+   "sha": "3706c477aebb98cdda4fc6c23563216c0e7ae6e4b98993eddb9982d742f2973c"
+  },
+  "retD": {
+   "path": "sandbox/rg-ret/code/logs/layers/patches/survival-rg-d1.pt",
+   "sha": "7a3965827fbbd1dc5d48d665dc2577357c12f40ebe16de29871a07996475c965"
+  },
+  "rgManifest": {
+   "path": "sandbox/rg/manifest.json",
+   "sha": "a74efe036589d9f0c8cfb5d632e68b47d3d9fac82bff7585bf6d5346ac8437dc"
+  },
+  "retSetup": {
+   "path": "sandbox/rg-ret/setup.json",
+   "sha": "02bf7aa55083f3f3c319b5a2cb08a283c992ebbe4707d1692f36e9a1a56ecf5a"
+  }
+ },
+ "seeds": {
+  "gameplay": "1201341-1201350 (consumed by Stage A)",
+  "retention": "6363 (consumed by Stage B)",
+  "reservedFollowUp": {
+   "gameplay": "1202401-1202410",
+   "arena": 8383
+  }
+ },
+ "exuVerdict": "REJECTED (unchanged)"
+}
