@@ -1,0 +1,9 @@
+{
+ "at": "2026-12-02T02:42:24.218Z",
+ "reason": "serving-parity fix: service shows at most 12 options; first launch crashed before any step",
+ "crashLog": "sandbox/exu/fit/train.out (first launch, kept as train-crash-1.out)",
+ "files": {
+  "train_exu.py": "ad8e91ee0454e9e09a514d039e09be91367bbf31a7b928d352fd018710c15065",
+  "PROTOCOL.md": "d9ca5664406747d7b5d245670cb9977c9f4b06eee4d4af18f3ff15eb7e8a5e5a"
+ }
+}

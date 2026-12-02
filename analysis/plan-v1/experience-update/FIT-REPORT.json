@@ -1,0 +1,208 @@
+{
+ "parent": {
+  "file": "C:/Users/hrisch/Documents/minecraft-mind\\sandbox\\sp4\\frozen\\S1-survival-sp3-a1.pt",
+  "sha": "3706c477aebb98cdda4fc6c23563216c0e7ae6e4b98993eddb9982d742f2973c"
+ },
+ "rowsSha": "35bbf9423d0a225e865ec5ca76c3cf3e4181bd0a165acc418f7d24d9a1f2e175",
+ "critic": {
+  "base": 1.6381742738589211,
+  "Q": {
+   "stay": 1.0425526979036812,
+   "walk away": 0.8087264511733342,
+   "climb": 0.8914652407372914,
+   "walk toward": 2.555623906290042,
+   "walk side": 0.9003393510112283,
+   "place side": 0.3994455323401898,
+   "step up": 1.6381742738589211,
+   "attack": 4.937024413536076,
+   "dig below": 0.7978453872805168,
+   "dig side": 0.598648242975924,
+   "hunt": 1.6381742738589211,
+   "place above": 1.6381742738589211
+  },
+  "cells": {
+   "stay": {
+    "n": 370,
+    "rawMean": 1.1597297297297295
+   },
+   "walk away": {
+    "n": 168,
+    "rawMean": 0.7214285714285714
+   },
+   "climb": {
+    "n": 26,
+    "rawMean": 1.2038461538461538
+   },
+   "walk toward": {
+    "n": 208,
+    "rawMean": 2.9211538461538455
+   },
+   "walk side": {
+    "n": 100,
+    "rawMean": 1.6280000000000001
+   },
+   "place side": {
+    "n": 12,
+    "rawMean": 0.375
+   },
+   "step up": {
+    "n": 4,
+    "rawMean": 0
+   },
+   "attack": {
+    "n": 29,
+    "rawMean": 5.93793103448276
+   },
+   "dig below": {
+    "n": 27,
+    "rawMean": 1.3407407407407408
+   },
+   "dig side": {
+    "n": 15,
+    "rawMean": 0.9533333333333334
+   },
+   "hunt": {
+    "n": 4,
+    "rawMean": 0
+   },
+   "place above": {
+    "n": 1,
+    "rawMean": 0
+   }
+  }
+ },
+ "config": {
+  "steps": 300,
+  "batch": "4F+2A+2R",
+  "lr": 0.0002,
+  "seed": 0,
+  "beta": 0.5,
+  "capSecs": 7200
+ },
+ "rows": {
+  "F": 964,
+  "Fdev": 300,
+  "anchors": 800,
+  "anchorsDev": 200,
+  "replay": 800,
+  "replayDev": 200
+ },
+ "S1": {
+  "devTVtoTarget": 0.2822510000446098,
+  "devHeadroomTV": 0.2822510000446098,
+  "devPassiveShift": -0.0542872008604188,
+  "targetsSecs": 1449
+ },
+ "curve": [
+  {
+   "step": 25,
+   "kl": 0.3221,
+   "gradNorm": 2.041,
+   "norm": 2.147,
+   "secs": 1509
+  },
+  {
+   "step": 50,
+   "kl": 0.5654,
+   "gradNorm": 3.556,
+   "norm": 2.275,
+   "secs": 1569
+  },
+  {
+   "step": 75,
+   "kl": 0.2634,
+   "gradNorm": 1.82,
+   "norm": 2.396,
+   "secs": 1628
+  },
+  {
+   "step": 100,
+   "kl": 0.3168,
+   "gradNorm": 2.342,
+   "norm": 2.5,
+   "secs": 1688
+  },
+  {
+   "step": 125,
+   "kl": 0.3277,
+   "gradNorm": 2.046,
+   "norm": 2.591,
+   "secs": 1747
+  },
+  {
+   "step": 150,
+   "kl": 0.3126,
+   "gradNorm": 2.512,
+   "norm": 2.73,
+   "secs": 1807
+  },
+  {
+   "step": 175,
+   "kl": 0.168,
+   "gradNorm": 1.846,
+   "norm": 2.809,
+   "secs": 1866
+  },
+  {
+   "step": 200,
+   "kl": 0.1925,
+   "gradNorm": 1.513,
+   "norm": 2.911,
+   "secs": 1926
+  },
+  {
+   "step": 225,
+   "kl": 0.2375,
+   "gradNorm": 1.874,
+   "norm": 3.01,
+   "secs": 1985
+  },
+  {
+   "step": 250,
+   "kl": 0.3106,
+   "gradNorm": 2.163,
+   "norm": 3.15,
+   "secs": 2044
+  },
+  {
+   "step": 275,
+   "kl": 0.3319,
+   "gradNorm": 2.319,
+   "norm": 3.239,
+   "secs": 2104
+  },
+  {
+   "step": 300,
+   "kl": 0.5311,
+   "gradNorm": 3.545,
+   "norm": 3.336,
+   "secs": 2163
+  }
+ ],
+ "stopped": null,
+ "trainSecs": 2163,
+ "stepsWithGradient": 300,
+ "badLoss": 0,
+ "skippedZeroMassRows": 0,
+ "adapter": {
+  "file": "C:/Users/hrisch/Documents/minecraft-mind\\sandbox\\exu\\fit\\survival-exu-d1.pt",
+  "sha": "7a3965827fbbd1dc5d48d665dc2577357c12f40ebe16de29871a07996475c965",
+  "norm": 3.336
+ },
+ "D1": {
+  "devTVtoTarget": 0.3891309305537119,
+  "devAnchorTV": 0.4534947355031045,
+  "replayDevTV": 0.0591486514461576,
+  "devPassiveShiftActual": -0.023007447833515472
+ },
+ "validity": {
+  "shaChanged": true,
+  "finite": true,
+  "gradAllSteps": true,
+  "devTowardTarget": -0.3787,
+  "toward>=0.25": false,
+  "anchorTV<=0.15": false,
+  "replayTV<=0.15": true,
+  "PASS": false
+ }
+}

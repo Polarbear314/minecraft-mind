@@ -124,3 +124,13 @@ or copied, never modified.
 ## 9. Frozen files
 PROTOCOL.md, rows_exu.js, train_exu.py, exu.js, exu_score.js, exu_ret.js, makeplans.js, explore_collect.py,
 explore_horizon.py; plus input shas: S1, a0, gather-v5, MDL collect rows report, MDL manifest worlds.
+
+## Amendment 1 (2026-12-02T02:55Z; before any gradient step; no fit output, no candidate, no evaluation seen)
+**Defect.** The first fit launch (02:40Z) crashed in the pre-training S1 read-out with `IndexError` (`sandbox/exu/fit/train.out`,
+kept). `layer_service.prompt_for` shows at most 12 options (letters A–L); 293 of 1,290 threat rows and 189 of 3,081 anchor
+questions have 13–16 acts. `Scorer.probs` (inherited unchanged from MDL's never-run `train_mdl.py`) assumed every option is shown.
+No step ran, no adapter was written, `write.lock` was released by the trainer's `finally`. This is not a second fit.
+**Fix (serving parity, no design change).** As served, an option beyond the 12 shown in one shuffled read gets probability 0 for
+that read. `probs()` now adds 0 for unshown options; the training loss is KL over the shown options with the target renormalised on
+them (a row whose target has no mass on the shown options is skipped and counted). Objective, critic, rows, β, recipe, caps,
+validity and evaluation are unchanged. New sha of `train_exu.py` and of this file in `AMENDMENT-1.json`.

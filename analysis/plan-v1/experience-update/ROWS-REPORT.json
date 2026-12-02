@@ -1,0 +1,195 @@
+{
+ "built": "2026-12-02T02:39:45.627Z",
+ "rule": {
+  "DEATH": 20,
+  "BETA": 0.5,
+  "MIN_ACT": 10,
+  "P_CLIP": 0.05
+ },
+ "episodes": [
+  {
+   "seed": "1201321",
+   "split": "train",
+   "status": "ok",
+   "F": 77,
+   "anchors": 305,
+   "missingQ": 0,
+   "censored": 0
+  },
+  {
+   "seed": "1201322",
+   "split": "train",
+   "status": "ok",
+   "F": 121,
+   "anchors": 226,
+   "missingQ": 1,
+   "censored": 0
+  },
+  {
+   "seed": "1201323",
+   "split": "train",
+   "status": "ok",
+   "F": 138,
+   "anchors": 216,
+   "missingQ": 1,
+   "censored": 0
+  },
+  {
+   "seed": "1201324",
+   "split": "train",
+   "status": "ok",
+   "F": 127,
+   "anchors": 184,
+   "missingQ": 1,
+   "censored": 0
+  },
+  {
+   "seed": "1201325",
+   "split": "train",
+   "status": "ok",
+   "F": 91,
+   "anchors": 290,
+   "missingQ": 1,
+   "censored": 0
+  },
+  {
+   "seed": "1201326",
+   "split": "train",
+   "status": "ok",
+   "F": 90,
+   "anchors": 277,
+   "missingQ": 1,
+   "censored": 0
+  },
+  {
+   "seed": "1201327",
+   "split": "train",
+   "status": "ok",
+   "F": 144,
+   "anchors": 207,
+   "missingQ": 1,
+   "censored": 0
+  },
+  {
+   "seed": "1201328",
+   "split": "train",
+   "status": "ok",
+   "F": 92,
+   "anchors": 304,
+   "missingQ": 0,
+   "censored": 0
+  },
+  {
+   "seed": "1201329",
+   "split": "train",
+   "status": "ok",
+   "F": 84,
+   "anchors": 315,
+   "missingQ": 1,
+   "censored": 0
+  },
+  {
+   "seed": "1201330",
+   "split": "dev",
+   "status": "ok",
+   "F": 132,
+   "anchors": 222,
+   "missingQ": 1,
+   "censored": 0
+  },
+  {
+   "seed": "1201331",
+   "split": "dev",
+   "status": "ok",
+   "F": 108,
+   "anchors": 228,
+   "missingQ": 1,
+   "censored": 0
+  },
+  {
+   "seed": "1201332",
+   "split": "dev",
+   "status": "ok",
+   "F": 86,
+   "anchors": 307,
+   "missingQ": 1,
+   "censored": 0
+  }
+ ],
+ "critic": {
+  "base": 1.6381742738589211,
+  "Q": {
+   "stay": 1.0425526979036812,
+   "walk away": 0.8087264511733342,
+   "climb": 0.8914652407372914,
+   "walk toward": 2.555623906290042,
+   "walk side": 0.9003393510112283,
+   "place side": 0.3994455323401898,
+   "step up": 1.6381742738589211,
+   "attack": 4.937024413536076,
+   "dig below": 0.7978453872805168,
+   "dig side": 0.598648242975924,
+   "hunt": 1.6381742738589211,
+   "place above": 1.6381742738589211
+  },
+  "cells": {
+   "stay": {
+    "n": 370,
+    "rawMean": 1.1597297297297295
+   },
+   "walk away": {
+    "n": 168,
+    "rawMean": 0.7214285714285714
+   },
+   "climb": {
+    "n": 26,
+    "rawMean": 1.2038461538461538
+   },
+   "walk toward": {
+    "n": 208,
+    "rawMean": 2.9211538461538455
+   },
+   "walk side": {
+    "n": 100,
+    "rawMean": 1.6280000000000001
+   },
+   "place side": {
+    "n": 12,
+    "rawMean": 0.375
+   },
+   "step up": {
+    "n": 4,
+    "rawMean": 0
+   },
+   "attack": {
+    "n": 29,
+    "rawMean": 5.93793103448276
+   },
+   "dig below": {
+    "n": 27,
+    "rawMean": 1.3407407407407408
+   },
+   "dig side": {
+    "n": 15,
+    "rawMean": 0.9533333333333334
+   },
+   "hunt": {
+    "n": 4,
+    "rawMean": 0
+   },
+   "place above": {
+    "n": 1,
+    "rawMean": 0
+   }
+  }
+ },
+ "counts": {
+  "Ftrain": 964,
+  "Fdev": 326,
+  "Atrain": 2324,
+  "Adev": 757,
+  "replayTrain": 2000,
+  "replayDev": 400
+ },
+ "sha": "35bbf9423d0a225e865ec5ca76c3cf3e4181bd0a165acc418f7d24d9a1f2e175"
+}

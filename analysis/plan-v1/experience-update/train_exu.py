@@ -84,8 +84,8 @@ class Scorer:
         n = len(q["keys"]); tot = [0.0] * n
         for s in seeds:
             order = list(range(n)); random.Random(s).shuffle(order)
-            lp = self.logprobs(q, order).exp().tolist()
-            for pos, i in enumerate(order):
+            lp = self.logprobs(q, order).exp().tolist()  # the service shows at most len(LETTERS) options (Amendment 1)
+            for pos, i in enumerate(order[:len(lp)]):
                 tot[i] += lp[pos] / len(seeds)
         return tot
 
@@ -138,7 +138,7 @@ if __name__ == "__main__":
         for v in list(tgt.values()) + list(atg.values()) + list(rtg.values()):
             assert all(math.isfinite(x) for x in v) and abs(sum(v) - 1) < 1e-3, "invalid target"
         opt = torch.optim.AdamW(Ada.parameters(), lr=LR, weight_decay=0.0); S.model.train()
-        curve = []; stopped = None; gsteps = 0; badLoss = 0
+        curve = []; stopped = None; gsteps = 0; badLoss = 0; skipped = 0
         for step in range(1, STEPS + 1):
             if time.time() - t0 > STEP_STOP_SECS:
                 stopped = f"time cap at step {step - 1}"; break
@@ -148,7 +148,11 @@ if __name__ == "__main__":
                 r = random.choice(src); t = tg[r["id"]]
                 order = list(range(len(r["q"]["keys"]))); random.shuffle(order)
                 lp = S.logprobs(r["q"], order, grad=True)
-                tt = torch.tensor([t[j] for j in order], device=lp.device)
+                shown = order[:lp.shape[0]]  # Amendment 1: KL over the options the served prompt shows, target renormalised on them
+                z = sum(t[j] for j in shown)
+                if not z > 1e-9:
+                    skipped += 1; continue
+                tt = torch.tensor([t[j] / z for j in shown], device=lp.device)
                 l = (tt * (torch.log(tt.clamp_min(1e-9)) - lp)).sum()
                 if not math.isfinite(l.item()) or l.item() < -1e-4:
                     badLoss += 1
@@ -156,7 +160,7 @@ if __name__ == "__main__":
             gn = float(torch.nn.utils.clip_grad_norm_(Ada.parameters(), 1.0)); opt.step(); gsteps += int(gn > 0 and math.isfinite(gn))
             if step % 25 == 0:
                 curve.append({"step": step, "kl": round(tot / 8, 4), "gradNorm": round(gn, 3), "norm": round(Ada.norm(), 3), "secs": round(time.time() - t0)}); print(curve[-1], flush=True)
-        S.model.eval(); rep.update({"curve": curve, "stopped": stopped, "trainSecs": round(time.time() - t0), "stepsWithGradient": gsteps, "badLoss": badLoss})
+        S.model.eval(); rep.update({"curve": curve, "stopped": stopped, "trainSecs": round(time.time() - t0), "stepsWithGradient": gsteps, "badLoss": badLoss, "skippedZeroMassRows": skipped})
         f = os.path.join(OUT, NAME)
         Ada.save(f, {"note": "EXU D1: S1 + ONE own-consequence update (1-tick IPW harm critic soft targets on atomic threat-state Survival decisions; non-threat and S1-arena self-distillation anchors) - sandbox only, never promoted", "parentSha": PARENT_SHA})
         rep["adapter"] = {"file": f, "sha": sha(f), "norm": round(Ada.norm(), 4)}
