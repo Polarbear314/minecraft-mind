@@ -1,0 +1,116 @@
+{
+ "frozenAt": "2026-12-02T02:39:05.962Z",
+ "note": "before rows, fit and any EXU gameplay/retention episode",
+ "files": {
+  "PROTOCOL.md": "3d53b875940b00c1465d4ae70f034628dd353c79af0f0a55cf2abb55938adb9e",
+  "rows_exu.js": "d71a75e707f6f493c288dea2e07178d6145a248f3160c5a67c77ac468e8952f8",
+  "train_exu.py": "2043d9a64c761b85a1c596372d4436fcc108a1bb8475c5a8ae15bb459b784e6e",
+  "exu.js": "ee2072c3ebf2859b2b64c0bcce0378e4b7100d6cfab5b87ad7402f021bf45168",
+  "make_exu.py": "4a0a4912818147b433ab722e16b653a2f3a033d1fbc744ca93173a67e9acd827",
+  "exu_score.js": "445d3b124d5838aa77e82087deff9eee457f13994e3bd7aa55f879dbed05dcfc",
+  "exu_ret.js": "36f46754bc60c749bd3f5f6cebeb93ca14dd12fccb69416858d8c53619d124a8",
+  "exu_sp4env.js": "6a575930d77f4d8fb38ecc74c4c2a228724291b2c85fb00de204f989db0a421d",
+  "make_ret_env.py": "00dd63cb069c271a44d06216d5eb8dcd82853cd3fb35a47a1efcf4f75c32840c",
+  "makeplans.js": "dda3b2a411b18f95cda87c5f9f9425a3346800b3d8a5ead3bf8d84f0d2155ce6",
+  "plans/eval.json": "48aab7ce4a071134509c3879a65e3ab6927aa05fde44960bf564a1c810fa0ca5",
+  "explore_collect.py": "878b93525191f3dba6cbc24cab48aeb93a25959d6531e88950f7def2f4e9c769",
+  "explore_horizon.py": "223002e1c5ab90a0bb083b69eed4f4301ee91b673c6e82aaf9312cb445d54dd1",
+  "../model-directed-loop/gate_mdl.js": "5ff1834bc1e146562bc38b5cae6daf4fe481abde2590f1fce410944137527356",
+  "../model-directed-loop/mdl_score.js": "a862865ff4ca6dec55535ad46930129da0acae82cb5514320613ccecefdba035",
+  "../sp4/score_sp4.js": "09adb14ac8a4bcbeb11a3f1c41fb4db5a352d4fb5aae01dc986a14e49f55d018",
+  "../sp4/score_s2.js": "d269755c94dea3cf6274d99965eff563de54fbf3a60d118179f35cc0dc591446"
+ },
+ "inputs": {
+  "S1": "3706c477aebb98cdda4fc6c23563216c0e7ae6e4b98993eddb9982d742f2973c",
+  "S1states": "5de531943f6d36db9f2486e4f07da73df3ec06898b8bcd18408feb73106c8269",
+  "a0": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a",
+  "gatherV5": "e04be66a4f263b6fa478cd49c366680ad0c20e7ee69c011d6a9ffb33191e3fd4",
+  "mdlRowsReport": "49948d18d7a683937eafe179037533f8f01aebbc916dae98a3fba1439f15d70f",
+  "mdlManifest": "609d61fb34b4b77b5f03979af2c9448a2b1005b13684c58cac2917b029ac0a91",
+  "exuManifest": "5fb5236bb90e66eac591ef52ac00102dca2dcd9d01a05dd5f71d824d10dd0053"
+ },
+ "agentCommit": "7d25fc3d5041f9b10917ecfddd045ef3e8cff907",
+ "agentTreeSha": "623e30213eab83d7367dd3bc5f53a3d0e2398ab5991455a606216901b7f46ebc",
+ "evalWorlds": {
+  "1201341": {
+   "sha": "553857b7e96e996c5ca8f77b6cbb4827cd01d866556a28f1fb9b52b9c2bebbad",
+   "center": [
+    -128,
+    32
+   ],
+   "from": "C:\\Users\\hrisch\\Documents\\minecraft-mind\\sandbox\\mdl\\worlds\\mdl-1201341"
+  },
+  "1201342": {
+   "sha": "3d10047a1f8e0001c1f9c1d1f45d10fd738b3a6de165451ec3fca59516251e01",
+   "center": [
+    0,
+    0
+   ],
+   "from": "C:\\Users\\hrisch\\Documents\\minecraft-mind\\sandbox\\mdl\\worlds\\mdl-1201342"
+  },
+  "1201343": {
+   "sha": "edb28be9c4f0a51500f62373e52192163c720b64c1075406fc1a4ea75fe44d0a",
+   "center": [
+    128,
+    16
+   ],
+   "from": "C:\\Users\\hrisch\\Documents\\minecraft-mind\\sandbox\\mdl\\worlds\\mdl-1201343"
+  },
+  "1201344": {
+   "sha": "250fe78811a865546020356a5b2f5d3e91c1c26a7fad7e08f1e1b68b952528e9",
+   "center": [
+    16,
+    400
+   ],
+   "from": "C:\\Users\\hrisch\\Documents\\minecraft-mind\\sandbox\\mdl\\worlds\\mdl-1201344"
+  },
+  "1201345": {
+   "sha": "b624bb733a8468505c3bc94a271fb39b93df32b22cc65eb242f6a607a373078c",
+   "center": [
+    0,
+    0
+   ],
+   "from": "C:\\Users\\hrisch\\Documents\\minecraft-mind\\sandbox\\mdl\\worlds\\mdl-1201345"
+  },
+  "1201346": {
+   "sha": "d477ddef7b806990fe9384c9121d1b774c4b1c9f90773b09e486b1cb23593eba",
+   "center": [
+    0,
+    0
+   ],
+   "from": "C:\\Users\\hrisch\\Documents\\minecraft-mind\\sandbox\\mdl\\worlds\\mdl-1201346"
+  },
+  "1201347": {
+   "sha": "5b82e58f20ffc12da01241925ef33be9a7d74af21133a9db138a64651fd7bdd6",
+   "center": [
+    0,
+    0
+   ],
+   "from": "C:\\Users\\hrisch\\Documents\\minecraft-mind\\sandbox\\mdl\\worlds\\mdl-1201347"
+  },
+  "1201348": {
+   "sha": "785834ffeaedecdb7a42ed786004ddf60023d17e29a53b6cc4816524c8495635",
+   "center": [
+    -32,
+    0
+   ],
+   "from": "C:\\Users\\hrisch\\Documents\\minecraft-mind\\sandbox\\mdl\\worlds\\mdl-1201348"
+  },
+  "1201349": {
+   "sha": "b2a3a056f0721fc88be92f8a4a02673b34cebb67d52edd9cf02b2e0bcf91d842",
+   "center": [
+    0,
+    10
+   ],
+   "from": "C:\\Users\\hrisch\\Documents\\minecraft-mind\\sandbox\\mdl\\worlds\\mdl-1201349"
+  },
+  "1201350": {
+   "sha": "263398c07795b048d9c82f839cf4ca6612ac14e6bbaf7c11969b4bceceb47de2",
+   "center": [
+    0,
+    0
+   ],
+   "from": "C:\\Users\\hrisch\\Documents\\minecraft-mind\\sandbox\\mdl\\worlds\\mdl-1201350"
+  }
+ }
+}
