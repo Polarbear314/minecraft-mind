@@ -27,3 +27,6 @@ Records: this directory (branch `claude/recursing-colden-0f7e92`).
 | 03:19 | S1 read-out: dev headroom TV 0.282; target passivity shift −0.054 (away from stay/nothing). |
 | 03:32 | 300/300 steps with finite non-zero gradient, 0 bad losses, 0 skipped rows; 2,163 s total (36 min GPU). Adapter sha 7a396582…, norm 3.34. |
 | 03:34 | **VALIDITY FAIL → candidate REJECTED.** dev TV to target 0.282 → 0.389 (devTowardTarget −0.379; needed ≥ +0.25); non-threat atomic anchor TV vs S1 0.453 (needed ≤ 0.15); arena replay TV 0.059 (pass). Not copied to served patches; `eval_freeze.js` refused (exit 2); no EVAL-FROZEN, no gameplay, no retention episodes. **TERMINAL.** |
+
+## Handoff 2026-12-02T05:31:10Z
+Ownership RELINQUISHED to the successor session (D/S1 behavioural testing). Handoff: Documents/mindbot-experience-update-handoff-20261202.md (copy HANDOFF.md). EXU verdict unchanged; no new run.
