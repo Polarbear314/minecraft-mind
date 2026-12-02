@@ -1,0 +1,2 @@
+{ "name": "smoke", "split": "smoke-uncounted", "needFrozen": "FR-FROZEN.json", "note": "FR uncounted technical smoke on USED world 1201341 (never scored)",
+  "episodes": [ { "id": "smoke-1201341-F", "seed": "1201341", "arm": "F" } ] }

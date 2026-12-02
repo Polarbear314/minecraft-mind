@@ -1,0 +1,72 @@
+{
+ "frozenAt": "2026-12-02T22:42:44.592Z",
+ "files": {
+  "PROTOCOL.md": "65bf08fd92def6438046f4302c47b36b76ccc27948e37d138a5be849544a60f6",
+  "make_fr.py": "4da5aa44475d75669def95f9e9199bd22a6bb954d4d6b2e31bc98f4abe1b5a2c",
+  "fr.js": "9e4bb294fd9f104066d542ed45ff9e71c1119a53ff7ede19ce28367aa5fcd5ab",
+  "fr_genw.js": "22381af59b2f94bbc455f7699a53827d0175d8ff91610cfd609fe3ba9c22fae8",
+  "fr_score.js": "c31822daa70fd7e3b2535d8d2914c24225b59f8380ff2505b8bc428594dcd2bc",
+  "fr_ret.js": "0a60c5e7c3dc3047ead76a9eddd3ce3e9324f03bc1ae1faa99de32eac69ee043",
+  "fr_sp4env.js": "2d447a38c70f17ee7b42f24dc524ed121d45b2c666e58f3685f64b457ba7984b",
+  "fr_plan.js": "0d3b75497338b78f96c002ed020bb5be67d37e28c809322ea9cac38b39025fdf",
+  "plans/fr1.json": "b064d37d92afeefd63d710e0e5a2a34a4189b7ffdbd55a894616f78a0b7078ec",
+  "plans/smoke.json": "72d4e3ba8a5afde33d2f83090e6121158db1811ac858065e1a912b67fb0df3c4",
+  "fr_smoke.js": "e29bc52c3a17e0b1fffd54bc864cc0d7f1fea7acfdd467457d76d8ad8b386e54",
+  "fr_smoke_world.js": "7f86c2ad79e6e35276b20753bc0d973bf1fa0622bf08ce6530aa3cb64739103e",
+  "SMOKE-SERVING.json": "e43573f16b81b0ce45a8d1c50792e2fed6400d1a2537c4d5d7b665f97d1218bc",
+  "SEED-CHECK.json": "edeb2b96e034185b46c000f8b45b9901b04cd126c47405fbe7797738bf126a5f",
+  "fr_freeze.js": "c7bbc01f535d7c2bffbde07f88759aab786eabb3069e6c58b7fe8627af9a2615"
+ },
+ "inputs": {
+  "F1": {
+   "path": "sandbox/fr/code/logs/layers/patches/survival-rg-f1.pt",
+   "sha": "16b4346089bd57dd24b5e6043a403115af97f28ca656cea59aefe14dedba02a1"
+  },
+  "D": {
+   "path": "sandbox/fr/code/logs/layers/patches/survival-rg-d1.pt",
+   "sha": "7a3965827fbbd1dc5d48d665dc2577357c12f40ebe16de29871a07996475c965"
+  },
+  "S1": {
+   "path": "sandbox/fr/code/logs/layers/patches/survival-rg-S1.pt",
+   "sha": "3706c477aebb98cdda4fc6c23563216c0e7ae6e4b98993eddb9982d742f2973c"
+  },
+  "a0": {
+   "path": "sandbox/fr/code/logs/layers/patches/survival-a0-empty.pt",
+   "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+  },
+  "gatherV5": {
+   "path": "sandbox/fr/code/logs/layers/patches/gather-v5.pt",
+   "sha": "e04be66a4f263b6fa478cd49c366680ad0c20e7ee69c011d6a9ffb33191e3fd4"
+  },
+  "retF1": {
+   "path": "sandbox/fr-ret/code/logs/layers/patches/survival-rg-f1.pt",
+   "sha": "16b4346089bd57dd24b5e6043a403115af97f28ca656cea59aefe14dedba02a1"
+  },
+  "retS1": {
+   "path": "sandbox/fr-ret/code/logs/layers/patches/survival-rg-S1.pt",
+   "sha": "3706c477aebb98cdda4fc6c23563216c0e7ae6e4b98993eddb9982d742f2973c"
+  },
+  "frManifest": {
+   "path": "sandbox/fr/manifest.json",
+   "sha": "0d59c75ec4f4b0df1b6b8cd8fc9ff409f9aa9a7aea4f0e87fb0cc3b4c1f4b89b"
+  },
+  "retSetup": {
+   "path": "sandbox/fr-ret/setup.json",
+   "sha": "e147db49b79aac35bd538da5ab624852e95158ea3844250dd944bfcf8d57f405"
+  }
+ },
+ "seeds": {
+  "gameplay": "1203611-1203620 (fresh, generated after this freeze)",
+  "arena": 4747,
+  "smokeUsed": "1201341 (consumed by RG; uncounted smoke only)"
+ },
+ "primary": "F-P (F1 vs S1), primary = harm + 20*deaths",
+ "secondaries": [
+  "F-D",
+  "D-P",
+  "F-U",
+  "P-U"
+ ],
+ "handoff": "fcb1633",
+ "priorVerdictsUnchanged": true
+}

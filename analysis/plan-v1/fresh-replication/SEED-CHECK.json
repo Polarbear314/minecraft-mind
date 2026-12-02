@@ -1,0 +1,12 @@
+{
+ "at": "2026-12-02T21:30Z",
+ "method": "rg -uu -P exact standalone-number search (not inside decimals/longer numbers) over C:/Users/hrisch/Documents/minecraft-mind (repo root, all worktrees, sandbox/, logs/) and C:/Users/hrisch/Documents/*; excluded binaries (*.pt, *.mca, *.jar, *.safetensors, *.bin), node_modules, .venv*, memory-embeddings.json",
+ "pattern": "(?<![.\d])(1203[67]\d\d|7474|4747|5858|3737)(?![\d.])",
+ "candidates": { "gameplay": "1203611-1203620", "arena": 4747 },
+ "result": {
+  "1203611-1203620": "no occurrence outside this protocol's own files (fresh-replication/*) -> FRESH",
+  "4747": "42 occurrences outside this protocol, all incidental, none a world/arena seed: row ids '2026-11-2x-4747' in survival/gather row files, ageMs/pickupAt 4747 in tick/attempt logs, neuron index '0:4747' (steer-trial), RCON client thread #4747 in a server log -> FRESH as a layout seed",
+  "rejected": { "9595": "used as a value in analysis/plan-v1/v120/manifest-gather.json and gather-own-consequence/preserve/confirm-manifest.json", "6464": "RG handoff warns it is referenced elsewhere" },
+  "consumed_or_used_excluded": ["1201321-1201332", "1201341-1201350", "1202401-1202410", "6161", "6262", "6363", "8383"]
+ }
+}
