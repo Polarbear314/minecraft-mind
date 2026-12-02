@@ -1,0 +1,245 @@
+{
+ "built": "2026-12-02T13:18:45.402Z",
+ "rule": {
+  "BETA": 0.5,
+  "MIN_ACT": 10
+ },
+ "source": "C:\\Users\\hrisch\\Documents\\minecraft-mind\\sandbox\\rg\\runs\\d1",
+ "episodes": [
+  {
+   "seed": "1201341",
+   "split": "train",
+   "status": "ok",
+   "F": 116,
+   "anchors": 178,
+   "missingQ": 1,
+   "censored": 0,
+   "deathWindowsExcluded": 6,
+   "badPatch": 0
+  },
+  {
+   "seed": "1201342",
+   "split": "train",
+   "status": "ok",
+   "F": 123,
+   "anchors": 242,
+   "missingQ": 1,
+   "censored": 0,
+   "deathWindowsExcluded": 1,
+   "badPatch": 0
+  },
+  {
+   "seed": "1201343",
+   "split": "train",
+   "status": "ok",
+   "F": 50,
+   "anchors": 280,
+   "missingQ": 1,
+   "censored": 0,
+   "deathWindowsExcluded": 2,
+   "badPatch": 0
+  },
+  {
+   "seed": "1201344",
+   "split": "train",
+   "status": "ok",
+   "F": 80,
+   "anchors": 276,
+   "missingQ": 1,
+   "censored": 0,
+   "deathWindowsExcluded": 4,
+   "badPatch": 0
+  },
+  {
+   "seed": "1201345",
+   "split": "train",
+   "status": "ok",
+   "F": 76,
+   "anchors": 229,
+   "missingQ": 0,
+   "censored": 0,
+   "deathWindowsExcluded": 3,
+   "badPatch": 0
+  },
+  {
+   "seed": "1201346",
+   "split": "train",
+   "status": "ok",
+   "F": 10,
+   "anchors": 319,
+   "missingQ": 1,
+   "censored": 0,
+   "deathWindowsExcluded": 1,
+   "badPatch": 0
+  },
+  {
+   "seed": "1201347",
+   "split": "train",
+   "status": "ok",
+   "F": 85,
+   "anchors": 223,
+   "missingQ": 0,
+   "censored": 0,
+   "deathWindowsExcluded": 4,
+   "badPatch": 0
+  },
+  {
+   "seed": "1201348",
+   "split": "train",
+   "status": "ok",
+   "F": 42,
+   "anchors": 246,
+   "missingQ": 1,
+   "censored": 0,
+   "deathWindowsExcluded": 2,
+   "badPatch": 0
+  },
+  {
+   "seed": "1201349",
+   "split": "dev",
+   "status": "ok",
+   "F": 97,
+   "anchors": 182,
+   "missingQ": 0,
+   "censored": 0,
+   "deathWindowsExcluded": 2,
+   "badPatch": 0
+  },
+  {
+   "seed": "1201350",
+   "split": "dev",
+   "status": "ok",
+   "F": 3,
+   "anchors": 217,
+   "missingQ": 1,
+   "censored": 0,
+   "deathWindowsExcluded": 0,
+   "badPatch": 0
+  }
+ ],
+ "critic": {
+  "base": 0.643127147766323,
+  "Q": {
+   "walk side": 0.6673758865248227,
+   "walk toward": 1.1222222222222225,
+   "walk away": 0.24504950495049505,
+   "place side": 0.5625,
+   "dig below": 1.256701030927835,
+   "dig side": 0.9142857142857143,
+   "climb": 0.19230769230769224,
+   "place above": 0.643127147766323,
+   "step up": 0.643127147766323,
+   "stay": 0.643127147766323
+  },
+  "cells": {
+   "walk side": {
+    "n": 141,
+    "mean": 0.6673758865248227,
+    "episodes": 8
+   },
+   "walk toward": {
+    "n": 36,
+    "mean": 1.1222222222222225,
+    "episodes": 8
+   },
+   "walk away": {
+    "n": 202,
+    "mean": 0.24504950495049505,
+    "episodes": 8
+   },
+   "place side": {
+    "n": 40,
+    "mean": 0.5625,
+    "episodes": 8
+   },
+   "dig below": {
+    "n": 97,
+    "mean": 1.256701030927835,
+    "episodes": 7
+   },
+   "dig side": {
+    "n": 42,
+    "mean": 0.9142857142857143,
+    "episodes": 7
+   },
+   "climb": {
+    "n": 13,
+    "mean": 0.19230769230769224,
+    "episodes": 5
+   },
+   "place above": {
+    "n": 6,
+    "mean": 0,
+    "episodes": 3
+   },
+   "step up": {
+    "n": 4,
+    "mean": 1.25,
+    "episodes": 2
+   },
+   "stay": {
+    "n": 1,
+    "mean": 0,
+    "episodes": 1
+   }
+  }
+ },
+ "devCriticDescriptive": {
+  "base": 0.33399999999999996,
+  "Q": {
+   "walk toward": 0.33399999999999996,
+   "walk side": 0.25,
+   "walk away": 0.4527272727272727,
+   "dig below": 0.33399999999999996,
+   "place side": 0.33399999999999996,
+   "dig side": 0.33399999999999996,
+   "climb": 0.33399999999999996
+  },
+  "cells": {
+   "walk toward": {
+    "n": 3,
+    "mean": 0,
+    "episodes": 1
+   },
+   "walk side": {
+    "n": 26,
+    "mean": 0.25,
+    "episodes": 1
+   },
+   "walk away": {
+    "n": 55,
+    "mean": 0.4527272727272727,
+    "episodes": 2
+   },
+   "dig below": {
+    "n": 8,
+    "mean": 0.25,
+    "episodes": 1
+   },
+   "place side": {
+    "n": 3,
+    "mean": 0,
+    "episodes": 1
+   },
+   "dig side": {
+    "n": 2,
+    "mean": 0,
+    "episodes": 1
+   },
+   "climb": {
+    "n": 3,
+    "mean": 0,
+    "episodes": 1
+   }
+  }
+ },
+ "counts": {
+  "Ftrain": 582,
+  "Fdev": 100,
+  "Atrain": 1993,
+  "Adev": 399,
+  "replayTrain": 2000,
+  "replayDev": 400
+ },
+ "sha": "a9fcdf8d5cff1ffddb63bcf4c0025540b8346816dbf604e385e7ed76cfa01921"
+}

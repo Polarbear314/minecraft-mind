@@ -21,5 +21,9 @@
  "seeds": {
   "gameplay": "1202401-1202410",
   "arena": 8383
- }
+ },
+ "candidateSha": "16b4346089bd57dd24b5e6043a403115af97f28ca656cea59aefe14dedba02a1",
+ "sha": "16b4346089bd57dd24b5e6043a403115af97f28ca656cea59aefe14dedba02a1",
+ "candidateRegisteredAt": "2026-12-02T13:57:02.023Z",
+ "fitReportSha": "a602472d2eeef5992f1fd70b42359a82f6e812405a760fb28cbf88c58901c717"
 }
