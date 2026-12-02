@@ -1,0 +1,25 @@
+{
+ "designFrozenAt": "2026-12-02T13:18:38.347Z",
+ "files": {
+  "PROTOCOL.md": "aabd17437393d59f42c668a694f53db444b2683546dabdf7c87e848591926b66",
+  "rows_f.js": "4b6217e94e62e9adc09a89a302da7e1b70b9d0561836aea3e257603272949971",
+  "train_f.py": "fe4e5385cd781e930e5a1b047eb65fb695bcfd47cb90a590e216e64bf590033f",
+  "rg_genf.js": "f7c5017a00f2c7f46de2fe0b87a6e282687ca49c4a3f323b7569af51608c6024",
+  "plans/f1.json": "b0a59d205b0b6fe4e557c0ec202a4c4794a4c5b2f68300426b5cefb23696c662",
+  "freeze_f.js": "3b9c9d3354f6b75d88aabf0f000f8301645098c59601b5bf22645f907ad42d3f",
+  "rg.js": "cc7b92f1ff302d6d83f867c079298a818cc350de4f5b24e2ba5b21e8ef8b4d6c",
+  "rg_ret.js": "012bfef0f2f842a08547bedf436cef37d738e9e7a713e9ee45b0b83b6cf7ce4a",
+  "rg_score.js": "5220a8ee380dbd75a7c1321bb20b04fac05c090183f662c2a6f503bf2192cfb4"
+ },
+ "parent": {
+  "path": "sandbox/exu/fit/survival-exu-d1.pt",
+  "sha": "7a3965827fbbd1dc5d48d665dc2577357c12f40ebe16de29871a07996475c965"
+ },
+ "replayTeacherS1": "3706c477aebb98cdda4fc6c23563216c0e7ae6e4b98993eddb9982d742f2973c",
+ "stageA": "0dadf384a1933b62e4c17128def0263f7b1edb48308fa06b613f604c22430d23",
+ "stageB": "77a2e8c223ad269e62e665c01c765f77368f74d6b78703249ba156d3d7c19479",
+ "seeds": {
+  "gameplay": "1202401-1202410",
+  "arena": 8383
+ }
+}

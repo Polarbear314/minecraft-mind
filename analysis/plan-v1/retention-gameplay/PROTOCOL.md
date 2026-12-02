@@ -117,3 +117,39 @@ teacher, Claude-authored labels or scripted behaviour sequences. EXU/MDL/SP4/SP4
 ## 11. Frozen files (`PROTOCOL-FROZEN.json`)
 PROTOCOL.md, make_rg.py, rg.js, rg_ret.js, rg_sp4env.js, rg_score.js, smoke_serving.js, SMOKE-SERVING.json, plans/d1.json,
 and the input shas above.
+
+## 12. Stage C specification (registered 2026-12-02 after Stage A/B scoring, BEFORE building any follow-up rows, fitting or playing)
+**Evidence that chose it (Stage A/B, now used data).** Stage A (scored once): D LESS HARM than P (primary −136/episode,
+CI [−233, −40], p2 0.021; deaths −3.5/episode), D also less harm than U; pooled authority D 0.79 / P 0.78 / U 0.74 (all > 0.70);
+physically-effective authority D 0.64 < P 0.70; D walk-moved −15 pts, act-fail +8 pts, cells −65, crafts −0.9; in threat state T
+D walks toward the hostile far less (0.05 vs 0.17, p2 0.002). Stage B: retention of S1's arena skill INCONCLUSIVE (+0.81, bounds
+−0.43..+2.06 vs δ 1.5). Explorations on Stage A data (used data, design only, `analysis` scratch scripts recorded in STATUS):
+- D's failed walks concentrate within 6 blocks of the world edge (53 % fail vs 11 % far from it); the question says how far the edge
+  is but NOT in which direction, and a memory naming the failed direction does not predict failure. **A failure-avoidance target is
+  therefore not learnable from what the model is told: interface blocker, not a learning target** (no question-text change is made).
+- In D's OWN threat-state decisions (on-policy, 10 independent worlds), 1-tick harm by MDL class: walk away 0.74 (n 263), walk side
+  1.49 (175), dig below 2.09 (110), dig side 2.09 (47), place side 1.40 (45), walk toward 1.51 (40) (these figures still include +20
+  for death windows; the registered critic below excludes them). Walk away < dig below in 6/8 worlds, < walk side in 6/9.
+**Design: F1 = D + ONE on-policy own-consequence update** — the same loop as EXU, now from the parent's OWN fresh play.
+- Parent D (`sandbox/exu/fit/survival-exu-d1.pt`, 7a396582…). Rows `rows_f.js` from D's 10 Stage A episodes only.
+  Split by independent world: train 1201341–348, dev 1201349–350 (dev = descriptive integrity read-outs only).
+- F rows: Survival `model_fresh` (MDL catOf) decisions in state T joined to their logged question (served patch d1 required).
+  Outcome y = health drop from the decision tick to the next journal tick. **A window containing a server death is EXCLUDED and
+  counted (a death is never attributed to the preceding choice).** Critic Q(class) = unweighted mean y over train rows (argmax
+  behaviour: no sampling propensity, so no IPW; confounding by when D chooses each act is acknowledged); cells < 10 rows → T mean.
+- Target t(a) ∝ pD(a) · exp(−Q(class(a)) / 0.5) (β as EXU). Anchors: non-T Survival questions from train episodes → D's own
+  four-order probabilities; S1 arena replay-train states → **S1's** four-order probabilities (protects the arena skill whose
+  retention is tested; this is distillation from the lineage's own earlier model, not an external teacher).
+- Recipe `train_f.py` = train_exu.py's: LoRA continued from D, AdamW 2e-4, 300 steps, batch 4F+2A+2R, seed 0, caps 1200/800/800,
+  ≤ 120 GPU-min (step stop at 110). ONE candidate `survival-rg-f1.pt`. Integrity only (sha ≠ D, finite, gradient every step);
+  dev toward-target / anchor TV / replay TV vs S1 and D are reported, not gated. Candidate sha appended to F-FROZEN.json
+  (`candidateSha` + `sha`) after integrity and before any play.
+**Fresh evaluation.**
+- Worlds 1202401–1202410 generated now by `rg_genf.js` (as MDL gen; no player joins) and hashed into the rg manifest.
+- Gameplay plan `plans/f1.json`: arms D (parent) and F on each seed = 20 episodes (order D,F on even seed index, F,D on odd).
+  Scored ONCE: `node rg_score.js verdict f1 F D`. Readout F vs D on primary as §5 (< 6 pairs INCONCLUSIVE; identity failure
+  INVALID; p2 < 0.05 LESS/MORE HARM; else NO CLEAR DIFFERENCE). **D's Stage A gain counted as kept** if the upper 95 % CI of
+  mean(F − D) primary < +68 (half of D's Stage A gain over P); otherwise not shown kept. Authority > 0.70 pooled per arm reported.
+- Arena retention of S1's skill by F: `RG_CAND=f1 node rg_ret.js run|score`, layout seed 8383, SP4E rule unchanged (init = S1,
+  trained = F).
+- No second fit, no retuning, no rescoring, no reuse of these seeds. Then stop regardless of outcome.
