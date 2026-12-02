@@ -1,0 +1,1126 @@
+[
+ {
+  "journalDeathEvents": 6,
+  "id": "k-1201321",
+  "seed": "1201321",
+  "arm": "AP",
+  "status": "ok",
+  "survival": "a0",
+  "ticks": 438,
+  "authority": 0.8562,
+  "cats": {
+   "model_fresh": 375,
+   "idle_no_model_act": 3,
+   "hand_emergency": 60
+  },
+  "shares": {
+   "model_fresh": 0.8562,
+   "idle_no_model_act": 0.0068,
+   "hand_emergency": 0.137
+  },
+  "modelIdleShare": 0.3973,
+  "rolesFresh": {
+   "survival": 360,
+   "gather": 15
+  },
+  "harm": 125.8,
+  "deaths": 6,
+  "primary": 245.8,
+  "nightTicks": 292,
+  "nightEnclosedShare": 0,
+  "cells": 149,
+  "walks": 150,
+  "walkMovedShare": 0.567,
+  "actFailShare": 0.1507,
+  "eats": 0,
+  "crafts": 0,
+  "placed": 9,
+  "logsBroken": 0,
+  "attacks": 0,
+  "gained": {
+   "string": 2,
+   "dirt": 5
+  },
+  "missingQ": 0,
+  "topActs": [
+   [
+    "survival:idle",
+    174
+   ],
+   [
+    "survival:walk",
+    135
+   ],
+   [
+    "survive:flee",
+    60
+   ],
+   [
+    "gather:walk",
+    15
+   ],
+   [
+    "survival:climb",
+    15
+   ],
+   [
+    "survival:dig below",
+    11
+   ],
+   [
+    "survival:place ahead",
+    5
+   ],
+   [
+    "survival:dig ahead",
+    4
+   ],
+   [
+    "survival:stepUp",
+    4
+   ],
+   [
+    "survival:dig behind",
+    4
+   ],
+   [
+    "wander:idle",
+    3
+   ],
+   [
+    "survival:dig right",
+    2
+   ]
+  ]
+ },
+ {
+  "journalDeathEvents": 12,
+  "id": "k-1201322",
+  "seed": "1201322",
+  "arm": "AP",
+  "status": "ok",
+  "survival": "a0",
+  "ticks": 466,
+  "authority": 0.6996,
+  "cats": {
+   "model_fresh": 326,
+   "idle_no_model_act": 16,
+   "hand_emergency": 124
+  },
+  "shares": {
+   "model_fresh": 0.6996,
+   "idle_no_model_act": 0.0343,
+   "hand_emergency": 0.2661
+  },
+  "modelIdleShare": 0.3841,
+  "rolesFresh": {
+   "survival": 308,
+   "gather": 18
+  },
+  "harm": 253.9,
+  "deaths": 12,
+  "primary": 493.9,
+  "nightTicks": 306,
+  "nightEnclosedShare": 0,
+  "cells": 224,
+  "walks": 125,
+  "walkMovedShare": 0.672,
+  "actFailShare": 0.1073,
+  "eats": 0,
+  "crafts": 0,
+  "placed": 3,
+  "logsBroken": 0,
+  "attacks": 0,
+  "gained": {
+   "sand": 1
+  },
+  "missingQ": 0,
+  "topActs": [
+   [
+    "survival:idle",
+    179
+   ],
+   [
+    "survive:flee",
+    124
+   ],
+   [
+    "survival:walk",
+    107
+   ],
+   [
+    "gather:walk",
+    18
+   ],
+   [
+    "wander:idle",
+    16
+   ],
+   [
+    "survival:dig below",
+    10
+   ],
+   [
+    "survival:climb",
+    5
+   ],
+   [
+    "survival:place ahead",
+    2
+   ],
+   [
+    "survival:swingAt",
+    2
+   ],
+   [
+    "survival:stepUp",
+    1
+   ],
+   [
+    "survival:dig ahead",
+    1
+   ],
+   [
+    "survival:place behind",
+    1
+   ]
+  ]
+ },
+ {
+  "journalDeathEvents": 7,
+  "id": "k-1201323",
+  "seed": "1201323",
+  "arm": "AP",
+  "status": "ok",
+  "survival": "a0",
+  "ticks": 439,
+  "authority": 0.8109,
+  "cats": {
+   "model_fresh": 356,
+   "hand_emergency": 81,
+   "tie": 1,
+   "model_reused": 1
+  },
+  "shares": {
+   "model_fresh": 0.8109,
+   "hand_emergency": 0.1845,
+   "tie": 0.0023,
+   "model_reused": 0.0023
+  },
+  "modelIdleShare": 0.2711,
+  "rolesFresh": {
+   "survival": 339,
+   "gather": 15,
+   "make": 2
+  },
+  "harm": 144.2,
+  "deaths": 7,
+  "primary": 284.2,
+  "nightTicks": 296,
+  "nightEnclosedShare": 0,
+  "cells": 225,
+  "walks": 177,
+  "walkMovedShare": 0.729,
+  "actFailShare": 0.1321,
+  "eats": 0,
+  "crafts": 4,
+  "placed": 9,
+  "logsBroken": 2,
+  "attacks": 0,
+  "gained": {
+   "stick": 8,
+   "oak_log": 1,
+   "birch_log": 1
+  },
+  "missingQ": 0,
+  "topActs": [
+   [
+    "survival:walk",
+    165
+   ],
+   [
+    "survival:idle",
+    119
+   ],
+   [
+    "survive:flee",
+    81
+   ],
+   [
+    "survival:climb",
+    15
+   ],
+   [
+    "gather:walk",
+    12
+   ],
+   [
+    "survival:dig below",
+    8
+   ],
+   [
+    "survival:swingAt",
+    7
+   ],
+   [
+    "survival:stepUp",
+    5
+   ],
+   [
+    "survival:place ahead",
+    4
+   ],
+   [
+    "make:craft",
+    4
+   ],
+   [
+    "survival:place behind",
+    4
+   ],
+   [
+    "survival:dig left",
+    3
+   ]
+  ]
+ },
+ {
+  "journalDeathEvents": 10,
+  "id": "k-1201324",
+  "seed": "1201324",
+  "arm": "AP",
+  "status": "ok",
+  "survival": "a0",
+  "ticks": 391,
+  "authority": 0.7545,
+  "cats": {
+   "model_fresh": 295,
+   "idle_no_model_act": 14,
+   "hand_emergency": 82
+  },
+  "shares": {
+   "model_fresh": 0.7545,
+   "idle_no_model_act": 0.0358,
+   "hand_emergency": 0.2097
+  },
+  "modelIdleShare": 0.3248,
+  "rolesFresh": {
+   "survival": 274,
+   "gather": 21
+  },
+  "harm": 192.7,
+  "deaths": 10,
+  "primary": 392.7,
+  "nightTicks": 266,
+  "nightEnclosedShare": 0,
+  "cells": 198,
+  "walks": 152,
+  "walkMovedShare": 0.717,
+  "actFailShare": 0.1202,
+  "eats": 0,
+  "crafts": 0,
+  "placed": 0,
+  "logsBroken": 0,
+  "attacks": 0,
+  "gained": {
+   "wheat_seeds": 1
+  },
+  "missingQ": 0,
+  "topActs": [
+   [
+    "survival:walk",
+    131
+   ],
+   [
+    "survival:idle",
+    127
+   ],
+   [
+    "survive:flee",
+    82
+   ],
+   [
+    "gather:walk",
+    21
+   ],
+   [
+    "wander:idle",
+    14
+   ],
+   [
+    "survival:dig below",
+    5
+   ],
+   [
+    "survival:dig ahead",
+    3
+   ],
+   [
+    "survival:climb",
+    2
+   ],
+   [
+    "survival:swingAt",
+    2
+   ],
+   [
+    "survival:dig left",
+    2
+   ],
+   [
+    "survival:dig behind",
+    1
+   ],
+   [
+    "survival:stepUp",
+    1
+   ]
+  ]
+ },
+ {
+  "journalDeathEvents": 11,
+  "id": "k-1201325",
+  "seed": "1201325",
+  "arm": "AP",
+  "status": "ok",
+  "survival": "a0",
+  "ticks": 482,
+  "authority": 0.7593,
+  "cats": {
+   "model_fresh": 366,
+   "idle_no_model_act": 15,
+   "hand_emergency": 101
+  },
+  "shares": {
+   "model_fresh": 0.7593,
+   "idle_no_model_act": 0.0311,
+   "hand_emergency": 0.2095
+  },
+  "modelIdleShare": 0.4461,
+  "rolesFresh": {
+   "survival": 345,
+   "gather": 21
+  },
+  "harm": 227.4,
+  "deaths": 11,
+  "primary": 447.4,
+  "nightTicks": 317,
+  "nightEnclosedShare": 0,
+  "cells": 201,
+  "walks": 131,
+  "walkMovedShare": 0.565,
+  "actFailShare": 0.1369,
+  "eats": 0,
+  "crafts": 0,
+  "placed": 2,
+  "logsBroken": 0,
+  "attacks": 0,
+  "gained": {
+   "sand": 21
+  },
+  "missingQ": 0,
+  "topActs": [
+   [
+    "survival:idle",
+    215
+   ],
+   [
+    "survival:walk",
+    110
+   ],
+   [
+    "survive:flee",
+    101
+   ],
+   [
+    "gather:walk",
+    21
+   ],
+   [
+    "wander:idle",
+    15
+   ],
+   [
+    "survival:dig below",
+    7
+   ],
+   [
+    "survival:swingAt",
+    5
+   ],
+   [
+    "survival:climb",
+    5
+   ],
+   [
+    "survival:place left",
+    1
+   ],
+   [
+    "survival:stepUp",
+    1
+   ],
+   [
+    "survival:place behind",
+    1
+   ]
+  ]
+ },
+ {
+  "journalDeathEvents": 9,
+  "id": "k-1201326",
+  "seed": "1201326",
+  "arm": "AP",
+  "status": "ok",
+  "survival": "a0",
+  "ticks": 451,
+  "authority": 0.7605,
+  "cats": {
+   "model_fresh": 343,
+   "idle_no_model_act": 26,
+   "hand_emergency": 82
+  },
+  "shares": {
+   "model_fresh": 0.7605,
+   "idle_no_model_act": 0.0576,
+   "hand_emergency": 0.1818
+  },
+  "modelIdleShare": 0.3991,
+  "rolesFresh": {
+   "survival": 326,
+   "gather": 17
+  },
+  "harm": 173.4,
+  "deaths": 9,
+  "primary": 353.4,
+  "nightTicks": 293,
+  "nightEnclosedShare": 0,
+  "cells": 168,
+  "walks": 138,
+  "walkMovedShare": 0.529,
+  "actFailShare": 0.1486,
+  "eats": 1,
+  "crafts": 0,
+  "placed": 1,
+  "logsBroken": 0,
+  "attacks": 0,
+  "gained": {
+   "rotten_flesh": 3
+  },
+  "missingQ": 0,
+  "topActs": [
+   [
+    "survival:idle",
+    180
+   ],
+   [
+    "survival:walk",
+    121
+   ],
+   [
+    "survive:flee",
+    82
+   ],
+   [
+    "wander:idle",
+    26
+   ],
+   [
+    "gather:walk",
+    17
+   ],
+   [
+    "survival:swingAt",
+    11
+   ],
+   [
+    "survival:dig below",
+    4
+   ],
+   [
+    "survival:dig ahead",
+    2
+   ],
+   [
+    "survival:dig left",
+    2
+   ],
+   [
+    "survival:climb",
+    2
+   ],
+   [
+    "survival:place ahead",
+    1
+   ],
+   [
+    "survival:stepUp",
+    1
+   ]
+  ]
+ },
+ {
+  "journalDeathEvents": 12,
+  "id": "k-1201327",
+  "seed": "1201327",
+  "arm": "AP",
+  "status": "ok",
+  "survival": "a0",
+  "ticks": 444,
+  "authority": 0.7883,
+  "cats": {
+   "model_fresh": 350,
+   "model_reused": 1,
+   "hand_emergency": 90,
+   "idle_no_model_act": 3
+  },
+  "shares": {
+   "model_fresh": 0.7883,
+   "model_reused": 0.0023,
+   "hand_emergency": 0.2027,
+   "idle_no_model_act": 0.0068
+  },
+  "modelIdleShare": 0.3851,
+  "rolesFresh": {
+   "survival": 341,
+   "gather": 9
+  },
+  "harm": 234.9,
+  "deaths": 12,
+  "primary": 474.9,
+  "nightTicks": 302,
+  "nightEnclosedShare": 0,
+  "cells": 201,
+  "walks": 156,
+  "walkMovedShare": 0.635,
+  "actFailShare": 0.1374,
+  "eats": 0,
+  "crafts": 0,
+  "placed": 1,
+  "logsBroken": 0,
+  "attacks": 0,
+  "gained": {
+   "sand": 2
+  },
+  "missingQ": 0,
+  "topActs": [
+   [
+    "survival:idle",
+    172
+   ],
+   [
+    "survival:walk",
+    148
+   ],
+   [
+    "survive:flee",
+    90
+   ],
+   [
+    "gather:walk",
+    8
+   ],
+   [
+    "survival:swingAt",
+    8
+   ],
+   [
+    "survival:climb",
+    6
+   ],
+   [
+    "survival:dig below",
+    5
+   ],
+   [
+    "wander:idle",
+    3
+   ],
+   [
+    "gather:pickup",
+    1
+   ],
+   [
+    "survival:place behind",
+    1
+   ],
+   [
+    "survival:dig ahead",
+    1
+   ],
+   [
+    "survival:dig right",
+    1
+   ]
+  ]
+ },
+ {
+  "journalDeathEvents": 6,
+  "id": "k-1201328",
+  "seed": "1201328",
+  "arm": "AP",
+  "status": "ok",
+  "survival": "a0",
+  "ticks": 461,
+  "authority": 0.7744,
+  "cats": {
+   "model_fresh": 357,
+   "idle_no_model_act": 33,
+   "hand_emergency": 68,
+   "hand_survive": 3
+  },
+  "shares": {
+   "model_fresh": 0.7744,
+   "idle_no_model_act": 0.0716,
+   "hand_emergency": 0.1475,
+   "hand_survive": 0.0065
+  },
+  "modelIdleShare": 0.3579,
+  "rolesFresh": {
+   "survival": 335,
+   "gather": 22
+  },
+  "harm": 136.2,
+  "deaths": 6,
+  "primary": 256.2,
+  "nightTicks": 301,
+  "nightEnclosedShare": 0,
+  "cells": 171,
+  "walks": 146,
+  "walkMovedShare": 0.575,
+  "actFailShare": 0.1388,
+  "eats": 3,
+  "crafts": 0,
+  "placed": 4,
+  "logsBroken": 0,
+  "attacks": 0,
+  "gained": {
+   "snowball": 16,
+   "stick": 1
+  },
+  "missingQ": 0,
+  "topActs": [
+   [
+    "survival:idle",
+    165
+   ],
+   [
+    "survival:walk",
+    125
+   ],
+   [
+    "survive:flee",
+    68
+   ],
+   [
+    "wander:idle",
+    33
+   ],
+   [
+    "gather:walk",
+    21
+   ],
+   [
+    "survival:climb",
+    12
+   ],
+   [
+    "survival:dig below",
+    12
+   ],
+   [
+    "survival:dig behind",
+    7
+   ],
+   [
+    "survival:dig ahead",
+    4
+   ],
+   [
+    "survive:eat",
+    3
+   ],
+   [
+    "survival:place ahead",
+    3
+   ],
+   [
+    "survival:dig left",
+    2
+   ]
+  ]
+ },
+ {
+  "journalDeathEvents": 9,
+  "id": "k-1201329",
+  "seed": "1201329",
+  "arm": "AP",
+  "status": "ok",
+  "survival": "a0",
+  "ticks": 476,
+  "authority": 0.7899,
+  "cats": {
+   "model_fresh": 376,
+   "model_reused": 1,
+   "idle_no_model_act": 23,
+   "hand_emergency": 76
+  },
+  "shares": {
+   "model_fresh": 0.7899,
+   "model_reused": 0.0021,
+   "idle_no_model_act": 0.0483,
+   "hand_emergency": 0.1597
+  },
+  "modelIdleShare": 0.416,
+  "rolesFresh": {
+   "survival": 358,
+   "gather": 18
+  },
+  "harm": 178.8,
+  "deaths": 9,
+  "primary": 358.8,
+  "nightTicks": 312,
+  "nightEnclosedShare": 0,
+  "cells": 171,
+  "walks": 139,
+  "walkMovedShare": 0.626,
+  "actFailShare": 0.1197,
+  "eats": 0,
+  "crafts": 0,
+  "placed": 6,
+  "logsBroken": 0,
+  "attacks": 0,
+  "gained": {
+   "bone": 2
+  },
+  "missingQ": 0,
+  "topActs": [
+   [
+    "survival:idle",
+    199
+   ],
+   [
+    "survival:walk",
+    123
+   ],
+   [
+    "survive:flee",
+    76
+   ],
+   [
+    "wander:idle",
+    23
+   ],
+   [
+    "gather:walk",
+    16
+   ],
+   [
+    "survival:dig below",
+    9
+   ],
+   [
+    "survival:climb",
+    9
+   ],
+   [
+    "survival:dig ahead",
+    4
+   ],
+   [
+    "survival:swingAt",
+    4
+   ],
+   [
+    "survival:place ahead",
+    2
+   ],
+   [
+    "survival:place behind",
+    2
+   ],
+   [
+    "survival:stepUp",
+    2
+   ]
+  ]
+ },
+ {
+  "journalDeathEvents": 10,
+  "id": "k-1201330",
+  "seed": "1201330",
+  "arm": "AP",
+  "status": "ok",
+  "survival": "a0",
+  "ticks": 436,
+  "authority": 0.8073,
+  "cats": {
+   "model_fresh": 352,
+   "idle_no_model_act": 1,
+   "hand_emergency": 81,
+   "hand_survive": 2
+  },
+  "shares": {
+   "model_fresh": 0.8073,
+   "idle_no_model_act": 0.0023,
+   "hand_emergency": 0.1858,
+   "hand_survive": 0.0046
+  },
+  "modelIdleShare": 0.344,
+  "rolesFresh": {
+   "survival": 336,
+   "gather": 16
+  },
+  "harm": 202.1,
+  "deaths": 10,
+  "primary": 402.1,
+  "nightTicks": 295,
+  "nightEnclosedShare": 0,
+  "cells": 207,
+  "walks": 138,
+  "walkMovedShare": 0.674,
+  "actFailShare": 0.1124,
+  "eats": 2,
+  "crafts": 0,
+  "placed": 10,
+  "logsBroken": 0,
+  "attacks": 0,
+  "gained": {},
+  "missingQ": 0,
+  "topActs": [
+   [
+    "survival:idle",
+    150
+   ],
+   [
+    "survival:walk",
+    126
+   ],
+   [
+    "survive:flee",
+    81
+   ],
+   [
+    "survival:climb",
+    22
+   ],
+   [
+    "gather:walk",
+    12
+   ],
+   [
+    "survival:dig below",
+    10
+   ],
+   [
+    "survival:swingAt",
+    5
+   ],
+   [
+    "survival:dig ahead",
+    5
+   ],
+   [
+    "survival:stepUp",
+    4
+   ],
+   [
+    "survival:place behind",
+    4
+   ],
+   [
+    "survival:place ahead",
+    3
+   ],
+   [
+    "survival:place above",
+    3
+   ]
+  ]
+ },
+ {
+  "journalDeathEvents": 10,
+  "id": "k-1201331",
+  "seed": "1201331",
+  "arm": "AP",
+  "status": "ok",
+  "survival": "a0",
+  "ticks": 463,
+  "authority": 0.7149,
+  "cats": {
+   "model_fresh": 331,
+   "hand_emergency": 121,
+   "hand_survive": 1,
+   "idle_no_model_act": 10
+  },
+  "shares": {
+   "model_fresh": 0.7149,
+   "hand_emergency": 0.2613,
+   "hand_survive": 0.0022,
+   "idle_no_model_act": 0.0216
+  },
+  "modelIdleShare": 0.3477,
+  "rolesFresh": {
+   "survival": 314,
+   "gather": 16,
+   "make": 1
+  },
+  "harm": 195.4,
+  "deaths": 10,
+  "primary": 395.4,
+  "nightTicks": 300,
+  "nightEnclosedShare": 0,
+  "cells": 221,
+  "walks": 134,
+  "walkMovedShare": 0.619,
+  "actFailShare": 0.1274,
+  "eats": 2,
+  "crafts": 1,
+  "placed": 2,
+  "logsBroken": 0,
+  "attacks": 0,
+  "gained": {},
+  "missingQ": 0,
+  "topActs": [
+   [
+    "survival:idle",
+    161
+   ],
+   [
+    "survival:walk",
+    123
+   ],
+   [
+    "survive:flee",
+    119
+   ],
+   [
+    "gather:walk",
+    11
+   ],
+   [
+    "wander:idle",
+    10
+   ],
+   [
+    "survival:dig below",
+    8
+   ],
+   [
+    "survival:climb",
+    8
+   ],
+   [
+    "survival:dig behind",
+    4
+   ],
+   [
+    "gather:pickup",
+    4
+   ],
+   [
+    "survival:stepUp",
+    2
+   ],
+   [
+    "survival:place behind",
+    2
+   ],
+   [
+    "survival:dig right",
+    2
+   ]
+  ]
+ },
+ {
+  "journalDeathEvents": 10,
+  "id": "k-1201332",
+  "seed": "1201332",
+  "arm": "AP",
+  "status": "ok",
+  "survival": "a0",
+  "ticks": 474,
+  "authority": 0.8143,
+  "cats": {
+   "model_fresh": 386,
+   "idle_no_model_act": 7,
+   "hand_emergency": 81
+  },
+  "shares": {
+   "model_fresh": 0.8143,
+   "idle_no_model_act": 0.0148,
+   "hand_emergency": 0.1709
+  },
+  "modelIdleShare": 0.4388,
+  "rolesFresh": {
+   "survival": 371,
+   "gather": 15
+  },
+  "harm": 195.9,
+  "deaths": 10,
+  "primary": 395.9,
+  "nightTicks": 311,
+  "nightEnclosedShare": 0,
+  "cells": 169,
+  "walks": 135,
+  "walkMovedShare": 0.578,
+  "actFailShare": 0.1181,
+  "eats": 0,
+  "crafts": 0,
+  "placed": 6,
+  "logsBroken": 0,
+  "attacks": 0,
+  "gained": {},
+  "missingQ": 0,
+  "topActs": [
+   [
+    "survival:idle",
+    208
+   ],
+   [
+    "survival:walk",
+    124
+   ],
+   [
+    "survive:flee",
+    81
+   ],
+   [
+    "survival:dig below",
+    13
+   ],
+   [
+    "gather:walk",
+    11
+   ],
+   [
+    "wander:idle",
+    7
+   ],
+   [
+    "survival:place ahead",
+    5
+   ],
+   [
+    "survival:dig ahead",
+    4
+   ],
+   [
+    "survival:climb",
+    4
+   ],
+   [
+    "survival:stepUp",
+    4
+   ],
+   [
+    "survival:dig right",
+    3
+   ],
+   [
+    "gather:pickup",
+    2
+   ]
+  ]
+ }
+]

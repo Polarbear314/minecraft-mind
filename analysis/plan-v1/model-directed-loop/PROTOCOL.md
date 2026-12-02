@@ -115,3 +115,17 @@ If validity fails: REJECT, with no D arm.
 - `sandbox/mdl/STOP` stops a plan between episodes.
 - No retuning after scores, no second fit, no rescoring with changed rules, no reuse of eval seeds.
 - Nothing live: no start, restart, pointer, hold, promotion, push or merge. No Codex. No external teacher. No Claude-authored labels.
+
+## Amendment 1 (2026-12-02T01:17Z, before the gate is run; no gate output has been seen)
+**Defect.** Server-log death lines carry the local wall clock and no date. Both `gate_mdl.js deathTimes` and `mdl_score.js` dated them on the UTC day of `playStart`. They only corrected forward, never back. So for episodes that started after UTC midnight (k-1201328 to 332), every death fell outside the window, and those episodes scored 0 deaths against 6, 9, 10, 10 and 10 journal death events.
+
+**Fix.** Each line now takes the date that puts it within ±12 h of `playStart`.
+
+**Verified:**
+- server deaths equal journal death events in all 12 collect episodes;
+- pilot counts are unchanged;
+- `gate_mdl.test.js` passes.
+
+**Effect on scripts.** Only the death time changed. New shas: `gate_mdl.js` 5ff1834b…, `mdl_score.js` a862865f…. No rule, threshold or design changed.
+
+**Execution.** The rows were rebuilt with the fix, then the gate ran once.

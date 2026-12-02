@@ -1,0 +1,115 @@
+{
+ "rule": {
+  "THREAT": 8,
+  "NIGHT": [
+   12500,
+   23500
+  ],
+  "HORIZON_MS": 60000,
+  "DEATH": 20,
+  "BETA": 2,
+  "MIN_ACT": 10,
+  "P_CLIP": 0.05,
+  "MIN_F": 150,
+  "MIN_EPS": 6,
+  "HEADROOM_TV": 0.05,
+  "SIGNAL": -0.3,
+  "PASSIVE": 0.1,
+  "BOOT": 2000,
+  "BOOT_SEED": 20261201
+ },
+ "critic": {
+  "Q": {
+   "N|stay": 23.927899814624606,
+   "N|walk": 28.14302360413601,
+   "N|dig side": 14.231322168181618,
+   "N|place side": 19.711458325342953,
+   "N|dig below": 23.725151782747922,
+   "N|step up": 25.782207014542365,
+   "N|climb": 24.699998421689322,
+   "T|stay": 39.19529600130167,
+   "T|walk away": 37.91416960319662,
+   "T|climb": 34.009650830597906,
+   "T|walk toward": 37.086504146787966,
+   "T|walk side": 38.33649304950796,
+   "T|place side": 37.48459027938026,
+   "T|step up": 38.597133406835724,
+   "T|attack": 41.49281912817351,
+   "T|dig below": 44.40363785934117,
+   "T|dig side": 31.7626990485049,
+   "N|dig above": 25.782207014542365,
+   "N|hunt": 25.782207014542365,
+   "T|hunt": 38.597133406835724,
+   "T|place above": 38.597133406835724
+  },
+  "base": {
+   "N": 25.782207014542365,
+   "T": 38.597133406835724
+  },
+  "cells": {
+   "N|stay": 633,
+   "N|walk": 423,
+   "N|dig side": 26,
+   "N|place side": 15,
+   "N|dig below": 28,
+   "N|step up": 8,
+   "N|climb": 29,
+   "T|stay": 351,
+   "T|walk away": 160,
+   "T|climb": 25,
+   "T|walk toward": 188,
+   "T|walk side": 91,
+   "T|place side": 12,
+   "T|step up": 4,
+   "T|attack": 29,
+   "T|dig below": 27,
+   "T|dig side": 15,
+   "N|dig above": 3,
+   "N|hunt": 4,
+   "T|hunt": 4,
+   "T|place above": 1
+  }
+ },
+ "support": {
+  "rows": 2076,
+  "byState": {
+   "T": 907,
+   "N": 1169
+  },
+  "episodes": 9,
+  "contrastCell": true,
+  "pass": true
+ },
+ "headroom": {
+  "devRows": 668,
+  "meanTV": 0.36707334639845524,
+  "pass": true
+ },
+ "signal": {
+  "dev": {
+   "vT": 33.00900026973922,
+   "vP": 32.03952095808378,
+   "diff": 0.9694793116554408
+  },
+  "devBoot": {
+   "lo90": -0.1060421560221414,
+   "hi90": 1.9031628380997603,
+   "n": 2000,
+   "episodes": 3
+  },
+  "trainInSample": {
+   "vT": 30.38665626704746,
+   "vP": 31.381021194604948,
+   "diff": -0.9943649275574877
+  },
+  "pass": false
+ },
+ "passivity": {
+  "devShift": -0.09683642732453304,
+  "trainShift": -0.035988138454670374,
+  "pass": true
+ },
+ "verdict": "NO-GO",
+ "ranAt": "2026-12-02T01:17:09.266Z",
+ "rowsSha": "c6c29aa95f9e4c01f5ecc2fb9b4a3322562c8c19f8997ee0190f7a34d4947b13"
+}

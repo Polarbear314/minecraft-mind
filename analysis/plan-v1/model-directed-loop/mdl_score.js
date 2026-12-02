@@ -57,7 +57,7 @@ function episode(dir) {
     const day = rec.playStart.slice(0, 10); const off = new Date().getTimezoneOffset() * 60000;
     for (const line of fs.readFileSync(sl, 'utf8').split('\n')) {
       const m = line.match(/^\[(\d\d):(\d\d):(\d\d)\]/); if (!m || !DEATH.test(line)) continue;
-      let ts = Date.parse(`${day}T${m[1]}:${m[2]}:${m[3]}Z`) + off; if (ts < Date.parse(rec.playStart) - 12 * 3600000) ts += 86400000;
+      let ts = Date.parse(`${day}T${m[1]}:${m[2]}:${m[3]}Z`) + off; { const ps = Date.parse(rec.playStart); while (ts < ps - 12 * 3600000) ts += 86400000; while (ts > ps + 12 * 3600000) ts -= 86400000; } /* amendment 1: nearest day to playStart (UTC-midnight rollover) */
       if (ts >= Date.parse(rec.playStart) && ts <= Date.parse(rec.playEnd || '2100-01-01')) deaths += 1;
     }
   }
