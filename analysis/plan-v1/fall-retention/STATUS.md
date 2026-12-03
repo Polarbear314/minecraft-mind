@@ -21,3 +21,5 @@
 - **~16:00Z — Fit started:** `train_fall.py`.
 - 16:44Z fit done: ONE update, 300/300 steps with gradient, integrity PASS, 41 GPU-min (28 of them target computation); fa1 sha 73add251 registered in CANDIDATE.json before any play. Offline (recorded, not a gate): dev fall-walk mass F1 .0191 -> fa1 .0186 (target .0093); dev TV to target .025 -> .029 (moved away); anchor TV vs F1 .036; arena-replay TV vs F1 .015.
 - 16:47Z fall test started (plans/test.json, 80 episodes).
+- 19:16Z fall test 80/80 ok, 40/40 pairs, scored once (FALL-TEST-SCORE.json): NO CLEAR DIFFERENCE. Hazard pairs n32: fall harm C 217 vs F 217 HP, diff 0 (CI -0.75..+0.75, p2 1.0), 0 vs 0 deaths. A +0.86 (p2 .25), U -0.67 (p2 .14), C 0 vs 0. Guards b/c/d held (cells ratio .94/.99, C authority .887 vs F .920). Mechanism: Survival walks into near-drop directions C .048 vs F .037. All fall damage came from Survival fresh walks (sensor-informed role).
+- 19:20Z arena retention started (FALL_REF=s1, seed 5252), then FALL_REF=f1 (seed 9292).
