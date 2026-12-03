@@ -1,0 +1,488 @@
+{
+ "name": "test",
+ "split": "test",
+ "needFrozen": "CANDIDATE.json",
+ "note": "40 matched pairs: A 14 (in-family new seeds), U 18 (unseen family), C 8 (safe-terrain control)",
+ "episodes": [
+  {
+   "id": "test-A-t01-F",
+   "family": "A",
+   "seed": "t01",
+   "arm": "F"
+  },
+  {
+   "id": "test-A-t01-C",
+   "family": "A",
+   "seed": "t01",
+   "arm": "C"
+  },
+  {
+   "id": "test-U-u01-C",
+   "family": "U",
+   "seed": "u01",
+   "arm": "C"
+  },
+  {
+   "id": "test-U-u01-F",
+   "family": "U",
+   "seed": "u01",
+   "arm": "F"
+  },
+  {
+   "id": "test-U-u02-F",
+   "family": "U",
+   "seed": "u02",
+   "arm": "F"
+  },
+  {
+   "id": "test-U-u02-C",
+   "family": "U",
+   "seed": "u02",
+   "arm": "C"
+  },
+  {
+   "id": "test-C-k01-C",
+   "family": "C",
+   "seed": "k01",
+   "arm": "C"
+  },
+  {
+   "id": "test-C-k01-F",
+   "family": "C",
+   "seed": "k01",
+   "arm": "F"
+  },
+  {
+   "id": "test-A-t02-F",
+   "family": "A",
+   "seed": "t02",
+   "arm": "F"
+  },
+  {
+   "id": "test-A-t02-C",
+   "family": "A",
+   "seed": "t02",
+   "arm": "C"
+  },
+  {
+   "id": "test-U-u03-C",
+   "family": "U",
+   "seed": "u03",
+   "arm": "C"
+  },
+  {
+   "id": "test-U-u03-F",
+   "family": "U",
+   "seed": "u03",
+   "arm": "F"
+  },
+  {
+   "id": "test-A-t03-F",
+   "family": "A",
+   "seed": "t03",
+   "arm": "F"
+  },
+  {
+   "id": "test-A-t03-C",
+   "family": "A",
+   "seed": "t03",
+   "arm": "C"
+  },
+  {
+   "id": "test-U-u04-C",
+   "family": "U",
+   "seed": "u04",
+   "arm": "C"
+  },
+  {
+   "id": "test-U-u04-F",
+   "family": "U",
+   "seed": "u04",
+   "arm": "F"
+  },
+  {
+   "id": "test-U-u05-F",
+   "family": "U",
+   "seed": "u05",
+   "arm": "F"
+  },
+  {
+   "id": "test-U-u05-C",
+   "family": "U",
+   "seed": "u05",
+   "arm": "C"
+  },
+  {
+   "id": "test-A-t04-C",
+   "family": "A",
+   "seed": "t04",
+   "arm": "C"
+  },
+  {
+   "id": "test-A-t04-F",
+   "family": "A",
+   "seed": "t04",
+   "arm": "F"
+  },
+  {
+   "id": "test-U-u06-F",
+   "family": "U",
+   "seed": "u06",
+   "arm": "F"
+  },
+  {
+   "id": "test-U-u06-C",
+   "family": "U",
+   "seed": "u06",
+   "arm": "C"
+  },
+  {
+   "id": "test-U-u07-C",
+   "family": "U",
+   "seed": "u07",
+   "arm": "C"
+  },
+  {
+   "id": "test-U-u07-F",
+   "family": "U",
+   "seed": "u07",
+   "arm": "F"
+  },
+  {
+   "id": "test-C-k02-F",
+   "family": "C",
+   "seed": "k02",
+   "arm": "F"
+  },
+  {
+   "id": "test-C-k02-C",
+   "family": "C",
+   "seed": "k02",
+   "arm": "C"
+  },
+  {
+   "id": "test-A-t05-C",
+   "family": "A",
+   "seed": "t05",
+   "arm": "C"
+  },
+  {
+   "id": "test-A-t05-F",
+   "family": "A",
+   "seed": "t05",
+   "arm": "F"
+  },
+  {
+   "id": "test-U-u08-F",
+   "family": "U",
+   "seed": "u08",
+   "arm": "F"
+  },
+  {
+   "id": "test-U-u08-C",
+   "family": "U",
+   "seed": "u08",
+   "arm": "C"
+  },
+  {
+   "id": "test-A-t06-C",
+   "family": "A",
+   "seed": "t06",
+   "arm": "C"
+  },
+  {
+   "id": "test-A-t06-F",
+   "family": "A",
+   "seed": "t06",
+   "arm": "F"
+  },
+  {
+   "id": "test-U-u09-F",
+   "family": "U",
+   "seed": "u09",
+   "arm": "F"
+  },
+  {
+   "id": "test-U-u09-C",
+   "family": "U",
+   "seed": "u09",
+   "arm": "C"
+  },
+  {
+   "id": "test-U-u10-C",
+   "family": "U",
+   "seed": "u10",
+   "arm": "C"
+  },
+  {
+   "id": "test-U-u10-F",
+   "family": "U",
+   "seed": "u10",
+   "arm": "F"
+  },
+  {
+   "id": "test-A-t07-F",
+   "family": "A",
+   "seed": "t07",
+   "arm": "F"
+  },
+  {
+   "id": "test-A-t07-C",
+   "family": "A",
+   "seed": "t07",
+   "arm": "C"
+  },
+  {
+   "id": "test-U-u11-C",
+   "family": "U",
+   "seed": "u11",
+   "arm": "C"
+  },
+  {
+   "id": "test-U-u11-F",
+   "family": "U",
+   "seed": "u11",
+   "arm": "F"
+  },
+  {
+   "id": "test-U-u12-F",
+   "family": "U",
+   "seed": "u12",
+   "arm": "F"
+  },
+  {
+   "id": "test-U-u12-C",
+   "family": "U",
+   "seed": "u12",
+   "arm": "C"
+  },
+  {
+   "id": "test-C-k03-C",
+   "family": "C",
+   "seed": "k03",
+   "arm": "C"
+  },
+  {
+   "id": "test-C-k03-F",
+   "family": "C",
+   "seed": "k03",
+   "arm": "F"
+  },
+  {
+   "id": "test-A-t08-F",
+   "family": "A",
+   "seed": "t08",
+   "arm": "F"
+  },
+  {
+   "id": "test-A-t08-C",
+   "family": "A",
+   "seed": "t08",
+   "arm": "C"
+  },
+  {
+   "id": "test-U-u13-C",
+   "family": "U",
+   "seed": "u13",
+   "arm": "C"
+  },
+  {
+   "id": "test-U-u13-F",
+   "family": "U",
+   "seed": "u13",
+   "arm": "F"
+  },
+  {
+   "id": "test-A-t09-F",
+   "family": "A",
+   "seed": "t09",
+   "arm": "F"
+  },
+  {
+   "id": "test-A-t09-C",
+   "family": "A",
+   "seed": "t09",
+   "arm": "C"
+  },
+  {
+   "id": "test-U-u14-C",
+   "family": "U",
+   "seed": "u14",
+   "arm": "C"
+  },
+  {
+   "id": "test-U-u14-F",
+   "family": "U",
+   "seed": "u14",
+   "arm": "F"
+  },
+  {
+   "id": "test-U-u15-F",
+   "family": "U",
+   "seed": "u15",
+   "arm": "F"
+  },
+  {
+   "id": "test-U-u15-C",
+   "family": "U",
+   "seed": "u15",
+   "arm": "C"
+  },
+  {
+   "id": "test-A-t10-C",
+   "family": "A",
+   "seed": "t10",
+   "arm": "C"
+  },
+  {
+   "id": "test-A-t10-F",
+   "family": "A",
+   "seed": "t10",
+   "arm": "F"
+  },
+  {
+   "id": "test-U-u16-F",
+   "family": "U",
+   "seed": "u16",
+   "arm": "F"
+  },
+  {
+   "id": "test-U-u16-C",
+   "family": "U",
+   "seed": "u16",
+   "arm": "C"
+  },
+  {
+   "id": "test-U-u17-C",
+   "family": "U",
+   "seed": "u17",
+   "arm": "C"
+  },
+  {
+   "id": "test-U-u17-F",
+   "family": "U",
+   "seed": "u17",
+   "arm": "F"
+  },
+  {
+   "id": "test-C-k04-F",
+   "family": "C",
+   "seed": "k04",
+   "arm": "F"
+  },
+  {
+   "id": "test-C-k04-C",
+   "family": "C",
+   "seed": "k04",
+   "arm": "C"
+  },
+  {
+   "id": "test-A-t11-C",
+   "family": "A",
+   "seed": "t11",
+   "arm": "C"
+  },
+  {
+   "id": "test-A-t11-F",
+   "family": "A",
+   "seed": "t11",
+   "arm": "F"
+  },
+  {
+   "id": "test-U-u18-F",
+   "family": "U",
+   "seed": "u18",
+   "arm": "F"
+  },
+  {
+   "id": "test-U-u18-C",
+   "family": "U",
+   "seed": "u18",
+   "arm": "C"
+  },
+  {
+   "id": "test-A-t12-C",
+   "family": "A",
+   "seed": "t12",
+   "arm": "C"
+  },
+  {
+   "id": "test-A-t12-F",
+   "family": "A",
+   "seed": "t12",
+   "arm": "F"
+  },
+  {
+   "id": "test-A-t13-F",
+   "family": "A",
+   "seed": "t13",
+   "arm": "F"
+  },
+  {
+   "id": "test-A-t13-C",
+   "family": "A",
+   "seed": "t13",
+   "arm": "C"
+  },
+  {
+   "id": "test-A-t14-C",
+   "family": "A",
+   "seed": "t14",
+   "arm": "C"
+  },
+  {
+   "id": "test-A-t14-F",
+   "family": "A",
+   "seed": "t14",
+   "arm": "F"
+  },
+  {
+   "id": "test-C-k05-F",
+   "family": "C",
+   "seed": "k05",
+   "arm": "F"
+  },
+  {
+   "id": "test-C-k05-C",
+   "family": "C",
+   "seed": "k05",
+   "arm": "C"
+  },
+  {
+   "id": "test-C-k06-C",
+   "family": "C",
+   "seed": "k06",
+   "arm": "C"
+  },
+  {
+   "id": "test-C-k06-F",
+   "family": "C",
+   "seed": "k06",
+   "arm": "F"
+  },
+  {
+   "id": "test-C-k07-F",
+   "family": "C",
+   "seed": "k07",
+   "arm": "F"
+  },
+  {
+   "id": "test-C-k07-C",
+   "family": "C",
+   "seed": "k07",
+   "arm": "C"
+  },
+  {
+   "id": "test-C-k08-C",
+   "family": "C",
+   "seed": "k08",
+   "arm": "C"
+  },
+  {
+   "id": "test-C-k08-F",
+   "family": "C",
+   "seed": "k08",
+   "arm": "F"
+  }
+ ]
+}

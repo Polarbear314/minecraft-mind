@@ -1,0 +1,3 @@
+{"name":"feas3","split":"feasibility","note":"attribution check after the motor-boundary repair (F1 acting); feasibility seeds only","episodes":[
+{"id":"feas3-A-feas7-F","family":"A","seed":"feas7","arm":"F"},
+{"id":"feas3-A-feas8-F","family":"A","seed":"feas8","arm":"F"}]}

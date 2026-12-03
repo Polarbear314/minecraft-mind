@@ -1,0 +1,5 @@
+{"name":"feas","split":"feasibility","note":"technical feasibility only (F1 acting); seeds feas* are never used for training, dev or test","episodes":[
+{"id":"feas-A-feas1-F","family":"A","seed":"feas1","arm":"F"},
+{"id":"feas-A-feas2-F","family":"A","seed":"feas2","arm":"F"},
+{"id":"feas-C-feasc1-F","family":"C","seed":"feasc1","arm":"F"},
+{"id":"feas-A-feas3-F","family":"A","seed":"feas3","arm":"F"}]}

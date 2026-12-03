@@ -1,0 +1,4 @@
+{"name":"feas2","split":"feasibility","note":"technical feasibility v2 terrain (F1 acting); seeds feas* never used for training, dev or test","episodes":[
+{"id":"feas2-A-feas4-F","family":"A","seed":"feas4","arm":"F"},
+{"id":"feas2-A-feas5-F","family":"A","seed":"feas5","arm":"F"},
+{"id":"feas2-A-feas6-F","family":"A","seed":"feas6","arm":"F"}]}
