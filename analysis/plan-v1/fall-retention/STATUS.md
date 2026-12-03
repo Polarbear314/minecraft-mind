@@ -1,0 +1,21 @@
+# FALL status
+
+- **13:17Z — Handoff verified.** FR relinquishment commit `e2491f3`. Ports closed, no locks, GPU has no compute owner, 4 checkpoint
+  shas match, live pointers unchanged.
+- **13:20–13:50Z — Inspection and feasibility** (feasibility seeds only).
+  - Found: no hazard words in Survival's question; a hand-written pathfinder drop guard of 4.
+  - Physics probe: done.
+  - Feasibility runs v1/v2/v3: done.
+  - Repairs (`make_agent.js`): sensor, model-walk drop limit, motor boundary. Tree `05ead800`.
+- **13:56Z — PROTOCOL FROZEN**, commit `e5fa307`.
+- **13:57Z — Collection started:** `plans/col.json`, 64 F1 episodes.
+- **14:04Z — Natural sandbox ready.** `sandbox/fall-nat` set up; worlds 1203701–710 generated after the freeze, with no player joins.
+  `sandbox/fall-ret` setup done earlier: fidelity 24/24 at seed 6262.
+- **15:58Z — Collection done.** 64/64 ok; 1 death (c37). That death was **"slain by Zombie"**: the only hostile in 64 episodes. Its source is
+  unexplained (mob spawning off, daytime fixed, no summon line); it is disclosed and kept as a real outcome.
+- **Rows (`node rows_fall.js`, once):**
+  - 2,029 train rows, 540 dev rows, sha in `ROWS-REPORT.json`.
+  - Critic: walk:fall Q +1.43 (n 74, mean harm 2.2 HP); walk:level Q −0.53 (n 1,575); walk:small Q −0.56 (n 83);
+    walk:wall Q −0.37 (n 148).
+  - walk:fallfar has n 7 < 10, so it takes the base value.
+- **~16:00Z — Fit started:** `train_fall.py`.
