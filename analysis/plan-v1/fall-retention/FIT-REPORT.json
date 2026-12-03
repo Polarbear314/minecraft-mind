@@ -1,0 +1,236 @@
+{
+ "parent": {
+  "file": "C:/Users/hrisch/Documents/minecraft-mind\\sandbox\\rg\\f1\\fit\\survival-rg-f1.pt",
+  "sha": "16b4346089bd57dd24b5e6043a403115af97f28ca656cea59aefe14dedba02a1"
+ },
+ "rowsSha": "90d9fe0e7c169080d3f65790781f900847045027b20c714223d45a3f8edc0a61",
+ "critic": {
+  "base": -0.3996358118469836,
+  "Q": {
+   "walk:level": -0.5315332126936148,
+   "walk:wall": -0.3723550434486681,
+   "climb": 0,
+   "place side": 0,
+   "walk:small": -0.556169966362302,
+   "walk:fall": 1.4279935798035446,
+   "walk:fallfar": -0.3996358118469836,
+   "place above": -0.3996358118469836
+  },
+  "cells": {
+   "walk:level": {
+    "n": 1575,
+    "meanY": -0.5315332126936148,
+    "meanHarm": 0.09238095238095238,
+    "deaths": 0,
+    "meanMoved": 2.4942857142857107,
+    "episodes": 52
+   },
+   "walk:wall": {
+    "n": 148,
+    "meanY": -0.3723550434486681,
+    "meanHarm": 0.02702702702702703,
+    "deaths": 0,
+    "meanMoved": 1.5952702702702701,
+    "episodes": 33
+   },
+   "climb": {
+    "n": 79,
+    "meanY": 0,
+    "meanHarm": 0,
+    "deaths": 0,
+    "meanMoved": 0,
+    "episodes": 27
+   },
+   "place side": {
+    "n": 62,
+    "meanY": 0,
+    "meanHarm": 0,
+    "deaths": 0,
+    "meanMoved": 0,
+    "episodes": 27
+   },
+   "walk:small": {
+    "n": 83,
+    "meanY": -0.556169966362302,
+    "meanHarm": 0.3614457831325301,
+    "deaths": 0,
+    "meanMoved": 3.6698795180722894,
+    "episodes": 38
+   },
+   "walk:fall": {
+    "n": 74,
+    "meanY": 1.4279935798035446,
+    "meanHarm": 2.2027027027027026,
+    "deaths": 0,
+    "meanMoved": 3.094594594594595,
+    "episodes": 46
+   },
+   "walk:fallfar": {
+    "n": 7,
+    "meanY": 3.128982355417932,
+    "meanHarm": 4,
+    "deaths": 0,
+    "meanMoved": 3.471428571428571,
+    "episodes": 7
+   },
+   "place above": {
+    "n": 1,
+    "meanY": 0,
+    "meanHarm": 0,
+    "deaths": 0,
+    "meanMoved": 0,
+    "episodes": 1
+   }
+  }
+ },
+ "config": {
+  "steps": 300,
+  "batch": "4F+2A+2R",
+  "lr": 0.0002,
+  "seed": 0,
+  "beta": 2,
+  "kappa": 0.25,
+  "capSecs": 7200
+ },
+ "rows": {
+  "F": 1600,
+  "Fdev": 300,
+  "anchors": 800,
+  "anchorsDev": 200,
+  "replay": 800,
+  "replayDev": 200
+ },
+ "F1": {
+  "devTVtoTarget": 0.02477772034511162,
+  "dev": {
+   "fallMass": 0.019088314281155667,
+   "levelWalkMass": 0.5749326388631016,
+   "passiveMass": 0.2367756291447828
+  },
+  "devTarget": {
+   "fallMass": 0.009271957248263596,
+   "levelWalkMass": 0.5938234115764606,
+   "passiveMass": 0.2310786597698762
+  },
+  "targetsSecs": 1704,
+  "trainableParams": 4980736
+ },
+ "curve": [
+  {
+   "step": 25,
+   "kl": 0.019,
+   "gradNorm": 0.421,
+   "norm": 4.941,
+   "secs": 1767
+  },
+  {
+   "step": 50,
+   "kl": 0.0127,
+   "gradNorm": 0.342,
+   "norm": 5.004,
+   "secs": 1829
+  },
+  {
+   "step": 75,
+   "kl": 0.0155,
+   "gradNorm": 0.282,
+   "norm": 5.081,
+   "secs": 1891
+  },
+  {
+   "step": 100,
+   "kl": 0.0099,
+   "gradNorm": 0.26,
+   "norm": 5.146,
+   "secs": 1953
+  },
+  {
+   "step": 125,
+   "kl": 0.016,
+   "gradNorm": 0.154,
+   "norm": 5.247,
+   "secs": 2015
+  },
+  {
+   "step": 150,
+   "kl": 0.0158,
+   "gradNorm": 0.277,
+   "norm": 5.32,
+   "secs": 2076
+  },
+  {
+   "step": 175,
+   "kl": 0.0041,
+   "gradNorm": 0.193,
+   "norm": 5.387,
+   "secs": 2138
+  },
+  {
+   "step": 200,
+   "kl": 0.0071,
+   "gradNorm": 0.275,
+   "norm": 5.465,
+   "secs": 2201
+  },
+  {
+   "step": 225,
+   "kl": 0.0114,
+   "gradNorm": 0.396,
+   "norm": 5.556,
+   "secs": 2264
+  },
+  {
+   "step": 250,
+   "kl": 0.0143,
+   "gradNorm": 0.208,
+   "norm": 5.62,
+   "secs": 2328
+  },
+  {
+   "step": 275,
+   "kl": 0.0063,
+   "gradNorm": 0.225,
+   "norm": 5.744,
+   "secs": 2390
+  },
+  {
+   "step": 300,
+   "kl": 0.011,
+   "gradNorm": 0.173,
+   "norm": 5.812,
+   "secs": 2452
+  }
+ ],
+ "stopped": null,
+ "trainSecs": 2452,
+ "stepsWithGradient": 300,
+ "badLoss": 0,
+ "skippedZeroMassRows": 0,
+ "adapter": {
+  "file": "C:/Users/hrisch/Documents/minecraft-mind\\sandbox\\fall-arr\\fit\\survival-fall-fa1.pt",
+  "sha": "73add251c4cf204e91b66a388b7b94ce2c75b2cedd9390dd2eabddd2a7feb551",
+  "norm": 5.8117
+ },
+ "fa1": {
+  "devTVtoTarget": 0.028908892549091708,
+  "devTowardTarget": -0.1667293094941693,
+  "dev": {
+   "fallMass": 0.018600422206024328,
+   "levelWalkMass": 0.5788759934529663,
+   "passiveMass": 0.23508218375655512
+  },
+  "devAnchorTVvsF1": 0.03556876924470998,
+  "replayDevTVvsF1": 0.014688027468509971
+ },
+ "integrity": {
+  "shaChanged": true,
+  "finite": true,
+  "gradAllSteps": true,
+  "PASS": true
+ },
+ "servedCopies": {
+  "C:/Users/hrisch/Documents/minecraft-mind\\sandbox\\fall-arr\\code\\logs\\layers\\patches": "73add251c4cf204e91b66a388b7b94ce2c75b2cedd9390dd2eabddd2a7feb551",
+  "C:/Users/hrisch/Documents/minecraft-mind\\sandbox\\fall-nat\\code\\logs\\layers\\patches": "73add251c4cf204e91b66a388b7b94ce2c75b2cedd9390dd2eabddd2a7feb551",
+  "C:/Users/hrisch/Documents/minecraft-mind\\sandbox\\fall-ret\\code\\logs\\layers\\patches": "73add251c4cf204e91b66a388b7b94ce2c75b2cedd9390dd2eabddd2a7feb551"
+ }
+}

@@ -19,3 +19,5 @@
     walk:wall Q −0.37 (n 148).
   - walk:fallfar has n 7 < 10, so it takes the base value.
 - **~16:00Z — Fit started:** `train_fall.py`.
+- 16:44Z fit done: ONE update, 300/300 steps with gradient, integrity PASS, 41 GPU-min (28 of them target computation); fa1 sha 73add251 registered in CANDIDATE.json before any play. Offline (recorded, not a gate): dev fall-walk mass F1 .0191 -> fa1 .0186 (target .0093); dev TV to target .025 -> .029 (moved away); anchor TV vs F1 .036; arena-replay TV vs F1 .015.
+- 16:47Z fall test started (plans/test.json, 80 episodes).
