@@ -23,3 +23,6 @@
 - 16:47Z fall test started (plans/test.json, 80 episodes).
 - 19:16Z fall test 80/80 ok, 40/40 pairs, scored once (FALL-TEST-SCORE.json): NO CLEAR DIFFERENCE. Hazard pairs n32: fall harm C 217 vs F 217 HP, diff 0 (CI -0.75..+0.75, p2 1.0), 0 vs 0 deaths. A +0.86 (p2 .25), U -0.67 (p2 .14), C 0 vs 0. Guards b/c/d held (cells ratio .94/.99, C authority .887 vs F .920). Mechanism: Survival walks into near-drop directions C .048 vs F .037. All fall damage came from Survival fresh walks (sensor-informed role).
 - 19:20Z arena retention started (FALL_REF=s1, seed 5252), then FALL_REF=f1 (seed 9292).
+- 20:12Z arena retention vs S1 (seed 5252, 24/24 jobs, scored once): INCONCLUSIVE by the registered deaths guard (fa1 1 death vs S1 0 in 96 episodes each); damage bound passed: mean -0.32, upper +0.38 < 1.5, 48 clusters. Arena moves skewed to -z (fa1 .50 vs S1 .35).
+- 21:09Z arena retention vs F1 (seed 9292, 24/24, scored once): RETAINED (mean -0.44, upper +0.82, 48 clusters, deaths 0 vs 0, still .27 vs .25).
+- 21:10Z natural stage started (plans/nat1.json, 20 episodes).
