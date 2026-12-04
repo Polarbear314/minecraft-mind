@@ -428,9 +428,29 @@
      "D": 0,
      "P": 0
     }
+   },
+   "ret": {
+    "verdict": "RETAINED",
+    "meanDiff": -0.6302083333333334,
+    "upper95": 0.21614540283642902,
+    "lower95": -1.4765620695030957,
+    "clusters": 48,
+    "deaths": {
+     "D": 0,
+     "S1": 0
+    }
+   },
+   "decision": {
+    "severe": false,
+    "reasons": [],
+    "action": "ACCEPT",
+    "at": "2026-12-04T18:03:52.906Z"
    }
   }
  },
- "nextParent": "mc2",
- "lastAccepted": "mc2"
+ "nextParent": "mc3",
+ "lastAccepted": "mc3",
+ "final": {
+  "descendant": "mc3"
+ }
 }
