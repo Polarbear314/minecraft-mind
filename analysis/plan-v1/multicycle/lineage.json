@@ -17,6 +17,15 @@
    "cycle": 2,
    "source": "sandbox/mc-arr/fit/c2/survival-mc-mc2.pt",
    "registeredAt": "2026-12-04T10:31:38Z"
+  },
+  "mc3": {
+   "file": "survival-mc-mc3.pt",
+   "sha": "e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5",
+   "parent": "mc2",
+   "parentSha": "22e23f6adb2bbd2c81d507fbdfd7bdccdbfb86a52050f8ecdc2757c8160ec264",
+   "cycle": 3,
+   "source": "sandbox/mc-arr/fit/c3/survival-mc-mc3.pt",
+   "registeredAt": "2026-12-04T15:40:09Z"
   }
  }
 }
