@@ -1,9 +1,142 @@
 {
- "status": "FROZEN",
+ "status": "RUNNING",
  "frozenAt": "2026-12-04T02:25:38.981Z",
  "cycles": {
   "1": {
-   "parent": "f1"
+   "parent": "f1",
+   "collect": {
+    "attempted": 64,
+    "ok": 62,
+    "failed": [
+     {
+      "id": "col1-A-m1a63-P",
+      "errors": [
+       "build: fill 29178 -60 3978 29181 -48 3981 minecraft:stone -> error RCON timed out",
+       "build: fill 29178 -60 3982 29181 -48 3985 minecraft:stone -> error RCON timed out",
+       "build: fill 29178 -60 3986 29181 -48 3989 minecraft:stone -> error RCON timed out",
+       "scenario build failed (7 fills)"
+      ]
+     },
+     {
+      "id": "col1-A-m1a64-P",
+      "errors": [
+       "build: fill 29578 -60 3978 29581 -52 3981 minecraft:stone -> error RCON timed out",
+       "build: fill 29578 -60 3982 29581 -52 3985 minecraft:stone -> error RCON timed out",
+       "build: fill 29578 -60 3986 29581 -52 3989 minecraft:stone -> error RCON timed out",
+       "scenario build failed (4 fills)"
+      ]
+     }
+    ],
+    "at": "2026-12-04T04:23:40.575Z"
+   },
+   "rows": {
+    "counts": {
+     "accTrain": 3963,
+     "accDev": 897,
+     "freshTrain": 1934,
+     "freshDev": 357,
+     "informative": 3963,
+     "selected": 2400,
+     "freshFallChosen": 78,
+     "freshSampled": 1934
+    },
+    "Q": {
+     "walk:level": -0.5219779164419843,
+     "walk:wall": -0.34548455312066617,
+     "climb": -0.0006370331362038796,
+     "place side": 0,
+     "walk:small": -0.6238844977459123,
+     "walk:fall": 1.387216284959528,
+     "walk:fallfar": 1.3268552804160298,
+     "place above": 0,
+     "stay": 0.1629899044224867,
+     "dig below": 0,
+     "dig side": 0,
+     "step up": -0.06689787165063486,
+     "dig above": -0.29346578875784013
+    },
+    "sha": "122d203ed6d70babd9e20311088564ad11adc1811300b2c8ed0c5258e36737db"
+   },
+   "fit": {
+    "integrity": {
+     "shaChanged": true,
+     "finite": true,
+     "gradAllSteps": true,
+     "withinCap": true,
+     "PASS": true
+    },
+    "adapter": {
+     "file": "C:/Users/hrisch/Documents/minecraft-mind\\sandbox\\mc-arr\\fit\\c1\\survival-mc-mc1.pt",
+     "sha": "8e2431b2d0ab857c963ed2d29c2eb4efda60b41a768ed9d8ab2e8b7e3f6dfbaf",
+     "norm": 6.2697
+    },
+    "gpuMinutes": 53.5,
+    "parentStats": {
+     "devTVtoTarget": 0.12385444982936673,
+     "dev": {
+      "fallMass": 0.029946000799536705,
+      "levelWalkMass": 0.24882872170147796,
+      "passiveMass": 0.1722883235507955,
+      "fallArgmax": 0.043333333333333335
+     },
+     "devTarget": {
+      "fallMass": 0.006619637188659527,
+      "levelWalkMass": 0.32206166332707375,
+      "passiveMass": 0.14537388519489777,
+      "fallArgmax": 0
+     },
+     "anchorDevTVvsF1": 0,
+     "replayDevTVvsF1": 0,
+     "trainTVtoTargetMean": 0.1192849531507394,
+     "targetsSecs": 2269,
+     "trainableParams": 4980736
+    },
+    "candidateStats": {
+     "devTVtoTarget": 0.07242928346587227,
+     "devTowardTarget": 0.4152064494601728,
+     "dev": {
+      "fallMass": 0.021864926076183715,
+      "levelWalkMass": 0.297008837107569,
+      "passiveMass": 0.16320830961378913,
+      "fallArgmax": 0.013333333333333334
+     },
+     "anchorDevTVvsParent": 0.06662055998691357,
+     "replayDevTVvsParent": 0.024601185652427374,
+     "anchorDevTVvsF1": 0.06662055998691357,
+     "replayDevTVvsF1": 0.024601185652427374
+    }
+   },
+   "eval": {
+    "run": {
+     "attempted": 48,
+     "ok": 48,
+     "failed": []
+    },
+    "verdict": "NO CLEAR DIFFERENCE",
+    "primary": {
+     "mean": 0.1,
+     "ci95": [
+      -0.5579129057701689,
+      0.7579129057701689
+     ],
+     "p2": 0.86328125,
+     "n": 20
+    },
+    "guards": {
+     "a": false,
+     "b": true,
+     "c": true,
+     "d": true,
+     "hazardCellsRatio": 1.034313725490196,
+     "controlCellsRatio": 1.0298507462686568,
+     "authorityD": 0.9146625290923196,
+     "authorityP": 0.9014423076923077
+    },
+    "deaths": {
+     "D": 0,
+     "P": 0
+    }
+   }
   }
  }
 }

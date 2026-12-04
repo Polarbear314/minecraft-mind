@@ -1,0 +1,13 @@
+{
+ "tags": {
+  "mc1": {
+   "file": "survival-mc-mc1.pt",
+   "sha": "8e2431b2d0ab857c963ed2d29c2eb4efda60b41a768ed9d8ab2e8b7e3f6dfbaf",
+   "parent": "f1",
+   "parentSha": "16b4346089bd57dd24b5e6043a403115af97f28ca656cea59aefe14dedba02a1",
+   "cycle": 1,
+   "source": "sandbox/mc-arr/fit/c1/survival-mc-mc1.pt",
+   "registeredAt": "2026-12-04T05:22:26Z"
+  }
+ }
+}
