@@ -26,3 +26,5 @@
 - 20:12Z arena retention vs S1 (seed 5252, 24/24 jobs, scored once): INCONCLUSIVE by the registered deaths guard (fa1 1 death vs S1 0 in 96 episodes each); damage bound passed: mean -0.32, upper +0.38 < 1.5, 48 clusters. Arena moves skewed to -z (fa1 .50 vs S1 .35).
 - 21:09Z arena retention vs F1 (seed 9292, 24/24, scored once): RETAINED (mean -0.44, upper +0.82, 48 clusters, deaths 0 vs 0, still .27 vs .25).
 - 21:10Z natural stage started (plans/nat1.json, 20 episodes).
+- 12-04 01:32Z natural 20/20 ok (1 allowed restart), scored once: NO CLEAR DIFFERENCE (-26.1/ep, p2 .545); authority fa1 .749 / F1 .728.
+- 01:40Z TERMINAL. RESULT.md + HANDOFF.md written; all runtime/GPU ownership relinquished. No follow-up started.
