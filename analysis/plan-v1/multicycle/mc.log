@@ -14,3 +14,11 @@
 [mc] 2026-12-04T07:48:14.254Z cycle 1 decision: ACCEPT 
 [mc] 2026-12-04T07:48:14.256Z === cycle 2: parent mc1
 [mc] 2026-12-04T07:48:14.260Z RUN plan-col2 node.exe mc_arr.js --run C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\multicycle\analysis\plan-v1\multicycle\plans\run-col2.json 
+[mc] 2026-12-04T09:47:11.281Z END plan-col2 exit 0 in 7137s
+[mc] 2026-12-04T09:47:11.287Z RUN rows-2 node.exe rows_mc.js 2 
+[mc] 2026-12-04T09:47:13.450Z END rows-2 exit 0 in 2s
+[mc] 2026-12-04T09:47:13.455Z RUN fit-2 python.exe -u train_mc.py 2 {"PYTHONUNBUFFERED":"1","HF_HUB_DISABLE_PROGRESS_BARS":"1"}
+[mc] 2026-12-04T10:31:39.339Z END fit-2 exit 0 in 2666s
+[mc] 2026-12-04T10:31:39.344Z RUN plan-eval2 node.exe mc_arr.js --run C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\multicycle\analysis\plan-v1\multicycle\plans\run-eval2.json 
+[mc] 2026-12-04T12:00:29.944Z END plan-eval2 exit 0 in 5331s
+[mc] 2026-12-04T12:00:30.479Z RUN ret-mc2-s1 node.exe mc_ret.js run {"MC_CAND":"mc2","MC_REF":"s1","MC_SEED":"7919"}

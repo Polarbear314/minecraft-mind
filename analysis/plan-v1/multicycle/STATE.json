@@ -156,7 +156,137 @@
    }
   },
   "2": {
-   "parent": "mc1"
+   "parent": "mc1",
+   "collect": {
+    "attempted": 64,
+    "ok": 63,
+    "failed": [
+     {
+      "id": "col2-A-m2a07-P",
+      "errors": [
+       "build: fill 51582 -60 3982 51585 -58 3985 minecraft:stone -> error RCON timed out",
+       "scenario build failed (1 fills)"
+      ]
+     }
+    ],
+    "at": "2026-12-04T09:47:11.285Z"
+   },
+   "rows": {
+    "counts": {
+     "accTrain": 5927,
+     "accDev": 1385,
+     "freshTrain": 1964,
+     "freshDev": 488,
+     "informative": 5927,
+     "selected": 2400,
+     "freshFallChosen": 59,
+     "freshSampled": 1964
+    },
+    "Q": {
+     "walk:level": -0.5343885472640837,
+     "walk:wall": -0.36019284532837187,
+     "climb": -0.0006384110803457022,
+     "place side": 0,
+     "walk:small": -0.6028473525255056,
+     "walk:fall": 1.3754895598719186,
+     "walk:fallfar": 1.475178582379067,
+     "place above": -0.0004532735776801802,
+     "stay": 0.11347781621635285,
+     "dig below": -0.00014925373134314784,
+     "dig side": 0,
+     "step up": -0.11640028323956605,
+     "dig above": 0
+    },
+    "sha": "eda4d56a55ddce22704299ac62cbcf6cbe3557f0d0df35843404cff53a465db9"
+   },
+   "fit": {
+    "integrity": {
+     "shaChanged": true,
+     "finite": true,
+     "gradAllSteps": true,
+     "withinCap": true,
+     "PASS": true
+    },
+    "adapter": {
+     "file": "C:/Users/hrisch/Documents/minecraft-mind\\sandbox\\mc-arr\\fit\\c2\\survival-mc-mc2.pt",
+     "sha": "22e23f6adb2bbd2c81d507fbdfd7bdccdbfb86a52050f8ecdc2757c8160ec264",
+     "norm": 8.2551
+    },
+    "gpuMinutes": 39.3,
+    "parentStats": {
+     "devTVtoTarget": 0.11942299746679445,
+     "dev": {
+      "fallMass": 0.030061319023370742,
+      "levelWalkMass": 0.39071820584436256,
+      "passiveMass": 0.17367194359501203,
+      "fallArgmax": 0.013333333333333334
+     },
+     "devTarget": {
+      "fallMass": 0.006908749851960961,
+      "levelWalkMass": 0.47704643375457406,
+      "passiveMass": 0.14514673786144625,
+      "fallArgmax": 0
+     },
+     "anchorDevTVvsF1": 0.06663021794054658,
+     "replayDevTVvsF1": 0.02460624330211431,
+     "trainTVtoTargetMean": 0.1095609264490065,
+     "targetsSecs": 1407,
+     "trainableParams": 4980736
+    },
+    "candidateStats": {
+     "devTVtoTarget": 0.05102720202014117,
+     "devTowardTarget": 0.5727187970279404,
+     "dev": {
+      "fallMass": 0.021805563721184928,
+      "levelWalkMass": 0.4612166895841559,
+      "passiveMass": 0.15021373534264665,
+      "fallArgmax": 0.0033333333333333335
+     },
+     "anchorDevTVvsParent": 0.03337568303220905,
+     "replayDevTVvsParent": 0.016975120082497595,
+     "anchorDevTVvsF1": 0.07854637901298701,
+     "replayDevTVvsF1": 0.01961844796780497
+    }
+   },
+   "eval": {
+    "run": {
+     "attempted": 48,
+     "ok": 47,
+     "failed": [
+      {
+       "id": "eval2-A-e2a02-D",
+       "errors": [
+        "build: fill 78386 -60 3998 78389 -56 4001 minecraft:stone -> error RCON timed out",
+        "scenario build failed (1 fills)"
+       ]
+      }
+     ]
+    },
+    "verdict": "NO CLEAR DIFFERENCE",
+    "primary": {
+     "mean": 0.10526315789473684,
+     "ci95": [
+      -0.7522200433653305,
+      0.9627463591548042
+     ],
+     "p2": 0.9375,
+     "n": 19
+    },
+    "guards": {
+     "a": false,
+     "b": true,
+     "c": true,
+     "d": true,
+     "hazardCellsRatio": 1.1189979123173277,
+     "controlCellsRatio": 0.9782608695652174,
+     "authorityD": 0.9419167473378509,
+     "authorityP": 0.9081726354453628
+    },
+    "deaths": {
+     "D": 0,
+     "P": 0
+    }
+   }
   }
  },
  "nextParent": "mc1",

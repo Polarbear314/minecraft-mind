@@ -8,6 +8,15 @@
    "cycle": 1,
    "source": "sandbox/mc-arr/fit/c1/survival-mc-mc1.pt",
    "registeredAt": "2026-12-04T05:22:26Z"
+  },
+  "mc2": {
+   "file": "survival-mc-mc2.pt",
+   "sha": "22e23f6adb2bbd2c81d507fbdfd7bdccdbfb86a52050f8ecdc2757c8160ec264",
+   "parent": "mc1",
+   "parentSha": "8e2431b2d0ab857c963ed2d29c2eb4efda60b41a768ed9d8ab2e8b7e3f6dfbaf",
+   "cycle": 2,
+   "source": "sandbox/mc-arr/fit/c2/survival-mc-mc2.pt",
+   "registeredAt": "2026-12-04T10:31:38Z"
   }
  }
 }
