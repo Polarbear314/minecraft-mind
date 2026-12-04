@@ -451,6 +451,37 @@
  "nextParent": "mc3",
  "lastAccepted": "mc3",
  "final": {
-  "descendant": "mc3"
+  "descendant": "mc3",
+  "confirm": {
+   "run": {
+    "attempted": 48,
+    "ok": 48,
+    "failed": []
+   },
+   "verdict": "NO CLEAR DIFFERENCE",
+   "primary": {
+    "mean": -0.05,
+    "ci95": [
+     -1.4491267447571488,
+     1.3491267447571487
+    ],
+    "p2": 1,
+    "n": 20
+   },
+   "guards": {
+    "a": false,
+    "b": true,
+    "c": true,
+    "d": true,
+    "hazardCellsRatio": 1.1074380165289255,
+    "controlCellsRatio": 1.338403041825095,
+    "authorityD": 0.95,
+    "authorityP": 0.8981481481481481
+   },
+   "deaths": {
+    "D": 0,
+    "P": 0
+   }
+  }
  }
 }
