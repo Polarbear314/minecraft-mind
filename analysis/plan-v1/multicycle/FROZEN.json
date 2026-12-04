@@ -1,0 +1,39 @@
+{
+ "frozenAt": "2026-12-04T02:25:38.981Z",
+ "files": {
+  "PROTOCOL.md": "a75168be417321c7f9e8fd515fddd18c39b13e35bb919933ee87287e69562afa",
+  "make_mc_tools.js": "f85d114c4950ad773fbebc8ceaef17a0d48d6a76e2bcd1175247d3fac4d14dce",
+  "lineage.js": "67766dde91338c0f1bd8992009d9b2c304d99183606645f9bc1141d92e11f815",
+  "mk_plans_mc.js": "f6ec2265246bf1533c5ad6758188c1d444276b0f8b09afb4d8ddd48c7a726a5e",
+  "splits.json": "9acf7675878817e1f4ccdd324833e7f84b00beb69fcefc2b28cedc3f9f92925b",
+  "rows_mc.js": "3ee92f039eeffec29396654c9f1cc5238c0ed7c28e449d28370b8bcbcc888409",
+  "train_mc.py": "0b71e327287f9a44f0f9c8e6d41b515f88638b2a23be9d1ff8a76386de801d96",
+  "score_cycle.js": "6409ec5247e6120d52ea160125ea79f2b115f94081c7bb855e04d57000450454",
+  "run_mc.js": "bb373b94fd95ee0e837115729ec86fd6863606a6db606ba78da7ca86cc1b5abd",
+  "freeze_mc.js": "14b27b9bf8d3b8b0b64a31a95439d8e2090a76bec4e0ee1d24ac4c7b26a5b0ca",
+  "mc_arr.js": "f49fac2954b177d8b39923619dce08b68fcf9f4e88c668663100e19766d53dca",
+  "mc_arr_score.js": "d2bdda89d6fcb477159d0d8039d0161e8f4dc9bd806ab049d54ed9b4be60cee7",
+  "mc_sp4env.js": "ebbbdbd5ec2979650291998616c46fdaf185f629922e7de884af3583fc8a34a5",
+  "mc_ret.js": "d90cbfe9b7500580abf618becd932408e118ce26a3a5c8a46e9d246ca7feec1d",
+  "mc_nat.js": "819e798e6ad1fa3b1933806a4793e13d4483c8a390565deb30217db68bf11f27",
+  "mc_genw.js": "5cedf155e4bb882a48b3df564e27501715aa711f9cab580f2e25ae395189e838",
+  "mc_score.js": "c3ec598454b62c27e72643d791121ebd3279b59d113e2a317a73f94fcb098ceb",
+  "scen.js": "b9de853d86e604f8e1463fa1e1a48519e9250166d01112495c0dd24076967045",
+  "make_agent.js": "10eef126cc1c34a76e1ca63c807755e697ffcfc6cb2e577e74e7e943719b75bd",
+  "sensor.test.js": "b1e88f5fa76df2b9bf42e6520cd0402de9b4e692bf0d35d950b4b9f04d0e650b",
+  "plans/col1.json": "b4849eeab71986fddddd3c5b336bf277e366c239a840a8a35bbd0d25a14f5a57",
+  "plans/col2.json": "1b3e1a3b3d0e7abe2900455935f6e1420489642a291a1c6e8429cf45f0a72885",
+  "plans/col3.json": "281c5f112e2da816af18cd535ff86749483b75af346715f6fec3e26ae41cec17",
+  "plans/confirm.json": "02475edf78a8c44e68d7f22e5e669bca4a0e99636fd21ea1f8c48f6cd27eb4e5",
+  "plans/eval1.json": "a9643cd4f1cb1bd22f884cd1161b294cc72c3d1c455cbcf1955820df3def1a09",
+  "plans/eval2.json": "4576660bae6b1d61dccb7113bd9ba84f88d3f0b8d27318159a7c8ab37b0387d6",
+  "plans/eval3.json": "a22be4a5a2624fb6de29dcacf8f5f89009eacb83003455424d5373360bc9c3a8",
+  "plans/nat.json": "1af666777922a5e8192999576546228f750bbdf765bae403dbea7868842e9c15"
+ },
+ "agentTreeSha": "05ead80009457a4f00f797040cefcb93b7edd13c8e833da1934e2a0a52d632db",
+ "initialParent": {
+  "tag": "f1",
+  "file": "sandbox/rg/f1/fit/survival-rg-f1.pt",
+  "sha": "16b4346089bd57dd24b5e6043a403115af97f28ca656cea59aefe14dedba02a1"
+ }
+}

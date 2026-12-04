@@ -1,0 +1,108 @@
+{
+ "name": "nat",
+ "split": "natural",
+ "needFrozen": "FROZEN.json",
+ "note": "natural fresh worlds 1204901-910, F1 (F) vs final descendant (C = MC_FINAL), 15000 game ticks from dusk",
+ "episodes": [
+  {
+   "id": "nat-1204901-F",
+   "seed": "1204901",
+   "arm": "F"
+  },
+  {
+   "id": "nat-1204901-C",
+   "seed": "1204901",
+   "arm": "C"
+  },
+  {
+   "id": "nat-1204902-C",
+   "seed": "1204902",
+   "arm": "C"
+  },
+  {
+   "id": "nat-1204902-F",
+   "seed": "1204902",
+   "arm": "F"
+  },
+  {
+   "id": "nat-1204903-F",
+   "seed": "1204903",
+   "arm": "F"
+  },
+  {
+   "id": "nat-1204903-C",
+   "seed": "1204903",
+   "arm": "C"
+  },
+  {
+   "id": "nat-1204904-C",
+   "seed": "1204904",
+   "arm": "C"
+  },
+  {
+   "id": "nat-1204904-F",
+   "seed": "1204904",
+   "arm": "F"
+  },
+  {
+   "id": "nat-1204905-F",
+   "seed": "1204905",
+   "arm": "F"
+  },
+  {
+   "id": "nat-1204905-C",
+   "seed": "1204905",
+   "arm": "C"
+  },
+  {
+   "id": "nat-1204906-C",
+   "seed": "1204906",
+   "arm": "C"
+  },
+  {
+   "id": "nat-1204906-F",
+   "seed": "1204906",
+   "arm": "F"
+  },
+  {
+   "id": "nat-1204907-F",
+   "seed": "1204907",
+   "arm": "F"
+  },
+  {
+   "id": "nat-1204907-C",
+   "seed": "1204907",
+   "arm": "C"
+  },
+  {
+   "id": "nat-1204908-C",
+   "seed": "1204908",
+   "arm": "C"
+  },
+  {
+   "id": "nat-1204908-F",
+   "seed": "1204908",
+   "arm": "F"
+  },
+  {
+   "id": "nat-1204909-F",
+   "seed": "1204909",
+   "arm": "F"
+  },
+  {
+   "id": "nat-1204909-C",
+   "seed": "1204909",
+   "arm": "C"
+  },
+  {
+   "id": "nat-1204910-C",
+   "seed": "1204910",
+   "arm": "C"
+  },
+  {
+   "id": "nat-1204910-F",
+   "seed": "1204910",
+   "arm": "F"
+  }
+ ]
+}

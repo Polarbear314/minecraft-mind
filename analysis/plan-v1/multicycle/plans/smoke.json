@@ -1,0 +1,1 @@
+{"name":"smoke","split":"smoke","sample":true,"note":"technical smoke test before the freeze (sampling/prov/rows path); seed smoke1 is outside every registered split; never data","arms":{"P":"f1"},"episodes":[{"id":"smoke-A-smoke1-P","family":"A","seed":"smoke1","arm":"P"}]}
