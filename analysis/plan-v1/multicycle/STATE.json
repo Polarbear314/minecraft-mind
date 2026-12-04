@@ -286,9 +286,29 @@
      "D": 0,
      "P": 0
     }
+   },
+   "ret": {
+    "verdict": "INCONCLUSIVE",
+    "meanDiff": 1.0191666666666668,
+    "upper95": 2.0640003897357646,
+    "lower95": -0.025667056402431276,
+    "clusters": 48,
+    "deaths": {
+     "D": 0,
+     "S1": 0
+    }
+   },
+   "decision": {
+    "severe": false,
+    "reasons": [],
+    "action": "ACCEPT",
+    "at": "2026-12-04T12:56:41.440Z"
    }
+  },
+  "3": {
+   "parent": "mc2"
   }
  },
- "nextParent": "mc1",
- "lastAccepted": "mc1"
+ "nextParent": "mc2",
+ "lastAccepted": "mc2"
 }

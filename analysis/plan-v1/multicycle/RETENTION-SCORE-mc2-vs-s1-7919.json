@@ -1,0 +1,61 @@
+{
+ "rule": {
+  "DELTA": 1.5,
+  "seed": 7919,
+  "support": 38
+ },
+ "verdict": "INCONCLUSIVE",
+ "upper95": 2.0640003897357646,
+ "lower95": -0.025667056402431276,
+ "A": "trained",
+ "B": "init",
+ "clusters": 48,
+ "pairs": 96,
+ "support": true,
+ "meanDiff": 1.0191666666666668,
+ "sdCluster": 4.33202894989115,
+ "ci95approx": [
+  -0.2063713927082178,
+  2.2447047260415514
+ ],
+ "signFlipP": 0.9451502742486287,
+ "significant": false,
+ "better": 2,
+ "worse": 11,
+ "tied": 35,
+ "guards": {
+  "deaths": true,
+  "still": false
+ },
+ "arms": {
+  "trained": {
+   "episodes": 96,
+   "meanDamage": 2.2327083333333335,
+   "deaths": 0,
+   "zeroDamage": 81,
+   "stillShare": 0.24166666666666667,
+   "blockedMoveShare": 0.24166666666666667,
+   "actionShare": {
+    "-z": 0.473,
+    "+z": 0.348,
+    "-x": 0.144,
+    "+x": 0.034
+   }
+  },
+  "init": {
+   "episodes": 96,
+   "meanDamage": 1.2135416666666667,
+   "deaths": 0,
+   "zeroDamage": 87,
+   "stillShare": 0.1859375,
+   "blockedMoveShare": 0.1859375,
+   "actionShare": {
+    "-z": 0.321,
+    "+z": 0.149,
+    "+x": 0.161,
+    "-x": 0.369
+   }
+  }
+ },
+ "scoredAt": "2026-12-04T12:56:41.419Z"
+}
