@@ -1,0 +1,126 @@
+{
+ "name": "smoke6",
+ "parent": "p0",
+ "H_MS": 10000,
+ "eligible": {
+  "wood": 11,
+  "other": 27
+ },
+ "episodes": 1,
+ "states": [
+  {
+   "sid": "gdsmoke4-T-s4-P@2026-12-05T04:46:13.983Z",
+   "ep": {
+    "id": "gdsmoke4-T-s4-P",
+    "family": "T",
+    "seed": "gdsmoke4"
+   },
+   "region": {
+    "cx": 5600,
+    "cz": 4000
+   },
+   "tick": "2026-12-05T04:46:13.983Z",
+   "qpos": {
+    "x": 5600.5,
+    "y": -48,
+    "z": 4000.5
+   },
+   "keys": {
+    "survival": [
+     "walk north",
+     "walk south",
+     "walk east",
+     "walk west",
+     "dig below",
+     "stay",
+     "nothing"
+    ],
+    "gather": [
+     "dig log",
+     "walk north",
+     "walk south",
+     "walk east",
+     "walk west"
+    ]
+   },
+   "factual": {
+    "survival": "walk east",
+    "gather": null
+   },
+   "wood": true,
+   "q": {
+    "survival": {
+     "ts": "2026-12-05T04:46:15.524Z",
+     "job": "I am the part of MindBot that keeps it alive and well: its health, its food and its safety, by day and by night.",
+     "situation": "It is day. Health 20/20, food 20/20. Hunger 0, fear 9, curiosity 53 (of 100). Open sky above, 0 of 4 sides closed. I carry nothing. Nearest wood: oak log 6 blocks to the south. Ground around me: north a drop of 12 blocks 3 blocks away; east a drop of 3 blocks 2 blocks away; south level; west level.",
+     "memories": [
+      "Could Not Set Down A Block Above - The Oak Log Was Already There: Could Not Set Down A Block Above - The Oak Log Was Already There type/gist Could Not Set Down A Block Above - The Oak Log Was Already There: this has happened t",
+      "Could Not Set Down A Block Above - The Grass Block Was Already There: Could Not Set Down A Block Above - The Grass Block Was Already There type/gist Could Not Set Down A Block Above - The Grass Block Was Already There: this has ha",
+      "Could Not Set Down A Block Ahead - The Oak Log Was Already There: Could Not Set Down A Block Ahead - The Oak Log Was Already There type/gist Could Not Set Down A Block Ahead - The Oak Log Was Already There: this has happened t"
+     ],
+     "keys": [
+      "walk north",
+      "walk south",
+      "walk east",
+      "walk west",
+      "dig below",
+      "stay",
+      "nothing"
+     ],
+     "acts": [
+      "walk 4 blocks north",
+      "walk 4 blocks south",
+      "walk 4 blocks east",
+      "walk 4 blocks west",
+      "break the block under my feet",
+      "stay where I am",
+      "nothing: this is not for me right now (let another part of me act)"
+     ],
+     "probs": {
+      "walk north": 0.193,
+      "walk south": 0.236,
+      "walk east": 0.177,
+      "walk west": 0.218,
+      "dig below": 0.051,
+      "stay": 0.042,
+      "nothing": 0.084
+     }
+    },
+    "gather": {
+     "ts": "2026-12-05T04:46:15.792Z",
+     "job": "I am the part of MindBot that gathers: picking up what lies about, and breaking wood and blocks to carry.",
+     "situation": "It is day. Health 20/20, food 20/20. Hunger 0, fear 9, curiosity 53 (of 100). Open sky above, 0 of 4 sides closed. I carry nothing. No water or lava within 8 blocks. Nearest wood: oak log 6 blocks to the south. Ground around me: north a drop of 12 blocks 3 blocks away; east a drop of 3 blocks 2 blocks away; south level; west level.",
+     "memories": [
+      "Could Not Set Down A Block Above - The Oak Log Was Already There: Could Not Set Down A Block Above - The Oak Log Was Already There type/gist Could Not Set Down A Block Above - The Oak Log Was Already There: this has happened t",
+      "Could Not Set Down A Block Ahead - The Oak Log Was Already There: Could Not Set Down A Block Ahead - The Oak Log Was Already There type/gist Could Not Set Down A Block Ahead - The Oak Log Was Already There: this has happened t",
+      "Could Not Set Down A Block Right - The Oak Log Was Already There: Could Not Set Down A Block Right - The Oak Log Was Already There type/gist Could Not Set Down A Block Right - The Oak Log Was Already There: this has happened t"
+     ],
+     "keys": [
+      "dig log",
+      "walk north",
+      "walk south",
+      "walk east",
+      "walk west",
+      "nothing"
+     ],
+     "acts": [
+      "break the oak log 6 blocks away",
+      "walk 4 blocks north",
+      "walk 4 blocks south",
+      "walk 4 blocks east",
+      "walk 4 blocks west",
+      "nothing: this is not for me right now (let another part of me act)"
+     ],
+     "probs": {
+      "dig log": 0.032,
+      "walk north": 0.446,
+      "walk south": 0.04,
+      "walk east": 0.321,
+      "walk west": 0.076,
+      "nothing": 0.085
+     }
+    }
+   }
+  }
+ ]
+}

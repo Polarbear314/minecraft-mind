@@ -1,0 +1,91 @@
+{
+ "name": "dreamsmoke",
+ "parent": "mc3",
+ "H_MS": 6000,
+ "states": [
+  {
+   "sid": "smk0",
+   "ep": {
+    "id": "gdsmoke2-T-s2-P",
+    "family": "T",
+    "seed": "gdsmoke2"
+   },
+   "region": {
+    "cx": 4400,
+    "cz": 4000
+   },
+   "qpos": {
+    "x": 4396.5786940710805,
+    "y": -51,
+    "z": 4006.318569158411
+   },
+   "keys": [
+    "walk north",
+    "walk south",
+    "walk east",
+    "walk west",
+    "dig below",
+    "stay",
+    "nothing"
+   ],
+   "factualKey": "walk north",
+   "ground": "Ground around me: north level; east level; south level; west a drop of 9 blocks 3 blocks away."
+  },
+  {
+   "sid": "smk1",
+   "ep": {
+    "id": "gdsmoke2-T-s2-P",
+    "family": "T",
+    "seed": "gdsmoke2"
+   },
+   "region": {
+    "cx": 4400,
+    "cz": 4000
+   },
+   "qpos": {
+    "x": 4397.5,
+    "y": -51,
+    "z": 4010.506576218357
+   },
+   "keys": [
+    "walk north",
+    "walk south",
+    "walk east",
+    "walk west",
+    "dig below",
+    "stay",
+    "nothing"
+   ],
+   "factualKey": "walk north",
+   "ground": "Ground around me: north level; east level; south a drop of 9 blocks 4 blocks away; west level."
+  },
+  {
+   "sid": "smk2",
+   "ep": {
+    "id": "gdsmoke2-T-s2-P",
+    "family": "T",
+    "seed": "gdsmoke2"
+   },
+   "region": {
+    "cx": 4400,
+    "cz": 4000
+   },
+   "qpos": {
+    "x": 4389.5,
+    "y": -51,
+    "z": 4010.4998218758274
+   },
+   "keys": [
+    "walk north",
+    "walk south",
+    "walk east",
+    "walk west",
+    "dig below",
+    "stay",
+    "nothing"
+   ],
+   "factualKey": "walk east",
+   "ground": "Ground around me: north a drop of 9 blocks 1 block away; east level; south a drop of 9 blocks 4 blocks away; west a drop of 9 blocks 4 blocks away."
+  }
+ ]
+}

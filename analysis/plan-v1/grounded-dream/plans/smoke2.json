@@ -1,0 +1,1 @@
+{ "name": "gdsmoke2", "split": "smoke", "sample": true, "arms": { "P": "g0" }, "episodes": [ { "id": "gdsmoke2-T-s2-P", "family": "T", "seed": "gdsmoke2", "arm": "P" } ] }

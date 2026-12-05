@@ -1,0 +1,6 @@
+{
+ "note": "GD creature lineage. A tag = Survival adapter (view survivala) + Gather adapter (view gathera, on the gather-v5.pt MLP patch); Make a0 fixed. Root p0 = MC's final Survival mc3 (F1 -> mc1 -> mc2 -> mc3) + the creature's Gather g0 (gather-v5 + empty adapter).",
+ "tags": {
+  "p0": { "survival": { "file": "survival-mc-mc3.pt", "sha": "e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5" }, "gather": { "file": "gather-a0-empty.pt", "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a" }, "parent": null }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "frozenAt": "2026-12-05T05:37:08.376Z",
+ "files": {
+  "PROTOCOL.md": "5dbb3263014e600ab299f059f5ef4362a8c9dbdff46ce0bc08924c2ac0b866e1",
+  "make_gd.js": "db3d4af0fc7f12fe092ad43fc3d4ca58b3e065d0331320a75ceddc63900e11ad",
+  "make_gd_runner.js": "848f6d01afbc8fff65a443114b5cf211261323eb4de3e0b09c8aad4872ed2fa1",
+  "dream_mode.js.txt": "b47eacf840699dbfb9d0a78b60d75f2712ef62996aed657b655f31682f05a1d0",
+  "agent_dreamCtl.js": "8629703518f0f3b6b585e120a3d01df4b30abd8ca831495f1454732be5211fd3",
+  "agent_dreamFlag.js": "0447707c588457b380bc77f52c52178690df50d3ae520fbc49a8107df513df70",
+  "gd_arr.js": "321f54e2e93d8231908da3649f87582e0817749d58de83d917082011ff0821be",
+  "scen_gd.js": "a379efb72c8ed234e8dbf303eb7334d52e5ef8de728e1c5b700a80fdd98b8684",
+  "states_gd.js": "ea00a616a691e972a17e1e3e3176cd3ddcfc44f12705fcb3812e1a88aeae3d0f",
+  "rows_gd.js": "9f081476f7707036bf2b0c9761e3217a09f91399d670773bd55317035debd1b3",
+  "train_gd.py": "268dbbd97a5665087cc7e96037ca148524dac1217c5a1d859e5870680e9698f4",
+  "score_gd.js": "eaa866b26065f28e86116245949af78dc0c54cdc5869448014a315a2c532641b",
+  "run_gd.js": "7708517e50630c5259116ce508552570e705ea6e507388d6a234e18cba372f01",
+  "mk_plans_gd.js": "5d9ce7dec9c6779cf3cc6b9de777174607a11f6066e2b27e1768874beb29e5fd",
+  "splits.json": "c3871b2c1e1e8ff88cad0afe89f86d981884b51f4e7d4d53c0c66a65c84fac56",
+  "plans/col1.json": "5b2e127f70f3ea9d58eb65fd49c0b0a5bbedbf70fb731598fad856b29feb660f",
+  "plans/col2.json": "2ad1a7d6ca7b37297db536c29b94d3ffff8795fdb5217d553155cb2dd8f96ba4",
+  "plans/eval1.json": "894e5115e4e74cc2010f1709e78fb9568cebb82738685a2e141dc0cc86987c0d",
+  "plans/eval2.json": "8c6a6fe567bb185e46b29627a081d780b4464b109d73a37e3628ddcb686aeb1a",
+  "gd.test.js": "151cf6013d6c3edc567f732b4fbf47ec8c00a402c6c770818c292062811c0f15",
+  "idle.test.js": "8180d71b7730d8c7a1db0b91e9817551580d6c06528dd837d70f370df1cde7c0",
+  "freeze_gd.js": "30bf90a3a67b52d1a545da51c8083642ccefa0ab59d33905dde651b3e780669a"
+ },
+ "agentTreeSha": "b968ef888413dfd9ab9cb0194a88a0555062d8b7bdbdffe8c58c907e91bf9c6a",
+ "root": {
+  "survival": {
+   "file": "survival-mc-mc3.pt",
+   "sha": "e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5"
+  },
+  "gather": {
+   "file": "gather-a0-empty.pt",
+   "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+  },
+  "parent": null
+ },
+ "smoke": "gdsmoke1-4 (collection), dreamsmoke/smoke2-6 (dreams), train_gd GD_SMOKE 10 steps: pipeline checks before the freeze, never data"
+}

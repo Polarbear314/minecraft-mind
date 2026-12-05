@@ -1,0 +1,78 @@
+// ---- GD grounded-dream probes:  node gd_arr.js --dream <dreamplan.json>  (resumable; never replays a recorded probe) ----
+// A dream plan names real decision states from the creature's OWN collection (episode scenario, the Survival question's own observation
+// position qpos, each role's menu keys, what each role actually chose). For each state, each role (Survival, Gather) and each menu key: the field is returned to pristine (the
+// scenario is deterministic from family+seed), the body is healed, its inventory cleared and it is teleported to qpos; after it settles,
+// the dream control file makes the creature execute that ONE key from that role's CURRENT menu (prov dream_forced), then its own policy
+// goes on (Survival and Gather sampling, exactly as in collection) for H ms. Measured on the real server by RCON (never imagined): damage, death, movement, wood.
+// What the body sensed at the forced tick (ground words, menu keys, position) is acked by the agent and kept for the fidelity check.
+async function runDream(planFile) {
+  const plan = readJson(path.resolve(planFile)); if (!plan || !plan.states) throw new Error(`no dream plan ${planFile}`);
+  const H = plan.H_MS || 3000; takeLock(`dream ${plan.name}`);
+  const out = path.join(HOME, 'dreams', plan.name); fs.mkdirSync(out, { recursive: true }); const PF = path.join(out, 'probes.jsonl');
+  const done = new Set((fs.existsSync(PF) ? fs.readFileSync(PF, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []).map((p) => p.pid));
+  const byEp = new Map(); for (const s of plan.states) { if (!byEp.has(s.ep.id)) byEp.set(s.ep.id, []); byEp.get(s.ep.id).push(s); }
+  let agent = null; let failsInRow = 0;
+  try {
+    await startService(); const sv = await pointSurvival(plan.parent); if (!sv.ok) throw new Error(`service did not confirm survival=${plan.parent} / gather=g0`);
+    await startServer();
+    const q = async (c) => String(await rcon.command(c).catch((e) => `error ${e.message}`));
+    const num = (s) => { const m = String(s).match(/(-?\d+(?:\.\d+)?)[fd]?\s*$/); return m ? Number(m[1]) : null; };
+    const pos = (s) => { const m = String(s).match(/\[(-?[\d.]+)d, (-?[\d.]+)d, (-?[\d.]+)d\]/); return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null; };
+    const score = async (o) => { const r = await q(`scoreboard players get ${CFG.BOT} ${o}`); const m = r.match(/has (\d+)/); return m ? Number(m[1]) : 0; };
+    const gtRow = async () => ({ ts: iso(), pos: pos(await q(`data get entity ${CFG.BOT} Pos`)), health: num(await q(`data get entity ${CFG.BOT} Health`)), dmg: await score('dmg'), dth: await score('dth'), logm: await score('logm'), logp: await score('logp') });
+    for (const [epId, states] of byEp) {
+      if (fs.existsSync(path.join(HOME, 'STOP'))) { say('STOP present: dream stops'); break; }
+      const todo = states.flatMap((s) => ['survival', 'gather'].flatMap((layer) => ((s.keys || {})[layer] || []).map((k) => ({ s, layer, k, pid: `${s.sid}|${layer}|${k}` })))).filter((p) => !done.has(p.pid));
+      if (!todo.length) continue;
+      const r = (() => { let a = [...epId].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7); return () => { a = (a * 1664525 + 1013904223) >>> 0; return a / 4294967296; }; })();
+      for (let i = todo.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [todo[i], todo[j]] = [todo[j], todo[i]]; }
+      const e0 = states[0].ep; const scen = S.build(e0.family, e0.seed); const { cx, cz } = regionFor(`dream:${plan.name}:${epId}`); const sp = S.spawnOf(scen, cx, cz);
+      const [x1, x2, z1, z2] = scen.extent; const fl = `forceload add ${cx + x1 - 2} ${cz + z1 - 2} ${cx + x2 + 2} ${cz + z2 + 2}`;
+      await q(fl); await sleep(3000);
+      let badReplies = []; const restore = async () => { let bad = 0; badReplies = []; for (const c of S.restore(scen, cx, cz)) { const x = await q(c); if (!/Successfully filled|No blocks were filled/.test(x)) { bad += 1; badReplies.push(`${c} -> ${x.slice(0, 100)}`); } } return bad; };
+      if (await restore()) { say(`dream ${epId}: build failed`); failsInRow += 1; if (failsInRow > 8) break; continue; }
+      for (const c of [`setworldspawn ${sp.x} ${sp.y} ${sp.z}`, `time set ${CFG.DAY}`, 'weather clear', `scoreboard players reset ${CFG.BOT}`, 'kill @e[type=!player]', `worldborder center ${cx} ${cz}`, 'worldborder set 75']) await q(c);
+      for (const sub of ['playerdata', 'stats', 'advancements']) { const d = path.join(WORLD, sub); if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) fs.rmSync(path.join(d, f), { force: true }); }
+      if (fs.existsSync(VAULT)) fs.rmSync(VAULT, { recursive: true, force: true }); copyDir(VAULT_SNAP, VAULT);
+      const bm = readJson(path.join(HOME, 'brain-map.live.json')); bm.nature = { ...(bm.nature || {}), fixedCenter: [cx, cz] }; fs.writeFileSync(path.join(AGENT, 'brain-map.json'), JSON.stringify(bm, null, 2));
+      const ctl = path.join(out, `ctl-${epId}.json`); const ackF = `${ctl}.ack.jsonl`; const setCtl = (c) => writeJson(ctl, c); setCtl({ id: 'init', mode: 'pause' });
+      const man = readJson(MANIFEST); const env = {};
+      for (const [k, v] of Object.entries(process.env)) if (!/^(SURVIVAL_|SURVIVE_|SHELTER_|NIGHTLY_|TEACHER|DECISION_|MC_|RCON_|VAULT_PATH|EXPLORE|GATHER_|MAKE_|STACK|MIND|OWN_LIFE|UPPER_LAYERS|LEARNED_LAYERS|CORTEX_PORT|OBS_|ACT_|DREAM_|MINDBOT_|WRITE_)/.test(k)) env[k] = v;
+      Object.assign(env, man.env, ARM_ENV, { SURVIVAL_SAMPLE: 'on', GATHER_SAMPLE: 'on', MINDBOT_DREAM_CTL: ctl, RCON_PASSWORD: rconPassword(), DECISION_LOG_DIR: path.join(out, `logs-${epId}`) });
+      const logOff = fs.statSync(serverLog).size; const newLog = () => fs.readFileSync(serverLog, 'utf8').slice(logOff);
+      const alog = fs.openSync(path.join(out, `agent-${epId}.log`), 'a');
+      agent = spawn(process.execPath, ['src/index.js'], { cwd: AGENT, env, stdio: ['ignore', alog, alog], windowsHide: true });
+      if (!(await waitFor(async () => /MindBot joined the game/.test(newLog()), 180000, 1000))) { say(`dream ${epId}: bot did not join`); killTree(agent.pid); agent = null; failsInRow += 1; if (failsInRow > 8) break; continue; }
+      await sleep(3000);
+      for (const p of todo) {
+        if (agent.exitCode !== null) { say(`dream ${epId}: agent exited`); break; }
+        const id = `${plan.name}:${p.pid}`; const qp = p.s.qpos; const rec = { pid: p.pid, sid: p.s.sid, ep: epId, layer: p.layer, key: p.k, factual: p.k === (p.s.factual || {})[p.layer], region: { cx, cz }, start: iso(), errors: [] };
+        try {
+          setCtl({ id: `${id}:pause`, mode: 'pause' }); await sleep(1700);
+          const bad = await restore(); if (bad) throw new Error(`restore failed (${bad}): ${badReplies.slice(0, 2).join(' | ')}`);
+          for (const c of ['kill @e[type=item]', `clear ${CFG.BOT}`, `effect give ${CFG.BOT} minecraft:instant_health 1 5 true`, `effect give ${CFG.BOT} minecraft:saturation 1 5 true`]) await q(c);
+          const tx = cx + (qp.x - p.s.region.cx); const tz = cz + (qp.z - p.s.region.cz);
+          rec.tp = (await q(`tp ${CFG.BOT} ${tx} ${qp.y} ${tz}`)).slice(0, 80); await sleep(1800);
+          rec.g0 = await gtRow(); rec.startDev = rec.g0.pos ? Math.round((Math.hypot(rec.g0.pos[0] - tx, rec.g0.pos[2] - tz) + Math.abs(rec.g0.pos[1] - qp.y)) * 100) / 100 : null;
+          const ackOff = fs.existsSync(ackF) ? fs.statSync(ackF).size : 0;
+          setCtl({ id, mode: 'force', layer: p.layer, key: p.k });
+          let ack = null; await waitFor(async () => { if (!fs.existsSync(ackF)) return false; const t = fs.readFileSync(ackF, 'utf8').slice(ackOff).split('\n').filter(Boolean).map((l) => JSON.parse(l)).find((x) => x.id === id); ack = t || null; return !!ack; }, 6000, 100);
+          if (!ack) throw new Error('no forced tick acked');
+          rec.ack = ack; const tF = Date.now(); rec.gt = [];
+          while (Date.now() - tF < H) { const t1 = Date.now(); rec.gt.push(await gtRow()); await sleep(Math.max(0, 500 - (Date.now() - t1))); }
+          rec.g1 = await gtRow(); setCtl({ id: `${id}:after`, mode: 'pause' });
+          rec.harm = (rec.g1.dmg - rec.g0.dmg) / 10; rec.died = rec.g1.dth > rec.g0.dth;
+          rec.moved = rec.g1.pos && ack.pos ? Math.round(Math.hypot(rec.g1.pos[0] - ack.pos.x, rec.g1.pos[2] - ack.pos.z) * 10) / 10 : null;
+          rec.mined = rec.g1.logm - rec.g0.logm; rec.picked = rec.g1.logp - rec.g0.logp; rec.status = ack.found ? 'ok' : 'missing'; failsInRow = 0;
+        } catch (err) { rec.errors.push(err.message); rec.status = 'failed'; failsInRow += 1; }
+        rec.end = iso(); fs.appendFileSync(PF, JSON.stringify(rec) + '\n'); done.add(p.pid);
+        if (failsInRow > 8) { say('dream: >8 consecutive probe failures: stop'); break; }
+      }
+      if (agent) { killTree(agent.pid); agent = null; } await waitFor(async () => /MindBot left the game/.test(newLog()), 20000, 500);
+      await q(fl.replace('forceload add', 'forceload remove'));
+      say(`dream ${plan.name} ${epId}: ${todo.length} probes attempted`);
+      if (failsInRow > 8) break;
+    }
+  } finally { if (agent) killTree(agent.pid); await stopServer(); if (service) { killTree(service.pid); service = null; } dropLock(); }
+  say(`dream ${plan.name} finished`);
+}

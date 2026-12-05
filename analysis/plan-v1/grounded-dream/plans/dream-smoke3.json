@@ -1,0 +1,188 @@
+{
+ "name": "smoke3",
+ "parent": "p0",
+ "H_MS": 10000,
+ "eligible": {
+  "wood": 11,
+  "other": 27
+ },
+ "episodes": 1,
+ "states": [
+  {
+   "sid": "gdsmoke4-T-s4-P@2026-12-05T04:46:13.983Z",
+   "ep": {
+    "id": "gdsmoke4-T-s4-P",
+    "family": "T",
+    "seed": "gdsmoke4"
+   },
+   "region": {
+    "cx": 5600,
+    "cz": 4000
+   },
+   "tick": "2026-12-05T04:46:13.983Z",
+   "qpos": {
+    "x": 5600.5,
+    "y": -48,
+    "z": 4000.5
+   },
+   "keys": {
+    "survival": [
+     "walk north",
+     "walk south",
+     "walk east",
+     "walk west",
+     "dig below",
+     "stay",
+     "nothing"
+    ],
+    "gather": [
+     "dig log",
+     "walk north",
+     "walk south",
+     "walk east",
+     "walk west"
+    ]
+   },
+   "factual": {
+    "survival": "walk east",
+    "gather": null
+   },
+   "wood": true,
+   "q": {
+    "survival": {
+     "ts": "2026-12-05T04:46:15.524Z",
+     "situation": "It is day. Health 20/20, food 20/20. Hunger 0, fear 9, curiosity 53 (of 100). Open sky above, 0 of 4 sides closed. I carry nothing. Nearest wood: oak log 6 blocks to the south. Ground around me: north a drop of 12 blocks 3 blocks away; east a drop of 3 blocks 2 blocks away; south level; west level.",
+     "keys": [
+      "walk north",
+      "walk south",
+      "walk east",
+      "walk west",
+      "dig below",
+      "stay",
+      "nothing"
+     ],
+     "probs": {
+      "walk north": 0.193,
+      "walk south": 0.236,
+      "walk east": 0.177,
+      "walk west": 0.218,
+      "dig below": 0.051,
+      "stay": 0.042,
+      "nothing": 0.084
+     }
+    },
+    "gather": {
+     "ts": "2026-12-05T04:46:15.792Z",
+     "situation": "It is day. Health 20/20, food 20/20. Hunger 0, fear 9, curiosity 53 (of 100). Open sky above, 0 of 4 sides closed. I carry nothing. No water or lava within 8 blocks. Nearest wood: oak log 6 blocks to the south. Ground around me: north a drop of 12 blocks 3 blocks away; east a drop of 3 blocks 2 blocks away; south level; west level.",
+     "keys": [
+      "dig log",
+      "walk north",
+      "walk south",
+      "walk east",
+      "walk west",
+      "nothing"
+     ],
+     "probs": {
+      "dig log": 0.032,
+      "walk north": 0.446,
+      "walk south": 0.04,
+      "walk east": 0.321,
+      "walk west": 0.076,
+      "nothing": 0.085
+     }
+    }
+   }
+  },
+  {
+   "sid": "gdsmoke4-T-s4-P@2026-12-05T04:46:53.193Z",
+   "ep": {
+    "id": "gdsmoke4-T-s4-P",
+    "family": "T",
+    "seed": "gdsmoke4"
+   },
+   "region": {
+    "cx": 5600,
+    "cz": 4000
+   },
+   "tick": "2026-12-05T04:46:53.193Z",
+   "qpos": {
+    "x": 5616.498934766611,
+    "y": -60,
+    "z": 3998.6076576108476
+   },
+   "keys": {
+    "survival": [
+     "walk north",
+     "walk south",
+     "walk east",
+     "walk west",
+     "dig below",
+     "place ahead",
+     "place behind",
+     "climb",
+     "stay",
+     "nothing"
+    ],
+    "gather": [
+     "walk north",
+     "walk south",
+     "walk east",
+     "walk west"
+    ]
+   },
+   "factual": {
+    "survival": "walk west",
+    "gather": null
+   },
+   "wood": false,
+   "q": {
+    "survival": {
+     "ts": "2026-12-05T04:46:53.482Z",
+     "situation": "It is day. Health 20/20, food 19/20. Hunger 5, fear 3, curiosity 100 (of 100). Open sky above, 0 of 4 sides closed. I carry dirt x1. Ground around me: north level; east level; south level; west a wall 3 blocks high 3 blocks away.",
+     "keys": [
+      "walk north",
+      "walk south",
+      "walk east",
+      "walk west",
+      "dig below",
+      "place ahead",
+      "place behind",
+      "climb",
+      "stay",
+      "nothing"
+     ],
+     "probs": {
+      "walk north": 0.167,
+      "walk south": 0.171,
+      "walk east": 0.194,
+      "walk west": 0.173,
+      "dig below": 0.041,
+      "place ahead": 0.047,
+      "place behind": 0.05,
+      "climb": 0.05,
+      "stay": 0.042,
+      "nothing": 0.065
+     }
+    },
+    "gather": {
+     "ts": "2026-12-05T04:46:53.717Z",
+     "situation": "It is day. Health 20/20, food 19/20. Hunger 5, fear 3, curiosity 100 (of 100). Open sky above, 0 of 4 sides closed. I carry dirt x1. No water or lava within 8 blocks. Ground around me: north level; east level; south level; west a wall 3 blocks high 3 blocks away.",
+     "keys": [
+      "walk north",
+      "walk south",
+      "walk east",
+      "walk west",
+      "nothing"
+     ],
+     "probs": {
+      "walk north": 0.172,
+      "walk south": 0.488,
+      "walk east": 0.123,
+      "walk west": 0.158,
+      "nothing": 0.059
+     }
+    }
+   }
+  }
+ ]
+}
