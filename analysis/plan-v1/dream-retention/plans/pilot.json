@@ -1,0 +1,128 @@
+{
+ "name": "pilot",
+ "split": "engineering-pilot",
+ "pilot": true,
+ "sample": false,
+ "note": "Engineering feasibility of the ask-fresh-under-threat repair (F1) vs the GD body (F0); S1/A0 = reference creatures with the repair, to see whether the Z field can discriminate. Not a learning or retention result.",
+ "arms": {
+  "F0": "p0",
+  "F1": "p0",
+  "S1": "s1g",
+  "A0": "a0g"
+ },
+ "armEnv": {
+  "F0": {
+   "MINDBOT_ASK_FRESH_THREAT": ""
+  }
+ },
+ "episodes": [
+  {
+   "id": "pilot-Z-drp01-F0",
+   "family": "Z",
+   "seed": "drp01",
+   "arm": "F0"
+  },
+  {
+   "id": "pilot-Z-drp01-F1",
+   "family": "Z",
+   "seed": "drp01",
+   "arm": "F1"
+  },
+  {
+   "id": "pilot-Z-drp01-S1",
+   "family": "Z",
+   "seed": "drp01",
+   "arm": "S1"
+  },
+  {
+   "id": "pilot-Z-drp01-A0",
+   "family": "Z",
+   "seed": "drp01",
+   "arm": "A0"
+  },
+  {
+   "id": "pilot-Z-drp02-F1",
+   "family": "Z",
+   "seed": "drp02",
+   "arm": "F1"
+  },
+  {
+   "id": "pilot-Z-drp02-A0",
+   "family": "Z",
+   "seed": "drp02",
+   "arm": "A0"
+  },
+  {
+   "id": "pilot-Z-drp02-F0",
+   "family": "Z",
+   "seed": "drp02",
+   "arm": "F0"
+  },
+  {
+   "id": "pilot-Z-drp02-S1",
+   "family": "Z",
+   "seed": "drp02",
+   "arm": "S1"
+  },
+  {
+   "id": "pilot-Z-drp03-S1",
+   "family": "Z",
+   "seed": "drp03",
+   "arm": "S1"
+  },
+  {
+   "id": "pilot-Z-drp03-F0",
+   "family": "Z",
+   "seed": "drp03",
+   "arm": "F0"
+  },
+  {
+   "id": "pilot-Z-drp03-A0",
+   "family": "Z",
+   "seed": "drp03",
+   "arm": "A0"
+  },
+  {
+   "id": "pilot-Z-drp03-F1",
+   "family": "Z",
+   "seed": "drp03",
+   "arm": "F1"
+  },
+  {
+   "id": "pilot-Z-drp04-A0",
+   "family": "Z",
+   "seed": "drp04",
+   "arm": "A0"
+  },
+  {
+   "id": "pilot-Z-drp04-S1",
+   "family": "Z",
+   "seed": "drp04",
+   "arm": "S1"
+  },
+  {
+   "id": "pilot-Z-drp04-F1",
+   "family": "Z",
+   "seed": "drp04",
+   "arm": "F1"
+  },
+  {
+   "id": "pilot-Z-drp04-F0",
+   "family": "Z",
+   "seed": "drp04",
+   "arm": "F0"
+  },
+  {
+   "id": "pilot-T-drp05-F1",
+   "family": "T",
+   "seed": "drp05",
+   "arm": "F1"
+  },
+  {
+   "id": "pilot-T-drp06-F1",
+   "family": "T",
+   "seed": "drp06",
+   "arm": "F1"
+  }
+ ]
+}

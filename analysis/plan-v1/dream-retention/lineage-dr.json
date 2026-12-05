@@ -1,0 +1,82 @@
+{
+ "note": "DR creature lineage: GD's tags p0/r1/d1/d2 copied VERBATIM from grounded-dream/lineage-gd.json (identities unchanged), plus reference creatures for retention: s1g = arena-skilled Survival S1 + Gather g0; a0g = empty Survival a0 + Gather g0 (untrained floor reference). New DR descendants are appended only by the DR fit after an integrity pass.",
+ "tags": {
+  "p0": {
+   "survival": {
+    "file": "survival-mc-mc3.pt",
+    "sha": "e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5"
+   },
+   "gather": {
+    "file": "gather-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "parent": null
+  },
+  "r1": {
+   "survival": {
+    "file": "survival-gd-r1.pt",
+    "sha": "d594ca0b5f9ba6ffd3f7c8fe873d19c61569f87b63878dedc3dcfc96fa232c6e"
+   },
+   "gather": {
+    "file": "gather-gd-r1.pt",
+    "sha": "9db6f4306f5e0e364bae3b2f86b9b65a5c40705d05a87355c885f953e74d8cd3"
+   },
+   "parent": "p0",
+   "arm": "R",
+   "cycle": 1,
+   "registeredAt": "2026-12-05T09:07:11Z"
+  },
+  "d1": {
+   "survival": {
+    "file": "survival-gd-d1.pt",
+    "sha": "9763183c8ab40c2a4a4671394c45ce83d0c01dea3d4c427b3e73912bfb5f17e1"
+   },
+   "gather": {
+    "file": "gather-gd-d1.pt",
+    "sha": "4544747e2990b8acd4e35b57330e5a0073cb00d3dd9240f967bd62b67db33615"
+   },
+   "parent": "p0",
+   "arm": "D",
+   "cycle": 1,
+   "registeredAt": "2026-12-05T09:32:21Z"
+  },
+  "d2": {
+   "survival": {
+    "file": "survival-gd-d2.pt",
+    "sha": "f49fcb1c67138024c7bfd34547cdac7ca19129a0c7a55186ce4cff81ec7bdeb8"
+   },
+   "gather": {
+    "file": "gather-gd-d2.pt",
+    "sha": "674bdbcc8ae33fc49503156a96ff24eb97e9112a6a7cecc0ea2fa5dfc68ac17c"
+   },
+   "parent": "d1",
+   "arm": "D",
+   "cycle": 2,
+   "registeredAt": "2026-12-05T14:09:20Z"
+  },
+  "s1g": {
+   "survival": {
+    "file": "survival-rg-S1.pt",
+    "sha": "3706c477aebb98cdda4fc6c23563216c0e7ae6e4b98993eddb9982d742f2973c"
+   },
+   "gather": {
+    "file": "gather-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "parent": null,
+   "ref": true
+  },
+  "a0g": {
+   "survival": {
+    "file": "survival-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "gather": {
+    "file": "gather-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "parent": null,
+   "ref": true
+  }
+ }
+}
