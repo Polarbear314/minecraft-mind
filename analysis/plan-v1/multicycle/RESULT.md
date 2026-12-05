@@ -348,3 +348,25 @@ The evidence points to a specific limit: harm arrives through walks the sensor d
 - **(c) The discussed F1-vs-S1 power study.** Not authorized here.
 
 None of these is started.
+
+---
+
+## Addendum D1 (2026-12-04): fall-path diagnosis corrects §6 (verdicts unchanged)
+
+This is an offline, read-only analysis of the existing MC logs, chosen by the user. Full record:
+`analysis/plan-v1/multicycle/diag/DIAGNOSIS.md` on branch `claude/multicycle-learning`. **No verdict above changes.**
+
+§6's explanation, "harm arrives on walks the compass-line sensor calls level", is **corrected**:
+- **The sensor is predictive at the moment a walk runs:** 3.45 HP per walk into a sensed ≥4 drop vs 0.02 on truly level ground.
+- **The model is asked about an earlier position.** Survival questions are asked without waiting, a median 1.16 s before the walk.
+  The previous walk has moved the body a median 3.1 blocks since then.
+- **Stale labels carry most of the harm.** The question's ground words disagree with the ground at execution on 18 % of walks, and
+  those walks carry 62 % of walk fall harm.
+- **The critic's "level" walks were often drops by the time they ran:** 171 such walks, 760 HP, 4.4 HP each.
+- **The learning reduced what the model was told about; latency undid it.** In the confirmation, mc3 chose told-about drops on 0.4 %
+  of walks vs F1 5.4 %. At execution, 2.8 % of its walks still went into drops vs 5.1 % for F1. Its harm on stale-label walks was
+  93 HP vs F1's 53.
+- **Path geometry and sensor blindness are secondary.** Walks with no drop sensed in any direction account for 79 HP.
+
+**Implied lever (not acted on):** a both-arms observation–action consistency repair. A walk answer would act only if the body has not
+moved since the question; otherwise the layer asks again. Testing it needs new trials, which await the user.

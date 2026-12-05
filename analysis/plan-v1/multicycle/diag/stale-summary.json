@@ -1,0 +1,153 @@
+{
+ "plans": [
+  "col1",
+  "col2",
+  "col3",
+  "eval1",
+  "eval2",
+  "eval3",
+  "confirm"
+ ],
+ "walks": 12230,
+ "totalHarm": 2147,
+ "agreement": 82.2,
+ "byQuestionClass": {
+  "fall": {
+   "n": 362,
+   "hp": 726,
+   "hpPerWalk": 2.01
+  },
+  "level": {
+   "n": 9079,
+   "hp": 1247,
+   "hpPerWalk": 0.14
+  },
+  "small": {
+   "n": 760,
+   "hp": 31,
+   "hpPerWalk": 0.04
+  },
+  "wall": {
+   "n": 1952,
+   "hp": 58,
+   "hpPerWalk": 0.03
+  },
+  "fallfar": {
+   "n": 65,
+   "hp": 85,
+   "hpPerWalk": 1.31
+  },
+  "water": {
+   "n": 12,
+   "hp": 0,
+   "hpPerWalk": 0
+  }
+ },
+ "byTickClass": {
+  "fall": {
+   "n": 422,
+   "hp": 1457,
+   "hpPerWalk": 3.45
+  },
+  "small": {
+   "n": 983,
+   "hp": 330,
+   "hpPerWalk": 0.34
+  },
+  "wall": {
+   "n": 2211,
+   "hp": 139,
+   "hpPerWalk": 0.06
+  },
+  "level": {
+   "n": 8486,
+   "hp": 154,
+   "hpPerWalk": 0.02
+  },
+  "fallfar": {
+   "n": 117,
+   "hp": 62,
+   "hpPerWalk": 0.53
+  },
+  "water": {
+   "n": 11,
+   "hp": 5,
+   "hpPerWalk": 0.45
+  }
+ },
+ "questionLevelByTickClass": {
+  "q!=level": {
+   "n": 3151,
+   "hp": 900,
+   "hpPerWalk": 0.29
+  },
+  "q=level t=small": {
+   "n": 469,
+   "hp": 202,
+   "hpPerWalk": 0.43
+  },
+  "q=level t=wall": {
+   "n": 482,
+   "hp": 90,
+   "hpPerWalk": 0.19
+  },
+  "q=level t=level": {
+   "n": 7879,
+   "hp": 150,
+   "hpPerWalk": 0.02
+  },
+  "q=level t=fall": {
+   "n": 171,
+   "hp": 760,
+   "hpPerWalk": 4.44
+  },
+  "q=level t=fallfar": {
+   "n": 73,
+   "hp": 45,
+   "hpPerWalk": 0.62
+  },
+  "q=level t=water": {
+   "n": 5,
+   "hp": 0,
+   "hpPerWalk": 0
+  }
+ },
+ "ageMs": {
+  "p50": 1157,
+  "p90": 2667
+ },
+ "uses": {
+  "uses=1": {
+   "n": 12230,
+   "hp": 2147,
+   "hpPerWalk": 0.18
+  }
+ },
+ "dispSinceQuestion": {
+  "p50": 3.1,
+  "p75": 4,
+  "p90": 4.8
+ },
+ "agreementByDisp": {
+  "disp<0.5 same": {
+   "n": 3284,
+   "hp": 375,
+   "hpPerWalk": 0.11
+  },
+  "disp>=0.5 diff": {
+   "n": 2142,
+   "hp": 1333,
+   "hpPerWalk": 0.62
+  },
+  "disp>=0.5 same": {
+   "n": 6764,
+   "hp": 439,
+   "hpPerWalk": 0.06
+  },
+  "disp<0.5 diff": {
+   "n": 40,
+   "hp": 0,
+   "hpPerWalk": 0
+  }
+ }
+}

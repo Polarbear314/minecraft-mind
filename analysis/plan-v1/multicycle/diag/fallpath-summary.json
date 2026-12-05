@@ -1,0 +1,276 @@
+{
+ "plans": [
+  "col1",
+  "col2",
+  "col3",
+  "eval1",
+  "eval2",
+  "eval3",
+  "confirm"
+ ],
+ "events": 446,
+ "totalHP": 2379,
+ "timing": {
+  "okWalks": 10663,
+  "meanMoveBeforeTick": 3.4,
+  "meanMoveAfterTick": 4.2
+ },
+ "byAttr": {
+  "walk/survival/model_fresh": {
+   "n": 411,
+   "hp": 2155
+  },
+  "idle/survival/model_fresh": {
+   "n": 10,
+   "hp": 70
+  },
+  "idle/wander/idle_no_model_act": {
+   "n": 5,
+   "hp": 42
+  },
+  "walk/gather/model_fresh": {
+   "n": 19,
+   "hp": 110
+  },
+  "walk/survival/tie": {
+   "n": 1,
+   "hp": 2
+  }
+ },
+ "walkBySensed": {
+  "small": {
+   "n": 45,
+   "hp": 338
+  },
+  "fall": {
+   "n": 295,
+   "hp": 1552
+  },
+  "wall": {
+   "n": 36,
+   "hp": 154
+  },
+  "level": {
+   "n": 35,
+   "hp": 156
+  },
+  "fallfar": {
+   "n": 18,
+   "hp": 62
+  },
+  "water": {
+   "n": 2,
+   "hp": 5
+  }
+ },
+ "walkBySensedZone": {
+  "small|off-line": {
+   "n": 27,
+   "hp": 196
+  },
+  "small|behind": {
+   "n": 11,
+   "hp": 88
+  },
+  "fall|off-line": {
+   "n": 166,
+   "hp": 829
+  },
+  "fall|behind": {
+   "n": 93,
+   "hp": 521
+  },
+  "wall|off-line": {
+   "n": 23,
+   "hp": 103
+  },
+  "level|behind": {
+   "n": 7,
+   "hp": 32
+  },
+  "fall|corridor": {
+   "n": 35,
+   "hp": 192
+  },
+  "wall|corridor": {
+   "n": 13,
+   "hp": 51
+  },
+  "small|corridor": {
+   "n": 7,
+   "hp": 54
+  },
+  "fallfar|corridor": {
+   "n": 6,
+   "hp": 30
+  },
+  "level|corridor": {
+   "n": 14,
+   "hp": 69
+  },
+  "fallfar|off-line": {
+   "n": 11,
+   "hp": 29
+  },
+  "fall|overshoot": {
+   "n": 1,
+   "hp": 10
+  },
+  "level|off-line": {
+   "n": 14,
+   "hp": 55
+  },
+  "water|corridor": {
+   "n": 1,
+   "hp": 3
+  },
+  "fallfar|behind": {
+   "n": 1,
+   "hp": 3
+  },
+  "water|off-line": {
+   "n": 1,
+   "hp": 2
+  }
+ },
+ "levelLabelled": {
+  "n": 118,
+  "hp": 653,
+  "byZone": {
+   "off-line": {
+    "n": 65,
+    "hp": 356
+   },
+   "behind": {
+    "n": 18,
+    "hp": 120
+   },
+   "corridor": {
+    "n": 35,
+    "hp": 177
+   }
+  },
+  "byFallDirVsChosen": {
+   "other-dir": {
+    "n": 67,
+    "hp": 370
+   },
+   "same-dir": {
+    "n": 50,
+    "hp": 281
+   },
+   "vertical": {
+    "n": 1,
+    "hp": 2
+   }
+  },
+  "otherDirFallSensed": {
+   "fallDir sensed small": {
+    "n": 30,
+    "hp": 212
+   },
+   "fallDir sensed fall": {
+    "n": 11,
+    "hp": 52
+   },
+   "fallDir sensed fallfar": {
+    "n": 4,
+    "hp": 18
+   },
+   "fallDir sensed level": {
+    "n": 20,
+    "hp": 81
+   },
+   "fallDir sensed wall": {
+    "n": 2,
+    "hp": 7
+   }
+  },
+  "anyDropSensedAtTick": {
+   "some dir sensed a drop": {
+    "n": 97,
+    "hp": 574
+   },
+   "no dir sensed a drop": {
+    "n": 21,
+    "hp": 79
+   }
+  },
+  "dropSize": {
+   "8-12.9": {
+    "n": 84,
+    "hp": 525
+   },
+   "<4": {
+    "n": 1,
+    "hp": 2
+   },
+   "13+": {
+    "n": 9,
+    "hp": 59
+   },
+   "4-7.9": {
+    "n": 24,
+    "hp": 67
+   }
+  },
+  "lateralQuantiles": {
+   "p25": 0.2,
+   "p50": 1.2,
+   "p75": 2.9,
+   "p90": 9.8
+  },
+  "forwardQuantiles": {
+   "p25": -0.1,
+   "p50": 0.3,
+   "p75": 2.2,
+   "p90": 3.9
+  }
+ },
+ "byArm": {
+  "col1:f1": {
+   "n": 70,
+   "hp": 451
+  },
+  "col2:mc1": {
+   "n": 67,
+   "hp": 463
+  },
+  "col3:mc2": {
+   "n": 70,
+   "hp": 443
+  },
+  "eval1:mc1": {
+   "n": 31,
+   "hp": 131
+  },
+  "eval1:f1": {
+   "n": 29,
+   "hp": 129
+  },
+  "eval2:mc2": {
+   "n": 28,
+   "hp": 120
+  },
+  "eval2:mc1": {
+   "n": 28,
+   "hp": 124
+  },
+  "eval3:mc3": {
+   "n": 29,
+   "hp": 124
+  },
+  "eval3:mc2": {
+   "n": 32,
+   "hp": 135
+  },
+  "confirm:mc3": {
+   "n": 30,
+   "hp": 129
+  },
+  "confirm:f1": {
+   "n": 32,
+   "hp": 130
+  }
+ }
+}
