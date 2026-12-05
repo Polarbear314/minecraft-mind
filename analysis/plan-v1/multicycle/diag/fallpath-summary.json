@@ -65,72 +65,84 @@
  },
  "walkBySensedZone": {
   "small|off-line": {
-   "n": 27,
-   "hp": 196
-  },
-  "small|behind": {
-   "n": 11,
-   "hp": 88
+   "n": 38,
+   "hp": 293
   },
   "fall|off-line": {
-   "n": 166,
-   "hp": 829
+   "n": 199,
+   "hp": 994
   },
   "fall|behind": {
-   "n": 93,
-   "hp": 521
-  },
-  "wall|off-line": {
-   "n": 23,
-   "hp": 103
-  },
-  "level|behind": {
-   "n": 7,
-   "hp": 32
+   "n": 36,
+   "hp": 185
   },
   "fall|corridor": {
-   "n": 35,
-   "hp": 192
+   "n": 53,
+   "hp": 325
   },
-  "wall|corridor": {
-   "n": 13,
-   "hp": 51
+  "wall|behind": {
+   "n": 12,
+   "hp": 46
   },
-  "small|corridor": {
-   "n": 7,
-   "hp": 54
-  },
-  "fallfar|corridor": {
-   "n": 6,
-   "hp": 30
-  },
-  "level|corridor": {
-   "n": 14,
-   "hp": 69
-  },
-  "fallfar|off-line": {
+  "level|behind": {
    "n": 11,
-   "hp": 29
-  },
-  "fall|overshoot": {
-   "n": 1,
-   "hp": 10
+   "hp": 60
   },
   "level|off-line": {
-   "n": 14,
-   "hp": 55
+   "n": 19,
+   "hp": 70
   },
-  "water|corridor": {
+  "small|behind": {
+   "n": 6,
+   "hp": 37
+  },
+  "wall|off-line": {
+   "n": 22,
+   "hp": 96
+  },
+  "fall|overshoot": {
+   "n": 7,
+   "hp": 48
+  },
+  "small|corridor": {
    "n": 1,
-   "hp": 3
+   "hp": 8
+  },
+  "wall|overshoot": {
+   "n": 1,
+   "hp": 6
+  },
+  "fallfar|corridor": {
+   "n": 5,
+   "hp": 22
+  },
+  "fallfar|overshoot": {
+   "n": 2,
+   "hp": 10
+  },
+  "level|corridor": {
+   "n": 3,
+   "hp": 15
   },
   "fallfar|behind": {
    "n": 1,
-   "hp": 3
+   "hp": 2
+  },
+  "level|overshoot": {
+   "n": 2,
+   "hp": 11
+  },
+  "fallfar|off-line": {
+   "n": 10,
+   "hp": 28
+  },
+  "wall|corridor": {
+   "n": 1,
+   "hp": 6
   },
   "water|off-line": {
-   "n": 1,
-   "hp": 2
+   "n": 2,
+   "hp": 5
   }
  },
  "levelLabelled": {
@@ -138,16 +150,20 @@
   "hp": 653,
   "byZone": {
    "off-line": {
-    "n": 65,
-    "hp": 356
+    "n": 81,
+    "hp": 464
    },
    "behind": {
-    "n": 18,
-    "hp": 120
+    "n": 29,
+    "hp": 143
    },
    "corridor": {
-    "n": 35,
-    "hp": 177
+    "n": 5,
+    "hp": 29
+   },
+   "overshoot": {
+    "n": 3,
+    "hp": 17
    }
   },
   "byFallDirVsChosen": {
@@ -215,16 +231,16 @@
    }
   },
   "lateralQuantiles": {
-   "p25": 0.2,
-   "p50": 1.2,
-   "p75": 2.9,
-   "p90": 9.8
+   "p25": 0.6,
+   "p50": 1.1,
+   "p75": 2.1,
+   "p90": 7.5
   },
   "forwardQuantiles": {
-   "p25": -0.1,
-   "p50": 0.3,
-   "p75": 2.2,
-   "p90": 3.9
+   "p25": -1.1,
+   "p50": 0,
+   "p75": 1.8,
+   "p90": 4.1
   }
  },
  "byArm": {

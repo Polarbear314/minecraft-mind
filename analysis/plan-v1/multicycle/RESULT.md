@@ -358,8 +358,8 @@ This is an offline, read-only analysis of the existing MC logs, chosen by the us
 
 §6's explanation, "harm arrives on walks the compass-line sensor calls level", is **corrected**:
 - **The sensor is predictive at the moment a walk runs:** 3.45 HP per walk into a sensed ≥4 drop vs 0.02 on truly level ground.
-- **The model is asked about an earlier position.** Survival questions are asked without waiting, a median 1.16 s before the walk.
-  The previous walk has moved the body a median 3.1 blocks since then.
+- **The model is asked about an earlier position.** Survival questions are asked without waiting. The answer is a median 1.16 s old
+  when the walk runs, and the previous walk has moved the body a median 3.1 blocks since the asking tick's decision position.
 - **Stale labels carry most of the harm.** The question's ground words disagree with the ground at execution on 18 % of walks, and
   those walks carry 62 % of walk fall harm.
 - **The critic's "level" walks were often drops by the time they ran:** 171 such walks, 760 HP, 4.4 HP each.
@@ -367,6 +367,8 @@ This is an offline, read-only analysis of the existing MC logs, chosen by the us
   of walks vs F1 5.4 %. At execution, 2.8 % of its walks still went into drops vs 5.1 % for F1. Its harm on stale-label walks was
   93 HP vs F1's 53.
 - **Path geometry and sensor blindness are secondary.** Walks with no drop sensed in any direction account for 79 HP.
+- *Same-day correction:* tick `pos` is logged after the act. Position-based figures were recomputed from the previous tick's position.
+  The 18 % / 62 % class findings do not depend on positions and are unchanged.
 
 **Implied lever (not acted on):** a both-arms observation–action consistency repair. A walk answer would act only if the body has not
 moved since the question; otherwise the layer asks again. Testing it needs new trials, which await the user.

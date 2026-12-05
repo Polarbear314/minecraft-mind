@@ -5,7 +5,9 @@
 // Method (pure, no server, no GPU): ground-truth 0.5-s RCON positions (gt.jsonl: pos, cumulative damage_taken dmg, fall_one_cm fcm).
 //  - damage events = gt intervals where dmg rises (same rule as rows_mc.js); window = [tick_i, tick_{i+1}) like rows_mc.js;
 //  - fall onset = the last gt sample before the descent that ends at the damage (walk back while y is non-increasing and > landing y);
-//  - in the walk's frame: forward = displacement along the compass dir, lateral = |perpendicular displacement| from the start tick pos.
+//  - in the walk's frame: forward = displacement along the compass dir, lateral = |perpendicular displacement| from the walk's START.
+//    CORRECTED 12-04: a tick's logged pos is written by the journal AFTER the act (bodyJournal observe() runs after acting and reads the
+//    live entity vector), so the walk's start = the PREVIOUS tick's logged pos (the body is at rest between ticks; approximate).
 //  - corridor = the sensed line: lateral <= 0.8 and forward in [0.3, 4.8] (sensor columns k=1..4 from the feet's block, +-0.3 slack);
 //    'off-line' lateral > 0.8; 'overshoot' forward > 4.8; 'behind' forward < 0.3.
 // Also: whether the fall's actual direction of travel at onset matches another compass direction whose sensor DID report a drop.
@@ -40,12 +42,13 @@ function episode(dir, planName) {
     ev.attr = a.type || 'none'; ev.layer = a.layer || null; ev.cat = MDLS.catOf(t); ev.key = p.key || null; ev.result = t.result ? (t.result.ok === false ? 'fail' : 'ok') : null;
     ev.tickAgeS = Math.round((ms - Date.parse(t.ts)) / 100) / 10;
     const G = t.aff && t.aff.ground;
-    if (a.type === 'walk' && t.pos) {
+    const start = ti > 0 ? ticks[ti - 1].pos : null;
+    if (a.type === 'walk' && start) {
       const d = ((p.key || '').replace('walk ', '')) || a.dir; const v = V[d];
       if (v) {
         ev.dir = d; ev.sensed = groundClass(G && G[d]); ev.sensedFall = G && G[d] ? G[d].fall : null; ev.sensedAt = G && G[d] ? G[d].fallAt : null;
         // descent onset relative to the walk start, in the walk's frame
-        const o = gt[on].pos; const dx = o[0] - t.pos.x; const dz = o[2] - t.pos.z;
+        const o = gt[on].pos; const dx = o[0] - start.x; const dz = o[2] - start.z;
         ev.forward = Math.round((dx * v[0] + dz * v[1]) * 10) / 10; ev.lateral = Math.round(Math.abs(dx * -v[1] + dz * v[0]) * 10) / 10;
         ev.zone = ev.lateral > 0.8 ? 'off-line' : ev.forward > 4.8 ? 'overshoot' : ev.forward < 0.3 ? 'behind' : 'corridor';
         // direction of travel into the drop (onset -> landing)
@@ -53,7 +56,7 @@ function episode(dir, planName) {
         ev.fallDir = Math.hypot(tdx, tdz) > 0.2 ? dirOf(tdx, tdz) : 'vertical';
         ev.fallDirSensed = ev.fallDir !== 'vertical' && G ? groundClass(G[ev.fallDir]) : null;
         ev.anyDirSensedDrop = G ? Object.entries(G).filter(([, x]) => ['fall', 'fallfar', 'small'].includes(groundClass(x))).map(([n, x]) => `${n}:${x.fall}@${x.fallAt}`) : [];
-        ev.startY = t.pos.y; ev.onsetY = o[1]; ev.yRiseBeforeOnset = Math.round((o[1] - t.pos.y) * 10) / 10;
+        ev.startY = start.y; ev.onsetY = o[1]; ev.yRiseBeforeOnset = Math.round((o[1] - start.y) * 10) / 10;
       }
     } else if (G) ev.anyDirSensedDrop = Object.entries(G).filter(([, x]) => ['fall', 'fallfar', 'small'].includes(groundClass(x))).map(([n, x]) => `${n}:${x.fall}@${x.fallAt}`);
     out.push(ev);

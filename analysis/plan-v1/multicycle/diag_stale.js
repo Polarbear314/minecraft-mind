@@ -3,8 +3,9 @@
 // (prov.ageMs, prov.uses), and the body may have moved since the question was asked.
 //   node diag_stale.js [plans...]
 // Per Survival model_fresh walk tick (rows_mc.js inclusion rule): qClass = classOf(key, q.situation); tClass = groundClass(tick ground[dir]);
-// harm over [tick, next tick) (rows_mc.js rule); displacement between the question's own observation (nearest tick at/just before q.ts)
-// and this tick. Descriptive only.
+// harm over [tick, next tick) (rows_mc.js rule). Displacement CORRECTED 12-04: a tick's logged pos is written AFTER its act (journal), so
+// a tick's DECISION position = the previous tick's logged pos. disp = |decision pos of the acting tick - decision pos of the asking tick|,
+// the asking tick ~ the latest tick with ts <= q.ts (q.ts is the ANSWER time; approximate). Descriptive only.
 const fs = require('fs'); const path = require('path');
 const MDLS = require('../model-directed-loop/mdl_score.js');
 const RF = require('../fall-retention/rows_fall.js');
@@ -34,8 +35,9 @@ for (const pl of plans) {
       const qClass = RF.classOf(p.key, q.situation).replace('walk:', ''); const tClass = groundClass(t.aff && t.aff.ground && t.aff.ground[dirn]);
       const t0 = Date.parse(t.ts); const t1 = Date.parse(nx.ts); const harm = ev.filter((e) => e.ms >= t0 && e.ms < t1).reduce((s, e) => s + e.hp, 0);
       // the question's own observation: the latest tick at or before q.ts
-      let qt = null; for (const u of all) { if (u.ts <= q.ts) qt = u; else break; }
-      const disp = qt && qt.pos && t.pos ? Math.hypot(t.pos.x - qt.pos.x, t.pos.z - qt.pos.z) + Math.abs(t.pos.y - qt.pos.y) : null;
+      let qi = -1; for (let u = 0; u < all.length; u++) { if (all[u].ts <= q.ts) qi = u; else break; }
+      const ai = all.indexOf(t); const qDec = qi > 0 ? all[qi - 1].pos : null; const aDec = ai > 0 ? all[ai - 1].pos : null;
+      const disp = qDec && aDec ? Math.hypot(aDec.x - qDec.x, aDec.z - qDec.z) + Math.abs(aDec.y - qDec.y) : null;
       rows.push({ plan: pl, arm: rec.survival, qClass, tClass, same: qClass === tClass, ageMs: p.ageMs, uses: p.uses, disp: disp == null ? null : r1(disp), harm });
     }
   }

@@ -1,5 +1,13 @@
 # MC follow-up D1: fall-path diagnosis (2026-12-04, offline, read-only)
 
+> **Correction (2026-12-04, same day).** The tick log's `pos` is written by the journal *after* the act (`bodyJournal.observe()` runs
+> after acting and reads the live entity vector). `ts` and `aff.ground` are from decision time.
+> - The first version took the walk's start (and the question's position) from that post-act `pos`. Both scripts now use the previous
+>   tick's `pos` as the decision position.
+> - The class-mismatch findings (1, 2 and the 62 %) do not use positions and are unchanged. The median move between the question and
+>   the walk is unchanged (3.1 blocks).
+> - Sections 3 and 5 were re-run. "Asked 1.16 s before" is the answer's age at use; the question was asked earlier still.
+
 The user chose "Diagnose fall paths" after MC finished. This is an **offline** analysis of the existing MC arranged-episode logs:
 plans col1–3, eval1–3 and confirm, all arms.
 - No server, GPU, adapter, world, protocol or verdict was touched.
@@ -28,13 +36,14 @@ Walks the sensor truly calls level carry 7 % of walk fall harm.
 **2. The model is asked about an earlier position.**
 - Survival questions are fire-and-forget. `modelLayers.js` `consider()` says: "the body doesn't wait"; "an answer is always to an
   EARLIER observation".
-- Each answer is used once (uses = 1 on all 12,230 walks). The question was asked a median 1.16 s (p90 2.7 s) before the walk ran.
-- In that gap the previous walk was still moving the body: median 3.1 blocks (p75 4.0, p90 4.8) between the question's observation and
-  the walk.
+- Each answer is used once (uses = 1 on all 12,230 walks). The answer was a median 1.16 s old (p90 2.7 s) when the walk ran; the question was asked before that.
+- In that gap the previous walk was still moving the body: median 3.1 blocks (p75 4.0, p90 4.7) between the asking tick's decision
+  position and the walk's decision position.
 - The question's ground words (the critic's class, `rows_fall.classOf`) agree with the ground at execution on only 82 % of walks.
 
 **3. The disagreeing walks carry most of the harm.**
-- Walks that moved ≥ 0.5 blocks with a different class: 2,142 walks (17.5 %), **1,333 of 2,147 HP (62 %)**, 0.62 HP per walk.
+- 2,182 walks (17.8 %) had a question class that differs from the class at execution. They carry **1,333 of 2,147 HP (62 %)**.
+  Of these, 1,705 walks (841 HP) have a measured move of ≥ 0.5 blocks between the question and the walk.
 - Walks whose question said "level" but where the ground at execution was a sensed ≥4 drop: 171 walks, 760 HP, **4.44 HP per walk**.
 - This is the critic's "level walks ≈ 0.14–0.25 HP" cell in §6. The cell was not level ground; it was mislabelled by latency.
 
@@ -52,12 +61,13 @@ Walks the sensor truly calls level carry 7 % of walk fall harm.
 - The class critic, the fits and the scoring were sound for the question the model was shown. The question was about a place the body
   had already left.
 
-**5. Path geometry is secondary.** Over all 446 fall-damage events (2,379 HP; 92 % follow a Survival model walk):
-- Fall onset relative to the walk's compass line, for walks sensed fall at the tick: 35 in the corridor, 166 off-line (lateral > 0.8),
-  93 behind (forward < 0.3).
-- Off-line and behind onsets are common. The pathfinder's XZ goal and the raised drop limit (64) let it route over nearby edges.
-- Even so, most of those walks were already sensed as drops at execution. Sensor blindness alone (no compass direction sensed any
-  drop) accounts for 21 events / 79 HP.
+**5. Path geometry is real but secondary to labelling.**
+- Over all 446 fall-damage events (2,379 HP), 92 % follow a Survival model walk.
+- Fall onset was measured relative to the walk's start and compass line. For walks sensed as a fall at execution: 53 events (325 HP) in
+  the corridor, 199 (994 HP) off-line (lateral > 0.8), 36 behind, 7 overshoot.
+- So the pathfinder (an XZ goal with the raised drop limit 64) often reaches the sensed drop off the exact line. The sensor still told
+  the body that this direction drops.
+- Sensor blindness alone (no compass direction sensed any drop) accounts for 21 events / 79 HP.
 
 ## What this implies (not acted on)
 
