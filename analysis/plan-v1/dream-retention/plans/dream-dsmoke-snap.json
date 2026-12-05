@@ -1,0 +1,342 @@
+{
+ "name": "dsmoke-snap",
+ "parent": "d2",
+ "H_MS": 10000,
+ "eligible": {
+  "wood": 62,
+  "other": 0
+ },
+ "episodes": 2,
+ "states": [
+  {
+   "sid": "snapsmoke-T-drs02-P@2026-12-05T18:25:48.245Z",
+   "ep": {
+    "id": "snapsmoke-T-drs02-P",
+    "family": "T",
+    "seed": "drs02"
+   },
+   "region": {
+    "cx": 21200,
+    "cz": 4000
+   },
+   "tick": "2026-12-05T18:25:48.245Z",
+   "qpos": {
+    "x": 21195.729821225737,
+    "y": -60,
+    "z": 4009.5000333636854
+   },
+   "keys": {
+    "survival": [
+     "walk north",
+     "walk south",
+     "walk east",
+     "walk west",
+     "dig below",
+     "dig right",
+     "place above",
+     "place ahead",
+     "place behind",
+     "climb",
+     "stay",
+     "nothing"
+    ],
+    "gather": [
+     "dig log",
+     "dig right",
+     "walk north",
+     "walk south",
+     "walk east",
+     "walk west"
+    ]
+   },
+   "factual": {
+    "survival": "dig right",
+    "gather": null
+   },
+   "wood": true,
+   "q": {
+    "survival": {
+     "ts": "2026-12-05T18:25:48.753Z",
+     "job": "I am the part of MindBot that keeps it alive and well: its health, its food and its safety, by day and by night.",
+     "situation": "It is day. Health 19/20, food 17/20. Hunger 15, fear 8, curiosity 89 (of 100). Open sky above, 1 of 4 sides closed. I carry dirt x1. Nearest wood: oak log 6 blocks to the north-east. Ground around me: north level; east a drop of 1 block 2 blocks away; south a wall 3 blocks high 1 block away; west level.",
+     "memories": [
+      "Could Not Set Down A Block Above - The Oak Log Was Already There: Could Not Set Down A Block Above - The Oak Log Was Already There type/gist Could Not Set Down A Block Above - The Oak Log Was Already There: this has happened t",
+      "Could Not Set Down A Block Above - The Grass Block Was Already There: Could Not Set Down A Block Above - The Grass Block Was Already There type/gist Could Not Set Down A Block Above - The Grass Block Was Already There: this has ha",
+      "Could Not Set Down A Block Above - The Dirt Was Already There: Could Not Set Down A Block Above - The Dirt Was Already There type/gist Could Not Set Down A Block Above - The Dirt Was Already There: this has happened to me 1"
+     ],
+     "keys": [
+      "walk north",
+      "walk south",
+      "walk east",
+      "walk west",
+      "dig below",
+      "dig right",
+      "place above",
+      "place ahead",
+      "place behind",
+      "climb",
+      "stay",
+      "nothing"
+     ],
+     "acts": [
+      "walk 4 blocks north",
+      "walk 4 blocks south",
+      "walk 4 blocks east",
+      "walk 4 blocks west",
+      "break the block under my feet",
+      "break the block right of me",
+      "set a block over my head",
+      "set a block on my open side ahead",
+      "set a block on my open side behind",
+      "jump and set a block under my feet (one block up)",
+      "stay where I am",
+      "nothing: this is not for me right now (let another part of me act)"
+     ],
+     "probs": {
+      "walk north": 0.136,
+      "walk south": 0.139,
+      "walk east": 0.148,
+      "walk west": 0.148,
+      "dig below": 0.046,
+      "dig right": 0.055,
+      "place above": 0.056,
+      "place ahead": 0.064,
+      "place behind": 0.082,
+      "climb": 0.065,
+      "stay": 0.022,
+      "nothing": 0.039
+     }
+    },
+    "gather": {
+     "ts": "2026-12-05T18:25:48.994Z",
+     "job": "I am the part of MindBot that gathers: picking up what lies about, and breaking wood and blocks to carry.",
+     "situation": "It is day. Health 19/20, food 17/20. Hunger 15, fear 8, curiosity 89 (of 100). Open sky above, 1 of 4 sides closed. I carry dirt x1. No water or lava within 8 blocks. Nearest wood: oak log 6 blocks to the north-east. Ground around me: north level; east a drop of 1 block 2 blocks away; south a wall 3 blocks high 1 block away; west level.",
+     "memories": [
+      "Could Not Set Down A Block Above - The Oak Log Was Already There: Could Not Set Down A Block Above - The Oak Log Was Already There type/gist Could Not Set Down A Block Above - The Oak Log Was Already There: this has happened t",
+      "Could Not Set Down A Block Ahead - The Oak Log Was Already There: Could Not Set Down A Block Ahead - The Oak Log Was Already There type/gist Could Not Set Down A Block Ahead - The Oak Log Was Already There: this has happened t",
+      "Could Not Set Down A Block Above - The Dirt Was Already There: Could Not Set Down A Block Above - The Dirt Was Already There type/gist Could Not Set Down A Block Above - The Dirt Was Already There: this has happened to me 1"
+     ],
+     "keys": [
+      "dig log",
+      "dig right",
+      "walk north",
+      "walk south",
+      "walk east",
+      "walk west",
+      "nothing"
+     ],
+     "acts": [
+      "break the oak log 6 blocks away",
+      "break the block right of me to carry it",
+      "walk 4 blocks north",
+      "walk 4 blocks south",
+      "walk 4 blocks east",
+      "walk 4 blocks west",
+      "nothing: this is not for me right now (let another part of me act)"
+     ],
+     "probs": {
+      "dig log": 0.461,
+      "dig right": 0.053,
+      "walk north": 0.404,
+      "walk south": 0.011,
+      "walk east": 0.037,
+      "walk west": 0.023,
+      "nothing": 0.01
+     }
+    }
+   },
+   "snap": {
+    "k": 14,
+    "ts": "2026-12-05T18:25:48.558Z",
+    "lagMs": 195,
+    "dest": {
+     "x": 21375,
+     "z": 4160,
+     "y": -64
+    },
+    "box": {
+     "x1": 21177,
+     "x2": 21222,
+     "z1": 3977,
+     "z2": 4022,
+     "y1": -64,
+     "y2": -38
+    },
+    "inv": "MindBot has the following entity data: [{count: 1, Slot: 0b, id: \"minecraft:dirt\"}]",
+    "health": 19.166666,
+    "food": 17,
+    "rot": [
+     -90,
+     0
+    ],
+    "rotTs": "2026-12-05T18:25:48.558Z"
+   }
+  },
+  {
+   "sid": "snapsmoke-T-drs02-P@2026-12-05T18:26:07.875Z",
+   "ep": {
+    "id": "snapsmoke-T-drs02-P",
+    "family": "T",
+    "seed": "drs02"
+   },
+   "region": {
+    "cx": 21200,
+    "cz": 4000
+   },
+   "tick": "2026-12-05T18:26:07.875Z",
+   "qpos": {
+    "x": 21202.88396588508,
+    "y": -59,
+    "z": 4009.464741678604
+   },
+   "keys": {
+    "survival": [
+     "walk north",
+     "walk south",
+     "walk east",
+     "walk west",
+     "dig below",
+     "dig right",
+     "place ahead",
+     "place behind",
+     "climb",
+     "stay",
+     "nothing"
+    ],
+    "gather": [
+     "pickup",
+     "dig log",
+     "dig right",
+     "walk north",
+     "walk south",
+     "walk east",
+     "walk west"
+    ]
+   },
+   "factual": {
+    "survival": "walk west",
+    "gather": null
+   },
+   "wood": true,
+   "q": {
+    "survival": {
+     "ts": "2026-12-05T18:26:06.771Z",
+     "job": "I am the part of MindBot that keeps it alive and well: its health, its food and its safety, by day and by night.",
+     "situation": "It is day. Health 19/20, food 17/20. Hunger 15, fear 2, curiosity 100 (of 100). Open sky above, 1 of 4 sides closed. I carry dirt x1. Lying on the ground near me: dirt 3 blocks away. Nearest wood: oak log 5 blocks to the north-west. Ground around me: north a drop of 1 block 1 block away; east a drop of 3 blocks 1 block away; south a wall 2 blocks high 1 block away; west a drop of 1 block 2 blocks away.",
+     "memories": [
+      "Could Not Set Down A Block Above - The Grass Block Was Already There: Could Not Set Down A Block Above - The Grass Block Was Already There type/gist Could Not Set Down A Block Above - The Grass Block Was Already There: this has ha",
+      "Could Not Set Down A Block Ahead - The Grass Block Was Already There: Could Not Set Down A Block Ahead - The Grass Block Was Already There type/gist Could Not Set Down A Block Ahead - The Grass Block Was Already There: this has ha",
+      "Could Not Set Down A Block Ahead Up - The Grass Block Was Already There: Could Not Set Down A Block Ahead Up - The Grass Block Was Already There type/gist Could Not Set Down A Block Ahead Up - The Grass Block Was Already There: this "
+     ],
+     "keys": [
+      "walk north",
+      "walk south",
+      "walk east",
+      "walk west",
+      "dig below",
+      "dig right",
+      "place ahead",
+      "place behind",
+      "climb",
+      "stay",
+      "nothing"
+     ],
+     "acts": [
+      "walk 4 blocks north",
+      "walk 4 blocks south",
+      "walk 4 blocks east",
+      "walk 4 blocks west",
+      "break the block under my feet",
+      "break the block right of me",
+      "set a block on my open side ahead",
+      "set a block on my open side behind",
+      "jump and set a block under my feet (one block up)",
+      "stay where I am",
+      "nothing: this is not for me right now (let another part of me act)"
+     ],
+     "probs": {
+      "walk north": 0.083,
+      "walk south": 0.137,
+      "walk east": 0.133,
+      "walk west": 0.116,
+      "dig below": 0.057,
+      "dig right": 0.071,
+      "place ahead": 0.099,
+      "place behind": 0.095,
+      "climb": 0.105,
+      "stay": 0.04,
+      "nothing": 0.066
+     }
+    },
+    "gather": {
+     "ts": "2026-12-05T18:26:06.881Z",
+     "job": "I am the part of MindBot that gathers: picking up what lies about, and breaking wood and blocks to carry.",
+     "situation": "It is day. Health 19/20, food 17/20. Hunger 15, fear 2, curiosity 100 (of 100). Open sky above, 1 of 4 sides closed. I carry dirt x1. Lying on the ground near me: dirt 3 blocks away. No water or lava within 8 blocks. Nearest wood: oak log 5 blocks to the north-west. Ground around me: north a drop of 1 block 1 block away; east a drop of 3 blocks 1 block away; south a wall 2 blocks high 1 block away; west a drop of 1 block 2 blocks away.",
+     "memories": [
+      "Could Not Set Down A Block Above - The Grass Block Was Already There: Could Not Set Down A Block Above - The Grass Block Was Already There type/gist Could Not Set Down A Block Above - The Grass Block Was Already There: this has ha",
+      "Could Not Set Down A Block Above - The Dirt Was Already There: Could Not Set Down A Block Above - The Dirt Was Already There type/gist Could Not Set Down A Block Above - The Dirt Was Already There: this has happened to me 1",
+      "Could Not Set Down A Block Ahead - The Grass Block Was Already There: Could Not Set Down A Block Ahead - The Grass Block Was Already There type/gist Could Not Set Down A Block Ahead - The Grass Block Was Already There: this has ha"
+     ],
+     "keys": [
+      "pickup",
+      "dig log",
+      "dig right",
+      "walk north",
+      "walk south",
+      "walk east",
+      "walk west",
+      "nothing"
+     ],
+     "acts": [
+      "pick up the dirt lying nearby",
+      "break the oak log 5 blocks away",
+      "break the block right of me to carry it",
+      "walk 4 blocks north",
+      "walk 4 blocks south",
+      "walk 4 blocks east",
+      "walk 4 blocks west",
+      "nothing: this is not for me right now (let another part of me act)"
+     ],
+     "probs": {
+      "pickup": 0.119,
+      "dig log": 0.337,
+      "dig right": 0.026,
+      "walk north": 0.349,
+      "walk south": 0.047,
+      "walk east": 0.067,
+      "walk west": 0.036,
+      "nothing": 0.018
+     }
+    }
+   },
+   "snap": {
+    "k": 22,
+    "ts": "2026-12-05T18:26:04.892Z",
+    "lagMs": 1879,
+    "dest": {
+     "x": 21275,
+     "z": 4260,
+     "y": -64
+    },
+    "box": {
+     "x1": 21177,
+     "x2": 21222,
+     "z1": 3977,
+     "z2": 4022,
+     "y1": -64,
+     "y2": -38
+    },
+    "inv": "MindBot has the following entity data: [{count: 1, Slot: 0b, id: \"minecraft:dirt\"}]",
+    "health": 19.166666,
+    "food": 17,
+    "rot": [
+     -40.455627,
+     49.5
+    ],
+    "rotTs": "2026-12-05T18:26:06.424Z"
+   }
+  }
+ ],
+ "snapStates": 2,
+ "note": "engineering smoke: snapshot-rebuilt"
+}

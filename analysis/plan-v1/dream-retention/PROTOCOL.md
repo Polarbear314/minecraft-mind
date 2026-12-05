@@ -26,7 +26,7 @@ Agent copy `sandbox/dr-arr/code/agent` (tree `62b2d427…`), built by `make_dr.j
 Runner `dr_arr.js` (derived from `gd_arr.js` by `make_dr_runner.js`):
 - **Mobs are summoned after the body has appeared on its start cell** (GD summoned them ~10 s before the bot joined; pilot S1 drp01
   started with a zombie 0.5 blocks away). Identical in all arms.
-- **Snapshots, collection only** (`plan.snapshot`): every 2 s the field's blocks are cloned to a storage slot, and rotation (every 0.5 s),
+- **Snapshots, collection only** (`plan.snapshot`): every 1 s the field's blocks are cloned to a storage slot, and rotation (every 0.5 s),
   inventory, health and food are recorded. Dreams rebuild a state from its own snapshot (blocks, items, yaw, health), not a pristine field.
 
 ## 3. Engineering pilots (not registered; never scored as learning or retention)
@@ -36,7 +36,22 @@ Runner `dr_arr.js` (derived from `gd_arr.js` by `make_dr_runner.js`):
 - The zombie family for the registered tests is chosen from the pilots **before freezing**, by one rule: the field whose survival
   times are not at a floor/ceiling (the scorer's validity rule) and that separates arms most. Results are reported in RESULT.md.
 
-PILOT_DECISION_PLACEHOLDER
+**Pilot results (engineering; `diag/pilot.json`, `diag/pilot2.json`).**
+- Repair, pilot 1 (p0, 2-zombie Z, 4 seeds): threat ticks idle 92.6 % (F0) → 0 % (F1); stale-walk drops 92.6 % → 0 %; Survival walks
+  on 100 % of threat ticks; throughput unchanged (≈ 35 ticks/min); ask-fresh wait under threat median 468 ms (p90 532). Survival time
+  13.9 → 31.8 s (4/4 seeds longer). **Every episode still ended in death (16/16)**: the repair restores the model's control under
+  threat; it does not make the creature able to outrun two zombies.
+- Pilot 2 (mobs after join, all arms repaired): every one of 24 episodes died on both fields. Survival seconds, p0 / S1 / A0:
+  Z 22.0 / 20.9 / 14.1; Z1 24.8 / 27.1 / 20.5. p0 − A0 per seed: Z +0.6, +15.2, +11.7, +4.1 (4/4 positive); Z1 +18.8, −12.7, +10.2,
+  +1.0.
+- **Decision (rule above): Z (2 zombies)**: not at a floor in survival time, and it separated a trained creature from the untrained
+  A0 consistently. **Deaths are at a floor on both fields** (all die), so death counts cannot discriminate arms; zombie retention rests
+  on survival time only, and this is reported as such. Neither field is an escape test.
+- **Snapshot smoke** (`snapsmoke` seeds drs01–02 by d2; dream plans `dsmoke-snap` / `dsmoke-prist`, the SAME 2 states × 18 probes rebuilt
+  two ways): snapshots 45/45 ok (~125 ms each, no ground-truth rows lost); sensed ground words matched the original question in 36/36
+  snapshot probes vs 0/36 pristine; exact match (ground words AND menu keys) 18/36 vs 0/36. The remaining misses came from one state
+  whose snapshot was 1.9 s older than its question (side-relative digs rotated) and from dropped items (not restored). Hence the
+  snapshot interval was halved to 1 s before freezing. Dropped item entities are still not restored (limitation).
 
 ## 4. Registered tests
 

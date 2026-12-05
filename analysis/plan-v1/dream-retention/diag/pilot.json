@@ -1,0 +1,135 @@
+{
+ "A0|Z": {
+  "episodes": 4,
+  "deaths": 4,
+  "meanSurviveS": 21.1,
+  "surviveS": [
+   17.4,
+   24.9,
+   23.4,
+   18.8
+  ],
+  "ticksPerMin": 33.4,
+  "threatTicks": 37,
+  "threatIdleShare": 0,
+  "threatMovedShare": 0,
+  "threatWalkShare": 0.649,
+  "calmTicks": 10,
+  "calmIdleShare": 0,
+  "calmMoved": 0,
+  "settleMsThreat": {
+   "median": 470,
+   "p90": 638
+  },
+  "settleMsCalm": {
+   "median": 662,
+   "p90": 804
+  }
+ },
+ "F0|Z": {
+  "episodes": 4,
+  "deaths": 4,
+  "meanSurviveS": 13.9,
+  "surviveS": [
+   13.8,
+   11.2,
+   13.2,
+   17.3
+  ],
+  "ticksPerMin": 34.6,
+  "threatTicks": 27,
+  "threatIdleShare": 0.926,
+  "threatMovedShare": 0.926,
+  "threatWalkShare": 0.074,
+  "calmTicks": 5,
+  "calmIdleShare": 0,
+  "calmMoved": 0,
+  "settleMsThreat": {
+   "median": 0,
+   "p90": 0
+  },
+  "settleMsCalm": {
+   "median": 782,
+   "p90": 1796
+  }
+ },
+ "F1|T": {
+  "episodes": 2,
+  "deaths": 0,
+  "meanSurviveS": 90,
+  "surviveS": [
+   90,
+   90
+  ],
+  "ticksPerMin": 34.3,
+  "threatTicks": 0,
+  "threatIdleShare": null,
+  "threatMovedShare": null,
+  "threatWalkShare": null,
+  "calmTicks": 103,
+  "calmIdleShare": 0.097,
+  "calmMoved": 0,
+  "settleMsThreat": {
+   "median": null,
+   "p90": null
+  },
+  "settleMsCalm": {
+   "median": 449,
+   "p90": 673
+  }
+ },
+ "F1|Z": {
+  "episodes": 4,
+  "deaths": 4,
+  "meanSurviveS": 31.8,
+  "surviveS": [
+   33.7,
+   32.6,
+   34.6,
+   26.1
+  ],
+  "ticksPerMin": 35,
+  "threatTicks": 55,
+  "threatIdleShare": 0,
+  "threatMovedShare": 0,
+  "threatWalkShare": 1,
+  "calmTicks": 19,
+  "calmIdleShare": 0,
+  "calmMoved": 0,
+  "settleMsThreat": {
+   "median": 468,
+   "p90": 532
+  },
+  "settleMsCalm": {
+   "median": 474,
+   "p90": 812
+  }
+ },
+ "S1|Z": {
+  "episodes": 4,
+  "deaths": 4,
+  "meanSurviveS": 17.5,
+  "surviveS": [
+   11.8,
+   27,
+   15.8,
+   15.3
+  ],
+  "ticksPerMin": 27.5,
+  "threatTicks": 24,
+  "threatIdleShare": 0,
+  "threatMovedShare": 0,
+  "threatWalkShare": 1,
+  "calmTicks": 8,
+  "calmIdleShare": 0,
+  "calmMoved": 0,
+  "settleMsThreat": {
+   "median": 569,
+   "p90": 700
+  },
+  "settleMsCalm": {
+   "median": 537,
+   "p90": 802
+  }
+ }
+}

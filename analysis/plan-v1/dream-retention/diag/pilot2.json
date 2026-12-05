@@ -1,0 +1,164 @@
+{
+ "A0|Z": {
+  "episodes": 4,
+  "deaths": 4,
+  "meanSurviveS": 14.1,
+  "surviveS": [
+   14.2,
+   13.3,
+   11.7,
+   17.3
+  ],
+  "ticksPerMin": 29.7,
+  "threatTicks": 23,
+  "threatIdleShare": 0,
+  "threatMovedShare": 0,
+  "threatWalkShare": 0.565,
+  "calmTicks": 5,
+  "calmIdleShare": 0,
+  "calmMoved": 0,
+  "settleMsThreat": {
+   "median": 464,
+   "p90": 702
+  },
+  "settleMsCalm": {
+   "median": 766,
+   "p90": 790
+  }
+ },
+ "A0|Z1": {
+  "episodes": 4,
+  "deaths": 4,
+  "meanSurviveS": 20.5,
+  "surviveS": [
+   17.8,
+   23.9,
+   15.3,
+   25
+  ],
+  "ticksPerMin": 33.7,
+  "threatTicks": 39,
+  "threatIdleShare": 0,
+  "threatMovedShare": 0,
+  "threatWalkShare": 0.615,
+  "calmTicks": 7,
+  "calmIdleShare": 0,
+  "calmMoved": 0,
+  "settleMsThreat": {
+   "median": 465,
+   "p90": 706
+  },
+  "settleMsCalm": {
+   "median": 693,
+   "p90": 820
+  }
+ },
+ "F1|Z": {
+  "episodes": 4,
+  "deaths": 4,
+  "meanSurviveS": 22,
+  "surviveS": [
+   14.8,
+   28.5,
+   23.4,
+   21.4
+  ],
+  "ticksPerMin": 25.9,
+  "threatTicks": 34,
+  "threatIdleShare": 0,
+  "threatMovedShare": 0,
+  "threatWalkShare": 1,
+  "calmTicks": 4,
+  "calmIdleShare": 0,
+  "calmMoved": 0,
+  "settleMsThreat": {
+   "median": 474,
+   "p90": 707
+  },
+  "settleMsCalm": {
+   "median": 815,
+   "p90": 8730
+  }
+ },
+ "F1|Z1": {
+  "episodes": 4,
+  "deaths": 4,
+  "meanSurviveS": 24.8,
+  "surviveS": [
+   36.6,
+   11.2,
+   25.5,
+   26
+  ],
+  "ticksPerMin": 28.4,
+  "threatTicks": 34,
+  "threatIdleShare": 0,
+  "threatMovedShare": 0,
+  "threatWalkShare": 1,
+  "calmTicks": 13,
+  "calmIdleShare": 0,
+  "calmMoved": 0,
+  "settleMsThreat": {
+   "median": 476,
+   "p90": 694
+  },
+  "settleMsCalm": {
+   "median": 493,
+   "p90": 798
+  }
+ },
+ "S1|Z": {
+  "episodes": 4,
+  "deaths": 4,
+  "meanSurviveS": 20.9,
+  "surviveS": [
+   17.8,
+   16.3,
+   28,
+   21.4
+  ],
+  "ticksPerMin": 26.6,
+  "threatTicks": 33,
+  "threatIdleShare": 0,
+  "threatMovedShare": 0,
+  "threatWalkShare": 0.97,
+  "calmTicks": 4,
+  "calmIdleShare": 0,
+  "calmMoved": 0,
+  "settleMsThreat": {
+   "median": 475,
+   "p90": 685
+  },
+  "settleMsCalm": {
+   "median": 814,
+   "p90": 839
+  }
+ },
+ "S1|Z1": {
+  "episodes": 4,
+  "deaths": 4,
+  "meanSurviveS": 27.1,
+  "surviveS": [
+   27,
+   30,
+   27.5,
+   23.9
+  ],
+  "ticksPerMin": 32.1,
+  "threatTicks": 48,
+  "threatIdleShare": 0,
+  "threatMovedShare": 0,
+  "threatWalkShare": 0.938,
+  "calmTicks": 10,
+  "calmIdleShare": 0,
+  "calmMoved": 0,
+  "settleMsThreat": {
+   "median": 467,
+   "p90": 680
+  },
+  "settleMsCalm": {
+   "median": 475,
+   "p90": 788
+  }
+ }
+}

@@ -1,8 +1,8 @@
 // ---- DR dream-fidelity snapshots (collection plans with snapshot:true ONLY; never in evaluation) ----
-// Every SNAP.ROWS ground-truth rows (2 s) the field's blocks are cloned to a storage slot beside the region (ground level, own chunks,
+// Every SNAP.ROWS ground-truth rows (1 s; smoke 12-05: a 1.9-s-old snapshot rotated the side-relative menu) the field's blocks are cloned to a storage slot beside the region (ground level, own chunks,
 // loaded only while written), and the body's rotation (every row), inventory, food and health are recorded (snaps.jsonl), so a dream can
 // rebuild the exact state of the decision it replays (dug/placed blocks, items, yaw), not a pristine field (GD: 60 % of probes discarded).
-const SNAP = { ROWS: 4, MAX: 45, COLS: 5, STEP: 50, DZ: 60, YLO: -64, YHI: -38 };
+const SNAP = { ROWS: 2, MAX: 90, COLS: 5, STEP: 50, DZ: 60, YLO: -64, YHI: -38 };
 function snapBox(scen, cx, cz) { const [x1, x2, z1, z2] = scen.extent; return { x1: cx + x1 - 1, x2: cx + x2 + 1, z1: cz + z1 - 1, z2: cz + z2 + 1, y1: SNAP.YLO, y2: SNAP.YHI }; }
 function snapSlot(k, cx, cz) { return { x: cx - 25 + (k % SNAP.COLS) * SNAP.STEP, z: cz + SNAP.DZ + Math.floor(k / SNAP.COLS) * SNAP.STEP, y: SNAP.YLO }; }
 /** clone box b (absolute) to the same-size box whose low corner is d; split along x so each clone stays under 32768 blocks. */

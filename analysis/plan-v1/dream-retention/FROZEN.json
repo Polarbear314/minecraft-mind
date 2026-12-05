@@ -1,0 +1,32 @@
+{
+ "frozenAt": "2026-12-05T18:48:17.050Z",
+ "files": {
+  "PROTOCOL.md": "3b9a79864dc98d259031119019e84aca26ea473f5c00b6f1d397efc2bb26fed8",
+  "make_dr.js": "9f1806d70be5949c8792722f96e09a96c770cf85ca1824419da9bfd19850b664",
+  "make_dr_runner.js": "f3da367bf157942f465e6be1fd832d01e76581b46d1bc136c85ad24b2a1f6c86",
+  "snap_mode.js.txt": "7a4a1390150eb3df384cf76286fdb5bb64936f097f6c36a2eef29eeb11b456fe",
+  "dr_arr.js": "319e1b88b5d5d2082a0cc6c82a631e3bf3f8deeb34ed84ae2bf3c1eefe591e95",
+  "scen_dr.js": "4a8f982dc7f722b7b260f818300823b2a977c3ae287be3b1adaae7dbe271ebbf",
+  "make_dr_ret.js": "f7feede4cfac601284f771fc22407f0f1d519fdabafc69acacf5fbb25b5f3295",
+  "dr_ret.js": "d98656e73fd1e8d7b7f2787b49fbe82d9a6aeca51192687ed521bcc856167e94",
+  "dr_sp4env.js": "77218b1941830a0efb0ee82fcfb742068f024dedc225143fd96530a6c36f8e5b",
+  "score_dr.js": "32918668596be30a877af7edf6fc72753d1bcf4728ca0b3a78fa39bce8798020",
+  "states_dr.js": "920936036b9fc5a57d7845f5e7471ca76d08faa7ad4d0aa282f91fd992d7adb9",
+  "rows_dr.js": "be94b4f5eaaa036b2f4a189e24e58e5a42c87364fec465f4103fabcd936d0fda",
+  "make_dr_train.js": "7868f9199b839e2c5a3b4ab9ca00677ac4729a28204abc5fc2fccc07332efa4d",
+  "train_dr.py": "98199b86d79c5cdc1ade59c1d0a58b893a650fcb6cecc9030eec3296a5b16b77",
+  "run_dr.js": "aae078b5979efb6a9f1c744828264dd55266e09c008058498198987ff0a33d66",
+  "mk_plans_dr.js": "2f191c6c269288b8a178bba2b471d4bd7f5d2593a4637182e46e5e4272409cdd",
+  "splits.json": "f66a60ac2ba9f647a0a97a49a05aff72447a82066d1514d164e15f58ffa95dfb",
+  "plans/evalA.json": "ad57386455c2f8f0e0edba240f3eb908e502c7bb77ba9b7b346abb129987fb1c",
+  "dr.test.js": "45b4fb5cefab2763d1411c437f777560721c92a83ffaa355491d23058bf5d917"
+ },
+ "retentionSeeds": [
+  8484,
+  8585,
+  8686,
+  9494
+ ],
+ "zFamily": "Z",
+ "agentTree": "62b2d427bc11300b5a4a01d0186c2caa4dd335c4cd1fecb49221b5792858af0e"
+}
