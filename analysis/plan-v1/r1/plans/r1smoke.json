@@ -1,0 +1,22 @@
+{
+ "name": "r1smoke",
+ "split": "smoke",
+ "sample": false,
+ "arms": {
+  "R": "mc3"
+ },
+ "armEnv": {
+  "R": {
+   "MINDBOT_WALK_FRESH": "on"
+  }
+ },
+ "note": "technical smoke before the freeze (R1 live path); seed outside every registered split; never data",
+ "episodes": [
+  {
+   "id": "r1smoke-A-r1smoke1-R",
+   "family": "A",
+   "seed": "r1smoke1",
+   "arm": "R"
+  }
+ ]
+}

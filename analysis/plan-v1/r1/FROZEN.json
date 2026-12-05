@@ -1,0 +1,20 @@
+{
+ "frozenAt": "2026-12-05T01:51:05.924Z",
+ "files": {
+  "PROTOCOL.md": "b7db1c0ffbed112f6ddd3a129e42ecfd8a4f83157af1c445b7248ed2b8972bec",
+  "make_r1.js": "7a3c46f0e79b3fbe69898043b55024a703907239dd7dccb6f0bc4da3f04b66f8",
+  "r1_arr.js": "45eb3966e9d400649a0bd4dda505ed4b29688f1c2c99dc123fe9b1c850930c48",
+  "r1.test.js": "3322478dabf47b3265cb744c23dd8445662168fd7732d5dc55a5cc4d9e8e3ee4",
+  "mk_plans_r1.js": "ee79fdffba4ca41c4efe0f8f9f92eb8c7727f1970bc551395a2b12993adb85d6",
+  "splits.json": "ab3e4ef1a57517afc9c33b66618662375cab1e29f6823a5183a78208d1473086",
+  "plans/r1.json": "c5568b90f5aca70024a91d1d07cad5f9bb95329d0246c2714d05481fe2013335",
+  "score_r1.js": "2becd3b369ce5dc79fabd3768e7462bcec1dd61793a2993cf9414468f6d4a2a6",
+  "freeze_r1.js": "74b044d7893cc2f1c0c2e33e7f233e71b3c11e261e84195cc90c54042a641f84"
+ },
+ "agentTreeSha": "c4f5d51780e8268085d07d78f50568f6eaa493a13179ec6abaa6c209ef6ebfe7",
+ "adapters": {
+  "mc3": "e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5",
+  "f1": "16b4346089bd57dd24b5e6043a403115af97f28ca656cea59aefe14dedba02a1"
+ },
+ "smoke": "r1smoke-A-r1smoke1-R ok; integrity valid (0/15 mismatch, 21 moved yields); not data"
+}
