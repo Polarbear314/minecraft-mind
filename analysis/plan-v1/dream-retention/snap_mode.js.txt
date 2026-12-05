@@ -1,0 +1,46 @@
+// ---- DR dream-fidelity snapshots (collection plans with snapshot:true ONLY; never in evaluation) ----
+// Every SNAP.ROWS ground-truth rows (2 s) the field's blocks are cloned to a storage slot beside the region (ground level, own chunks,
+// loaded only while written), and the body's rotation (every row), inventory, food and health are recorded (snaps.jsonl), so a dream can
+// rebuild the exact state of the decision it replays (dug/placed blocks, items, yaw), not a pristine field (GD: 60 % of probes discarded).
+const SNAP = { ROWS: 4, MAX: 45, COLS: 5, STEP: 50, DZ: 60, YLO: -64, YHI: -38 };
+function snapBox(scen, cx, cz) { const [x1, x2, z1, z2] = scen.extent; return { x1: cx + x1 - 1, x2: cx + x2 + 1, z1: cz + z1 - 1, z2: cz + z2 + 1, y1: SNAP.YLO, y2: SNAP.YHI }; }
+function snapSlot(k, cx, cz) { return { x: cx - 25 + (k % SNAP.COLS) * SNAP.STEP, z: cz + SNAP.DZ + Math.floor(k / SNAP.COLS) * SNAP.STEP, y: SNAP.YLO }; }
+/** clone box b (absolute) to the same-size box whose low corner is d; split along x so each clone stays under 32768 blocks. */
+function cloneCmds(b, d) {
+  const per = (b.y2 - b.y1 + 1) * (b.z2 - b.z1 + 1); const w = Math.max(1, Math.floor(32768 / per)); const out = [];
+  for (let x = b.x1; x <= b.x2; x += w) { const xe = Math.min(b.x2, x + w - 1); out.push(`clone ${x} ${b.y1} ${b.z1} ${xe} ${b.y2} ${b.z2} ${d.x + (x - b.x1)} ${d.y} ${d.z}`); }
+  return out;
+}
+const slotBox = (d, b) => ({ x1: d.x, x2: d.x + (b.x2 - b.x1), y1: d.y, y2: d.y + (b.y2 - b.y1), z1: d.z, z2: d.z + (b.z2 - b.z1) });
+const loadCmd = (bx, add) => `forceload ${add ? 'add' : 'remove'} ${bx.x1} ${bx.z1} ${bx.x2} ${bx.z2}`;
+const cloneOk = (r) => /Successfully cloned \d+ block/i.test(String(r));
+function snapper(scen, cx, cz, q, dir) {
+  const b = snapBox(scen, cx, cz); const f = path.join(dir, 'snaps.jsonl'); let rows = 0; let k = 0; let made = 0; let bad = 0; let pre = null;
+  const numOf = (s) => { const m = String(s).match(/(-?\d+(?:\.\d+)?)[bfd]?\s*$/); return m ? Number(m[1]) : null; };
+  const load = async (kk) => { const d = snapSlot(kk, cx, cz); await q(loadCmd(slotBox(d, b), true)); return d; };
+  return {
+    async prepare() { pre = await load(0); await sleep(1500); },
+    async tick(row) {
+      const rot = await q(`data get entity ${CFG.BOT} Rotation`); const rr = String(rot).match(/\[(-?[\d.]+)f, (-?[\d.]+)f\]/);
+      const rec = { ts: row.ts, t: row.t, pos: row.pos, rot: rr ? [Number(rr[1]), Number(rr[2])] : null };
+      if (rows % SNAP.ROWS === 0 && k < SNAP.MAX && pre) {
+        const d = pre; const tA = Date.now(); const rep = []; for (const c of cloneCmds(b, d)) rep.push(String(await q(c)).slice(0, 80));
+        const ok = rep.every(cloneOk); if (ok) made += 1; else bad += 1;
+        rec.snap = { k, dest: d, box: b, ok, rep: ok ? undefined : rep.slice(0, 2), ms: Date.now() - tA, inv: await q(`data get entity ${CFG.BOT} Inventory`), health: row.health, food: numOf(await q(`data get entity ${CFG.BOT} foodLevel`)) };
+        await q(loadCmd(slotBox(d, b), false)); k += 1; pre = k < SNAP.MAX ? await load(k) : null;
+      }
+      rows += 1; fs.appendFileSync(f, JSON.stringify(rec) + '\n');
+    },
+    async finish() { if (pre) await q(loadCmd(slotBox(pre, b), false)); return { made, bad, box: b }; },
+  };
+}
+/** the items of a recorded Inventory reply ({Slot, id, count}; item components ignored). */
+function invItems(snbt) {
+  const s = String(snbt); const i0 = s.indexOf('['); if (i0 < 0) return []; const out = []; let depth = 0; let st = -1; let inStr = false;
+  for (let i = i0 + 1; i < s.length; i++) {
+    const ch = s[i]; if (ch === '"' && s[i - 1] !== '\\') inStr = !inStr; if (inStr) continue;
+    if (ch === '{') { if (depth === 0) st = i; depth += 1; } else if (ch === '}') { depth -= 1; if (depth === 0 && st >= 0) { out.push(s.slice(st, i + 1)); st = -1; } } else if (ch === ']' && depth === 0) break;
+  }
+  return out.map((o) => { const top = o.replace(/components: \{.*\}/, ''); const slot = (top.match(/Slot: (-?\d+)b/) || [])[1]; const id = (top.match(/id: "([^"]+)"/) || [])[1]; const count = (top.match(/count: (\d+)/) || [])[1]; return slot != null && id ? { slot: Number(slot), id, count: Number(count || 1) } : null; }).filter(Boolean);
+}
+function slotName(n) { if (n >= 0 && n <= 8) return `hotbar.${n}`; if (n >= 9 && n <= 35) return `inventory.${n - 9}`; return { 100: 'armor.feet', 101: 'armor.legs', 102: 'armor.chest', 103: 'armor.head', '-106': 'weapon.offhand' }[n] || null; }

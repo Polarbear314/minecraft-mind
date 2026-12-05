@@ -1,0 +1,158 @@
+{
+ "name": "pilot2",
+ "split": "engineering-pilot",
+ "pilot": true,
+ "sample": false,
+ "note": "Engineering pilot 2: repaired body (F1) with mobs summoned after the body appears; 2-zombie Z vs 1-zombie Z1 field, creature p0 and reference creatures S1/A0: which field can discriminate (not a retention result).",
+ "arms": {
+  "F1": "p0",
+  "S1": "s1g",
+  "A0": "a0g"
+ },
+ "episodes": [
+  {
+   "id": "pilot2-Z-drq01-F1",
+   "family": "Z",
+   "seed": "drq01",
+   "arm": "F1"
+  },
+  {
+   "id": "pilot2-Z-drq01-S1",
+   "family": "Z",
+   "seed": "drq01",
+   "arm": "S1"
+  },
+  {
+   "id": "pilot2-Z-drq01-A0",
+   "family": "Z",
+   "seed": "drq01",
+   "arm": "A0"
+  },
+  {
+   "id": "pilot2-Z1-drq01-F1",
+   "family": "Z1",
+   "seed": "drq01",
+   "arm": "F1"
+  },
+  {
+   "id": "pilot2-Z1-drq01-S1",
+   "family": "Z1",
+   "seed": "drq01",
+   "arm": "S1"
+  },
+  {
+   "id": "pilot2-Z1-drq01-A0",
+   "family": "Z1",
+   "seed": "drq01",
+   "arm": "A0"
+  },
+  {
+   "id": "pilot2-Z-drq02-S1",
+   "family": "Z",
+   "seed": "drq02",
+   "arm": "S1"
+  },
+  {
+   "id": "pilot2-Z-drq02-A0",
+   "family": "Z",
+   "seed": "drq02",
+   "arm": "A0"
+  },
+  {
+   "id": "pilot2-Z-drq02-F1",
+   "family": "Z",
+   "seed": "drq02",
+   "arm": "F1"
+  },
+  {
+   "id": "pilot2-Z1-drq02-S1",
+   "family": "Z1",
+   "seed": "drq02",
+   "arm": "S1"
+  },
+  {
+   "id": "pilot2-Z1-drq02-A0",
+   "family": "Z1",
+   "seed": "drq02",
+   "arm": "A0"
+  },
+  {
+   "id": "pilot2-Z1-drq02-F1",
+   "family": "Z1",
+   "seed": "drq02",
+   "arm": "F1"
+  },
+  {
+   "id": "pilot2-Z-drq03-A0",
+   "family": "Z",
+   "seed": "drq03",
+   "arm": "A0"
+  },
+  {
+   "id": "pilot2-Z-drq03-F1",
+   "family": "Z",
+   "seed": "drq03",
+   "arm": "F1"
+  },
+  {
+   "id": "pilot2-Z-drq03-S1",
+   "family": "Z",
+   "seed": "drq03",
+   "arm": "S1"
+  },
+  {
+   "id": "pilot2-Z1-drq03-A0",
+   "family": "Z1",
+   "seed": "drq03",
+   "arm": "A0"
+  },
+  {
+   "id": "pilot2-Z1-drq03-F1",
+   "family": "Z1",
+   "seed": "drq03",
+   "arm": "F1"
+  },
+  {
+   "id": "pilot2-Z1-drq03-S1",
+   "family": "Z1",
+   "seed": "drq03",
+   "arm": "S1"
+  },
+  {
+   "id": "pilot2-Z-drq04-F1",
+   "family": "Z",
+   "seed": "drq04",
+   "arm": "F1"
+  },
+  {
+   "id": "pilot2-Z-drq04-S1",
+   "family": "Z",
+   "seed": "drq04",
+   "arm": "S1"
+  },
+  {
+   "id": "pilot2-Z-drq04-A0",
+   "family": "Z",
+   "seed": "drq04",
+   "arm": "A0"
+  },
+  {
+   "id": "pilot2-Z1-drq04-F1",
+   "family": "Z1",
+   "seed": "drq04",
+   "arm": "F1"
+  },
+  {
+   "id": "pilot2-Z1-drq04-S1",
+   "family": "Z1",
+   "seed": "drq04",
+   "arm": "S1"
+  },
+  {
+   "id": "pilot2-Z1-drq04-A0",
+   "family": "Z1",
+   "seed": "drq04",
+   "arm": "A0"
+  }
+ ]
+}

@@ -25,6 +25,36 @@ sub("by: 'gd-arr', note: 'GD sandbox creature arm: Survival (sandbox service onl
 sub("by: 'gd-arr', note: 'GD sandbox creature arm: Gather (sandbox service only)'", "by: 'dr-arr', note: 'DR sandbox creature arm: Gather (sandbox service only)'");
 sub("if (plan.armEnv && Object.keys(plan.armEnv).length) throw new Error('GD: every arm has the identical env (no armEnv)');",
   "if (plan.armEnv && Object.keys(plan.armEnv).length) { if (!plan.pilot) throw new Error('DR: every registered arm has the identical env (armEnv only in pilot plans)'); for (const e of Object.values(plan.armEnv)) for (const k of Object.keys(e)) if (k !== 'MINDBOT_ASK_FRESH_THREAT') throw new Error(`pilot armEnv may only set MINDBOT_ASK_FRESH_THREAT (got ${k})`); }");
+// ---- DR environment fairness (identical in every arm; engineering): mobs are summoned only AFTER the body has appeared on its start
+// cell (GD summoned them ~10 s before the bot joined, so a zombie could already stand at the start: pilot S1 drp01 first tick at 0.5).
+{ const MOBS = "    rec.mobs = []; for (const c of S.mobCommands(scen, cx, cz)) rec.mobs.push(String(await rcon.command(c).catch((e) => `error ${e.message}`)).slice(0, 80));\n" +
+    "    if (scen.mobs.length && rec.mobs.filter((x) => /Summoned/.test(x)).length !== scen.mobs.length) throw new Error(`mobs failed: ${rec.mobs.join(' | ')}`);\n";
+  sub(MOBS, '');
+  sub("throw new Error(`the body did not appear on the start cell (${JSON.stringify(p0)} vs ${JSON.stringify(sp)})`);\n",
+    "throw new Error(`the body did not appear on the start cell (${JSON.stringify(p0)} vs ${JSON.stringify(sp)})`);\n" + MOBS.replace('    rec.mobs = [];', '    rec.mobsAt = iso(); rec.mobs = [];')); }
+// ---- DR snapshots (dream fidelity): helper block + collection hooks (only with plan.snapshot) + dream restore for states that carry a snapshot.
+const SNAP_MODE = fs.readFileSync(path.join(__dirname, 'snap_mode.js.txt'), 'utf8');
+sub('\nasync function runEpisode(ep, plan) {', '\n' + SNAP_MODE + '\nasync function runEpisode(ep, plan) {');
+sub("    rec.playStart = iso(); const t0 = Date.now(); const gtf = path.join(dir, 'gt.jsonl'); rec.death = null;",
+  "    const SN = plan.snapshot ? snapper(scen, cx, cz, q, dir) : null; if (SN) await SN.prepare(); // DR: collection snapshots only\n" +
+  "    rec.playStart = iso(); const t0 = Date.now(); const gtf = path.join(dir, 'gt.jsonl'); rec.death = null;");
+sub("      fs.appendFileSync(gtf, JSON.stringify(row) + '\\n');\n",
+  "      fs.appendFileSync(gtf, JSON.stringify(row) + '\\n'); if (SN) await SN.tick(row);\n");
+sub("    rec.playEnd = iso(); rec.playSecs = Math.round((Date.now() - t0) / 1000);",
+  "    rec.playEnd = iso(); rec.playSecs = Math.round((Date.now() - t0) / 1000); if (SN) rec.snapshots = await SN.finish();");
+sub("          const bad = await restore(); if (bad) throw new Error(`restore failed (${bad}): ${badReplies.slice(0, 2).join(' | ')}`);\n" +
+  "          for (const c of ['kill @e[type=item]', `clear ${CFG.BOT}`, `effect give ${CFG.BOT} minecraft:instant_health 1 5 true`, `effect give ${CFG.BOT} minecraft:saturation 1 5 true`]) await q(c);\n" +
+  "          const tx = cx + (qp.x - p.s.region.cx); const tz = cz + (qp.z - p.s.region.cz);\n" +
+  "          rec.tp = (await q(`tp ${CFG.BOT} ${tx} ${qp.y} ${tz}`)).slice(0, 80); await sleep(1800);",
+  "          const SS = p.s.snap || null; // DR: a snapshot state is rebuilt from its own recorded field, items, rotation and health\n" +
+  "          if (SS) { const sb = slotBox(SS.dest, SS.box); await q(loadCmd(sb, true)); await sleep(700); const db = snapBox(scen, cx, cz); const rep = []; for (const c of cloneCmds(sb, { x: db.x1, y: db.y1, z: db.z1 })) rep.push(await q(c)); await q(loadCmd(sb, false)); rec.snapRestore = { k: SS.k, ok: rep.every(cloneOk) }; if (!rec.snapRestore.ok) throw new Error(`snapshot restore failed: ${String(rep.find((r) => !cloneOk(r))).slice(0, 100)}`); }\n" +
+  "          else { const bad = await restore(); if (bad) throw new Error(`restore failed (${bad}): ${badReplies.slice(0, 2).join(' | ')}`); }\n" +
+  "          for (const c of ['kill @e[type=item]', `clear ${CFG.BOT}`, `effect give ${CFG.BOT} minecraft:instant_health 1 5 true`, `effect give ${CFG.BOT} minecraft:saturation 1 5 true`]) await q(c);\n" +
+  "          if (SS) { rec.items = []; for (const it of invItems(SS.inv)) { const sn = slotName(it.slot); if (sn) rec.items.push(String(await q(`item replace entity ${CFG.BOT} ${sn} with ${it.id} ${it.count}`)).slice(0, 60)); } }\n" +
+  "          const tx = cx + (qp.x - p.s.region.cx); const tz = cz + (qp.z - p.s.region.cz); const rot = SS && SS.rot ? ` ${SS.rot[0]} ${SS.rot[1]}` : '';\n" +
+  "          rec.tp = (await q(`tp ${CFG.BOT} ${tx} ${qp.y} ${tz}${rot}`)).slice(0, 80);\n" +
+  "          if (SS && SS.health != null && SS.health < 19.5) { await sleep(600); rec.hurt = String(await q(`damage ${CFG.BOT} ${Math.round((20 - SS.health) * 10) / 10} minecraft:generic`)).slice(0, 60); }\n" +
+  "          await sleep(1800);");
 const left = s.split('\n').map((l) => l.replace(/\r$/, '')).filter((l) => /gd-arr|lineage-gd/.test(l.replace(/\/\/.*$/, '')) && !/GD_PATCHES = /.test(l));
 if (left.length) throw new Error(`residual gd-arr references:\n${left.join('\n')}`);
 fs.writeFileSync(path.join(__dirname, 'dr_arr.js'), s); console.log('dr_arr.js written');

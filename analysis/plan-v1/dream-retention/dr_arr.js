@@ -123,6 +123,53 @@ async function stopServer() {
 }
 function regionFor(id) { const r = readJson(REGIONS, { next: 0, ids: {} }); if (r.ids[id] != null) throw new Error(`region for ${id} already used (episode ids are never replayed)`); const k = r.next; r.ids[id] = k; r.next = k + 1; writeJson(REGIONS, r); return { cx: CFG.REGION_X0 + k * CFG.REGION_STEP, cz: CFG.REGION_Z }; }
 
+// ---- DR dream-fidelity snapshots (collection plans with snapshot:true ONLY; never in evaluation) ----
+// Every SNAP.ROWS ground-truth rows (2 s) the field's blocks are cloned to a storage slot beside the region (ground level, own chunks,
+// loaded only while written), and the body's rotation (every row), inventory, food and health are recorded (snaps.jsonl), so a dream can
+// rebuild the exact state of the decision it replays (dug/placed blocks, items, yaw), not a pristine field (GD: 60 % of probes discarded).
+const SNAP = { ROWS: 4, MAX: 45, COLS: 5, STEP: 50, DZ: 60, YLO: -64, YHI: -38 };
+function snapBox(scen, cx, cz) { const [x1, x2, z1, z2] = scen.extent; return { x1: cx + x1 - 1, x2: cx + x2 + 1, z1: cz + z1 - 1, z2: cz + z2 + 1, y1: SNAP.YLO, y2: SNAP.YHI }; }
+function snapSlot(k, cx, cz) { return { x: cx - 25 + (k % SNAP.COLS) * SNAP.STEP, z: cz + SNAP.DZ + Math.floor(k / SNAP.COLS) * SNAP.STEP, y: SNAP.YLO }; }
+/** clone box b (absolute) to the same-size box whose low corner is d; split along x so each clone stays under 32768 blocks. */
+function cloneCmds(b, d) {
+  const per = (b.y2 - b.y1 + 1) * (b.z2 - b.z1 + 1); const w = Math.max(1, Math.floor(32768 / per)); const out = [];
+  for (let x = b.x1; x <= b.x2; x += w) { const xe = Math.min(b.x2, x + w - 1); out.push(`clone ${x} ${b.y1} ${b.z1} ${xe} ${b.y2} ${b.z2} ${d.x + (x - b.x1)} ${d.y} ${d.z}`); }
+  return out;
+}
+const slotBox = (d, b) => ({ x1: d.x, x2: d.x + (b.x2 - b.x1), y1: d.y, y2: d.y + (b.y2 - b.y1), z1: d.z, z2: d.z + (b.z2 - b.z1) });
+const loadCmd = (bx, add) => `forceload ${add ? 'add' : 'remove'} ${bx.x1} ${bx.z1} ${bx.x2} ${bx.z2}`;
+const cloneOk = (r) => /Successfully cloned \d+ block/i.test(String(r));
+function snapper(scen, cx, cz, q, dir) {
+  const b = snapBox(scen, cx, cz); const f = path.join(dir, 'snaps.jsonl'); let rows = 0; let k = 0; let made = 0; let bad = 0; let pre = null;
+  const numOf = (s) => { const m = String(s).match(/(-?\d+(?:\.\d+)?)[bfd]?\s*$/); return m ? Number(m[1]) : null; };
+  const load = async (kk) => { const d = snapSlot(kk, cx, cz); await q(loadCmd(slotBox(d, b), true)); return d; };
+  return {
+    async prepare() { pre = await load(0); await sleep(1500); },
+    async tick(row) {
+      const rot = await q(`data get entity ${CFG.BOT} Rotation`); const rr = String(rot).match(/\[(-?[\d.]+)f, (-?[\d.]+)f\]/);
+      const rec = { ts: row.ts, t: row.t, pos: row.pos, rot: rr ? [Number(rr[1]), Number(rr[2])] : null };
+      if (rows % SNAP.ROWS === 0 && k < SNAP.MAX && pre) {
+        const d = pre; const tA = Date.now(); const rep = []; for (const c of cloneCmds(b, d)) rep.push(String(await q(c)).slice(0, 80));
+        const ok = rep.every(cloneOk); if (ok) made += 1; else bad += 1;
+        rec.snap = { k, dest: d, box: b, ok, rep: ok ? undefined : rep.slice(0, 2), ms: Date.now() - tA, inv: await q(`data get entity ${CFG.BOT} Inventory`), health: row.health, food: numOf(await q(`data get entity ${CFG.BOT} foodLevel`)) };
+        await q(loadCmd(slotBox(d, b), false)); k += 1; pre = k < SNAP.MAX ? await load(k) : null;
+      }
+      rows += 1; fs.appendFileSync(f, JSON.stringify(rec) + '\n');
+    },
+    async finish() { if (pre) await q(loadCmd(slotBox(pre, b), false)); return { made, bad, box: b }; },
+  };
+}
+/** the items of a recorded Inventory reply ({Slot, id, count}; item components ignored). */
+function invItems(snbt) {
+  const s = String(snbt); const i0 = s.indexOf('['); if (i0 < 0) return []; const out = []; let depth = 0; let st = -1; let inStr = false;
+  for (let i = i0 + 1; i < s.length; i++) {
+    const ch = s[i]; if (ch === '"' && s[i - 1] !== '\\') inStr = !inStr; if (inStr) continue;
+    if (ch === '{') { if (depth === 0) st = i; depth += 1; } else if (ch === '}') { depth -= 1; if (depth === 0 && st >= 0) { out.push(s.slice(st, i + 1)); st = -1; } } else if (ch === ']' && depth === 0) break;
+  }
+  return out.map((o) => { const top = o.replace(/components: \{.*\}/, ''); const slot = (top.match(/Slot: (-?\d+)b/) || [])[1]; const id = (top.match(/id: "([^"]+)"/) || [])[1]; const count = (top.match(/count: (\d+)/) || [])[1]; return slot != null && id ? { slot: Number(slot), id, count: Number(count || 1) } : null; }).filter(Boolean);
+}
+function slotName(n) { if (n >= 0 && n <= 8) return `hotbar.${n}`; if (n >= 9 && n <= 35) return `inventory.${n - 9}`; return { 100: 'armor.feet', 101: 'armor.legs', 102: 'armor.chest', 103: 'armor.head', '-106': 'weapon.offhand' }[n] || null; }
+
 async function runEpisode(ep, plan) {
   const man = readJson(MANIFEST);
   if (treeHash(path.join(AGENT, 'src')) !== man.agentTreeSha) throw new Error('agent copy changed since setup');
@@ -140,8 +187,6 @@ async function runEpisode(ep, plan) {
     for (const c of cmds) { const r = String(await rcon.command(c).catch((e) => `error ${e.message}`)); if (!/Successfully filled|No blocks were filled/.test(r)) { bad += 1; if (bad < 4) rec.errors.push(`build: ${c} -> ${r.slice(0, 80)}`); } }
     rec.build.cmds = cmds.length; rec.build.bad = bad; if (bad) throw new Error(`scenario build failed (${bad} fills)`);
     for (const c of [`setworldspawn ${sp.x} ${sp.y} ${sp.z}`, `time set ${CFG.DAY}`, 'weather clear', `scoreboard players reset ${CFG.BOT}`, 'kill @e[type=!player]', `worldborder center ${cx} ${cz}`, 'worldborder set 75']) await rcon.command(c).catch((e) => rec.errors.push(`rcon ${c}: ${e.message}`));
-    rec.mobs = []; for (const c of S.mobCommands(scen, cx, cz)) rec.mobs.push(String(await rcon.command(c).catch((e) => `error ${e.message}`)).slice(0, 80));
-    if (scen.mobs.length && rec.mobs.filter((x) => /Summoned/.test(x)).length !== scen.mobs.length) throw new Error(`mobs failed: ${rec.mobs.join(' | ')}`);
     for (const sub of ['playerdata', 'stats', 'advancements']) { const d = path.join(WORLD, sub); if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) fs.rmSync(path.join(d, f), { force: true }); }
     // vault + brain map (border centre = this scenario)
     if (fs.existsSync(VAULT)) fs.rmSync(VAULT, { recursive: true, force: true }); copyDir(VAULT_SNAP, VAULT);
@@ -160,16 +205,19 @@ async function runEpisode(ep, plan) {
     let p0 = null; await waitFor(async () => { p0 = pos(await q(`data get entity ${CFG.BOT} Pos`)); return !!p0; }, 30000, 500);
     rec.startPos = p0; rec.startHealth = num(await q(`data get entity ${CFG.BOT} Health`)); rec.startInv = await q(`data get entity ${CFG.BOT} Inventory`);
     if (!p0 || Math.hypot(p0[0] - (sp.x + 0.5), p0[2] - (sp.z + 0.5)) > 2 || Math.abs(p0[1] - sp.y) > 2) throw new Error(`the body did not appear on the start cell (${JSON.stringify(p0)} vs ${JSON.stringify(sp)})`);
+    rec.mobsAt = iso(); rec.mobs = []; for (const c of S.mobCommands(scen, cx, cz)) rec.mobs.push(String(await rcon.command(c).catch((e) => `error ${e.message}`)).slice(0, 80));
+    if (scen.mobs.length && rec.mobs.filter((x) => /Summoned/.test(x)).length !== scen.mobs.length) throw new Error(`mobs failed: ${rec.mobs.join(' | ')}`);
+    const SN = plan.snapshot ? snapper(scen, cx, cz, q, dir) : null; if (SN) await SN.prepare(); // DR: collection snapshots only
     rec.playStart = iso(); const t0 = Date.now(); const gtf = path.join(dir, 'gt.jsonl'); rec.death = null;
     while (Date.now() - t0 < CFG.PLAY_S * 1000) {
       const t1 = Date.now();
       const row = { ts: iso(), t: Math.round((t1 - t0) / 100) / 10, pos: pos(await q(`data get entity ${CFG.BOT} Pos`)), health: num(await q(`data get entity ${CFG.BOT} Health`)), fcm: await score('fcm'), dmg: await score('dmg'), dth: await score('dth'), logm: await score('logm'), logp: await score('logp'), plk: await score('plk') };
-      fs.appendFileSync(gtf, JSON.stringify(row) + '\n');
+      fs.appendFileSync(gtf, JSON.stringify(row) + '\n'); if (SN) await SN.tick(row);
       const dl = newLog().split('\n').find((l) => DEATH_RE.test(l)); if (dl || row.dth > 0) { rec.death = { ts: iso(), line: dl || null, t: row.t }; break; }
       if (agent.exitCode !== null) { rec.errors.push(`agent exited ${agent.exitCode}`); break; }
       await sleep(Math.max(0, CFG.GT_MS - (Date.now() - t1)));
     }
-    rec.playEnd = iso(); rec.playSecs = Math.round((Date.now() - t0) / 1000);
+    rec.playEnd = iso(); rec.playSecs = Math.round((Date.now() - t0) / 1000); if (SN) rec.snapshots = await SN.finish();
     rec.final = { fcm: await score('fcm'), dmg: await score('dmg'), dth: await score('dth'), logm: await score('logm'), logp: await score('logp'), plk: await score('plk'), pos: pos(await q(`data get entity ${CFG.BOT} Pos`)) };
     killTree(agent.pid); agent = null;
     await waitFor(async () => /MindBot left the game/.test(newLog()), 20000, 500);
@@ -252,10 +300,15 @@ async function runDream(planFile) {
         const id = `${plan.name}:${p.pid}`; const qp = p.s.qpos; const rec = { pid: p.pid, sid: p.s.sid, ep: epId, layer: p.layer, key: p.k, factual: p.k === (p.s.factual || {})[p.layer], region: { cx, cz }, start: iso(), errors: [] };
         try {
           setCtl({ id: `${id}:pause`, mode: 'pause' }); await sleep(1700);
-          const bad = await restore(); if (bad) throw new Error(`restore failed (${bad}): ${badReplies.slice(0, 2).join(' | ')}`);
+          const SS = p.s.snap || null; // DR: a snapshot state is rebuilt from its own recorded field, items, rotation and health
+          if (SS) { const sb = slotBox(SS.dest, SS.box); await q(loadCmd(sb, true)); await sleep(700); const db = snapBox(scen, cx, cz); const rep = []; for (const c of cloneCmds(sb, { x: db.x1, y: db.y1, z: db.z1 })) rep.push(await q(c)); await q(loadCmd(sb, false)); rec.snapRestore = { k: SS.k, ok: rep.every(cloneOk) }; if (!rec.snapRestore.ok) throw new Error(`snapshot restore failed: ${String(rep.find((r) => !cloneOk(r))).slice(0, 100)}`); }
+          else { const bad = await restore(); if (bad) throw new Error(`restore failed (${bad}): ${badReplies.slice(0, 2).join(' | ')}`); }
           for (const c of ['kill @e[type=item]', `clear ${CFG.BOT}`, `effect give ${CFG.BOT} minecraft:instant_health 1 5 true`, `effect give ${CFG.BOT} minecraft:saturation 1 5 true`]) await q(c);
-          const tx = cx + (qp.x - p.s.region.cx); const tz = cz + (qp.z - p.s.region.cz);
-          rec.tp = (await q(`tp ${CFG.BOT} ${tx} ${qp.y} ${tz}`)).slice(0, 80); await sleep(1800);
+          if (SS) { rec.items = []; for (const it of invItems(SS.inv)) { const sn = slotName(it.slot); if (sn) rec.items.push(String(await q(`item replace entity ${CFG.BOT} ${sn} with ${it.id} ${it.count}`)).slice(0, 60)); } }
+          const tx = cx + (qp.x - p.s.region.cx); const tz = cz + (qp.z - p.s.region.cz); const rot = SS && SS.rot ? ` ${SS.rot[0]} ${SS.rot[1]}` : '';
+          rec.tp = (await q(`tp ${CFG.BOT} ${tx} ${qp.y} ${tz}${rot}`)).slice(0, 80);
+          if (SS && SS.health != null && SS.health < 19.5) { await sleep(600); rec.hurt = String(await q(`damage ${CFG.BOT} ${Math.round((20 - SS.health) * 10) / 10} minecraft:generic`)).slice(0, 60); }
+          await sleep(1800);
           rec.g0 = await gtRow(); rec.startDev = rec.g0.pos ? Math.round((Math.hypot(rec.g0.pos[0] - tx, rec.g0.pos[2] - tz) + Math.abs(rec.g0.pos[1] - qp.y)) * 100) / 100 : null;
           const ackOff = fs.existsSync(ackF) ? fs.statSync(ackF).size : 0;
           setCtl({ id, mode: 'force', layer: p.layer, key: p.k });

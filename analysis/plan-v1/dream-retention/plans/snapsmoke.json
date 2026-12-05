@@ -1,0 +1,25 @@
+{
+ "name": "snapsmoke",
+ "split": "engineering-smoke",
+ "pilot": true,
+ "sample": true,
+ "snapshot": true,
+ "note": "Engineering smoke of collection snapshots and snapshot-rebuilt dreams (not data for any fit).",
+ "arms": {
+  "P": "d2"
+ },
+ "episodes": [
+  {
+   "id": "snapsmoke-T-drs01-P",
+   "family": "T",
+   "seed": "drs01",
+   "arm": "P"
+  },
+  {
+   "id": "snapsmoke-T-drs02-P",
+   "family": "T",
+   "seed": "drs02",
+   "arm": "P"
+  }
+ ]
+}
