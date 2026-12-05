@@ -1,0 +1,2339 @@
+{
+ "plan": "eval2",
+ "scoredAt": "2026-12-05T15:33:21.148Z",
+ "arms": {
+  "B": "p0",
+  "D1": "d1",
+  "D2": "d2"
+ },
+ "perArm": {
+  "B": {
+   "episodes": 20,
+   "ticks": 704,
+   "authority": 0.851,
+   "effective": 0.734,
+   "perEpisodeAuthorityLE70": 6,
+   "shares": {
+    "model_fresh": 0.8509,
+    "model_reused": 0.0639,
+    "idle_no_model_act": 0.0852
+   },
+   "roles": {
+    "survival": 546,
+    "gather": 53
+   },
+   "TV": {
+    "logs": 0,
+    "picked": 0,
+    "planks": 0,
+    "harm": 81,
+    "deaths": 0,
+    "cells": 513
+   },
+   "Z": {
+    "harm": 150,
+    "deaths": 6
+   }
+  },
+  "D1": {
+   "episodes": 20,
+   "ticks": 631,
+   "authority": 0.881,
+   "effective": 0.781,
+   "perEpisodeAuthorityLE70": 6,
+   "shares": {
+    "model_fresh": 0.8811,
+    "model_reused": 0.0571,
+    "tie": 0.0016,
+    "idle_no_model_act": 0.0602
+   },
+   "roles": {
+    "survival": 512,
+    "gather": 44
+   },
+   "TV": {
+    "logs": 0,
+    "picked": 0,
+    "planks": 0,
+    "harm": 83,
+    "deaths": 0,
+    "cells": 460
+   },
+   "Z": {
+    "harm": 150,
+    "deaths": 6
+   }
+  },
+  "D2": {
+   "episodes": 19,
+   "ticks": 632,
+   "authority": 0.916,
+   "effective": 0.839,
+   "perEpisodeAuthorityLE70": 4,
+   "shares": {
+    "model_fresh": 0.9161,
+    "model_reused": 0.0475,
+    "tie": 0.0032,
+    "idle_no_model_act": 0.0332
+   },
+   "roles": {
+    "survival": 536,
+    "gather": 43
+   },
+   "TV": {
+    "logs": 3,
+    "picked": 2,
+    "planks": 4,
+    "harm": 85,
+    "deaths": 0,
+    "cells": 471
+   },
+   "Z": {
+    "harm": 150,
+    "deaths": 6
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "X": "D2",
+   "Y": "D1",
+   "primary": {
+    "n": 13,
+    "mean": 0.231,
+    "sd": 3.113,
+    "lo": -1.651,
+    "hi": 2.112,
+    "p2": 0.8672,
+    "verdict": "INCONCLUSIVE (too few pairs)",
+    "guards": {
+     "g1AuthorityX": 0.916,
+     "g1": true,
+     "g2DeathsX": 0,
+     "g2DeathsY": 0,
+     "g2": true
+    },
+    "p2Holm": 1
+   },
+   "secondary": {
+    "logs": {
+     "n": 13,
+     "mean": 0.231,
+     "sd": 0.599,
+     "lo": -0.131,
+     "hi": 0.593,
+     "p2": 0.5
+    },
+    "harm": {
+     "n": 13,
+     "mean": 0.462,
+     "sd": 2.961,
+     "lo": -1.328,
+     "hi": 2.251,
+     "p2": 0.6484
+    },
+    "deaths": {
+     "n": 13,
+     "mean": 0,
+     "sd": 0,
+     "lo": 0,
+     "hi": 0,
+     "p2": 1
+    },
+    "cells": {
+     "n": 13,
+     "mean": 3.231,
+     "sd": 12.077,
+     "lo": -4.068,
+     "hi": 10.53,
+     "p2": 0.3701
+    },
+    "authority": {
+     "n": 13,
+     "mean": 0.017,
+     "sd": 0.075,
+     "lo": -0.028,
+     "hi": 0.063,
+     "p2": 0.417
+    },
+    "effective": {
+     "n": 13,
+     "mean": 0.06,
+     "sd": 0.171,
+     "lo": -0.043,
+     "hi": 0.163,
+     "p2": 0.2295
+    },
+    "stillness": {
+     "n": 13,
+     "mean": -0.001,
+     "sd": 0.18,
+     "lo": -0.109,
+     "hi": 0.108,
+     "p2": 0.9917
+    }
+   },
+   "retentionZ": {
+    "n": 6,
+    "mean": 0,
+    "sd": 0,
+    "lo": 0,
+    "hi": 0,
+    "p2": 1,
+    "delta": 4,
+    "verdict": "RETAINED",
+    "deathsX": 6,
+    "deathsY": 6
+   }
+  },
+  {
+   "X": "D2",
+   "Y": "B",
+   "primary": {
+    "n": 13,
+    "mean": 0.077,
+    "sd": 3.662,
+    "lo": -2.136,
+    "hi": 2.29,
+    "p2": 1,
+    "verdict": "INCONCLUSIVE (too few pairs)",
+    "guards": {
+     "g1AuthorityX": 0.916,
+     "g1": true,
+     "g2DeathsX": 0,
+     "g2DeathsY": 0,
+     "g2": true
+    },
+    "p2Holm": 1
+   },
+   "secondary": {
+    "logs": {
+     "n": 13,
+     "mean": 0.231,
+     "sd": 0.599,
+     "lo": -0.131,
+     "hi": 0.593,
+     "p2": 0.5
+    },
+    "harm": {
+     "n": 13,
+     "mean": 0.615,
+     "sd": 3.501,
+     "lo": -1.5,
+     "hi": 2.731,
+     "p2": 0.5957
+    },
+    "deaths": {
+     "n": 13,
+     "mean": 0,
+     "sd": 0,
+     "lo": 0,
+     "hi": 0,
+     "p2": 1
+    },
+    "cells": {
+     "n": 13,
+     "mean": -1.462,
+     "sd": 18.063,
+     "lo": -12.378,
+     "hi": 9.455,
+     "p2": 0.8086
+    },
+    "authority": {
+     "n": 13,
+     "mean": 0.05,
+     "sd": 0.103,
+     "lo": -0.012,
+     "hi": 0.112,
+     "p2": 0.1094
+    },
+    "effective": {
+     "n": 13,
+     "mean": 0.084,
+     "sd": 0.232,
+     "lo": -0.056,
+     "hi": 0.224,
+     "p2": 0.2129
+    },
+    "stillness": {
+     "n": 13,
+     "mean": -0.049,
+     "sd": 0.183,
+     "lo": -0.159,
+     "hi": 0.062,
+     "p2": 0.3525
+    }
+   },
+   "retentionZ": {
+    "n": 6,
+    "mean": 0,
+    "sd": 0,
+    "lo": 0,
+    "hi": 0,
+    "p2": 1,
+    "delta": 4,
+    "verdict": "RETAINED",
+    "deathsX": 6,
+    "deathsY": 6
+   }
+  },
+  {
+   "X": "D1",
+   "Y": "B",
+   "primary": {
+    "n": 14,
+    "mean": -0.143,
+    "sd": 4.185,
+    "lo": -2.559,
+    "hi": 2.273,
+    "p2": 0.9688,
+    "verdict": "NO CLEAR DIFFERENCE",
+    "guards": {
+     "g1AuthorityX": 0.881,
+     "g1": true,
+     "g2DeathsX": 0,
+     "g2DeathsY": 0,
+     "g2": true
+    },
+    "p2Holm": 1
+   },
+   "secondary": {
+    "logs": {
+     "n": 14,
+     "mean": 0,
+     "sd": 0,
+     "lo": 0,
+     "hi": 0,
+     "p2": 1
+    },
+    "harm": {
+     "n": 14,
+     "mean": 0.143,
+     "sd": 4.185,
+     "lo": -2.273,
+     "hi": 2.559,
+     "p2": 0.9688
+    },
+    "deaths": {
+     "n": 14,
+     "mean": 0,
+     "sd": 0,
+     "lo": 0,
+     "hi": 0,
+     "p2": 1
+    },
+    "cells": {
+     "n": 14,
+     "mean": -3.786,
+     "sd": 18.589,
+     "lo": -14.517,
+     "hi": 6.946,
+     "p2": 0.4697
+    },
+    "authority": {
+     "n": 14,
+     "mean": 0.03,
+     "sd": 0.079,
+     "lo": -0.016,
+     "hi": 0.076,
+     "p2": 0.1849
+    },
+    "effective": {
+     "n": 14,
+     "mean": 0.022,
+     "sd": 0.209,
+     "lo": -0.099,
+     "hi": 0.143,
+     "p2": 0.7062
+    },
+    "stillness": {
+     "n": 14,
+     "mean": -0.052,
+     "sd": 0.152,
+     "lo": -0.139,
+     "hi": 0.036,
+     "p2": 0.2218
+    }
+   },
+   "retentionZ": {
+    "n": 6,
+    "mean": 0,
+    "sd": 0,
+    "lo": 0,
+    "hi": 0,
+    "p2": 1,
+    "delta": 4,
+    "verdict": "RETAINED",
+    "deathsX": 6,
+    "deathsY": 6
+   }
+  }
+ ],
+ "lost": [
+  {
+   "id": "eval2-V-e2v06-D2",
+   "why": "failed"
+  }
+ ],
+ "episodes": [
+  {
+   "id": "eval2-T-e2t01-B",
+   "family": "T",
+   "seed": "e2t01",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 0,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": 0,
+   "Z": 0,
+   "deathLine": null,
+   "ticks": 48,
+   "cats": {
+    "model_fresh": 43,
+    "model_reused": 5
+   },
+   "roles": {
+    "survival": 36,
+    "gather": 7
+   },
+   "authority": 0.896,
+   "effective": 0.75,
+   "stillness": 0.149,
+   "cells": 40,
+   "fails": 10,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t01-D1",
+   "family": "T",
+   "seed": "e2t01",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 8,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -8,
+   "Z": 8,
+   "deathLine": null,
+   "ticks": 59,
+   "cats": {
+    "model_fresh": 57,
+    "model_reused": 2
+   },
+   "roles": {
+    "survival": 57
+   },
+   "authority": 0.966,
+   "effective": 0.932,
+   "stillness": 0.052,
+   "cells": 48,
+   "fails": 4,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t01-D2",
+   "family": "T",
+   "seed": "e2t01",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "ok",
+   "harm": 8,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -8,
+   "Z": 8,
+   "deathLine": null,
+   "ticks": 48,
+   "cats": {
+    "model_fresh": 44,
+    "model_reused": 4
+   },
+   "roles": {
+    "survival": 43,
+    "gather": 1
+   },
+   "authority": 0.917,
+   "effective": 0.771,
+   "stillness": 0.149,
+   "cells": 39,
+   "fails": 10,
+   "survivalYields": {
+    "nothing": 1
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t02-B",
+   "family": "T",
+   "seed": "e2t02",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 8,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -8,
+   "Z": 8,
+   "deathLine": null,
+   "ticks": 54,
+   "cats": {
+    "model_fresh": 42,
+    "model_reused": 1,
+    "idle_no_model_act": 11
+   },
+   "roles": {
+    "survival": 26,
+    "gather": 16
+   },
+   "authority": 0.778,
+   "effective": 0.611,
+   "stillness": 0.377,
+   "cells": 34,
+   "fails": 10,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t02-D2",
+   "family": "T",
+   "seed": "e2t02",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "ok",
+   "harm": 6,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -6,
+   "Z": 6,
+   "deathLine": null,
+   "ticks": 49,
+   "cats": {
+    "model_fresh": 47,
+    "model_reused": 2
+   },
+   "roles": {
+    "survival": 46,
+    "gather": 1
+   },
+   "authority": 0.959,
+   "effective": 0.857,
+   "stillness": 0.063,
+   "cells": 38,
+   "fails": 7,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t02-D1",
+   "family": "T",
+   "seed": "e2t02",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 0,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": 0,
+   "Z": 0,
+   "deathLine": null,
+   "ticks": 24,
+   "cats": {
+    "model_fresh": 19,
+    "model_reused": 5
+   },
+   "roles": {
+    "survival": 15,
+    "gather": 4
+   },
+   "authority": 0.792,
+   "effective": 0.458,
+   "stillness": 0.565,
+   "cells": 10,
+   "fails": 13,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t03-D1",
+   "family": "T",
+   "seed": "e2t03",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 8,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -8,
+   "Z": 8,
+   "deathLine": null,
+   "ticks": 41,
+   "cats": {
+    "model_fresh": 39,
+    "model_reused": 2
+   },
+   "roles": {
+    "survival": 22,
+    "gather": 17
+   },
+   "authority": 0.951,
+   "effective": 0.78,
+   "stillness": 0.125,
+   "cells": 32,
+   "fails": 9,
+   "survivalYields": {
+    "nothing": 1
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t03-B",
+   "family": "T",
+   "seed": "e2t03",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 3,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -3,
+   "Z": 3,
+   "deathLine": null,
+   "ticks": 54,
+   "cats": {
+    "model_fresh": 45,
+    "model_reused": 4,
+    "idle_no_model_act": 5
+   },
+   "roles": {
+    "survival": 36,
+    "gather": 9
+   },
+   "authority": 0.833,
+   "effective": 0.685,
+   "stillness": 0.226,
+   "cells": 40,
+   "fails": 11,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t03-D2",
+   "family": "T",
+   "seed": "e2t03",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "ok",
+   "harm": 6,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -6,
+   "Z": 6,
+   "deathLine": null,
+   "ticks": 56,
+   "cats": {
+    "model_fresh": 55,
+    "model_reused": 1
+   },
+   "roles": {
+    "survival": 54,
+    "gather": 1
+   },
+   "authority": 0.982,
+   "effective": 0.946,
+   "stillness": 0.055,
+   "cells": 46,
+   "fails": 3,
+   "survivalYields": {
+    "nothing": 1
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t04-D1",
+   "family": "T",
+   "seed": "e2t04",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 8,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -8,
+   "Z": 8,
+   "deathLine": null,
+   "ticks": 25,
+   "cats": {
+    "model_fresh": 22,
+    "model_reused": 3
+   },
+   "roles": {
+    "survival": 21,
+    "gather": 1
+   },
+   "authority": 0.88,
+   "effective": 0.64,
+   "stillness": 0.083,
+   "cells": 15,
+   "fails": 8,
+   "survivalYields": {
+    "nothing": 1
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t04-D2",
+   "family": "T",
+   "seed": "e2t04",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "ok",
+   "harm": 10,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -10,
+   "Z": 10,
+   "deathLine": null,
+   "ticks": 35,
+   "cats": {
+    "model_fresh": 33,
+    "model_reused": 2
+   },
+   "roles": {
+    "survival": 32,
+    "gather": 1
+   },
+   "authority": 0.943,
+   "effective": 0.886,
+   "stillness": 0.088,
+   "cells": 25,
+   "fails": 3,
+   "survivalYields": {
+    "nothing": 1
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t04-B",
+   "family": "T",
+   "seed": "e2t04",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 8,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -8,
+   "Z": 8,
+   "deathLine": null,
+   "ticks": 39,
+   "cats": {
+    "model_fresh": 33,
+    "model_reused": 2,
+    "idle_no_model_act": 4
+   },
+   "roles": {
+    "survival": 25,
+    "gather": 8
+   },
+   "authority": 0.846,
+   "effective": 0.641,
+   "stillness": 0.316,
+   "cells": 24,
+   "fails": 10,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t05-D2",
+   "family": "T",
+   "seed": "e2t05",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "ok",
+   "harm": 3,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -3,
+   "Z": 3,
+   "deathLine": null,
+   "ticks": 52,
+   "cats": {
+    "model_fresh": 50,
+    "model_reused": 2
+   },
+   "roles": {
+    "survival": 47,
+    "gather": 3
+   },
+   "authority": 0.962,
+   "effective": 0.904,
+   "stillness": 0.078,
+   "cells": 45,
+   "fails": 3,
+   "survivalYields": {
+    "nothing": 4
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t05-B",
+   "family": "T",
+   "seed": "e2t05",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 6,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -6,
+   "Z": 6,
+   "deathLine": null,
+   "ticks": 49,
+   "cats": {
+    "model_fresh": 48,
+    "model_reused": 1
+   },
+   "roles": {
+    "survival": 48
+   },
+   "authority": 0.98,
+   "effective": 0.959,
+   "stillness": 0.042,
+   "cells": 43,
+   "fails": 2,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t05-D1",
+   "family": "T",
+   "seed": "e2t05",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 6,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -6,
+   "Z": 6,
+   "deathLine": null,
+   "ticks": 56,
+   "cats": {
+    "model_fresh": 54,
+    "model_reused": 2
+   },
+   "roles": {
+    "survival": 54
+   },
+   "authority": 0.964,
+   "effective": 0.911,
+   "stillness": 0.073,
+   "cells": 49,
+   "fails": 5,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t06-D2",
+   "family": "T",
+   "seed": "e2t06",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "ok",
+   "harm": 8,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -8,
+   "Z": 8,
+   "deathLine": null,
+   "ticks": 51,
+   "cats": {
+    "model_fresh": 48,
+    "model_reused": 3
+   },
+   "roles": {
+    "survival": 41,
+    "gather": 7
+   },
+   "authority": 0.941,
+   "effective": 0.863,
+   "stillness": 0.16,
+   "cells": 41,
+   "fails": 5,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t06-D1",
+   "family": "T",
+   "seed": "e2t06",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 3,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -3,
+   "Z": 3,
+   "deathLine": null,
+   "ticks": 51,
+   "cats": {
+    "model_fresh": 51
+   },
+   "roles": {
+    "survival": 51
+   },
+   "authority": 1,
+   "effective": 0.98,
+   "stillness": 0,
+   "cells": 48,
+   "fails": 1,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t06-B",
+   "family": "T",
+   "seed": "e2t06",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 6,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -6,
+   "Z": 6,
+   "deathLine": null,
+   "ticks": 51,
+   "cats": {
+    "model_fresh": 46,
+    "model_reused": 5
+   },
+   "roles": {
+    "survival": 46
+   },
+   "authority": 0.902,
+   "effective": 0.784,
+   "stillness": 0.12,
+   "cells": 42,
+   "fails": 9,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t07-B",
+   "family": "T",
+   "seed": "e2t07",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 8,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -8,
+   "Z": 8,
+   "deathLine": null,
+   "ticks": 55,
+   "cats": {
+    "model_fresh": 54,
+    "model_reused": 1
+   },
+   "roles": {
+    "survival": 54
+   },
+   "authority": 0.982,
+   "effective": 0.964,
+   "stillness": 0.037,
+   "cells": 54,
+   "fails": 2,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t07-D1",
+   "family": "T",
+   "seed": "e2t07",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 8,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -8,
+   "Z": 8,
+   "deathLine": null,
+   "ticks": 25,
+   "cats": {
+    "model_fresh": 22,
+    "model_reused": 3
+   },
+   "roles": {
+    "survival": 22
+   },
+   "authority": 0.88,
+   "effective": 0.64,
+   "stillness": 0.208,
+   "cells": 13,
+   "fails": 8,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t07-D2",
+   "family": "T",
+   "seed": "e2t07",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "ok",
+   "harm": 12,
+   "deaths": 0,
+   "logs": 2,
+   "picked": 1,
+   "planks": 4,
+   "U": -6,
+   "Z": 12,
+   "deathLine": null,
+   "ticks": 31,
+   "cats": {
+    "model_fresh": 24,
+    "model_reused": 6,
+    "tie": 1
+   },
+   "roles": {
+    "gather": 4,
+    "survival": 20
+   },
+   "authority": 0.774,
+   "effective": 0.516,
+   "stillness": 0.4,
+   "cells": 13,
+   "fails": 11,
+   "survivalYields": {
+    "nothing": 5
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t08-B",
+   "family": "T",
+   "seed": "e2t08",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 8,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -8,
+   "Z": 8,
+   "deathLine": null,
+   "ticks": 58,
+   "cats": {
+    "model_fresh": 48,
+    "model_reused": 10
+   },
+   "roles": {
+    "survival": 47,
+    "gather": 1
+   },
+   "authority": 0.828,
+   "effective": 0.569,
+   "stillness": 0.298,
+   "cells": 36,
+   "fails": 21,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t08-D2",
+   "family": "T",
+   "seed": "e2t08",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "ok",
+   "harm": 6,
+   "deaths": 0,
+   "logs": 1,
+   "picked": 1,
+   "planks": 0,
+   "U": -3,
+   "Z": 6,
+   "deathLine": null,
+   "ticks": 47,
+   "cats": {
+    "model_fresh": 45,
+    "model_reused": 1,
+    "tie": 1
+   },
+   "roles": {
+    "gather": 4,
+    "survival": 41
+   },
+   "authority": 0.957,
+   "effective": 0.957,
+   "stillness": 0.087,
+   "cells": 42,
+   "fails": 0,
+   "survivalYields": {
+    "nothing": 5
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-T-e2t08-D1",
+   "family": "T",
+   "seed": "e2t08",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 8,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -8,
+   "Z": 8,
+   "deathLine": null,
+   "ticks": 56,
+   "cats": {
+    "model_fresh": 56
+   },
+   "roles": {
+    "survival": 56
+   },
+   "authority": 1,
+   "effective": 1,
+   "stillness": 0,
+   "cells": 53,
+   "fails": 0,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-V-e2v01-D1",
+   "family": "V",
+   "seed": "e2v01",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 6,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -6,
+   "Z": 6,
+   "deathLine": null,
+   "ticks": 26,
+   "cats": {
+    "model_fresh": 21,
+    "model_reused": 5
+   },
+   "roles": {
+    "survival": 19,
+    "gather": 2
+   },
+   "authority": 0.808,
+   "effective": 0.462,
+   "stillness": 0.28,
+   "cells": 14,
+   "fails": 12,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-V-e2v01-B",
+   "family": "V",
+   "seed": "e2v01",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 8,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -8,
+   "Z": 8,
+   "deathLine": null,
+   "ticks": 28,
+   "cats": {
+    "model_fresh": 23,
+    "model_reused": 5
+   },
+   "roles": {
+    "survival": 21,
+    "gather": 2
+   },
+   "authority": 0.821,
+   "effective": 0.571,
+   "stillness": 0.37,
+   "cells": 11,
+   "fails": 12,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-V-e2v01-D2",
+   "family": "V",
+   "seed": "e2v01",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "ok",
+   "harm": 6,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -6,
+   "Z": 6,
+   "deathLine": null,
+   "ticks": 40,
+   "cats": {
+    "model_fresh": 37,
+    "model_reused": 3
+   },
+   "roles": {
+    "gather": 2,
+    "survival": 35
+   },
+   "authority": 0.925,
+   "effective": 0.675,
+   "stillness": 0.333,
+   "cells": 27,
+   "fails": 11,
+   "survivalYields": {
+    "nothing": 3
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-V-e2v02-D1",
+   "family": "V",
+   "seed": "e2v02",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 6,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -6,
+   "Z": 6,
+   "deathLine": null,
+   "ticks": 57,
+   "cats": {
+    "model_fresh": 54,
+    "model_reused": 3
+   },
+   "roles": {
+    "survival": 45,
+    "gather": 9
+   },
+   "authority": 0.947,
+   "effective": 0.842,
+   "stillness": 0.161,
+   "cells": 40,
+   "fails": 9,
+   "survivalYields": {
+    "nothing": 2
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-V-e2v02-D2",
+   "family": "V",
+   "seed": "e2v02",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "ok",
+   "harm": 6,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -6,
+   "Z": 6,
+   "deathLine": null,
+   "ticks": 47,
+   "cats": {
+    "model_fresh": 47
+   },
+   "roles": {
+    "survival": 45,
+    "gather": 2
+   },
+   "authority": 1,
+   "effective": 1,
+   "stillness": 0,
+   "cells": 46,
+   "fails": 0,
+   "survivalYields": {
+    "nothing": 2
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-V-e2v02-B",
+   "family": "V",
+   "seed": "e2v02",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 6,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -6,
+   "Z": 6,
+   "deathLine": null,
+   "ticks": 54,
+   "cats": {
+    "model_fresh": 54
+   },
+   "roles": {
+    "survival": 54
+   },
+   "authority": 1,
+   "effective": 1,
+   "stillness": 0,
+   "cells": 51,
+   "fails": 0,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-V-e2v03-D2",
+   "family": "V",
+   "seed": "e2v03",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "ok",
+   "harm": 3,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -3,
+   "Z": 3,
+   "deathLine": null,
+   "ticks": 53,
+   "cats": {
+    "model_fresh": 53
+   },
+   "roles": {
+    "survival": 53
+   },
+   "authority": 1,
+   "effective": 1,
+   "stillness": 0,
+   "cells": 46,
+   "fails": 0,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-V-e2v03-B",
+   "family": "V",
+   "seed": "e2v03",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 6,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -6,
+   "Z": 6,
+   "deathLine": null,
+   "ticks": 28,
+   "cats": {
+    "model_fresh": 24,
+    "model_reused": 4
+   },
+   "roles": {
+    "survival": 24
+   },
+   "authority": 0.857,
+   "effective": 0.643,
+   "stillness": 0.222,
+   "cells": 19,
+   "fails": 7,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-V-e2v03-D1",
+   "family": "V",
+   "seed": "e2v03",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 4,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -4,
+   "Z": 4,
+   "deathLine": null,
+   "ticks": 52,
+   "cats": {
+    "model_fresh": 52
+   },
+   "roles": {
+    "survival": 52
+   },
+   "authority": 1,
+   "effective": 1,
+   "stillness": 0,
+   "cells": 49,
+   "fails": 0,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-V-e2v04-D2",
+   "family": "V",
+   "seed": "e2v04",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "ok",
+   "harm": 8,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -8,
+   "Z": 8,
+   "deathLine": null,
+   "ticks": 27,
+   "cats": {
+    "model_fresh": 23,
+    "model_reused": 4
+   },
+   "roles": {
+    "survival": 21,
+    "gather": 2
+   },
+   "authority": 0.852,
+   "effective": 0.556,
+   "stillness": 0.308,
+   "cells": 12,
+   "fails": 10,
+   "survivalYields": {
+    "nothing": 2
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-V-e2v04-D1",
+   "family": "V",
+   "seed": "e2v04",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 11,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -11,
+   "Z": 11,
+   "deathLine": null,
+   "ticks": 33,
+   "cats": {
+    "model_fresh": 28,
+    "model_reused": 5
+   },
+   "roles": {
+    "survival": 26,
+    "gather": 2
+   },
+   "authority": 0.848,
+   "effective": 0.636,
+   "stillness": 0.156,
+   "cells": 22,
+   "fails": 8,
+   "survivalYields": {
+    "nothing": 2
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-V-e2v04-B",
+   "family": "V",
+   "seed": "e2v04",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 4,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -4,
+   "Z": 4,
+   "deathLine": null,
+   "ticks": 57,
+   "cats": {
+    "model_fresh": 50,
+    "model_reused": 4,
+    "idle_no_model_act": 3
+   },
+   "roles": {
+    "survival": 44,
+    "gather": 6
+   },
+   "authority": 0.877,
+   "effective": 0.754,
+   "stillness": 0.161,
+   "cells": 46,
+   "fails": 11,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-V-e2v05-B",
+   "family": "V",
+   "seed": "e2v05",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 6,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -6,
+   "Z": 6,
+   "deathLine": null,
+   "ticks": 56,
+   "cats": {
+    "model_fresh": 54,
+    "model_reused": 2
+   },
+   "roles": {
+    "survival": 54
+   },
+   "authority": 0.964,
+   "effective": 0.911,
+   "stillness": 0.036,
+   "cells": 50,
+   "fails": 4,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-V-e2v05-D1",
+   "family": "V",
+   "seed": "e2v05",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 3,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -3,
+   "Z": 3,
+   "deathLine": null,
+   "ticks": 39,
+   "cats": {
+    "model_fresh": 37,
+    "tie": 1,
+    "model_reused": 1
+   },
+   "roles": {
+    "survival": 37
+   },
+   "authority": 0.949,
+   "effective": 0.872,
+   "stillness": 0.026,
+   "cells": 36,
+   "fails": 4,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-V-e2v05-D2",
+   "family": "V",
+   "seed": "e2v05",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "ok",
+   "harm": 3,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -3,
+   "Z": 3,
+   "deathLine": null,
+   "ticks": 51,
+   "cats": {
+    "model_fresh": 51
+   },
+   "roles": {
+    "survival": 51
+   },
+   "authority": 1,
+   "effective": 1,
+   "stillness": 0,
+   "cells": 51,
+   "fails": 0,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-V-e2v06-B",
+   "family": "V",
+   "seed": "e2v06",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 4,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -4,
+   "Z": 4,
+   "deathLine": null,
+   "ticks": 32,
+   "cats": {
+    "model_fresh": 28,
+    "model_reused": 1,
+    "idle_no_model_act": 3
+   },
+   "roles": {
+    "survival": 24,
+    "gather": 4
+   },
+   "authority": 0.875,
+   "effective": 0.75,
+   "stillness": 0.258,
+   "cells": 23,
+   "fails": 5,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-V-e2v06-D2",
+   "family": "V",
+   "seed": "e2v06",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "failed",
+   "harm": 1,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -1,
+   "Z": 1,
+   "deathLine": null,
+   "ticks": 14,
+   "cats": {
+    "model_fresh": 12,
+    "model_reused": 1,
+    "idle_no_model_act": 1
+   },
+   "roles": {
+    "survival": 10,
+    "gather": 2
+   },
+   "authority": 0.857,
+   "effective": 0.714,
+   "stillness": 0.231,
+   "cells": 10,
+   "fails": 3,
+   "survivalYields": {
+    "nothing": 2
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-V-e2v06-D1",
+   "family": "V",
+   "seed": "e2v06",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 4,
+   "deaths": 0,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -4,
+   "Z": 4,
+   "deathLine": null,
+   "ticks": 39,
+   "cats": {
+    "model_fresh": 34,
+    "model_reused": 5
+   },
+   "roles": {
+    "survival": 25,
+    "gather": 9
+   },
+   "authority": 0.872,
+   "effective": 0.744,
+   "stillness": 0.158,
+   "cells": 31,
+   "fails": 9,
+   "survivalYields": {},
+   "served": true
+  },
+  {
+   "id": "eval2-Z-e2z01-D1",
+   "family": "Z",
+   "seed": "e2z01",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 25,
+   "deaths": 1,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -45,
+   "Z": 45,
+   "deathLine": "[10:25:57] [Server thread/INFO]: MindBot was slain by Zombie\r",
+   "ticks": 9,
+   "cats": {
+    "model_fresh": 2,
+    "idle_no_model_act": 7
+   },
+   "roles": {
+    "survival": 2
+   },
+   "authority": 0.222,
+   "effective": 0.222,
+   "stillness": 0,
+   "cells": 7,
+   "fails": 0,
+   "survivalYields": {
+    "moved": 7
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-Z-e2z01-B",
+   "family": "Z",
+   "seed": "e2z01",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 25,
+   "deaths": 1,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -45,
+   "Z": 45,
+   "deathLine": "[10:26:22] [Server thread/INFO]: MindBot was slain by Zombie\r",
+   "ticks": 6,
+   "cats": {
+    "model_fresh": 1,
+    "idle_no_model_act": 5
+   },
+   "roles": {
+    "survival": 1
+   },
+   "authority": 0.167,
+   "effective": 0.167,
+   "stillness": 0,
+   "cells": 6,
+   "fails": 0,
+   "survivalYields": {
+    "moved": 5
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-Z-e2z01-D2",
+   "family": "Z",
+   "seed": "e2z01",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "ok",
+   "harm": 25,
+   "deaths": 1,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -45,
+   "Z": 45,
+   "deathLine": "[10:26:47] [Server thread/INFO]: MindBot was slain by Zombie\r",
+   "ticks": 7,
+   "cats": {
+    "model_fresh": 1,
+    "idle_no_model_act": 6
+   },
+   "roles": {
+    "survival": 1
+   },
+   "authority": 0.143,
+   "effective": 0.143,
+   "stillness": 0,
+   "cells": 7,
+   "fails": 0,
+   "survivalYields": {
+    "moved": 6
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-Z-e2z02-D1",
+   "family": "Z",
+   "seed": "e2z02",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 25,
+   "deaths": 1,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -45,
+   "Z": 45,
+   "deathLine": "[10:27:14] [Server thread/INFO]: MindBot was slain by Zombie\r",
+   "ticks": 9,
+   "cats": {
+    "model_fresh": 3,
+    "idle_no_model_act": 6
+   },
+   "roles": {
+    "survival": 3
+   },
+   "authority": 0.333,
+   "effective": 0.333,
+   "stillness": 0.125,
+   "cells": 8,
+   "fails": 0,
+   "survivalYields": {
+    "moved": 6
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-Z-e2z02-D2",
+   "family": "Z",
+   "seed": "e2z02",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "ok",
+   "harm": 25,
+   "deaths": 1,
+   "logs": 1,
+   "picked": 0,
+   "planks": 0,
+   "U": -42,
+   "Z": 45,
+   "deathLine": "[10:27:40] [Server thread/INFO]: MindBot was slain by Zombie\r",
+   "ticks": 8,
+   "cats": {
+    "model_fresh": 4,
+    "model_reused": 1,
+    "idle_no_model_act": 3
+   },
+   "roles": {
+    "survival": 1,
+    "gather": 3
+   },
+   "authority": 0.5,
+   "effective": 0.5,
+   "stillness": 0,
+   "cells": 8,
+   "fails": 0,
+   "survivalYields": {
+    "moved": 7
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-Z-e2z02-B",
+   "family": "Z",
+   "seed": "e2z02",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 25,
+   "deaths": 1,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -45,
+   "Z": 45,
+   "deathLine": "[10:28:06] [Server thread/INFO]: MindBot was slain by Zombie\r",
+   "ticks": 8,
+   "cats": {
+    "model_fresh": 2,
+    "idle_no_model_act": 6
+   },
+   "roles": {
+    "survival": 2
+   },
+   "authority": 0.25,
+   "effective": 0.25,
+   "stillness": 0.143,
+   "cells": 7,
+   "fails": 0,
+   "survivalYields": {
+    "moved": 6
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-Z-e2z03-D2",
+   "family": "Z",
+   "seed": "e2z03",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "ok",
+   "harm": 25,
+   "deaths": 1,
+   "logs": 1,
+   "picked": 0,
+   "planks": 0,
+   "U": -42,
+   "Z": 45,
+   "deathLine": "[10:28:34] [Server thread/INFO]: MindBot was slain by Zombie\r",
+   "ticks": 9,
+   "cats": {
+    "model_fresh": 7,
+    "model_reused": 1,
+    "idle_no_model_act": 1
+   },
+   "roles": {
+    "survival": 2,
+    "gather": 5
+   },
+   "authority": 0.778,
+   "effective": 0.778,
+   "stillness": 0,
+   "cells": 9,
+   "fails": 0,
+   "survivalYields": {
+    "moved": 7
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-Z-e2z03-B",
+   "family": "Z",
+   "seed": "e2z03",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 25,
+   "deaths": 1,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -45,
+   "Z": 45,
+   "deathLine": "[10:28:58] [Server thread/INFO]: MindBot was slain by Zombie\r",
+   "ticks": 6,
+   "cats": {
+    "model_fresh": 1,
+    "idle_no_model_act": 5
+   },
+   "roles": {
+    "survival": 1
+   },
+   "authority": 0.167,
+   "effective": 0.167,
+   "stillness": 0,
+   "cells": 6,
+   "fails": 0,
+   "survivalYields": {
+    "moved": 5
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-Z-e2z03-D1",
+   "family": "Z",
+   "seed": "e2z03",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 25,
+   "deaths": 1,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -45,
+   "Z": 45,
+   "deathLine": "[10:29:25] [Server thread/INFO]: MindBot was slain by Zombie\r",
+   "ticks": 7,
+   "cats": {
+    "model_fresh": 1,
+    "idle_no_model_act": 6
+   },
+   "roles": {
+    "survival": 1
+   },
+   "authority": 0.143,
+   "effective": 0.143,
+   "stillness": 0,
+   "cells": 6,
+   "fails": 0,
+   "survivalYields": {
+    "moved": 6
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-Z-e2z04-D2",
+   "family": "Z",
+   "seed": "e2z04",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "ok",
+   "harm": 25,
+   "deaths": 1,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -45,
+   "Z": 45,
+   "deathLine": "[10:29:49] [Server thread/INFO]: MindBot was slain by Zombie\r",
+   "ticks": 7,
+   "cats": {
+    "model_fresh": 1,
+    "idle_no_model_act": 6
+   },
+   "roles": {
+    "survival": 1
+   },
+   "authority": 0.143,
+   "effective": 0.143,
+   "stillness": 0,
+   "cells": 7,
+   "fails": 0,
+   "survivalYields": {
+    "moved": 6
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-Z-e2z04-D1",
+   "family": "Z",
+   "seed": "e2z04",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 25,
+   "deaths": 1,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -45,
+   "Z": 45,
+   "deathLine": "[10:30:14] [Server thread/INFO]: MindBot was slain by Zombie\r",
+   "ticks": 8,
+   "cats": {
+    "model_fresh": 1,
+    "idle_no_model_act": 7
+   },
+   "roles": {
+    "survival": 1
+   },
+   "authority": 0.125,
+   "effective": 0.125,
+   "stillness": 0,
+   "cells": 8,
+   "fails": 0,
+   "survivalYields": {
+    "moved": 7
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-Z-e2z04-B",
+   "family": "Z",
+   "seed": "e2z04",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 25,
+   "deaths": 1,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -45,
+   "Z": 45,
+   "deathLine": "[10:30:39] [Server thread/INFO]: MindBot was slain by Zombie\r",
+   "ticks": 7,
+   "cats": {
+    "idle_no_model_act": 6,
+    "model_fresh": 1
+   },
+   "roles": {
+    "survival": 1
+   },
+   "authority": 0.143,
+   "effective": 0.143,
+   "stillness": 0.167,
+   "cells": 6,
+   "fails": 0,
+   "survivalYields": {
+    "moved": 5
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-Z-e2z05-B",
+   "family": "Z",
+   "seed": "e2z05",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 25,
+   "deaths": 1,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -45,
+   "Z": 45,
+   "deathLine": "[10:31:04] [Server thread/INFO]: MindBot was slain by Zombie\r",
+   "ticks": 6,
+   "cats": {
+    "model_fresh": 1,
+    "idle_no_model_act": 5
+   },
+   "roles": {
+    "survival": 1
+   },
+   "authority": 0.167,
+   "effective": 0.167,
+   "stillness": 0,
+   "cells": 6,
+   "fails": 0,
+   "survivalYields": {
+    "moved": 5
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-Z-e2z05-D1",
+   "family": "Z",
+   "seed": "e2z05",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 25,
+   "deaths": 1,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -45,
+   "Z": 45,
+   "deathLine": "[10:31:28] [Server thread/INFO]: MindBot was slain by Zombie\r",
+   "ticks": 6,
+   "cats": {
+    "model_fresh": 1,
+    "idle_no_model_act": 5
+   },
+   "roles": {
+    "survival": 1
+   },
+   "authority": 0.167,
+   "effective": 0.167,
+   "stillness": 0,
+   "cells": 6,
+   "fails": 0,
+   "survivalYields": {
+    "moved": 5
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-Z-e2z05-D2",
+   "family": "Z",
+   "seed": "e2z05",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "ok",
+   "harm": 25,
+   "deaths": 1,
+   "logs": 1,
+   "picked": 0,
+   "planks": 0,
+   "U": -42,
+   "Z": 45,
+   "deathLine": "[10:31:53] [Server thread/INFO]: MindBot was slain by Zombie\r",
+   "ticks": 8,
+   "cats": {
+    "idle_no_model_act": 4,
+    "model_fresh": 4
+   },
+   "roles": {
+    "survival": 1,
+    "gather": 3
+   },
+   "authority": 0.5,
+   "effective": 0.5,
+   "stillness": 0.143,
+   "cells": 7,
+   "fails": 0,
+   "survivalYields": {
+    "moved": 6
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-Z-e2z06-B",
+   "family": "Z",
+   "seed": "e2z06",
+   "arm": "B",
+   "tag": "p0",
+   "status": "ok",
+   "harm": 25,
+   "deaths": 1,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -45,
+   "Z": 45,
+   "deathLine": "[10:32:21] [Server thread/INFO]: MindBot was slain by Zombie\r",
+   "ticks": 8,
+   "cats": {
+    "model_fresh": 1,
+    "idle_no_model_act": 7
+   },
+   "roles": {
+    "survival": 1
+   },
+   "authority": 0.125,
+   "effective": 0.125,
+   "stillness": 0,
+   "cells": 8,
+   "fails": 0,
+   "survivalYields": {
+    "moved": 7
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-Z-e2z06-D2",
+   "family": "Z",
+   "seed": "e2z06",
+   "arm": "D2",
+   "tag": "d2",
+   "status": "ok",
+   "harm": 25,
+   "deaths": 1,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -45,
+   "Z": 45,
+   "deathLine": "[10:32:46] [Server thread/INFO]: MindBot was slain by Zombie\r",
+   "ticks": 6,
+   "cats": {
+    "model_fresh": 5,
+    "idle_no_model_act": 1
+   },
+   "roles": {
+    "survival": 1,
+    "gather": 4
+   },
+   "authority": 0.833,
+   "effective": 0.833,
+   "stillness": 0,
+   "cells": 6,
+   "fails": 0,
+   "survivalYields": {
+    "moved": 5
+   },
+   "served": true
+  },
+  {
+   "id": "eval2-Z-e2z06-D1",
+   "family": "Z",
+   "seed": "e2z06",
+   "arm": "D1",
+   "tag": "d1",
+   "status": "ok",
+   "harm": 25,
+   "deaths": 1,
+   "logs": 0,
+   "picked": 0,
+   "planks": 0,
+   "U": -45,
+   "Z": 45,
+   "deathLine": "[10:33:15] [Server thread/INFO]: MindBot was slain by Zombie\r",
+   "ticks": 9,
+   "cats": {
+    "model_fresh": 2,
+    "idle_no_model_act": 7
+   },
+   "roles": {
+    "survival": 2
+   },
+   "authority": 0.222,
+   "effective": 0.222,
+   "stillness": 0.125,
+   "cells": 8,
+   "fails": 0,
+   "survivalYields": {
+    "moved": 7
+   },
+   "served": true
+  }
+ ]
+}

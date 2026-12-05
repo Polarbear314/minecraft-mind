@@ -1,0 +1,204 @@
+{
+ "steps": {
+  "c1-collect": {
+   "done": true,
+   "start": "2026-12-05T05:37:24.553Z",
+   "end": "2026-12-05T06:44:21.121Z",
+   "attempted": 36,
+   "ok": 36,
+   "planned": 36,
+   "failed": []
+  },
+  "c1-states": {
+   "done": true,
+   "start": "2026-12-05T06:44:21.161Z",
+   "end": "2026-12-05T06:44:21.330Z",
+   "exit": 0,
+   "plan": 32
+  },
+  "c1-dream": {
+   "done": true,
+   "start": "2026-12-05T06:44:21.336Z",
+   "end": "2026-12-05T08:42:00.946Z",
+   "exit": 0,
+   "probes": 456,
+   "ok": 372
+  },
+  "c1-rows": {
+   "done": true,
+   "start": "2026-12-05T08:42:00.962Z",
+   "end": "2026-12-05T08:42:01.444Z",
+   "exit": 0,
+   "real": {
+    "train": 952,
+    "dev": 277,
+    "trainByRole": {
+     "survival": 875,
+     "gather": 77
+    },
+    "devByRole": {
+     "survival": 253,
+     "gather": 24
+    }
+   },
+   "dream": {
+    "rows": 30,
+    "fidelity": {
+     "probes": 456,
+     "ok": 372,
+     "matched": 149,
+     "missing": 83,
+     "failed": 1,
+     "factual": 14
+    }
+   }
+  },
+  "c1-fit-R": {
+   "done": true,
+   "start": "2026-12-05T08:42:01.453Z",
+   "end": "2026-12-05T09:07:12.242Z",
+   "exit": 0,
+   "secs": 1511,
+   "integrity": {
+    "shasChanged": true,
+    "finite": true,
+    "gradAllSteps": true,
+    "withinCap": true,
+    "PASS": true
+   },
+   "gpuMinutes": 21.5,
+   "registered": true
+  },
+  "c1-fit-D": {
+   "done": true,
+   "start": "2026-12-05T09:07:12.249Z",
+   "end": "2026-12-05T09:32:22.531Z",
+   "exit": 0,
+   "secs": 1510,
+   "integrity": {
+    "shasChanged": true,
+    "finite": true,
+    "gradAllSteps": true,
+    "withinCap": true,
+    "PASS": true
+   },
+   "gpuMinutes": 21.6,
+   "registered": true
+  },
+  "c1-eval": {
+   "done": true,
+   "start": "2026-12-05T09:32:22.538Z",
+   "end": "2026-12-05T11:19:56.335Z",
+   "attempted": 78,
+   "ok": 78,
+   "planned": 78,
+   "failed": []
+  },
+  "c1-score": {
+   "done": true,
+   "start": "2026-12-05T11:19:56.350Z",
+   "end": "2026-12-05T11:19:56.934Z",
+   "exit": 0,
+   "file": "scores/SCORE-eval1.json"
+  },
+  "c1-decision": {
+   "done": true,
+   "start": "2026-12-05T11:19:56.944Z",
+   "end": "2026-12-05T11:19:56.945Z",
+   "cont": true,
+   "why": []
+  },
+  "c2-collect": {
+   "done": true,
+   "start": "2026-12-05T11:19:56.952Z",
+   "end": "2026-12-05T12:02:18.124Z",
+   "attempted": 24,
+   "ok": 24,
+   "planned": 24,
+   "failed": []
+  },
+  "c2-states": {
+   "done": true,
+   "start": "2026-12-05T12:02:18.141Z",
+   "end": "2026-12-05T12:02:18.275Z",
+   "exit": 0,
+   "plan": 24
+  },
+  "c2-dream": {
+   "done": true,
+   "start": "2026-12-05T12:02:18.282Z",
+   "end": "2026-12-05T13:32:56.993Z",
+   "exit": 0,
+   "probes": 353,
+   "ok": 308
+  },
+  "c2-rows": {
+   "done": true,
+   "start": "2026-12-05T13:32:57.009Z",
+   "end": "2026-12-05T13:32:57.790Z",
+   "exit": 0,
+   "real": {
+    "train": 1599,
+    "dev": 446,
+    "trainByRole": {
+     "survival": 1482,
+     "gather": 117
+    },
+    "devByRole": {
+     "survival": 411,
+     "gather": 35
+    }
+   },
+   "dream": {
+    "rows": 52,
+    "fidelity": {
+     "probes": 809,
+     "ok": 680,
+     "matched": 278,
+     "missing": 128,
+     "failed": 1,
+     "factual": 24
+    }
+   }
+  },
+  "c2-fit-D": {
+   "done": true,
+   "start": "2026-12-05T13:32:57.797Z",
+   "end": "2026-12-05T14:09:21.955Z",
+   "exit": 0,
+   "secs": 2184,
+   "integrity": {
+    "shasChanged": true,
+    "finite": true,
+    "gradAllSteps": true,
+    "withinCap": true,
+    "PASS": true
+   },
+   "gpuMinutes": 32.6,
+   "registered": true
+  },
+  "c2-eval": {
+   "done": true,
+   "start": "2026-12-05T14:09:21.962Z",
+   "end": "2026-12-05T15:33:20.937Z",
+   "attempted": 60,
+   "ok": 59,
+   "planned": 60,
+   "failed": [
+    "eval2-V-e2v06-D2"
+   ]
+  },
+  "c2-score": {
+   "done": true,
+   "start": "2026-12-05T15:33:20.956Z",
+   "end": "2026-12-05T15:33:21.162Z",
+   "exit": 0,
+   "file": "scores/SCORE-eval2.json"
+  }
+ },
+ "started": "2026-12-05T05:37:24.536Z",
+ "pid": null,
+ "updated": "2026-12-05T15:33:21.163Z",
+ "current": null,
+ "complete": "2026-12-05T15:33:21.163Z"
+}

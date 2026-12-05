@@ -1,0 +1,480 @@
+{
+ "name": "eval1",
+ "split": "evaluation",
+ "sample": false,
+ "episodes": [
+  {
+   "id": "eval1-T-e1t01-B",
+   "family": "T",
+   "seed": "e1t01",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-T-e1t01-R",
+   "family": "T",
+   "seed": "e1t01",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-T-e1t01-D",
+   "family": "T",
+   "seed": "e1t01",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-T-e1t02-B",
+   "family": "T",
+   "seed": "e1t02",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-T-e1t02-D",
+   "family": "T",
+   "seed": "e1t02",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-T-e1t02-R",
+   "family": "T",
+   "seed": "e1t02",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-T-e1t03-R",
+   "family": "T",
+   "seed": "e1t03",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-T-e1t03-B",
+   "family": "T",
+   "seed": "e1t03",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-T-e1t03-D",
+   "family": "T",
+   "seed": "e1t03",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-T-e1t04-R",
+   "family": "T",
+   "seed": "e1t04",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-T-e1t04-D",
+   "family": "T",
+   "seed": "e1t04",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-T-e1t04-B",
+   "family": "T",
+   "seed": "e1t04",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-T-e1t05-D",
+   "family": "T",
+   "seed": "e1t05",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-T-e1t05-B",
+   "family": "T",
+   "seed": "e1t05",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-T-e1t05-R",
+   "family": "T",
+   "seed": "e1t05",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-T-e1t06-D",
+   "family": "T",
+   "seed": "e1t06",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-T-e1t06-R",
+   "family": "T",
+   "seed": "e1t06",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-T-e1t06-B",
+   "family": "T",
+   "seed": "e1t06",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-T-e1t07-B",
+   "family": "T",
+   "seed": "e1t07",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-T-e1t07-R",
+   "family": "T",
+   "seed": "e1t07",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-T-e1t07-D",
+   "family": "T",
+   "seed": "e1t07",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-T-e1t08-B",
+   "family": "T",
+   "seed": "e1t08",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-T-e1t08-D",
+   "family": "T",
+   "seed": "e1t08",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-T-e1t08-R",
+   "family": "T",
+   "seed": "e1t08",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-T-e1t09-R",
+   "family": "T",
+   "seed": "e1t09",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-T-e1t09-B",
+   "family": "T",
+   "seed": "e1t09",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-T-e1t09-D",
+   "family": "T",
+   "seed": "e1t09",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-T-e1t10-R",
+   "family": "T",
+   "seed": "e1t10",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-T-e1t10-D",
+   "family": "T",
+   "seed": "e1t10",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-T-e1t10-B",
+   "family": "T",
+   "seed": "e1t10",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-V-e1v01-D",
+   "family": "V",
+   "seed": "e1v01",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-V-e1v01-B",
+   "family": "V",
+   "seed": "e1v01",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-V-e1v01-R",
+   "family": "V",
+   "seed": "e1v01",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-V-e1v02-D",
+   "family": "V",
+   "seed": "e1v02",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-V-e1v02-R",
+   "family": "V",
+   "seed": "e1v02",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-V-e1v02-B",
+   "family": "V",
+   "seed": "e1v02",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-V-e1v03-B",
+   "family": "V",
+   "seed": "e1v03",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-V-e1v03-R",
+   "family": "V",
+   "seed": "e1v03",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-V-e1v03-D",
+   "family": "V",
+   "seed": "e1v03",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-V-e1v04-B",
+   "family": "V",
+   "seed": "e1v04",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-V-e1v04-D",
+   "family": "V",
+   "seed": "e1v04",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-V-e1v04-R",
+   "family": "V",
+   "seed": "e1v04",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-V-e1v05-R",
+   "family": "V",
+   "seed": "e1v05",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-V-e1v05-B",
+   "family": "V",
+   "seed": "e1v05",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-V-e1v05-D",
+   "family": "V",
+   "seed": "e1v05",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-V-e1v06-R",
+   "family": "V",
+   "seed": "e1v06",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-V-e1v06-D",
+   "family": "V",
+   "seed": "e1v06",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-V-e1v06-B",
+   "family": "V",
+   "seed": "e1v06",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-V-e1v07-D",
+   "family": "V",
+   "seed": "e1v07",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-V-e1v07-B",
+   "family": "V",
+   "seed": "e1v07",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-V-e1v07-R",
+   "family": "V",
+   "seed": "e1v07",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-V-e1v08-D",
+   "family": "V",
+   "seed": "e1v08",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-V-e1v08-R",
+   "family": "V",
+   "seed": "e1v08",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-V-e1v08-B",
+   "family": "V",
+   "seed": "e1v08",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-Z-e1z01-B",
+   "family": "Z",
+   "seed": "e1z01",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-Z-e1z01-R",
+   "family": "Z",
+   "seed": "e1z01",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-Z-e1z01-D",
+   "family": "Z",
+   "seed": "e1z01",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-Z-e1z02-B",
+   "family": "Z",
+   "seed": "e1z02",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-Z-e1z02-D",
+   "family": "Z",
+   "seed": "e1z02",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-Z-e1z02-R",
+   "family": "Z",
+   "seed": "e1z02",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-Z-e1z03-R",
+   "family": "Z",
+   "seed": "e1z03",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-Z-e1z03-B",
+   "family": "Z",
+   "seed": "e1z03",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-Z-e1z03-D",
+   "family": "Z",
+   "seed": "e1z03",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-Z-e1z04-R",
+   "family": "Z",
+   "seed": "e1z04",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-Z-e1z04-D",
+   "family": "Z",
+   "seed": "e1z04",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-Z-e1z04-B",
+   "family": "Z",
+   "seed": "e1z04",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-Z-e1z05-D",
+   "family": "Z",
+   "seed": "e1z05",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-Z-e1z05-B",
+   "family": "Z",
+   "seed": "e1z05",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-Z-e1z05-R",
+   "family": "Z",
+   "seed": "e1z05",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-Z-e1z06-D",
+   "family": "Z",
+   "seed": "e1z06",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-Z-e1z06-R",
+   "family": "Z",
+   "seed": "e1z06",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-Z-e1z06-B",
+   "family": "Z",
+   "seed": "e1z06",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-Z-e1z07-B",
+   "family": "Z",
+   "seed": "e1z07",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-Z-e1z07-R",
+   "family": "Z",
+   "seed": "e1z07",
+   "arm": "R"
+  },
+  {
+   "id": "eval1-Z-e1z07-D",
+   "family": "Z",
+   "seed": "e1z07",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-Z-e1z08-B",
+   "family": "Z",
+   "seed": "e1z08",
+   "arm": "B"
+  },
+  {
+   "id": "eval1-Z-e1z08-D",
+   "family": "Z",
+   "seed": "e1z08",
+   "arm": "D"
+  },
+  {
+   "id": "eval1-Z-e1z08-R",
+   "family": "Z",
+   "seed": "e1z08",
+   "arm": "R"
+  }
+ ],
+ "arms": {
+  "B": "p0",
+  "R": "r1",
+  "D": "d1"
+ }
+}

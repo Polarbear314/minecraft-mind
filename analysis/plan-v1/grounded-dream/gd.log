@@ -1,0 +1,48 @@
+[gd] 2026-12-05T05:37:24.546Z orchestrator pid 41460
+[gd] 2026-12-05T05:37:24.554Z RUN plan-col1: node.exe gd_arr.js --run C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\grounded-dream\analysis\plan-v1\grounded-dream\plans\run-col1.json
+[gd] 2026-12-05T06:44:21.119Z END plan-col1: exit 0 in 4017s
+[gd] 2026-12-05T06:44:21.123Z STEP c1-collect done: {"attempted":36,"ok":36,"planned":36,"failed":[]}
+[gd] 2026-12-05T06:44:21.162Z RUN states-d1: node.exe states_gd.js d1 p0 22 10 C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c01-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c02-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c03-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c04-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c05-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c06-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c07-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c08-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c09-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c10-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c11-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c12-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c13-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c14-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c15-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c16-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c17-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c18-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c19-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c20-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c21-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c22-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c23-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c24-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c25-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c26-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c27-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col1\col1-T-g1c28-P
+[gd] 2026-12-05T06:44:21.329Z END states-d1: exit 0 in 0s
+[gd] 2026-12-05T06:44:21.331Z STEP c1-states done: {"exit":0,"plan":32}
+[gd] 2026-12-05T06:44:21.337Z RUN dream-d1: node.exe gd_arr.js --dream C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\grounded-dream\analysis\plan-v1\grounded-dream\plans\dream-d1.json
+[gd] 2026-12-05T08:42:00.927Z END dream-d1: exit 0 in 7060s
+[gd] 2026-12-05T08:42:00.947Z STEP c1-dream done: {"exit":0,"probes":456,"ok":372}
+[gd] 2026-12-05T08:42:00.962Z RUN rows-c1: node.exe rows_gd.js 1
+[gd] 2026-12-05T08:42:01.443Z END rows-c1: exit 0 in 0s
+[gd] 2026-12-05T08:42:01.446Z STEP c1-rows done: {"exit":0,"real":{"train":952,"dev":277,"trainByRole":{"survival":875,"gather":77},"devByRole":{"survival":253,"gather":24}},"dream":{"rows":30,"fidelity":{"probes":456,"ok":372,"matched":149,"missing":83,"failed":1,"factual":14}}}
+[gd] 2026-12-05T08:42:01.453Z RUN fit-c1-r1: python.exe train_gd.py 1 R p0 r1
+[gd] 2026-12-05T09:07:12.240Z END fit-c1-r1: exit 0 in 1511s
+[gd] 2026-12-05T09:07:12.244Z STEP c1-fit-R done: {"exit":0,"secs":1511,"integrity":{"shasChanged":true,"finite":true,"gradAllSteps":true,"withinCap":true,"PASS":true},"gpuMinutes":21.5,"registered":true}
+[gd] 2026-12-05T09:07:12.249Z RUN fit-c1-d1: python.exe train_gd.py 1 D p0 d1
+[gd] 2026-12-05T09:32:22.528Z END fit-c1-d1: exit 0 in 1510s
+[gd] 2026-12-05T09:32:22.532Z STEP c1-fit-D done: {"exit":0,"secs":1510,"integrity":{"shasChanged":true,"finite":true,"gradAllSteps":true,"withinCap":true,"PASS":true},"gpuMinutes":21.6,"registered":true}
+[gd] 2026-12-05T09:32:22.539Z RUN plan-eval1: node.exe gd_arr.js --run C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\grounded-dream\analysis\plan-v1\grounded-dream\plans\run-eval1.json
+[gd] 2026-12-05T11:19:56.332Z END plan-eval1: exit 0 in 6454s
+[gd] 2026-12-05T11:19:56.336Z STEP c1-eval done: {"attempted":78,"ok":78,"planned":78,"failed":[]}
+[gd] 2026-12-05T11:19:56.350Z RUN score-eval1: node.exe score_gd.js eval1 D-B D-R R-B
+[gd] 2026-12-05T11:19:56.933Z END score-eval1: exit 0 in 1s
+[gd] 2026-12-05T11:19:56.935Z STEP c1-score done: {"exit":0,"file":"scores/SCORE-eval1.json"}
+[gd] 2026-12-05T11:19:56.946Z STEP c1-decision done: {"cont":true,"why":[]}
+[gd] 2026-12-05T11:19:56.952Z RUN plan-col2: node.exe gd_arr.js --run C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\grounded-dream\analysis\plan-v1\grounded-dream\plans\run-col2.json
+[gd] 2026-12-05T12:02:18.121Z END plan-col2: exit 0 in 2541s
+[gd] 2026-12-05T12:02:18.126Z STEP c2-collect done: {"attempted":24,"ok":24,"planned":24,"failed":[]}
+[gd] 2026-12-05T12:02:18.141Z RUN states-d2: node.exe states_gd.js d2 d1 16 8 C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col2\col2-T-g2c01-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col2\col2-T-g2c02-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col2\col2-T-g2c03-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col2\col2-T-g2c04-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col2\col2-T-g2c05-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col2\col2-T-g2c06-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col2\col2-T-g2c07-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col2\col2-T-g2c08-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col2\col2-T-g2c09-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col2\col2-T-g2c10-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col2\col2-T-g2c11-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col2\col2-T-g2c12-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col2\col2-T-g2c13-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col2\col2-T-g2c14-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col2\col2-T-g2c15-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col2\col2-T-g2c16-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col2\col2-T-g2c17-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\gd-arr\runs\col2\col2-T-g2c18-P
+[gd] 2026-12-05T12:02:18.273Z END states-d2: exit 0 in 0s
+[gd] 2026-12-05T12:02:18.277Z STEP c2-states done: {"exit":0,"plan":24}
+[gd] 2026-12-05T12:02:18.282Z RUN dream-d2: node.exe gd_arr.js --dream C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\grounded-dream\analysis\plan-v1\grounded-dream\plans\dream-d2.json
+[gd] 2026-12-05T13:32:56.972Z END dream-d2: exit 0 in 5439s
+[gd] 2026-12-05T13:32:56.995Z STEP c2-dream done: {"exit":0,"probes":353,"ok":308}
+[gd] 2026-12-05T13:32:57.009Z RUN rows-c2: node.exe rows_gd.js 2
+[gd] 2026-12-05T13:32:57.789Z END rows-c2: exit 0 in 1s
+[gd] 2026-12-05T13:32:57.791Z STEP c2-rows done: {"exit":0,"real":{"train":1599,"dev":446,"trainByRole":{"survival":1482,"gather":117},"devByRole":{"survival":411,"gather":35}},"dream":{"rows":52,"fidelity":{"probes":809,"ok":680,"matched":278,"missing":128,"failed":1,"factual":24}}}
+[gd] 2026-12-05T13:32:57.797Z RUN fit-c2-d2: python.exe train_gd.py 2 D d1 d2
+[gd] 2026-12-05T14:09:21.953Z END fit-c2-d2: exit 0 in 2184s
+[gd] 2026-12-05T14:09:21.957Z STEP c2-fit-D done: {"exit":0,"secs":2184,"integrity":{"shasChanged":true,"finite":true,"gradAllSteps":true,"withinCap":true,"PASS":true},"gpuMinutes":32.6,"registered":true}
+[gd] 2026-12-05T14:09:21.963Z RUN plan-eval2: node.exe gd_arr.js --run C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\grounded-dream\analysis\plan-v1\grounded-dream\plans\run-eval2.json
+[gd] 2026-12-05T15:33:20.932Z END plan-eval2: exit 0 in 5039s
+[gd] 2026-12-05T15:33:20.939Z STEP c2-eval done: {"attempted":60,"ok":59,"planned":60,"failed":["eval2-V-e2v06-D2"]}
+[gd] 2026-12-05T15:33:20.956Z RUN score-eval2: node.exe score_gd.js eval2 D2-D1 D2-B D1-B
+[gd] 2026-12-05T15:33:21.162Z END score-eval2: exit 0 in 0s
+[gd] 2026-12-05T15:33:21.163Z STEP c2-score done: {"exit":0,"file":"scores/SCORE-eval2.json"}
+[gd] 2026-12-05T15:33:21.165Z GD COMPLETE
