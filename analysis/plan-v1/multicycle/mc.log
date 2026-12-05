@@ -47,3 +47,7 @@
 [mc] 2026-12-04T20:30:26.157Z RUN ret-score-mc3-f1 node.exe mc_ret.js score {"MC_CAND":"mc3","MC_REF":"f1","MC_SEED":"4297"}
 [mc] 2026-12-04T20:30:29.257Z END ret-score-mc3-f1 exit 0 in 3s
 [mc] 2026-12-04T20:30:29.490Z RUN nat node.exe mc_nat.js --run C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\multicycle\analysis\plan-v1\multicycle\plans\nat.json {"MC_FINAL":"mc3"}
+[mc] 2026-12-05T00:55:12.338Z END nat exit 0 in 15883s
+[mc] 2026-12-05T00:55:12.359Z RUN nat-score node.exe mc_score.js verdict nat C F {"MC_FINAL":"mc3"}
+[mc] 2026-12-05T00:55:13.429Z END nat-score exit 0 in 1s
+[mc] 2026-12-05T00:55:14.005Z MC COMPLETE

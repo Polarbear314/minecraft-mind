@@ -1,5 +1,5 @@
 {
- "status": "RUNNING",
+ "status": "COMPLETE",
  "frozenAt": "2026-12-04T02:25:38.981Z",
  "cycles": {
   "1": {
@@ -491,6 +491,11 @@
     "D": 0,
     "F1": 0
    }
+  },
+  "nat": {
+   "scored": true,
+   "file": "GAMEPLAY-SCORE-nat.json"
   }
- }
+ },
+ "completedAt": "2026-12-05T00:55:14.003Z"
 }
