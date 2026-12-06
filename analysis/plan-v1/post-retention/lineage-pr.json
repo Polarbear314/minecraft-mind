@@ -1,0 +1,46 @@
+{
+ "note": "PR lineage (post-retention follow-on). p0 and d2 copied byte-identically from DR lineage-dr.json; c0 is a COMPOSITE checkpoint (no training): p0 Survival (mc3) + d2 Gather. New tags are added only by train_pr.py.",
+ "tags": {
+  "p0": {
+   "survival": {
+    "file": "survival-mc-mc3.pt",
+    "sha": "e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5"
+   },
+   "gather": {
+    "file": "gather-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "parent": null
+  },
+  "d2": {
+   "survival": {
+    "file": "survival-gd-d2.pt",
+    "sha": "f49fcb1c67138024c7bfd34547cdac7ca19129a0c7a55186ce4cff81ec7bdeb8"
+   },
+   "gather": {
+    "file": "gather-gd-d2.pt",
+    "sha": "674bdbcc8ae33fc49503156a96ff24eb97e9112a6a7cecc0ea2fa5dfc68ac17c"
+   },
+   "parent": "d1",
+   "arm": "D",
+   "cycle": 2,
+   "registeredAt": "2026-12-05T14:09:20Z"
+  },
+  "c0": {
+   "survival": {
+    "file": "survival-mc-mc3.pt",
+    "sha": "e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5"
+   },
+   "gather": {
+    "file": "gather-gd-d2.pt",
+    "sha": "674bdbcc8ae33fc49503156a96ff24eb97e9112a6a7cecc0ea2fa5dfc68ac17c"
+   },
+   "parent": null,
+   "composite": {
+    "survivalFrom": "p0",
+    "gatherFrom": "d2"
+   },
+   "registeredAt": "2026-12-06T09:55:00Z"
+  }
+ }
+}

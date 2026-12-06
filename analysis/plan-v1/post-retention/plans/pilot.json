@@ -1,0 +1,2 @@
+{ "name": "pilot", "split": "engineering", "sample": false, "arms": { "C0": "c0" },
+  "episodes": [ { "id": "pilot-T-prp01-C0", "family": "T", "seed": "prp01", "arm": "C0" } ] }

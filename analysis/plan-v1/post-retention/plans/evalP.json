@@ -1,0 +1,1574 @@
+{
+ "name": "evalP",
+ "split": "evaluation",
+ "sample": false,
+ "arms": {
+  "P0": "p0",
+  "D2": "d2",
+  "C0": "c0",
+  "C1": "c1",
+  "CR": "cr"
+ },
+ "episodes": [
+  {
+   "id": "evalP-T-pt01-P0",
+   "family": "T",
+   "seed": "pt01",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt01-D2",
+   "family": "T",
+   "seed": "pt01",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt01-C0",
+   "family": "T",
+   "seed": "pt01",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt01-C1",
+   "family": "T",
+   "seed": "pt01",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt01-CR",
+   "family": "T",
+   "seed": "pt01",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt02-D2",
+   "family": "T",
+   "seed": "pt02",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt02-C1",
+   "family": "T",
+   "seed": "pt02",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt02-P0",
+   "family": "T",
+   "seed": "pt02",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt02-CR",
+   "family": "T",
+   "seed": "pt02",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt02-C0",
+   "family": "T",
+   "seed": "pt02",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt03-C1",
+   "family": "T",
+   "seed": "pt03",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt03-P0",
+   "family": "T",
+   "seed": "pt03",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt03-C0",
+   "family": "T",
+   "seed": "pt03",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt03-D2",
+   "family": "T",
+   "seed": "pt03",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt03-CR",
+   "family": "T",
+   "seed": "pt03",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt04-CR",
+   "family": "T",
+   "seed": "pt04",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt04-C0",
+   "family": "T",
+   "seed": "pt04",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt04-D2",
+   "family": "T",
+   "seed": "pt04",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt04-C1",
+   "family": "T",
+   "seed": "pt04",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt04-P0",
+   "family": "T",
+   "seed": "pt04",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt05-D2",
+   "family": "T",
+   "seed": "pt05",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt05-P0",
+   "family": "T",
+   "seed": "pt05",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt05-CR",
+   "family": "T",
+   "seed": "pt05",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt05-C0",
+   "family": "T",
+   "seed": "pt05",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt05-C1",
+   "family": "T",
+   "seed": "pt05",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt06-C0",
+   "family": "T",
+   "seed": "pt06",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt06-C1",
+   "family": "T",
+   "seed": "pt06",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt06-CR",
+   "family": "T",
+   "seed": "pt06",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt06-D2",
+   "family": "T",
+   "seed": "pt06",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt06-P0",
+   "family": "T",
+   "seed": "pt06",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt07-CR",
+   "family": "T",
+   "seed": "pt07",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt07-D2",
+   "family": "T",
+   "seed": "pt07",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt07-P0",
+   "family": "T",
+   "seed": "pt07",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt07-C0",
+   "family": "T",
+   "seed": "pt07",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt07-C1",
+   "family": "T",
+   "seed": "pt07",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt08-P0",
+   "family": "T",
+   "seed": "pt08",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt08-CR",
+   "family": "T",
+   "seed": "pt08",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt08-D2",
+   "family": "T",
+   "seed": "pt08",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt08-C1",
+   "family": "T",
+   "seed": "pt08",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt08-C0",
+   "family": "T",
+   "seed": "pt08",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt09-C0",
+   "family": "T",
+   "seed": "pt09",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt09-D2",
+   "family": "T",
+   "seed": "pt09",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt09-C1",
+   "family": "T",
+   "seed": "pt09",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt09-P0",
+   "family": "T",
+   "seed": "pt09",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt09-CR",
+   "family": "T",
+   "seed": "pt09",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt10-C1",
+   "family": "T",
+   "seed": "pt10",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt10-CR",
+   "family": "T",
+   "seed": "pt10",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt10-D2",
+   "family": "T",
+   "seed": "pt10",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt10-C0",
+   "family": "T",
+   "seed": "pt10",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt10-P0",
+   "family": "T",
+   "seed": "pt10",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt11-P0",
+   "family": "T",
+   "seed": "pt11",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt11-C0",
+   "family": "T",
+   "seed": "pt11",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt11-CR",
+   "family": "T",
+   "seed": "pt11",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt11-D2",
+   "family": "T",
+   "seed": "pt11",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt11-C1",
+   "family": "T",
+   "seed": "pt11",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt12-D2",
+   "family": "T",
+   "seed": "pt12",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt12-CR",
+   "family": "T",
+   "seed": "pt12",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt12-C1",
+   "family": "T",
+   "seed": "pt12",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt12-C0",
+   "family": "T",
+   "seed": "pt12",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt12-P0",
+   "family": "T",
+   "seed": "pt12",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt13-C1",
+   "family": "T",
+   "seed": "pt13",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt13-C0",
+   "family": "T",
+   "seed": "pt13",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt13-P0",
+   "family": "T",
+   "seed": "pt13",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt13-D2",
+   "family": "T",
+   "seed": "pt13",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt13-CR",
+   "family": "T",
+   "seed": "pt13",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt14-P0",
+   "family": "T",
+   "seed": "pt14",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt14-D2",
+   "family": "T",
+   "seed": "pt14",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt14-C0",
+   "family": "T",
+   "seed": "pt14",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt14-CR",
+   "family": "T",
+   "seed": "pt14",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt14-C1",
+   "family": "T",
+   "seed": "pt14",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt15-D2",
+   "family": "T",
+   "seed": "pt15",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt15-C1",
+   "family": "T",
+   "seed": "pt15",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt15-C0",
+   "family": "T",
+   "seed": "pt15",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt15-P0",
+   "family": "T",
+   "seed": "pt15",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt15-CR",
+   "family": "T",
+   "seed": "pt15",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt16-C1",
+   "family": "T",
+   "seed": "pt16",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt16-P0",
+   "family": "T",
+   "seed": "pt16",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt16-C0",
+   "family": "T",
+   "seed": "pt16",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt16-CR",
+   "family": "T",
+   "seed": "pt16",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt16-D2",
+   "family": "T",
+   "seed": "pt16",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt17-CR",
+   "family": "T",
+   "seed": "pt17",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt17-C0",
+   "family": "T",
+   "seed": "pt17",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt17-C1",
+   "family": "T",
+   "seed": "pt17",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt17-P0",
+   "family": "T",
+   "seed": "pt17",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt17-D2",
+   "family": "T",
+   "seed": "pt17",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt18-D2",
+   "family": "T",
+   "seed": "pt18",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt18-P0",
+   "family": "T",
+   "seed": "pt18",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt18-CR",
+   "family": "T",
+   "seed": "pt18",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt18-C1",
+   "family": "T",
+   "seed": "pt18",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt18-C0",
+   "family": "T",
+   "seed": "pt18",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt19-C0",
+   "family": "T",
+   "seed": "pt19",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt19-CR",
+   "family": "T",
+   "seed": "pt19",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt19-P0",
+   "family": "T",
+   "seed": "pt19",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt19-D2",
+   "family": "T",
+   "seed": "pt19",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt19-C1",
+   "family": "T",
+   "seed": "pt19",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt20-CR",
+   "family": "T",
+   "seed": "pt20",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt20-D2",
+   "family": "T",
+   "seed": "pt20",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt20-P0",
+   "family": "T",
+   "seed": "pt20",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt20-C1",
+   "family": "T",
+   "seed": "pt20",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt20-C0",
+   "family": "T",
+   "seed": "pt20",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt21-P0",
+   "family": "T",
+   "seed": "pt21",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt21-CR",
+   "family": "T",
+   "seed": "pt21",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt21-C0",
+   "family": "T",
+   "seed": "pt21",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt21-D2",
+   "family": "T",
+   "seed": "pt21",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt21-C1",
+   "family": "T",
+   "seed": "pt21",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt22-C0",
+   "family": "T",
+   "seed": "pt22",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt22-D2",
+   "family": "T",
+   "seed": "pt22",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt22-C1",
+   "family": "T",
+   "seed": "pt22",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt22-CR",
+   "family": "T",
+   "seed": "pt22",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt22-P0",
+   "family": "T",
+   "seed": "pt22",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt23-C1",
+   "family": "T",
+   "seed": "pt23",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt23-CR",
+   "family": "T",
+   "seed": "pt23",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt23-C0",
+   "family": "T",
+   "seed": "pt23",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt23-P0",
+   "family": "T",
+   "seed": "pt23",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt23-D2",
+   "family": "T",
+   "seed": "pt23",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt24-P0",
+   "family": "T",
+   "seed": "pt24",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt24-C0",
+   "family": "T",
+   "seed": "pt24",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt24-CR",
+   "family": "T",
+   "seed": "pt24",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt24-C1",
+   "family": "T",
+   "seed": "pt24",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt24-D2",
+   "family": "T",
+   "seed": "pt24",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt25-C0",
+   "family": "T",
+   "seed": "pt25",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt25-P0",
+   "family": "T",
+   "seed": "pt25",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt25-D2",
+   "family": "T",
+   "seed": "pt25",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt25-C1",
+   "family": "T",
+   "seed": "pt25",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt25-CR",
+   "family": "T",
+   "seed": "pt25",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt26-C1",
+   "family": "T",
+   "seed": "pt26",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt26-C0",
+   "family": "T",
+   "seed": "pt26",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt26-P0",
+   "family": "T",
+   "seed": "pt26",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt26-CR",
+   "family": "T",
+   "seed": "pt26",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt26-D2",
+   "family": "T",
+   "seed": "pt26",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt27-P0",
+   "family": "T",
+   "seed": "pt27",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt27-D2",
+   "family": "T",
+   "seed": "pt27",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt27-C1",
+   "family": "T",
+   "seed": "pt27",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt27-C0",
+   "family": "T",
+   "seed": "pt27",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt27-CR",
+   "family": "T",
+   "seed": "pt27",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt28-D2",
+   "family": "T",
+   "seed": "pt28",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt28-C1",
+   "family": "T",
+   "seed": "pt28",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt28-C0",
+   "family": "T",
+   "seed": "pt28",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt28-CR",
+   "family": "T",
+   "seed": "pt28",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt28-P0",
+   "family": "T",
+   "seed": "pt28",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt29-C1",
+   "family": "T",
+   "seed": "pt29",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt29-P0",
+   "family": "T",
+   "seed": "pt29",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-T-pt29-CR",
+   "family": "T",
+   "seed": "pt29",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt29-D2",
+   "family": "T",
+   "seed": "pt29",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt29-C0",
+   "family": "T",
+   "seed": "pt29",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt30-CR",
+   "family": "T",
+   "seed": "pt30",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-T-pt30-C0",
+   "family": "T",
+   "seed": "pt30",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-T-pt30-C1",
+   "family": "T",
+   "seed": "pt30",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-T-pt30-D2",
+   "family": "T",
+   "seed": "pt30",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-T-pt30-P0",
+   "family": "T",
+   "seed": "pt30",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-V-pv01-D2",
+   "family": "V",
+   "seed": "pv01",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-V-pv01-C0",
+   "family": "V",
+   "seed": "pv01",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-V-pv01-P0",
+   "family": "V",
+   "seed": "pv01",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-V-pv01-C1",
+   "family": "V",
+   "seed": "pv01",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-V-pv01-CR",
+   "family": "V",
+   "seed": "pv01",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-V-pv02-C0",
+   "family": "V",
+   "seed": "pv02",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-V-pv02-CR",
+   "family": "V",
+   "seed": "pv02",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-V-pv02-P0",
+   "family": "V",
+   "seed": "pv02",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-V-pv02-C1",
+   "family": "V",
+   "seed": "pv02",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-V-pv02-D2",
+   "family": "V",
+   "seed": "pv02",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-V-pv03-CR",
+   "family": "V",
+   "seed": "pv03",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-V-pv03-D2",
+   "family": "V",
+   "seed": "pv03",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-V-pv03-C0",
+   "family": "V",
+   "seed": "pv03",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-V-pv03-P0",
+   "family": "V",
+   "seed": "pv03",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-V-pv03-C1",
+   "family": "V",
+   "seed": "pv03",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-V-pv04-P0",
+   "family": "V",
+   "seed": "pv04",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-V-pv04-CR",
+   "family": "V",
+   "seed": "pv04",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-V-pv04-C0",
+   "family": "V",
+   "seed": "pv04",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-V-pv04-C1",
+   "family": "V",
+   "seed": "pv04",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-V-pv04-D2",
+   "family": "V",
+   "seed": "pv04",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-V-pv05-C0",
+   "family": "V",
+   "seed": "pv05",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-V-pv05-D2",
+   "family": "V",
+   "seed": "pv05",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-V-pv05-CR",
+   "family": "V",
+   "seed": "pv05",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-V-pv05-P0",
+   "family": "V",
+   "seed": "pv05",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-V-pv05-C1",
+   "family": "V",
+   "seed": "pv05",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-V-pv06-C1",
+   "family": "V",
+   "seed": "pv06",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-V-pv06-CR",
+   "family": "V",
+   "seed": "pv06",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-V-pv06-C0",
+   "family": "V",
+   "seed": "pv06",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-V-pv06-D2",
+   "family": "V",
+   "seed": "pv06",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-V-pv06-P0",
+   "family": "V",
+   "seed": "pv06",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-V-pv07-P0",
+   "family": "V",
+   "seed": "pv07",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-V-pv07-C1",
+   "family": "V",
+   "seed": "pv07",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-V-pv07-D2",
+   "family": "V",
+   "seed": "pv07",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-V-pv07-C0",
+   "family": "V",
+   "seed": "pv07",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-V-pv07-CR",
+   "family": "V",
+   "seed": "pv07",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-V-pv08-C0",
+   "family": "V",
+   "seed": "pv08",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-V-pv08-P0",
+   "family": "V",
+   "seed": "pv08",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-V-pv08-D2",
+   "family": "V",
+   "seed": "pv08",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-V-pv08-CR",
+   "family": "V",
+   "seed": "pv08",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-V-pv08-C1",
+   "family": "V",
+   "seed": "pv08",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-V-pv09-C1",
+   "family": "V",
+   "seed": "pv09",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-V-pv09-C0",
+   "family": "V",
+   "seed": "pv09",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-V-pv09-D2",
+   "family": "V",
+   "seed": "pv09",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-V-pv09-P0",
+   "family": "V",
+   "seed": "pv09",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-V-pv09-CR",
+   "family": "V",
+   "seed": "pv09",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-V-pv10-P0",
+   "family": "V",
+   "seed": "pv10",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-V-pv10-D2",
+   "family": "V",
+   "seed": "pv10",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-V-pv10-C1",
+   "family": "V",
+   "seed": "pv10",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-V-pv10-CR",
+   "family": "V",
+   "seed": "pv10",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-V-pv10-C0",
+   "family": "V",
+   "seed": "pv10",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-Z-pz01-D2",
+   "family": "Z",
+   "seed": "pz01",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-Z-pz01-C1",
+   "family": "Z",
+   "seed": "pz01",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-Z-pz01-CR",
+   "family": "Z",
+   "seed": "pz01",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-Z-pz01-P0",
+   "family": "Z",
+   "seed": "pz01",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-Z-pz01-C0",
+   "family": "Z",
+   "seed": "pz01",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-Z-pz02-C1",
+   "family": "Z",
+   "seed": "pz02",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-Z-pz02-P0",
+   "family": "Z",
+   "seed": "pz02",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-Z-pz02-CR",
+   "family": "Z",
+   "seed": "pz02",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-Z-pz02-C0",
+   "family": "Z",
+   "seed": "pz02",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-Z-pz02-D2",
+   "family": "Z",
+   "seed": "pz02",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-Z-pz03-CR",
+   "family": "Z",
+   "seed": "pz03",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-Z-pz03-C1",
+   "family": "Z",
+   "seed": "pz03",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-Z-pz03-P0",
+   "family": "Z",
+   "seed": "pz03",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-Z-pz03-D2",
+   "family": "Z",
+   "seed": "pz03",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-Z-pz03-C0",
+   "family": "Z",
+   "seed": "pz03",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-Z-pz04-D2",
+   "family": "Z",
+   "seed": "pz04",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-Z-pz04-C0",
+   "family": "Z",
+   "seed": "pz04",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-Z-pz04-P0",
+   "family": "Z",
+   "seed": "pz04",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-Z-pz04-CR",
+   "family": "Z",
+   "seed": "pz04",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-Z-pz04-C1",
+   "family": "Z",
+   "seed": "pz04",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-Z-pz05-C0",
+   "family": "Z",
+   "seed": "pz05",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-Z-pz05-CR",
+   "family": "Z",
+   "seed": "pz05",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-Z-pz05-D2",
+   "family": "Z",
+   "seed": "pz05",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-Z-pz05-P0",
+   "family": "Z",
+   "seed": "pz05",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-Z-pz05-C1",
+   "family": "Z",
+   "seed": "pz05",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-Z-pz06-CR",
+   "family": "Z",
+   "seed": "pz06",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-Z-pz06-D2",
+   "family": "Z",
+   "seed": "pz06",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-Z-pz06-C0",
+   "family": "Z",
+   "seed": "pz06",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-Z-pz06-C1",
+   "family": "Z",
+   "seed": "pz06",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-Z-pz06-P0",
+   "family": "Z",
+   "seed": "pz06",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-Z-pz07-P0",
+   "family": "Z",
+   "seed": "pz07",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-Z-pz07-CR",
+   "family": "Z",
+   "seed": "pz07",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-Z-pz07-C1",
+   "family": "Z",
+   "seed": "pz07",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-Z-pz07-D2",
+   "family": "Z",
+   "seed": "pz07",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-Z-pz07-C0",
+   "family": "Z",
+   "seed": "pz07",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-Z-pz08-C0",
+   "family": "Z",
+   "seed": "pz08",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-Z-pz08-D2",
+   "family": "Z",
+   "seed": "pz08",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-Z-pz08-CR",
+   "family": "Z",
+   "seed": "pz08",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-Z-pz08-C1",
+   "family": "Z",
+   "seed": "pz08",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-Z-pz08-P0",
+   "family": "Z",
+   "seed": "pz08",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-Z-pz09-CR",
+   "family": "Z",
+   "seed": "pz09",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-Z-pz09-P0",
+   "family": "Z",
+   "seed": "pz09",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-Z-pz09-D2",
+   "family": "Z",
+   "seed": "pz09",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-Z-pz09-C0",
+   "family": "Z",
+   "seed": "pz09",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-Z-pz09-C1",
+   "family": "Z",
+   "seed": "pz09",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-Z-pz10-P0",
+   "family": "Z",
+   "seed": "pz10",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-Z-pz10-C1",
+   "family": "Z",
+   "seed": "pz10",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-Z-pz10-D2",
+   "family": "Z",
+   "seed": "pz10",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-Z-pz10-CR",
+   "family": "Z",
+   "seed": "pz10",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-Z-pz10-C0",
+   "family": "Z",
+   "seed": "pz10",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-Z-pz11-C0",
+   "family": "Z",
+   "seed": "pz11",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-Z-pz11-P0",
+   "family": "Z",
+   "seed": "pz11",
+   "arm": "P0"
+  },
+  {
+   "id": "evalP-Z-pz11-C1",
+   "family": "Z",
+   "seed": "pz11",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-Z-pz11-D2",
+   "family": "Z",
+   "seed": "pz11",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-Z-pz11-CR",
+   "family": "Z",
+   "seed": "pz11",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-Z-pz12-C1",
+   "family": "Z",
+   "seed": "pz12",
+   "arm": "C1"
+  },
+  {
+   "id": "evalP-Z-pz12-C0",
+   "family": "Z",
+   "seed": "pz12",
+   "arm": "C0"
+  },
+  {
+   "id": "evalP-Z-pz12-D2",
+   "family": "Z",
+   "seed": "pz12",
+   "arm": "D2"
+  },
+  {
+   "id": "evalP-Z-pz12-CR",
+   "family": "Z",
+   "seed": "pz12",
+   "arm": "CR"
+  },
+  {
+   "id": "evalP-Z-pz12-P0",
+   "family": "Z",
+   "seed": "pz12",
+   "arm": "P0"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "frozenAt": "2026-12-06T10:13:03.776Z",
+ "files": {
+  "PROTOCOL.md": "26c32b0e0daeb0aa6a6a4d7c46e9bfb506c1969462424c28cd50f554c5e32c9c",
+  "make_pr.js": "a4db32b5977ce4806174ab2623806b21fc19da24695bbd781cae30fcb669ffbb",
+  "pr_arr.js": "636050a466267820d56774fbdbbe43c1dc2db7cbf90afeabc5dce1ff5891939b",
+  "train_pr.py": "2671b97c8257696b22c32793c9967876c5bc6002ce38d0a6c9fc93c53bc8d794",
+  "states_pr.js": "8d03d28b70fcb1594c7e6f4550246db8ae3a8a5697eee1208736169fec4df6f7",
+  "rows_pr.js": "e159859c1fe88284a1a3f0a980524b0fabcf9b2cd598cfe2eebca7766a63a8e0",
+  "score_pr.js": "9d1b886949264f0574140240ac28961a14e43e59570e5ce3f4dd916ee7be2e85",
+  "run_pr.js": "828b99fa56af19491b0b513921e0a7811457d6de1143dfdc2aca1e5fb7c9b735",
+  "mk_plans_pr.js": "ed13d4d1151c7fc9f6175672eaae939b6e2e7f8f759eae77171826bd9783ee4a",
+  "splits.json": "892d9ff6dd61cf9970175c99ffa33b4b955af909302a6c6aee32cdef3d9911bb",
+  "plans/col4.json": "78b7788c261f4684c8706ac01645d0dc17f4eb0ada63d1d040fd0d51c2c6efe2"
+ },
+ "gpuMinutesBeforeFreeze": 9.6,
+ "creatures": {
+  "p0": {
+   "survival": {
+    "file": "survival-mc-mc3.pt",
+    "sha": "e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5"
+   },
+   "gather": {
+    "file": "gather-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "parent": null
+  },
+  "d2": {
+   "survival": {
+    "file": "survival-gd-d2.pt",
+    "sha": "f49fcb1c67138024c7bfd34547cdac7ca19129a0c7a55186ce4cff81ec7bdeb8"
+   },
+   "gather": {
+    "file": "gather-gd-d2.pt",
+    "sha": "674bdbcc8ae33fc49503156a96ff24eb97e9112a6a7cecc0ea2fa5dfc68ac17c"
+   },
+   "parent": "d1",
+   "arm": "D",
+   "cycle": 2,
+   "registeredAt": "2026-12-05T14:09:20Z"
+  },
+  "c0": {
+   "survival": {
+    "file": "survival-mc-mc3.pt",
+    "sha": "e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5"
+   },
+   "gather": {
+    "file": "gather-gd-d2.pt",
+    "sha": "674bdbcc8ae33fc49503156a96ff24eb97e9112a6a7cecc0ea2fa5dfc68ac17c"
+   },
+   "parent": null,
+   "composite": {
+    "survivalFrom": "p0",
+    "gatherFrom": "d2"
+   },
+   "registeredAt": "2026-12-06T09:55:00Z"
+  }
+ },
+ "agentTree": "62b2d427bc11300b5a4a01d0186c2caa4dd335c4cd1fecb49221b5792858af0e"
+}

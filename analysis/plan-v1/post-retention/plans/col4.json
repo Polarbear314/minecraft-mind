@@ -1,0 +1,155 @@
+{
+ "name": "col4",
+ "split": "collection",
+ "sample": true,
+ "snapshot": true,
+ "arms": {
+  "P": "c0"
+ },
+ "episodes": [
+  {
+   "id": "col4-T-pc401-P",
+   "family": "T",
+   "seed": "pc401",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc402-P",
+   "family": "T",
+   "seed": "pc402",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc403-P",
+   "family": "T",
+   "seed": "pc403",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc404-P",
+   "family": "T",
+   "seed": "pc404",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc405-P",
+   "family": "T",
+   "seed": "pc405",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc406-P",
+   "family": "T",
+   "seed": "pc406",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc407-P",
+   "family": "T",
+   "seed": "pc407",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc408-P",
+   "family": "T",
+   "seed": "pc408",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc409-P",
+   "family": "T",
+   "seed": "pc409",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc410-P",
+   "family": "T",
+   "seed": "pc410",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc411-P",
+   "family": "T",
+   "seed": "pc411",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc412-P",
+   "family": "T",
+   "seed": "pc412",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc413-P",
+   "family": "T",
+   "seed": "pc413",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc414-P",
+   "family": "T",
+   "seed": "pc414",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc415-P",
+   "family": "T",
+   "seed": "pc415",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc416-P",
+   "family": "T",
+   "seed": "pc416",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc417-P",
+   "family": "T",
+   "seed": "pc417",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc418-P",
+   "family": "T",
+   "seed": "pc418",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc419-P",
+   "family": "T",
+   "seed": "pc419",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc420-P",
+   "family": "T",
+   "seed": "pc420",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc421-P",
+   "family": "T",
+   "seed": "pc421",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc422-P",
+   "family": "T",
+   "seed": "pc422",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc423-P",
+   "family": "T",
+   "seed": "pc423",
+   "arm": "P"
+  },
+  {
+   "id": "col4-T-pc424-P",
+   "family": "T",
+   "seed": "pc424",
+   "arm": "P"
+  }
+ ]
+}

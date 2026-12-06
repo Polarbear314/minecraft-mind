@@ -15,3 +15,5 @@
 ## Log
 - 12-06 00:10Z: queued. DR at step A-arena-d2-s1.
 - 12-06 00:40Z: read-only preliminary diagnosis written (`DIAG-prelim.md`, `diag/`). Arena d2 vs s1 (8484) finished INCONCLUSIVE (DR's result, not re-scored).
+- 12-06 09:49:27Z: DR logged `DR COMPLETE` (no stop, no error). Release verified at 09:50Z: no java or node processes, no DR locks or write.lock, ports only TIME_WAIT, GPU only desktop apps.
+- 12-06 ~10:00Z: **PR ADOPTED AND STARTED** by the same session. Status moves from QUEUED to RUNNING (see PROTOCOL.md once frozen).
