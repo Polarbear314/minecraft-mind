@@ -77,6 +77,34 @@
    },
    "parent": null,
    "ref": true
+  },
+  "r3": {
+   "survival": {
+    "file": "survival-dr-r3.pt",
+    "sha": "fbd1efb2c0a76abba1b3d65b724926e4c0dacb224a502c798ddb3f199f9d6266"
+   },
+   "gather": {
+    "file": "gather-dr-r3.pt",
+    "sha": "bc00bc65158e26e18a5868a61393cc0450dd80db4feb18aa87a29e15d3c2ca8e"
+   },
+   "parent": "p0",
+   "arm": "R",
+   "cycle": 3,
+   "registeredAt": "2026-12-06T04:18:02Z"
+  },
+  "d3": {
+   "survival": {
+    "file": "survival-dr-d3.pt",
+    "sha": "39fde6c22d38edc1ec7bc41759dd5830b8e1ad3585c118b73855fdf93a81b244"
+   },
+   "gather": {
+    "file": "gather-dr-d3.pt",
+    "sha": "46e753d23916f23066f94a97a8b852aae4b59de3dddaf92d5d6454c1f395f913"
+   },
+   "parent": "p0",
+   "arm": "D",
+   "cycle": 3,
+   "registeredAt": "2026-12-06T04:53:41Z"
   }
  }
 }

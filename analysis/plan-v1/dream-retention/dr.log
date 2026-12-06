@@ -1,0 +1,53 @@
+[dr] 2026-12-05T18:48:24.098Z orchestrator pid 32596
+[dr] 2026-12-05T18:48:24.106Z RUN plan-evalA: node.exe dr_arr.js --run C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\dream-retention\analysis\plan-v1\dream-retention\plans\evalA.json
+[dr] 2026-12-05T23:13:38.322Z END plan-evalA: exit 0 in 15914s
+[dr] 2026-12-05T23:13:38.327Z STEP A-eval done: {"attempted":180,"ok":179,"planned":180,"failed":["evalA-Z-daz03-S"]}
+[dr] 2026-12-05T23:13:38.340Z RUN score-evalA: node.exe score_dr.js evalA D2-D1,D2-B Z:D2-B,Z:D2-S,Z:D1-B,Z:B-A
+[dr] 2026-12-05T23:13:42.663Z END score-evalA: exit 0 in 4s
+[dr] 2026-12-05T23:13:42.666Z STEP A-score done: {"exit":0,"file":"scores/SCORE-evalA.json"}
+[dr] 2026-12-05T23:13:42.671Z RUN arena-d2-vs-s1-8484: node.exe dr_ret.js run
+[dr] 2026-12-06T00:10:01.033Z END arena-d2-vs-s1-8484: exit 0 in 3378s
+[dr] 2026-12-06T00:10:01.036Z RUN arena-score-d2-vs-s1-8484: node.exe dr_ret.js score
+[dr] 2026-12-06T00:10:01.284Z END arena-score-d2-vs-s1-8484: exit 0 in 0s
+[dr] 2026-12-06T00:10:01.287Z STEP A-arena-d2-s1 done: {"exit":0,"complete":true,"failed":null,"score":{"verdict":"INCONCLUSIVE","meanDiff":0.8003125,"upper95":1.5245629048439922,"lower95":0.0760620951560077,"damage":{"d2":4.010416666666667,"s1":3.210104166666667}}}
+[dr] 2026-12-06T00:10:01.295Z RUN arena-d2-vs-mc3-8585: node.exe dr_ret.js run
+[dr] 2026-12-06T01:06:05.079Z END arena-d2-vs-mc3-8585: exit 0 in 3364s
+[dr] 2026-12-06T01:06:05.082Z RUN arena-score-d2-vs-mc3-8585: node.exe dr_ret.js score
+[dr] 2026-12-06T01:06:05.320Z END arena-score-d2-vs-mc3-8585: exit 0 in 0s
+[dr] 2026-12-06T01:06:05.323Z STEP A-arena-d2-mc3 done: {"exit":0,"complete":true,"failed":null,"score":{"verdict":"RETAINED","meanDiff":-0.2621875,"upper95":0.6140623450270934,"lower95":-1.1384373450270935,"damage":{"d2":3.1701041666666665,"mc3":3.432291666666666}}}
+[dr] 2026-12-06T01:06:05.339Z STEP A-decision done: {"parent":"p0","why":["zombie NOT RETAINED"]}
+[dr] 2026-12-06T01:06:05.347Z RUN plan-col3: node.exe dr_arr.js --run C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\dream-retention\analysis\plan-v1\dream-retention\plans\col3.json
+[dr] 2026-12-06T01:52:07.770Z END plan-col3: exit 0 in 2762s
+[dr] 2026-12-06T01:52:07.775Z STEP c3-collect done: {"attempted":24,"ok":24,"planned":24,"failed":[]}
+[dr] 2026-12-06T01:52:07.794Z RUN states-d3: node.exe states_dr.js d3 p0 16 8 C:\Users\hrisch\Documents\minecraft-mind\sandbox\dr-arr\runs\col3\col3-T-dc301-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\dr-arr\runs\col3\col3-T-dc302-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\dr-arr\runs\col3\col3-T-dc303-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\dr-arr\runs\col3\col3-T-dc304-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\dr-arr\runs\col3\col3-T-dc305-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\dr-arr\runs\col3\col3-T-dc306-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\dr-arr\runs\col3\col3-T-dc307-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\dr-arr\runs\col3\col3-T-dc308-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\dr-arr\runs\col3\col3-T-dc309-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\dr-arr\runs\col3\col3-T-dc310-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\dr-arr\runs\col3\col3-T-dc311-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\dr-arr\runs\col3\col3-T-dc312-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\dr-arr\runs\col3\col3-T-dc313-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\dr-arr\runs\col3\col3-T-dc314-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\dr-arr\runs\col3\col3-T-dc315-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\dr-arr\runs\col3\col3-T-dc316-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\dr-arr\runs\col3\col3-T-dc317-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\dr-arr\runs\col3\col3-T-dc318-P
+[dr] 2026-12-06T01:52:07.909Z END states-d3: exit 0 in 0s
+[dr] 2026-12-06T01:52:07.914Z STEP c3-states done: {"exit":0,"states":24,"withSnapshot":24}
+[dr] 2026-12-06T01:52:07.928Z RUN dream-d3: node.exe dr_arr.js --dream C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\dream-retention\analysis\plan-v1\dream-retention\plans\dream-d3.json
+[dr] 2026-12-06T03:36:38.875Z END dream-d3: exit 0 in 6271s
+[dr] 2026-12-06T03:36:38.893Z STEP c3-dream done: {"exit":0,"probes":357,"ok":347,"failed":1}
+[dr] 2026-12-06T03:36:38.917Z RUN rows-c3: node.exe rows_dr.js
+[dr] 2026-12-06T03:36:39.921Z END rows-c3: exit 0 in 1s
+[dr] 2026-12-06T03:36:39.923Z STEP c3-rows done: {"exit":0,"real":{"train":2174,"dev":644,"trainByRole":{"survival":2013,"gather":161},"devByRole":{"survival":594,"gather":50}},"dream":{"rows":93,"perDream":[{"plan":"dream-d1.json","probes":456,"ok":372,"matched":149,"missing":83,"failed":1,"factual":14,"rows":30},{"plan":"dream-d2.json","probes":353,"ok":308,"matched":129,"missing":45,"failed":0,"factual":10,"rows":22},{"plan":"dream-d3.json","
+[dr] 2026-12-06T03:36:39.937Z RUN fit-c3-r3: python.exe train_dr.py 3 R p0 r3
+[dr] 2026-12-06T04:18:03.730Z END fit-c3-r3: exit 0 in 2484s
+[dr] 2026-12-06T04:18:03.734Z STEP c3-fit-R done: {"exit":0,"secs":2484,"integrity":{"shasChanged":true,"finite":true,"gradAllSteps":true,"withinCap":true,"PASS":true},"gpuMinutes":37.5,"candidateStats":{"devTVtoTarget":0.07537170752640666,"dev":{"gatherDigLogMass":0.053389201651474365,"nGatherWood":19,"survivalNothingMassWood":0.0906165252988603,"nSurvivalWood":151,"survivalNothingMass":0.07996238802594167},"sAnchorDevTVvsParent":0.0279425133368
+[dr] 2026-12-06T04:18:03.742Z RUN fit-c3-d3: python.exe train_dr.py 3 D p0 d3
+[dr] 2026-12-06T04:53:42.987Z END fit-c3-d3: exit 0 in 2139s
+[dr] 2026-12-06T04:53:42.992Z STEP c3-fit-D done: {"exit":0,"secs":2139,"integrity":{"shasChanged":true,"finite":true,"gradAllSteps":true,"withinCap":true,"PASS":true},"gpuMinutes":31.8,"candidateStats":{"devTVtoTarget":0.10030690702062975,"dev":{"gatherDigLogMass":0.16491858171004997,"nGatherWood":19,"survivalNothingMassWood":0.10164221363845251,"nSurvivalWood":151,"survivalNothingMass":0.09269701780889321},"sAnchorDevTVvsParent":0.0310358714382
+[dr] 2026-12-06T04:53:43.018Z RUN plan-evalB: node.exe dr_arr.js --run C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\dream-retention\analysis\plan-v1\dream-retention\plans\evalB.json
+[dr] 2026-12-06T07:56:37.395Z END plan-evalB: exit 0 in 10974s
+[dr] 2026-12-06T07:56:37.401Z STEP B-eval done: {"attempted":120,"ok":119,"planned":120,"failed":["evalB-Z-dbz02-D2"]}
+[dr] 2026-12-06T07:56:37.424Z RUN score-evalB: node.exe score_dr.js evalB D3-D2,D3-R3,R3-D2 Z:D3-D2,Z:R3-D2
+[dr] 2026-12-06T07:56:41.395Z END score-evalB: exit 0 in 4s
+[dr] 2026-12-06T07:56:41.398Z STEP B-score done: {"exit":0,"file":"scores/SCORE-evalB.json"}
+[dr] 2026-12-06T07:56:41.412Z RUN arena-d3-vs-s1-8686: node.exe dr_ret.js run
+[dr] 2026-12-06T08:53:26.215Z END arena-d3-vs-s1-8686: exit 0 in 3405s
+[dr] 2026-12-06T08:53:26.217Z RUN arena-score-d3-vs-s1-8686: node.exe dr_ret.js score
+[dr] 2026-12-06T08:53:26.475Z END arena-score-d3-vs-s1-8686: exit 0 in 0s
+[dr] 2026-12-06T08:53:26.478Z STEP B-arena-d3-s1 done: {"exit":0,"complete":true,"failed":null,"score":{"verdict":"RETAINED","meanDiff":-0.4339583333333333,"upper95":0.5403886776142104,"lower95":-1.408305344280877,"damage":{"d3":3.5,"s1":3.933958333333333}}}
+[dr] 2026-12-06T08:53:26.500Z RUN arena-d3-vs-p0-9494: node.exe dr_ret.js run
+[dr] 2026-12-06T09:49:26.897Z END arena-d3-vs-p0-9494: exit 0 in 3360s
+[dr] 2026-12-06T09:49:26.899Z RUN arena-score-d3-vs-p0-9494: node.exe dr_ret.js score
+[dr] 2026-12-06T09:49:27.155Z END arena-score-d3-vs-p0-9494: exit 0 in 0s
+[dr] 2026-12-06T09:49:27.158Z STEP B-arena-d3-d2 done: {"exit":0,"complete":true,"failed":null,"score":{"verdict":"RETAINED","meanDiff":0.4444791666666667,"upper95":1.1770251522719124,"lower95":-0.28806681893857894,"damage":{"d3":3.303854166666666,"p0":2.859375}}}
+[dr] 2026-12-06T09:49:27.160Z DR COMPLETE

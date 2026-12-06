@@ -1,0 +1,261 @@
+{
+ "steps": {
+  "A-eval": {
+   "done": true,
+   "start": "2026-12-05T18:48:24.106Z",
+   "end": "2026-12-05T23:13:38.325Z",
+   "attempted": 180,
+   "ok": 179,
+   "planned": 180,
+   "failed": [
+    "evalA-Z-daz03-S"
+   ]
+  },
+  "A-score": {
+   "done": true,
+   "start": "2026-12-05T23:13:38.340Z",
+   "end": "2026-12-05T23:13:42.664Z",
+   "exit": 0,
+   "file": "scores/SCORE-evalA.json"
+  },
+  "A-arena-d2-s1": {
+   "done": true,
+   "start": "2026-12-05T23:13:42.671Z",
+   "end": "2026-12-06T00:10:01.286Z",
+   "exit": 0,
+   "complete": true,
+   "failed": null,
+   "score": {
+    "verdict": "INCONCLUSIVE",
+    "meanDiff": 0.8003125,
+    "upper95": 1.5245629048439922,
+    "lower95": 0.0760620951560077,
+    "damage": {
+     "d2": 4.010416666666667,
+     "s1": 3.210104166666667
+    }
+   }
+  },
+  "A-arena-d2-mc3": {
+   "done": true,
+   "start": "2026-12-06T00:10:01.295Z",
+   "end": "2026-12-06T01:06:05.321Z",
+   "exit": 0,
+   "complete": true,
+   "failed": null,
+   "score": {
+    "verdict": "RETAINED",
+    "meanDiff": -0.2621875,
+    "upper95": 0.6140623450270934,
+    "lower95": -1.1384373450270935,
+    "damage": {
+     "d2": 3.1701041666666665,
+     "mc3": 3.432291666666666
+    }
+   }
+  },
+  "A-decision": {
+   "done": true,
+   "start": "2026-12-06T01:06:05.336Z",
+   "end": "2026-12-06T01:06:05.337Z",
+   "parent": "p0",
+   "why": [
+    "zombie NOT RETAINED"
+   ]
+  },
+  "c3-collect": {
+   "done": true,
+   "start": "2026-12-06T01:06:05.345Z",
+   "end": "2026-12-06T01:52:07.773Z",
+   "attempted": 24,
+   "ok": 24,
+   "planned": 24,
+   "failed": []
+  },
+  "c3-states": {
+   "done": true,
+   "start": "2026-12-06T01:52:07.794Z",
+   "end": "2026-12-06T01:52:07.912Z",
+   "exit": 0,
+   "states": 24,
+   "withSnapshot": 24
+  },
+  "c3-dream": {
+   "done": true,
+   "start": "2026-12-06T01:52:07.928Z",
+   "end": "2026-12-06T03:36:38.892Z",
+   "exit": 0,
+   "probes": 357,
+   "ok": 347,
+   "failed": 1
+  },
+  "c3-rows": {
+   "done": true,
+   "start": "2026-12-06T03:36:38.917Z",
+   "end": "2026-12-06T03:36:39.922Z",
+   "exit": 0,
+   "real": {
+    "train": 2174,
+    "dev": 644,
+    "trainByRole": {
+     "survival": 2013,
+     "gather": 161
+    },
+    "devByRole": {
+     "survival": 594,
+     "gather": 50
+    }
+   },
+   "dream": {
+    "rows": 93,
+    "perDream": [
+     {
+      "plan": "dream-d1.json",
+      "probes": 456,
+      "ok": 372,
+      "matched": 149,
+      "missing": 83,
+      "failed": 1,
+      "factual": 14,
+      "rows": 30
+     },
+     {
+      "plan": "dream-d2.json",
+      "probes": 353,
+      "ok": 308,
+      "matched": 129,
+      "missing": 45,
+      "failed": 0,
+      "factual": 10,
+      "rows": 22
+     },
+     {
+      "plan": "dream-d3.json",
+      "probes": 357,
+      "ok": 347,
+      "matched": 297,
+      "missing": 9,
+      "failed": 1,
+      "factual": 25,
+      "rows": 41
+     }
+    ]
+   }
+  },
+  "c3-fit-R": {
+   "done": true,
+   "start": "2026-12-06T03:36:39.937Z",
+   "end": "2026-12-06T04:18:03.733Z",
+   "exit": 0,
+   "secs": 2484,
+   "integrity": {
+    "shasChanged": true,
+    "finite": true,
+    "gradAllSteps": true,
+    "withinCap": true,
+    "PASS": true
+   },
+   "gpuMinutes": 37.5,
+   "candidateStats": {
+    "devTVtoTarget": 0.07537170752640666,
+    "dev": {
+     "gatherDigLogMass": 0.053389201651474365,
+     "nGatherWood": 19,
+     "survivalNothingMassWood": 0.0906165252988603,
+     "nSurvivalWood": 151,
+     "survivalNothingMass": 0.07996238802594167
+    },
+    "sAnchorDevTVvsParent": 0.027942513336893172,
+    "gAnchorDevTVvsParent": 0.19743022286623443
+   },
+   "registered": true
+  },
+  "c3-fit-D": {
+   "done": true,
+   "start": "2026-12-06T04:18:03.742Z",
+   "end": "2026-12-06T04:53:42.989Z",
+   "exit": 0,
+   "secs": 2139,
+   "integrity": {
+    "shasChanged": true,
+    "finite": true,
+    "gradAllSteps": true,
+    "withinCap": true,
+    "PASS": true
+   },
+   "gpuMinutes": 31.8,
+   "candidateStats": {
+    "devTVtoTarget": 0.10030690702062975,
+    "dev": {
+     "gatherDigLogMass": 0.16491858171004997,
+     "nGatherWood": 19,
+     "survivalNothingMassWood": 0.10164221363845251,
+     "nSurvivalWood": 151,
+     "survivalNothingMass": 0.09269701780889321
+    },
+    "sAnchorDevTVvsParent": 0.031035871438216418,
+    "gAnchorDevTVvsParent": 0.256753299871454
+   },
+   "registered": true
+  },
+  "B-eval": {
+   "done": true,
+   "start": "2026-12-06T04:53:43.015Z",
+   "end": "2026-12-06T07:56:37.400Z",
+   "attempted": 120,
+   "ok": 119,
+   "planned": 120,
+   "failed": [
+    "evalB-Z-dbz02-D2"
+   ]
+  },
+  "B-score": {
+   "done": true,
+   "start": "2026-12-06T07:56:37.424Z",
+   "end": "2026-12-06T07:56:41.396Z",
+   "exit": 0,
+   "file": "scores/SCORE-evalB.json"
+  },
+  "B-arena-d3-s1": {
+   "done": true,
+   "start": "2026-12-06T07:56:41.411Z",
+   "end": "2026-12-06T08:53:26.476Z",
+   "exit": 0,
+   "complete": true,
+   "failed": null,
+   "score": {
+    "verdict": "RETAINED",
+    "meanDiff": -0.4339583333333333,
+    "upper95": 0.5403886776142104,
+    "lower95": -1.408305344280877,
+    "damage": {
+     "d3": 3.5,
+     "s1": 3.933958333333333
+    }
+   }
+  },
+  "B-arena-d3-d2": {
+   "done": true,
+   "start": "2026-12-06T08:53:26.499Z",
+   "end": "2026-12-06T09:49:27.157Z",
+   "exit": 0,
+   "complete": true,
+   "failed": null,
+   "score": {
+    "verdict": "RETAINED",
+    "meanDiff": 0.4444791666666667,
+    "upper95": 1.1770251522719124,
+    "lower95": -0.28806681893857894,
+    "damage": {
+     "d3": 3.303854166666666,
+     "p0": 2.859375
+    }
+   }
+  }
+ },
+ "started": "2026-12-05T18:48:24.090Z",
+ "pid": null,
+ "updated": "2026-12-06T09:49:27.159Z",
+ "current": null,
+ "complete": "2026-12-06T09:49:27.159Z"
+}

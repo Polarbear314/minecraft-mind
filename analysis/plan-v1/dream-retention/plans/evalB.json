@@ -3,7 +3,7 @@
  "split": "evaluation",
  "sample": false,
  "arms": {
-  "D2": "d2",
+  "D2": "p0",
   "R3": "r3",
   "D3": "d3"
  },
