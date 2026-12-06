@@ -1,0 +1,644 @@
+{
+ "perArm": {
+  "A": {
+   "n": 12,
+   "surv": 15.0,
+   "firstThreatS": 2.8,
+   "contactS": 12.3,
+   "startMinD": 8.9,
+   "first6ticks": {
+    "survival:stay": 33,
+    "survival:walk north": 23,
+    "survival:walk south": 7,
+    "survival:walk east": 5,
+    "None:None": 2,
+    "survival:walk west": 1
+   }
+  },
+  "B": {
+   "n": 12,
+   "surv": 31.4,
+   "firstThreatS": 4.0,
+   "contactS": 27.4,
+   "startMinD": 8.8,
+   "first6ticks": {
+    "survival:walk east": 43,
+    "survival:walk south": 27,
+    "survival:walk north": 2
+   }
+  },
+  "D1": {
+   "n": 12,
+   "surv": 30.4,
+   "firstThreatS": 4.5,
+   "contactS": 25.9,
+   "startMinD": 8.7,
+   "first6ticks": {
+    "survival:walk east": 49,
+    "survival:walk south": 15,
+    "survival:walk west": 5,
+    "survival:walk north": 2,
+    "None:None": 1
+   }
+  },
+  "D2": {
+   "n": 12,
+   "surv": 26.3,
+   "firstThreatS": 5.0,
+   "contactS": 21.2,
+   "startMinD": 8.9,
+   "first6ticks": {
+    "survival:walk east": 48,
+    "survival:walk west": 12,
+    "survival:walk north": 7,
+    "survival:walk south": 4,
+    "None:None": 1
+   }
+  },
+  "S": {
+   "n": 11,
+   "surv": 16.9,
+   "firstThreatS": 3.4,
+   "contactS": 13.5,
+   "startMinD": 8.5,
+   "first6ticks": {
+    "survival:walk south": 19,
+    "survival:walk west": 17,
+    "survival:walk east": 7,
+    "survival:walk north": 7,
+    "None:None": 5,
+    "survival:dig below": 5
+   }
+  }
+ },
+ "perEpisode": {
+  "daz01-A": {
+   "surv": 13.6,
+   "firstThreatS": 3.007,
+   "startMinD": 9.7,
+   "first6": {
+    "survival:walk north": 3,
+    "survival:stay": 1,
+    "survival:walk south": 1,
+    "None:None": 1
+   }
+  },
+  "daz01-B": {
+   "surv": 33.8,
+   "firstThreatS": 3.016,
+   "startMinD": 9.6,
+   "first6": {
+    "survival:walk east": 2,
+    "survival:walk south": 4
+   }
+  },
+  "daz01-D1": {
+   "surv": 39.2,
+   "firstThreatS": 3.02,
+   "startMinD": 10,
+   "first6": {
+    "survival:walk east": 2,
+    "survival:walk south": 2,
+    "survival:walk west": 2
+   }
+  },
+  "daz01-D2": {
+   "surv": 25.5,
+   "firstThreatS": 3.022,
+   "startMinD": 9.9,
+   "first6": {
+    "survival:walk east": 6
+   }
+  },
+  "daz01-S": {
+   "surv": 25,
+   "firstThreatS": 1.509,
+   "startMinD": 4,
+   "first6": {
+    "survival:walk west": 2,
+    "survival:walk south": 2,
+    "gather:walk south": 1,
+    "survival:walk east": 1
+   }
+  },
+  "daz02-A": {
+   "surv": 16.3,
+   "firstThreatS": 4.521,
+   "startMinD": 8.5,
+   "first6": {
+    "survival:walk north": 2,
+    "survival:stay": 3,
+    "survival:walk east": 1
+   }
+  },
+  "daz02-B": {
+   "surv": 22.9,
+   "firstThreatS": 3.005,
+   "startMinD": 8.5,
+   "first6": {
+    "survival:walk north": 1,
+    "survival:walk east": 4,
+    "survival:walk south": 1
+   }
+  },
+  "daz02-D1": {
+   "surv": 32,
+   "firstThreatS": 3.015,
+   "startMinD": 8.5,
+   "first6": {
+    "survival:walk north": 1,
+    "survival:walk west": 1,
+    "survival:walk east": 4
+   }
+  },
+  "daz02-D2": {
+   "surv": 18.9,
+   "firstThreatS": 4.522,
+   "startMinD": 8.2,
+   "first6": {
+    "survival:walk north": 2,
+    "survival:walk east": 1,
+    "survival:walk west": 3
+   }
+  },
+  "daz02-S": {
+   "surv": 19.9,
+   "firstThreatS": 1.511,
+   "startMinD": 8.5,
+   "first6": {
+    "survival:walk west": 1,
+    "survival:walk north": 1,
+    "survival:walk south": 4
+   }
+  },
+  "daz03-A": {
+   "surv": 12.2,
+   "firstThreatS": 1.508,
+   "startMinD": 7.6,
+   "first6": {
+    "survival:stay": 5,
+    "survival:walk west": 1
+   }
+  },
+  "daz03-B": {
+   "surv": 26.6,
+   "firstThreatS": 0.0,
+   "startMinD": 6,
+   "first6": {
+    "survival:walk east": 3,
+    "survival:walk south": 3
+   }
+  },
+  "daz03-D1": {
+   "surv": 37.8,
+   "firstThreatS": 3.02,
+   "startMinD": 7.6,
+   "first6": {
+    "survival:walk east": 5,
+    "survival:walk south": 1
+   }
+  },
+  "daz03-D2": {
+   "surv": 29.5,
+   "firstThreatS": 3.013,
+   "startMinD": 7,
+   "first6": {
+    "survival:walk east": 5,
+    "survival:walk south": 1
+   }
+  },
+  "daz04-A": {
+   "surv": 13.8,
+   "firstThreatS": 3.018,
+   "startMinD": 9.5,
+   "first6": {
+    "survival:stay": 5,
+    "survival:walk north": 1
+   }
+  },
+  "daz04-B": {
+   "surv": 32.8,
+   "firstThreatS": 7.549,
+   "startMinD": 9.5,
+   "first6": {
+    "survival:walk east": 3,
+    "survival:walk south": 3
+   }
+  },
+  "daz04-D1": {
+   "surv": 38.7,
+   "firstThreatS": 1.501,
+   "startMinD": 8.2,
+   "first6": {
+    "survival:walk west": 1,
+    "survival:walk east": 3,
+    "survival:walk south": 2
+   }
+  },
+  "daz04-D2": {
+   "surv": 17.9,
+   "firstThreatS": 3.015,
+   "startMinD": 9.5,
+   "first6": {
+    "survival:walk east": 4,
+    "survival:walk south": 1,
+    "survival:walk west": 1
+   }
+  },
+  "daz04-S": {
+   "surv": 12.8,
+   "firstThreatS": 3.011,
+   "startMinD": 9.5,
+   "first6": {
+    "survival:walk south": 2,
+    "survival:walk north": 1,
+    "survival:walk east": 1,
+    "None:None": 1
+   }
+  },
+  "daz05-A": {
+   "surv": 19.4,
+   "firstThreatS": 3.035,
+   "startMinD": 10.2,
+   "first6": {
+    "survival:walk north": 4,
+    "survival:walk south": 1,
+    "survival:walk east": 1
+   }
+  },
+  "daz05-B": {
+   "surv": 31.6,
+   "firstThreatS": 3.006,
+   "startMinD": 10.1,
+   "first6": {
+    "survival:walk north": 1,
+    "survival:walk east": 3,
+    "survival:walk south": 2
+   }
+  },
+  "daz05-D1": {
+   "surv": 28.2,
+   "firstThreatS": 3.003,
+   "startMinD": 10.2,
+   "first6": {
+    "survival:walk north": 1,
+    "survival:walk east": 5
+   }
+  },
+  "daz05-D2": {
+   "surv": 29.5,
+   "firstThreatS": 3.006,
+   "startMinD": 10.2,
+   "first6": {
+    "survival:walk north": 1,
+    "survival:walk east": 4,
+    "survival:walk west": 1
+   }
+  },
+  "daz05-S": {
+   "surv": 14.3,
+   "firstThreatS": 3.02,
+   "startMinD": 10.2,
+   "first6": {
+    "survival:walk south": 1,
+    "survival:walk north": 2,
+    "survival:walk east": 1,
+    "None:None": 1
+   }
+  },
+  "daz06-A": {
+   "surv": 15.3,
+   "firstThreatS": 3.02,
+   "startMinD": 8.1,
+   "first6": {
+    "survival:walk east": 2,
+    "survival:walk north": 3,
+    "survival:stay": 1
+   }
+  },
+  "daz06-B": {
+   "surv": 31.1,
+   "firstThreatS": 3.013,
+   "startMinD": 8.1,
+   "first6": {
+    "survival:walk east": 5,
+    "survival:walk south": 1
+   }
+  },
+  "daz06-D1": {
+   "surv": 18.9,
+   "firstThreatS": 2.999,
+   "startMinD": 8.1,
+   "first6": {
+    "survival:walk east": 4,
+    "survival:walk south": 2
+   }
+  },
+  "daz06-D2": {
+   "surv": 24.5,
+   "firstThreatS": 1.512,
+   "startMinD": 8.1,
+   "first6": {
+    "survival:walk west": 2,
+    "survival:walk east": 4
+   }
+  },
+  "daz06-S": {
+   "surv": 13.3,
+   "firstThreatS": 3.014,
+   "startMinD": 8.1,
+   "first6": {
+    "gather:walk west": 1,
+    "survival:walk west": 1,
+    "survival:walk south": 2,
+    "None:None": 1
+   }
+  },
+  "daz07-A": {
+   "surv": 18.4,
+   "firstThreatS": 1.499,
+   "startMinD": 9,
+   "first6": {
+    "survival:stay": 3,
+    "survival:walk north": 3
+   }
+  },
+  "daz07-B": {
+   "surv": 34.2,
+   "firstThreatS": 6.031,
+   "startMinD": 9.1,
+   "first6": {
+    "survival:walk south": 4,
+    "survival:walk east": 2
+   }
+  },
+  "daz07-D1": {
+   "surv": 17.4,
+   "firstThreatS": 3.019,
+   "startMinD": 8.1,
+   "first6": {
+    "survival:walk east": 5,
+    "None:None": 1
+   }
+  },
+  "daz07-D2": {
+   "surv": 16.8,
+   "firstThreatS": 3.002,
+   "startMinD": 9.1,
+   "first6": {
+    "survival:walk east": 4,
+    "survival:walk north": 1,
+    "None:None": 1
+   }
+  },
+  "daz07-S": {
+   "surv": 11.3,
+   "firstThreatS": 6.032,
+   "startMinD": 9.1,
+   "first6": {
+    "survival:walk west": 2,
+    "survival:dig below": 2,
+    "None:None": 1
+   }
+  },
+  "daz08-A": {
+   "surv": 15.8,
+   "firstThreatS": 1.514,
+   "startMinD": 7.8,
+   "first6": {
+    "survival:stay": 4,
+    "survival:walk south": 1,
+    "survival:walk north": 1
+   }
+  },
+  "daz08-B": {
+   "surv": 35.3,
+   "firstThreatS": 3.019,
+   "startMinD": 7.8,
+   "first6": {
+    "survival:walk east": 5,
+    "survival:walk south": 1
+   }
+  },
+  "daz08-D1": {
+   "surv": 28.9,
+   "firstThreatS": 13.588,
+   "startMinD": 7.8,
+   "first6": {
+    "survival:walk east": 5,
+    "survival:walk south": 1
+   }
+  },
+  "daz08-D2": {
+   "surv": 28.1,
+   "firstThreatS": 3.014,
+   "startMinD": 7.8,
+   "first6": {
+    "survival:walk east": 5,
+    "survival:walk north": 1
+   }
+  },
+  "daz08-S": {
+   "surv": 17.4,
+   "firstThreatS": 1.502,
+   "startMinD": 7.8,
+   "first6": {
+    "survival:walk west": 4,
+    "survival:dig below": 1,
+    "survival:walk south": 1
+   }
+  },
+  "daz09-A": {
+   "surv": 13.2,
+   "firstThreatS": 3.014,
+   "startMinD": 9.4,
+   "first6": {
+    "survival:stay": 4,
+    "survival:walk north": 2
+   }
+  },
+  "daz09-B": {
+   "surv": 30.6,
+   "firstThreatS": 4.533,
+   "startMinD": 9.4,
+   "first6": {
+    "survival:walk south": 3,
+    "survival:walk east": 3
+   }
+  },
+  "daz09-D1": {
+   "surv": 24.5,
+   "firstThreatS": 3.018,
+   "startMinD": 9.4,
+   "first6": {
+    "survival:walk east": 5,
+    "survival:walk south": 1
+   }
+  },
+  "daz09-D2": {
+   "surv": 36.8,
+   "firstThreatS": 10.547,
+   "startMinD": 9.4,
+   "first6": {
+    "survival:walk west": 5,
+    "survival:walk south": 1
+   }
+  },
+  "daz09-S": {
+   "surv": 16.7,
+   "firstThreatS": 6.047,
+   "startMinD": 9.4,
+   "first6": {
+    "survival:walk south": 3,
+    "survival:walk west": 1,
+    "survival:dig below": 1,
+    "None:None": 1
+   }
+  },
+  "daz10-A": {
+   "surv": 16.3,
+   "firstThreatS": 3.017,
+   "startMinD": 9,
+   "first6": {
+    "survival:walk north": 1,
+    "survival:walk south": 2,
+    "survival:walk east": 1,
+    "survival:stay": 2
+   }
+  },
+  "daz10-B": {
+   "surv": 30.7,
+   "firstThreatS": 6.043,
+   "startMinD": 9,
+   "first6": {
+    "survival:walk east": 3,
+    "survival:walk south": 3
+   }
+  },
+  "daz10-D1": {
+   "surv": 35.2,
+   "firstThreatS": 6.042,
+   "startMinD": 8.6,
+   "first6": {
+    "survival:walk east": 5,
+    "survival:walk south": 1
+   }
+  },
+  "daz10-D2": {
+   "surv": 32.6,
+   "firstThreatS": 6.026,
+   "startMinD": 9,
+   "first6": {
+    "survival:walk east": 5,
+    "survival:walk south": 1
+   }
+  },
+  "daz10-S": {
+   "surv": 22.4,
+   "firstThreatS": 6.028,
+   "startMinD": 8.9,
+   "first6": {
+    "survival:walk east": 3,
+    "survival:walk south": 1,
+    "survival:walk north": 1,
+    "survival:dig below": 1
+   }
+  },
+  "daz11-A": {
+   "surv": 11.7,
+   "firstThreatS": 3.022,
+   "startMinD": 8.1,
+   "first6": {
+    "survival:walk north": 2,
+    "survival:stay": 1,
+    "survival:walk south": 1,
+    "None:None": 1
+   }
+  },
+  "daz11-B": {
+   "surv": 31.7,
+   "firstThreatS": 4.529,
+   "startMinD": 8.1,
+   "first6": {
+    "survival:walk south": 2,
+    "survival:walk east": 4
+   }
+  },
+  "daz11-D1": {
+   "surv": 31.2,
+   "firstThreatS": 7.537,
+   "startMinD": 8.1,
+   "first6": {
+    "survival:walk south": 4,
+    "survival:walk east": 1,
+    "survival:walk west": 1
+   }
+  },
+  "daz11-D2": {
+   "surv": 23.5,
+   "firstThreatS": 3.015,
+   "startMinD": 8,
+   "first6": {
+    "survival:walk east": 5,
+    "survival:walk north": 1
+   }
+  },
+  "daz11-S": {
+   "surv": 17.3,
+   "firstThreatS": 4.526,
+   "startMinD": 8.1,
+   "first6": {
+    "survival:walk west": 3,
+    "survival:walk north": 1,
+    "survival:walk south": 1,
+    "survival:walk east": 1
+   }
+  },
+  "daz12-A": {
+   "surv": 14.3,
+   "firstThreatS": 3.02,
+   "startMinD": 10.2,
+   "first6": {
+    "survival:stay": 4,
+    "survival:walk north": 1,
+    "survival:walk south": 1
+   }
+  },
+  "daz12-B": {
+   "surv": 35.2,
+   "firstThreatS": 4.536,
+   "startMinD": 10.2,
+   "first6": {
+    "survival:walk east": 6
+   }
+  },
+  "daz12-D1": {
+   "surv": 33.2,
+   "firstThreatS": 4.515,
+   "startMinD": 10.2,
+   "first6": {
+    "survival:walk east": 5,
+    "survival:walk south": 1
+   }
+  },
+  "daz12-D2": {
+   "surv": 31.6,
+   "firstThreatS": 16.621,
+   "startMinD": 10.1,
+   "first6": {
+    "survival:walk east": 5,
+    "survival:walk north": 1
+   }
+  },
+  "daz12-S": {
+   "surv": 15.8,
+   "firstThreatS": 1.517,
+   "startMinD": 10.2,
+   "first6": {
+    "survival:walk west": 3,
+    "survival:walk south": 2,
+    "survival:walk north": 1
+   }
+  }
+ }
+}

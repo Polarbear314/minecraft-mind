@@ -1,0 +1,17 @@
+# Post-retention follow-on (PR): QUEUED, NOT STARTED
+
+- Authorization: user brief `C:/Users/hrisch/Documents/mindbot-post-retention-continuation-20261205.md` (received 12-06 ~00:05Z).
+- Ordering: starts only after the frozen DR study (`../dream-retention`, orchestrator `run_dr.js`, Windows pid 32596) reaches a TERMINAL state AND its resources are released.
+  - Terminal state means `dr.log` shows `DR COMPLETE`, `STUDY STOPPED`, or `FATAL`, or pid 32596 has gone.
+  - Resources released means: no dr-arr/dr-ret java or service processes, `sandbox/dr-ret/dr-ret.lock` and any `write.lock` released, and ports 25720/25730/3076 and 25742/25752/3078 free.
+- **Stopped or failed run:** the DR study is NOT treated as complete and NOT restarted. The failure is preserved, and the run's own stop branch (STATE.json `stopped`/`error`) is followed. The follow-on then begins with a CPU diagnosis only, plus a report of the blocker.
+- **Owner:** the same Claude Code session that owns DR (transcript 995eddf9-a244-4c4e-a102-abb9fe741636). No second owner is started.
+- **Continuation mechanism (honest):** an in-session background watcher (bash until-loop) wakes this session when DR reaches its terminal state.
+  - It launches nothing by itself.
+  - It does not survive an app or session restart.
+  - If the session is gone, nothing starts. A later owner must read this file and the brief.
+- Until then, only read-only and CPU-light work on development data. No GPU, no model service, no gameplay, no training.
+
+## Log
+- 12-06 00:10Z: queued. DR at step A-arena-d2-s1.
+- 12-06 00:40Z: read-only preliminary diagnosis written (`DIAG-prelim.md`, `diag/`). Arena d2 vs s1 (8484) finished INCONCLUSIVE (DR's result, not re-scored).

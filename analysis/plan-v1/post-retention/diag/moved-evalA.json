@@ -1,0 +1,47 @@
+{
+ "A": {
+  "episodes": 12,
+  "moved": 1.0,
+  "step": 3.75,
+  "failsPerEp": 0
+ },
+ "B": {
+  "episodes": 12,
+  "moved": 0.957,
+  "step": 3.49,
+  "failsPerEp": 1.6
+ },
+ "D1": {
+  "episodes": 12,
+  "moved": 0.98,
+  "step": 3.91,
+  "failsPerEp": 0.9
+ },
+ "D2": {
+  "episodes": 12,
+  "moved": 0.959,
+  "step": 3.6,
+  "failsPerEp": 1.2
+ },
+ "S": {
+  "episodes": 10,
+  "moved": 1.0,
+  "step": 4.24,
+  "failsPerEp": 0
+ },
+ "D2-B step": {
+  "n": 12,
+  "mean": 0.11,
+  "pos": 7
+ },
+ "D1-B step": {
+  "n": 12,
+  "mean": 0.42,
+  "pos": 9
+ },
+ "B-A step": {
+  "n": 12,
+  "mean": -0.26,
+  "pos": 3
+ }
+}

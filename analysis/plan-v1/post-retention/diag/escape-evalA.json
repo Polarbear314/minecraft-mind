@@ -1,0 +1,633 @@
+{
+ "perEpisode": {
+  "daz01-A": {
+   "n": 3,
+   "meanDelta": 0.367,
+   "shareOpening": 0.667,
+   "keys": {
+    "walk north": 2,
+    "stay": 1
+   }
+  },
+  "daz01-B": {
+   "n": 19,
+   "meanDelta": 0.053,
+   "shareOpening": 0.579,
+   "keys": {
+    "walk south": 11,
+    "walk east": 7,
+    "walk north": 1
+   }
+  },
+  "daz01-D1": {
+   "n": 20,
+   "meanDelta": 0.12,
+   "shareOpening": 0.4,
+   "keys": {
+    "walk south": 4,
+    "walk east": 9,
+    "walk west": 6,
+    "walk north": 1
+   }
+  },
+  "daz01-D2": {
+   "n": 11,
+   "meanDelta": -0.073,
+   "shareOpening": 0.364,
+   "keys": {
+    "walk east": 9,
+    "walk south": 1,
+    "walk north": 1
+   }
+  },
+  "daz01-S": {
+   "n": 10,
+   "meanDelta": -0.27,
+   "shareOpening": 0.6,
+   "keys": {
+    "walk west": 1,
+    "walk south": 6,
+    "walk east": 2,
+    "dig below": 1
+   }
+  },
+  "daz02-A": {
+   "n": 6,
+   "meanDelta": -0.233,
+   "shareOpening": 0.333,
+   "keys": {
+    "stay": 3,
+    "walk east": 1,
+    "step up": 1,
+    "walk west": 1
+   }
+  },
+  "daz02-B": {
+   "n": 10,
+   "meanDelta": -0.33,
+   "shareOpening": 0.4,
+   "keys": {
+    "walk east": 5,
+    "walk south": 5
+   }
+  },
+  "daz02-D1": {
+   "n": 16,
+   "meanDelta": 0.181,
+   "shareOpening": 0.75,
+   "keys": {
+    "walk east": 10,
+    "walk south": 4,
+    "walk west": 2
+   }
+  },
+  "daz02-D2": {
+   "n": 6,
+   "meanDelta": -0.717,
+   "shareOpening": 0.5,
+   "keys": {
+    "walk west": 4,
+    "walk south": 1,
+    "walk east": 1
+   }
+  },
+  "daz02-S": {
+   "n": 7,
+   "meanDelta": -0.514,
+   "shareOpening": 0.429,
+   "keys": {
+    "walk north": 1,
+    "walk south": 5,
+    "walk west": 1
+   }
+  },
+  "daz03-A": {
+   "n": 5,
+   "meanDelta": -0.64,
+   "shareOpening": 0.2,
+   "keys": {
+    "stay": 4,
+    "walk west": 1
+   }
+  },
+  "daz03-B": {
+   "n": 12,
+   "meanDelta": -0.192,
+   "shareOpening": 0.333,
+   "keys": {
+    "walk east": 7,
+    "walk south": 5
+   }
+  },
+  "daz03-D1": {
+   "n": 17,
+   "meanDelta": -0.141,
+   "shareOpening": 0.471,
+   "keys": {
+    "walk south": 2,
+    "walk east": 7,
+    "walk west": 7,
+    "walk north": 1
+   }
+  },
+  "daz03-D2": {
+   "n": 14,
+   "meanDelta": -0.079,
+   "shareOpening": 0.571,
+   "keys": {
+    "walk east": 11,
+    "walk north": 1,
+    "walk west": 1,
+    "walk south": 1
+   }
+  },
+  "daz03-S": {
+   "n": 0,
+   "meanDelta": null,
+   "shareOpening": null,
+   "keys": {}
+  },
+  "daz04-A": {
+   "n": 6,
+   "meanDelta": -0.117,
+   "shareOpening": 0.333,
+   "keys": {
+    "walk north": 2,
+    "stay": 4
+   }
+  },
+  "daz04-B": {
+   "n": 12,
+   "meanDelta": -0.258,
+   "shareOpening": 0.333,
+   "keys": {
+    "walk south": 5,
+    "walk east": 7
+   }
+  },
+  "daz04-D1": {
+   "n": 21,
+   "meanDelta": -0.095,
+   "shareOpening": 0.476,
+   "keys": {
+    "walk east": 13,
+    "walk south": 3,
+    "walk west": 4,
+    "walk north": 1
+   }
+  },
+  "daz04-D2": {
+   "n": 4,
+   "meanDelta": -0.075,
+   "shareOpening": 0.5,
+   "keys": {
+    "walk east": 3,
+    "walk south": 1
+   }
+  },
+  "daz04-S": {
+   "n": 2,
+   "meanDelta": -0.65,
+   "shareOpening": 0.5,
+   "keys": {
+    "walk north": 1,
+    "walk east": 1
+   }
+  },
+  "daz05-A": {
+   "n": 6,
+   "meanDelta": -0.083,
+   "shareOpening": 0.333,
+   "keys": {
+    "walk north": 5,
+    "walk east": 1
+   }
+  },
+  "daz05-B": {
+   "n": 16,
+   "meanDelta": -0.087,
+   "shareOpening": 0.5,
+   "keys": {
+    "walk east": 9,
+    "walk south": 7
+   }
+  },
+  "daz05-D1": {
+   "n": 14,
+   "meanDelta": -0.021,
+   "shareOpening": 0.571,
+   "keys": {
+    "walk east": 9,
+    "walk south": 4,
+    "walk west": 1
+   }
+  },
+  "daz05-D2": {
+   "n": 14,
+   "meanDelta": -0.071,
+   "shareOpening": 0.571,
+   "keys": {
+    "walk west": 1,
+    "walk east": 11,
+    "walk south": 2
+   }
+  },
+  "daz05-S": {
+   "n": 2,
+   "meanDelta": -0.45,
+   "shareOpening": 0.0,
+   "keys": {
+    "walk north": 2
+   }
+  },
+  "daz06-A": {
+   "n": 6,
+   "meanDelta": -0.3,
+   "shareOpening": 0.333,
+   "keys": {
+    "walk east": 1,
+    "walk north": 3,
+    "stay": 2
+   }
+  },
+  "daz06-B": {
+   "n": 16,
+   "meanDelta": -0.1,
+   "shareOpening": 0.562,
+   "keys": {
+    "walk east": 10,
+    "walk south": 6
+   }
+  },
+  "daz06-D1": {
+   "n": 5,
+   "meanDelta": -0.36,
+   "shareOpening": 0.4,
+   "keys": {
+    "walk east": 3,
+    "walk south": 2
+   }
+  },
+  "daz06-D2": {
+   "n": 11,
+   "meanDelta": 0.0,
+   "shareOpening": 0.636,
+   "keys": {
+    "walk east": 8,
+    "walk west": 1,
+    "walk south": 1,
+    "walk north": 1
+   }
+  },
+  "daz06-S": {
+   "n": 2,
+   "meanDelta": 0.05,
+   "shareOpening": 0.5,
+   "keys": {
+    "walk west": 1,
+    "walk south": 1
+   }
+  },
+  "daz07-A": {
+   "n": 10,
+   "meanDelta": -0.44,
+   "shareOpening": 0.3,
+   "keys": {
+    "stay": 5,
+    "walk north": 5
+   }
+  },
+  "daz07-B": {
+   "n": 17,
+   "meanDelta": -0.176,
+   "shareOpening": 0.471,
+   "keys": {
+    "walk south": 10,
+    "walk east": 7
+   }
+  },
+  "daz07-D1": {
+   "n": 3,
+   "meanDelta": -0.267,
+   "shareOpening": 0.333,
+   "keys": {
+    "walk east": 3
+   }
+  },
+  "daz07-D2": {
+   "n": 3,
+   "meanDelta": -0.567,
+   "shareOpening": 0.333,
+   "keys": {
+    "walk east": 2,
+    "walk north": 1
+   }
+  },
+  "daz07-S": {
+   "n": 0,
+   "meanDelta": null,
+   "shareOpening": null,
+   "keys": {}
+  },
+  "daz08-A": {
+   "n": 7,
+   "meanDelta": -0.257,
+   "shareOpening": 0.286,
+   "keys": {
+    "stay": 3,
+    "walk south": 1,
+    "walk north": 3
+   }
+  },
+  "daz08-B": {
+   "n": 18,
+   "meanDelta": -0.128,
+   "shareOpening": 0.556,
+   "keys": {
+    "walk east": 12,
+    "walk south": 6
+   }
+  },
+  "daz08-D1": {
+   "n": 5,
+   "meanDelta": -0.46,
+   "shareOpening": 0.4,
+   "keys": {
+    "walk south": 2,
+    "walk east": 3
+   }
+  },
+  "daz08-D2": {
+   "n": 13,
+   "meanDelta": -0.338,
+   "shareOpening": 0.538,
+   "keys": {
+    "walk east": 9,
+    "walk north": 1,
+    "walk south": 2,
+    "walk west": 1
+   }
+  },
+  "daz08-S": {
+   "n": 6,
+   "meanDelta": -0.4,
+   "shareOpening": 0.167,
+   "keys": {
+    "dig below": 1,
+    "walk west": 3,
+    "walk south": 1,
+    "walk east": 1
+   }
+  },
+  "daz09-A": {
+   "n": 4,
+   "meanDelta": 0.1,
+   "shareOpening": 0.25,
+   "keys": {
+    "stay": 2,
+    "walk north": 2
+   }
+  },
+  "daz09-B": {
+   "n": 14,
+   "meanDelta": -0.214,
+   "shareOpening": 0.357,
+   "keys": {
+    "walk east": 7,
+    "walk south": 7
+   }
+  },
+  "daz09-D1": {
+   "n": 11,
+   "meanDelta": 0.118,
+   "shareOpening": 0.455,
+   "keys": {
+    "walk east": 4,
+    "walk south": 3,
+    "walk west": 4
+   }
+  },
+  "daz09-D2": {
+   "n": 14,
+   "meanDelta": -0.229,
+   "shareOpening": 0.5,
+   "keys": {
+    "walk west": 3,
+    "walk north": 1,
+    "walk east": 7,
+    "walk south": 3
+   }
+  },
+  "daz09-S": {
+   "n": 2,
+   "meanDelta": -1.2,
+   "shareOpening": 0.0,
+   "keys": {
+    "walk south": 1,
+    "walk west": 1
+   }
+  },
+  "daz10-A": {
+   "n": 5,
+   "meanDelta": -0.5,
+   "shareOpening": 0.4,
+   "keys": {
+    "walk south": 2,
+    "walk east": 1,
+    "stay": 2
+   }
+  },
+  "daz10-B": {
+   "n": 10,
+   "meanDelta": -0.39,
+   "shareOpening": 0.4,
+   "keys": {
+    "walk south": 7,
+    "walk east": 1,
+    "walk west": 2
+   }
+  },
+  "daz10-D1": {
+   "n": 17,
+   "meanDelta": -0.088,
+   "shareOpening": 0.529,
+   "keys": {
+    "walk east": 10,
+    "walk south": 5,
+    "walk west": 2
+   }
+  },
+  "daz10-D2": {
+   "n": 13,
+   "meanDelta": 0.085,
+   "shareOpening": 0.462,
+   "keys": {
+    "walk east": 10,
+    "walk south": 2,
+    "walk west": 1
+   }
+  },
+  "daz10-S": {
+   "n": 5,
+   "meanDelta": 0.02,
+   "shareOpening": 0.4,
+   "keys": {
+    "walk east": 2,
+    "walk north": 1,
+    "dig below": 1,
+    "walk south": 1
+   }
+  },
+  "daz11-A": {
+   "n": 2,
+   "meanDelta": -0.3,
+   "shareOpening": 0.5,
+   "keys": {
+    "stay": 1,
+    "walk north": 1
+   }
+  },
+  "daz11-B": {
+   "n": 16,
+   "meanDelta": -0.237,
+   "shareOpening": 0.375,
+   "keys": {
+    "walk south": 10,
+    "walk east": 6
+   }
+  },
+  "daz11-D1": {
+   "n": 10,
+   "meanDelta": -0.2,
+   "shareOpening": 0.2,
+   "keys": {
+    "walk south": 3,
+    "walk west": 4,
+    "walk east": 3
+   }
+  },
+  "daz11-D2": {
+   "n": 12,
+   "meanDelta": -0.242,
+   "shareOpening": 0.417,
+   "keys": {
+    "walk east": 10,
+    "walk north": 1,
+    "walk south": 1
+   }
+  },
+  "daz11-S": {
+   "n": 4,
+   "meanDelta": -1.225,
+   "shareOpening": 0.0,
+   "keys": {
+    "walk north": 2,
+    "walk south": 1,
+    "walk east": 1
+   }
+  },
+  "daz12-A": {
+   "n": 4,
+   "meanDelta": -0.575,
+   "shareOpening": 0.0,
+   "keys": {
+    "stay": 2,
+    "walk north": 1,
+    "walk south": 1
+   }
+  },
+  "daz12-B": {
+   "n": 11,
+   "meanDelta": -0.318,
+   "shareOpening": 0.364,
+   "keys": {
+    "walk east": 5,
+    "walk south": 4,
+    "walk west": 2
+   }
+  },
+  "daz12-D1": {
+   "n": 14,
+   "meanDelta": -0.221,
+   "shareOpening": 0.286,
+   "keys": {
+    "walk east": 8,
+    "walk south": 5,
+    "walk west": 1
+   }
+  },
+  "daz12-D2": {
+   "n": 8,
+   "meanDelta": -0.225,
+   "shareOpening": 0.375,
+   "keys": {
+    "walk east": 4,
+    "walk south": 3,
+    "walk west": 1
+   }
+  },
+  "daz12-S": {
+   "n": 4,
+   "meanDelta": -0.9,
+   "shareOpening": 0.25,
+   "keys": {
+    "walk west": 2,
+    "walk south": 2
+   }
+  }
+ },
+ "perArm": {
+  "A": {
+   "episodes": 12,
+   "meanDelta": -0.248,
+   "shareOpening": 0.328
+  },
+  "B": {
+   "episodes": 12,
+   "meanDelta": -0.198,
+   "shareOpening": 0.436
+  },
+  "D1": {
+   "episodes": 12,
+   "meanDelta": -0.12,
+   "shareOpening": 0.439
+  },
+  "D2": {
+   "episodes": 12,
+   "meanDelta": -0.211,
+   "shareOpening": 0.481
+  },
+  "S": {
+   "episodes": 10,
+   "meanDelta": -0.554,
+   "shareOpening": 0.285
+  }
+ },
+ "paired": {
+  "D2-B": {
+   "n": 12,
+   "mean": -0.013,
+   "pos": 6
+  },
+  "D1-B": {
+   "n": 12,
+   "mean": 0.079,
+   "pos": 9
+  },
+  "D2-D1": {
+   "n": 12,
+   "mean": -0.091,
+   "pos": 5
+  },
+  "B-A": {
+   "n": 12,
+   "mean": 0.05,
+   "pos": 7
+  },
+  "D2-S": {
+   "n": 10,
+   "mean": 0.365,
+   "pos": 8
+  }
+ }
+}
