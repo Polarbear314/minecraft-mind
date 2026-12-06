@@ -1,0 +1,51 @@
+{
+ "C0": {
+  "q_wood_near": 171,
+  "q_wood_near_argmaxDig": 163,
+  "q_wood_far": 229,
+  "q_wood_far_argmaxDig": 196,
+  "q_nowood": 1589,
+  "exec:walk north": 168,
+  "exec:dig log": 5
+ },
+ "C1": {
+  "exec:walk north": 134,
+  "q_wood_near": 149,
+  "q_wood_near_argmaxDig": 149,
+  "q_wood_far": 238,
+  "q_wood_far_argmaxDig": 238,
+  "q_nowood": 1553,
+  "exec:dig log": 15,
+  "exec:pickup": 2
+ },
+ "CR": {
+  "exec:walk north": 152,
+  "q_wood_near": 155,
+  "q_wood_near_argmaxDig": 149,
+  "q_wood_far": 199,
+  "q_wood_far_argmaxDig": 183,
+  "q_nowood": 1628,
+  "exec:dig log": 19
+ },
+ "D2": {
+  "exec:walk north": 94,
+  "q_wood_near": 473,
+  "q_wood_near_argmaxDig": 416,
+  "q_wood_far": 261,
+  "q_wood_far_argmaxDig": 231,
+  "q_nowood": 1164,
+  "exec:dig log": 99,
+  "exec:pickup": 4
+ },
+ "P0": {
+  "exec:walk north": 78,
+  "q_wood_near": 191,
+  "q_wood_far": 237,
+  "q_nowood": 1410,
+  "exec:walk east": 7,
+  "exec:walk west": 5,
+  "q_wood_far_argmaxDig": 5,
+  "exec:walk south": 6,
+  "q_wood_near_argmaxDig": 1
+ }
+}

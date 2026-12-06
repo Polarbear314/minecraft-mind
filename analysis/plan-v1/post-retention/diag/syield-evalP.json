@@ -1,0 +1,87 @@
+{
+ "C0": {
+  "none": {
+   "n": 1600,
+   "meanPnothing": 0.075,
+   "argmaxNothing": 0
+  },
+  "far": {
+   "n": 229,
+   "meanPnothing": 0.095,
+   "argmaxNothing": 0
+  },
+  "near": {
+   "n": 171,
+   "meanPnothing": 0.105,
+   "argmaxNothing": 0
+  }
+ },
+ "C1": {
+  "none": {
+   "n": 1568,
+   "meanPnothing": 0.078,
+   "argmaxNothing": 0
+  },
+  "far": {
+   "n": 238,
+   "meanPnothing": 0.092,
+   "argmaxNothing": 0
+  },
+  "near": {
+   "n": 149,
+   "meanPnothing": 0.1,
+   "argmaxNothing": 0
+  }
+ },
+ "CR": {
+  "none": {
+   "n": 1636,
+   "meanPnothing": 0.08,
+   "argmaxNothing": 0
+  },
+  "far": {
+   "n": 199,
+   "meanPnothing": 0.096,
+   "argmaxNothing": 0
+  },
+  "near": {
+   "n": 155,
+   "meanPnothing": 0.099,
+   "argmaxNothing": 0
+  }
+ },
+ "D2": {
+  "none": {
+   "n": 1182,
+   "meanPnothing": 0.048,
+   "argmaxNothing": 5
+  },
+  "far": {
+   "n": 261,
+   "meanPnothing": 0.096,
+   "argmaxNothing": 17
+  },
+  "near": {
+   "n": 474,
+   "meanPnothing": 0.141,
+   "argmaxNothing": 80
+  }
+ },
+ "P0": {
+  "none": {
+   "n": 1417,
+   "meanPnothing": 0.075,
+   "argmaxNothing": 0
+  },
+  "far": {
+   "n": 237,
+   "meanPnothing": 0.095,
+   "argmaxNothing": 0
+  },
+  "near": {
+   "n": 191,
+   "meanPnothing": 0.097,
+   "argmaxNothing": 0
+  }
+ }
+}

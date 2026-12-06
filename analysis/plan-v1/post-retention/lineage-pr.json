@@ -41,6 +41,36 @@
     "gatherFrom": "d2"
    },
    "registeredAt": "2026-12-06T09:55:00Z"
+  },
+  "cr": {
+   "survival": {
+    "file": "survival-mc-mc3.pt",
+    "sha": "e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5"
+   },
+   "gather": {
+    "file": "gather-pr-cr.pt",
+    "sha": "ab38b0c3832e9f4fceb8998ece93090875a91c614b2531ef929da3a1480c40d9"
+   },
+   "roleScope": "gather",
+   "parent": "c0",
+   "arm": "R",
+   "cycle": 4,
+   "registeredAt": "2026-12-06T13:08:06Z"
+  },
+  "c1": {
+   "survival": {
+    "file": "survival-mc-mc3.pt",
+    "sha": "e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5"
+   },
+   "gather": {
+    "file": "gather-pr-c1.pt",
+    "sha": "7aeda8fa1016b7848eee38f26f510720e4442aebeecd8998f7b0decadd4874aa"
+   },
+   "roleScope": "gather",
+   "parent": "c0",
+   "arm": "D",
+   "cycle": 4,
+   "registeredAt": "2026-12-06T13:25:34Z"
   }
  }
 }

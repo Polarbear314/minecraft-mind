@@ -1,0 +1,230 @@
+{
+ "steps": {
+  "col4": {
+   "done": true,
+   "start": "2026-12-06T10:13:08.932Z",
+   "end": "2026-12-06T10:57:16.719Z",
+   "attempted": 24,
+   "ok": 23,
+   "planned": 24,
+   "failed": [
+    "col4-T-pc419-P"
+   ]
+  },
+  "states": {
+   "done": true,
+   "start": "2026-12-06T10:57:16.735Z",
+   "end": "2026-12-06T10:57:16.855Z",
+   "exit": 0,
+   "states": 24,
+   "withSnapshot": 24
+  },
+  "dream": {
+   "done": true,
+   "start": "2026-12-06T10:57:16.866Z",
+   "end": "2026-12-06T12:50:42.848Z",
+   "exit": 0,
+   "probes": 385,
+   "ok": 374,
+   "failed": 1
+  },
+  "rows": {
+   "done": true,
+   "start": "2026-12-06T12:50:42.863Z",
+   "end": "2026-12-06T12:50:44.161Z",
+   "exit": 0,
+   "real": {
+    "train": 2749,
+    "dev": 799,
+    "trainByRole": {
+     "survival": 2546,
+     "gather": 203
+    },
+    "devByRole": {
+     "survival": 737,
+     "gather": 62
+    }
+   },
+   "dream": {
+    "rows": 132,
+    "byRole": {
+     "survival": 68,
+     "gather": 64
+    },
+    "perDream": [
+     {
+      "plan": "dream-d1.json",
+      "probes": 456,
+      "ok": 372,
+      "matched": 149,
+      "missing": 83,
+      "failed": 1,
+      "factual": 14,
+      "rows": 30,
+      "byRole": {
+       "survival": 12,
+       "gather": 18
+      }
+     },
+     {
+      "plan": "dream-d2.json",
+      "probes": 353,
+      "ok": 308,
+      "matched": 129,
+      "missing": 45,
+      "failed": 0,
+      "factual": 10,
+      "rows": 22,
+      "byRole": {
+       "survival": 11,
+       "gather": 11
+      }
+     },
+     {
+      "plan": "dream-d3.json",
+      "probes": 357,
+      "ok": 347,
+      "matched": 297,
+      "missing": 9,
+      "failed": 1,
+      "factual": 25,
+      "rows": 41,
+      "byRole": {
+       "survival": 23,
+       "gather": 18
+      }
+     },
+     {
+      "plan": "dream-d4.json",
+      "probes": 385,
+      "ok": 374,
+      "matched": 311,
+      "missing": 10,
+      "failed": 1,
+      "factual": 23,
+      "rows": 39,
+      "byRole": {
+       "gather": 17,
+       "survival": 22
+      }
+     }
+    ]
+   }
+  },
+  "fit-CR": {
+   "done": true,
+   "start": "2026-12-06T12:50:44.172Z",
+   "end": "2026-12-06T13:08:07.580Z",
+   "exit": 0,
+   "secs": 1043,
+   "integrity": {
+    "gatherShaChanged": true,
+    "survivalUnchanged": true,
+    "finite": true,
+    "gradAllSteps": true,
+    "withinCap": true,
+    "PASS": true
+   },
+   "gpuMinutes": 14.2,
+   "survivalIsolation": {
+    "n": 150,
+    "maxTV": 0,
+    "survivalFileSha": "e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5"
+   },
+   "candidateStats": {
+    "devTVtoTarget": 0.11235331581719822,
+    "dev": {
+     "gatherDigLogMass": 0.6469590045511723,
+     "nGatherWood": 40,
+     "survivalNothingMassWood": 0,
+     "nSurvivalWood": 0,
+     "survivalNothingMass": 0
+    },
+    "sAnchorDevTVvsParent": 0,
+    "gAnchorDevTVvsParent": 0.06328075697936583
+   },
+   "parentStats": {
+    "gatherDigLogMass": 0.559458280634135,
+    "nGatherWood": 40,
+    "survivalNothingMassWood": 0,
+    "nSurvivalWood": 0,
+    "survivalNothingMass": 0
+   },
+   "drawn": {
+    "real:gather": 1800,
+    "anchor:gather": 300
+   },
+   "registered": true
+  },
+  "fit-C1": {
+   "done": true,
+   "start": "2026-12-06T13:08:07.591Z",
+   "end": "2026-12-06T13:25:35.693Z",
+   "exit": 0,
+   "secs": 1048,
+   "integrity": {
+    "gatherShaChanged": true,
+    "survivalUnchanged": true,
+    "finite": true,
+    "gradAllSteps": true,
+    "withinCap": true,
+    "PASS": true
+   },
+   "gpuMinutes": 14.3,
+   "survivalIsolation": {
+    "n": 150,
+    "maxTV": 0,
+    "survivalFileSha": "e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5"
+   },
+   "candidateStats": {
+    "devTVtoTarget": 0.24073535233454274,
+    "dev": {
+     "gatherDigLogMass": 0.8705038832500577,
+     "nGatherWood": 40,
+     "survivalNothingMassWood": 0,
+     "nSurvivalWood": 0,
+     "survivalNothingMass": 0
+    },
+    "sAnchorDevTVvsParent": 0,
+    "gAnchorDevTVvsParent": 0.07592404153125244
+   },
+   "parentStats": {
+    "gatherDigLogMass": 0.559458280634135,
+    "nGatherWood": 40,
+    "survivalNothingMassWood": 0,
+    "nSurvivalWood": 0,
+    "survivalNothingMass": 0
+   },
+   "drawn": {
+    "real:gather": 900,
+    "dream:gather": 900,
+    "anchor:gather": 300
+   },
+   "registered": true
+  },
+  "evalP": {
+   "done": true,
+   "start": "2026-12-06T13:25:35.705Z",
+   "end": "2026-12-06T20:25:27.444Z",
+   "dropped": [],
+   "attempted": 260,
+   "ok": 259,
+   "planned": 260,
+   "failed": [
+    "evalP-Z-pz08-C0"
+   ]
+  },
+  "score": {
+   "done": true,
+   "start": "2026-12-06T20:25:27.460Z",
+   "end": "2026-12-06T20:25:39.360Z",
+   "exit": 0,
+   "file": "scores/SCORE-evalP.json"
+  }
+ },
+ "started": "2026-12-06T10:13:08.919Z",
+ "pid": null,
+ "updated": "2026-12-06T20:25:39.363Z",
+ "current": null,
+ "complete": "2026-12-06T20:25:39.363Z"
+}

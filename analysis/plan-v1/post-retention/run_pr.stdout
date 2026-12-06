@@ -1,0 +1,26 @@
+[pr] 2026-12-06T10:13:08.925Z orchestrator pid 32252
+[pr] 2026-12-06T10:13:08.932Z RUN plan-col4: node.exe pr_arr.js --run C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\dream-retention\analysis\plan-v1\post-retention\plans\col4.json
+[pr] 2026-12-06T10:57:16.716Z END plan-col4: exit 0 in 2648s
+[pr] 2026-12-06T10:57:16.720Z STEP col4 done: {"attempted":24,"ok":23,"planned":24,"failed":["col4-T-pc419-P"]}
+[pr] 2026-12-06T10:57:16.736Z RUN states-d4: node.exe states_pr.js d4 c0 16 8 C:\Users\hrisch\Documents\minecraft-mind\sandbox\pr-arr\runs\col4\col4-T-pc401-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\pr-arr\runs\col4\col4-T-pc402-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\pr-arr\runs\col4\col4-T-pc403-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\pr-arr\runs\col4\col4-T-pc404-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\pr-arr\runs\col4\col4-T-pc405-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\pr-arr\runs\col4\col4-T-pc406-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\pr-arr\runs\col4\col4-T-pc407-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\pr-arr\runs\col4\col4-T-pc408-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\pr-arr\runs\col4\col4-T-pc409-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\pr-arr\runs\col4\col4-T-pc410-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\pr-arr\runs\col4\col4-T-pc411-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\pr-arr\runs\col4\col4-T-pc412-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\pr-arr\runs\col4\col4-T-pc413-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\pr-arr\runs\col4\col4-T-pc414-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\pr-arr\runs\col4\col4-T-pc415-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\pr-arr\runs\col4\col4-T-pc416-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\pr-arr\runs\col4\col4-T-pc417-P C:\Users\hrisch\Documents\minecraft-mind\sandbox\pr-arr\runs\col4\col4-T-pc418-P
+[pr] 2026-12-06T10:57:16.854Z END states-d4: exit 0 in 0s
+[pr] 2026-12-06T10:57:16.857Z STEP states done: {"exit":0,"states":24,"withSnapshot":24}
+[pr] 2026-12-06T10:57:16.866Z RUN dream-d4: node.exe pr_arr.js --dream C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\dream-retention\analysis\plan-v1\post-retention\plans\dream-d4.json
+[pr] 2026-12-06T12:50:42.837Z END dream-d4: exit 0 in 6806s
+[pr] 2026-12-06T12:50:42.849Z STEP dream done: {"exit":0,"probes":385,"ok":374,"failed":1}
+[pr] 2026-12-06T12:50:42.863Z RUN rows-c4: node.exe rows_pr.js
+[pr] 2026-12-06T12:50:44.160Z END rows-c4: exit 0 in 1s
+[pr] 2026-12-06T12:50:44.162Z STEP rows done: {"exit":0,"real":{"train":2749,"dev":799,"trainByRole":{"survival":2546,"gather":203},"devByRole":{"survival":737,"gather":62}},"dream":{"rows":132,"byRole":{"survival":68,"gather":64},"perDream":[{"plan":"dream-d1.json","probes":456,"ok":372,"matched":149,"missing":83,"failed":1,"factual":14,"rows":30,"byRole":{"survival":12,"gather":18}},{"plan":"dream-d2.json","probes":353,"ok":308,"matched":129,"missing":45,"failed":0,"factual":10,"rows":22,"byRole":{"survival":11,"gather":11}},{"plan":"drea
+[pr] 2026-12-06T12:50:44.172Z RUN fit-c4-cr: python.exe train_pr.py 4 R c0 cr
+[pr] 2026-12-06T13:08:07.577Z END fit-c4-cr: exit 0 in 1043s
+[pr] 2026-12-06T13:08:07.582Z STEP fit-CR done: {"exit":0,"secs":1043,"integrity":{"gatherShaChanged":true,"survivalUnchanged":true,"finite":true,"gradAllSteps":true,"withinCap":true,"PASS":true},"gpuMinutes":14.2,"survivalIsolation":{"n":150,"maxTV":0,"survivalFileSha":"e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5"},"candidateStats":{"devTVtoTarget":0.11235331581719822,"dev":{"gatherDigLogMass":0.6469590045511723,"nGatherWood":40,"survivalNothingMassWood":0,"nSurvivalWood":0,"survivalNothingMass":0},"sAnchorDevTVvsParent"
+[pr] 2026-12-06T13:08:07.591Z RUN fit-c4-c1: python.exe train_pr.py 4 D c0 c1
+[pr] 2026-12-06T13:25:35.691Z END fit-c4-c1: exit 0 in 1048s
+[pr] 2026-12-06T13:25:35.695Z STEP fit-C1 done: {"exit":0,"secs":1048,"integrity":{"gatherShaChanged":true,"survivalUnchanged":true,"finite":true,"gradAllSteps":true,"withinCap":true,"PASS":true},"gpuMinutes":14.3,"survivalIsolation":{"n":150,"maxTV":0,"survivalFileSha":"e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5"},"candidateStats":{"devTVtoTarget":0.24073535233454274,"dev":{"gatherDigLogMass":0.8705038832500577,"nGatherWood":40,"survivalNothingMassWood":0,"nSurvivalWood":0,"survivalNothingMass":0},"sAnchorDevTVvsParent"
+[pr] 2026-12-06T13:25:35.707Z RUN plan-evalP: node.exe pr_arr.js --run C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\dream-retention\analysis\plan-v1\post-retention\plans\evalP.json
+[pr] 2026-12-06T20:25:27.440Z END plan-evalP: exit 0 in 25192s
+[pr] 2026-12-06T20:25:27.445Z STEP evalP done: {"dropped":[],"attempted":260,"ok":259,"planned":260,"failed":["evalP-Z-pz08-C0"]}
+[pr] 2026-12-06T20:25:27.460Z RUN score-evalP: node.exe score_pr.js evalP
+[pr] 2026-12-06T20:25:39.359Z END score-evalP: exit 0 in 12s
+[pr] 2026-12-06T20:25:39.362Z STEP score done: {"exit":0,"file":"scores/SCORE-evalP.json"}
+[pr] 2026-12-06T20:25:39.364Z PR COMPLETE
