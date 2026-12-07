@@ -23,6 +23,21 @@
    },
    "parent": null,
    "ref": true
+  },
+  "s6": {
+   "survival": {
+    "file": "survival-so-s6.pt",
+    "sha": "918cf0ffbf9c2381afb205b2e55ef47b3effcaab6e60e593132b92964fcc9a34"
+   },
+   "gather": {
+    "file": "gather-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "roleScope": "survival",
+   "parent": "p0",
+   "arm": "R",
+   "cycle": 6,
+   "registeredAt": "2026-12-07T05:45:01Z"
   }
  }
 }

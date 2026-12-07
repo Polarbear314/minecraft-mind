@@ -1,0 +1,124 @@
+{
+ "plan": "s1",
+ "result": {
+  "stage": 1,
+  "measure": "survival seconds P0 - A0 on Z+Z1 pairs",
+  "n": 15,
+  "mean": 15.98,
+  "sd": 4.856,
+  "lo": 13.29,
+  "hi": 18.67,
+  "p2": 0.0001,
+  "verdict": "DISCRIMINATES (P0 survives longer than A0)",
+  "validity": {
+   "ok": true,
+   "n": 31,
+   "maxShareWithin5s": 0.29,
+   "median": 26.5
+  },
+  "interfaceOk": true,
+  "pooled": {
+   "n": 15,
+   "survX": 34,
+   "survY": 18,
+   "deathsX": 15,
+   "deathsY": 15,
+   "escapesX": 0,
+   "escapesY": 0,
+   "defendedX": 0,
+   "defendedY": 0,
+   "contactX": 0.261,
+   "contactY": 0.463,
+   "attacksX": 0,
+   "attacksY": 0,
+   "zombieHPLostX": 0,
+   "zombieHPLostY": 0
+  },
+  "Z": {
+   "n": 8,
+   "mean": 16.313,
+   "sd": 5.513,
+   "lo": 11.703,
+   "hi": 20.922,
+   "p2": 0.0078,
+   "survX": 31,
+   "survY": 14.7,
+   "deathsX": 8,
+   "deathsY": 8,
+   "escapesX": 0,
+   "escapesY": 0,
+   "defendedX": 0,
+   "defendedY": 0,
+   "contactX": 0.269,
+   "contactY": 0.507,
+   "attacksX": 0,
+   "attacksY": 0,
+   "zombieHPLostX": 0,
+   "zombieHPLostY": 0
+  },
+  "Z1": {
+   "n": 7,
+   "mean": 15.6,
+   "sd": 4.389,
+   "lo": 11.541,
+   "hi": 19.659,
+   "p2": 0.0156,
+   "survX": 37.4,
+   "survY": 21.8,
+   "deathsX": 7,
+   "deathsY": 7,
+   "escapesX": 0,
+   "escapesY": 0,
+   "defendedX": 0,
+   "defendedY": 0,
+   "contactX": 0.253,
+   "contactY": 0.413,
+   "attacksX": 0,
+   "attacksY": 0,
+   "zombieHPLostX": 0,
+   "zombieHPLostY": 0
+  },
+  "escape": {
+   "P0": "0/16",
+   "A0": "0/15",
+   "rule": "alive at 90 s and nearest live zombie >= 10 blocks (or all zombies dead)"
+  },
+  "reference": {
+   "P0survive": 34
+  }
+ },
+ "perArm": {
+  "P0": {
+   "episodes": 16,
+   "authority": 0.959,
+   "effective": 0.792,
+   "le70": 0,
+   "walkMoved": 0.974,
+   "shares": {
+    "model_fresh": 0.9591,
+    "model_reused": 0.0175,
+    "tie": 0.0029,
+    "idle_no_model_act": 0.0205
+   }
+  },
+  "A0": {
+   "episodes": 15,
+   "authority": 0.904,
+   "effective": 0.526,
+   "le70": 0,
+   "walkMoved": 0.927,
+   "shares": {
+    "model_fresh": 0.9038,
+    "model_reused": 0.0833,
+    "tie": 0.0064,
+    "idle_no_model_act": 0.0064
+   }
+  }
+ },
+ "lost": [
+  {
+   "id": "s1-Z1-s1y06-A0",
+   "why": "failed"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+[so] 2026-12-07T04:10:53.027Z orchestrator pid 42160
+[so] 2026-12-07T04:10:53.034Z RUN plan-s1: node.exe so_arr.js --run C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\survival-only\analysis\plan-v1\survival-only\plans\s1.json
+[so] 2026-12-07T04:38:11.973Z END plan-s1: exit 0 in 1639s
+[so] 2026-12-07T04:38:12.003Z STEP s1 done: {"attempted":32,"ok":31,"planned":32,"failed":["s1-Z1-s1y06-A0"]}
+[so] 2026-12-07T04:38:12.284Z RUN score-s1: node.exe score_so.js s1
+[so] 2026-12-07T04:38:12.374Z END score-s1: exit 1 in 0s
+[so] 2026-12-07T04:38:12.417Z STEP score-s1 done: {"exit":1,"result":null,"authority":null}
+[so] 2026-12-07T04:38:12.424Z RUN plan-col: node.exe so_arr.js --run C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\survival-only\analysis\plan-v1\survival-only\plans\col.json
+[so] 2026-12-07T05:18:50.058Z END plan-col: exit 0 in 2438s
+[so] 2026-12-07T05:18:50.066Z STEP col done: {"attempted":20,"ok":20,"planned":20,"failed":[]}
+[so] 2026-12-07T05:18:50.067Z STOP-SO present: halting before rows
+[so] 2026-12-07T05:20:06.750Z orchestrator pid 1212
+[so] 2026-12-07T05:20:06.761Z RUN rows-c6: node.exe rows_so.js
+[so] 2026-12-07T05:20:07.006Z END rows-c6: exit 0 in 0s
+[so] 2026-12-07T05:20:07.009Z STEP rows done: {"exit":0,"real":{"train":507,"dev":165,"trainFallWalks":19,"trainHarmRows":65,"trainDeaths":0}}
+[so] 2026-12-07T05:20:07.019Z RUN fit-c6-s6: python.exe train_so.py 6 R p0 s6
+[so] 2026-12-07T05:45:02.588Z END fit-c6-s6: exit 0 in 1496s
+[so] 2026-12-07T05:45:02.598Z STEP fit-s6 done: {"exit":0,"secs":1496,"integrity":{"survivalShaChanged":true,"gatherUnchanged":true,"finite":true,"gradAllSteps":true,"withinCap":true,"PASS":true},"gpuMinutes":20.3,"parentDev":{"devTVtoTarget":0.06081293957006338,"dev":{"survivalArgmaxNothingWood4":0,"nSurvivalWood4":0,"survivalNothingMassWood4":0,"gatherDigLogMass":0,"nGatherWood":0,"survivalNothingMassWood":0,"nSurvivalWood":0,"survivalNothingMass":0.09454364299661282},"devTarget":{"survivalArgmaxNothingWood4":0,"nSurvivalWood4":0,"survivalNothingMassWood4":0,"gatherDigLogMass":0,"nGatherWood":0,"survivalNothingMassWood":0,"nSurvivalWood":0,"survivalNothingMass":0.11454386694725584},"targetsSecs":459,"trainableParams":4980736},"candidate
+[so] 2026-12-07T05:45:02.616Z RUN plan-e2: node.exe so_arr.js --run C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\survival-only\analysis\plan-v1\survival-only\plans\e2.json
+[so] 2026-12-07T07:57:28.537Z END plan-e2: exit 0 in 7946s
+[so] 2026-12-07T07:57:28.545Z STEP e2 done: {"attempted":80,"ok":76,"planned":80,"failed":["e2-U-seu08-P0","e2-C-sec02-P0","e2-Z1-sey01-P0","e2-Z1-sey02-S6"]}
+[so] 2026-12-07T07:57:28.559Z RUN score-e2: node.exe score_so.js e2
+[so] 2026-12-07T07:57:29.254Z END score-e2: exit 0 in 1s
+[so] 2026-12-07T07:57:29.257Z STEP score-e2 done: {"exit":0,"result":{"stage":2,"fall":{"measure":"fall harm + 20*deaths per hazard episode (A+U), S6 - P0","n":19,"mean":1.474,"sd":3.405,"lo":-0.168,"hi":3.115,"p2":0.0859,"verdict":"NO CLEAR DIFFERENCE","floor":false,"guards":{"g1AuthorityS6":0.881,"g1":true,"g2CellsS6":717,"g2CellsP0":746,"g2":true,"g3SafeHarmS6":0,"g3SafeHarmP0":0,"g3":true},"fallHarmS6":124,"fallHarmP0":96,"deathsS6":0,"deathsP0":0,"A":{"n":12,"mean":1.583,"sd":3.059,"lo":-0.36,"hi":3.527,"p2":0.125},"U":{"n":7,"mean":1.286,"sd":4.192,"lo":-2.591,"hi":5.163,"p2":0.5},"cells":{"n":19,"mean":-1.526,"sd":15.837,"lo":-9.16,"hi":6.107,"p2":0.6886},"farthest":{"n":19,"mean":1.779,"sd":13.315,"lo":-4.639,"hi":8.197,"p2":0.571},
+[so] 2026-12-07T07:57:29.260Z Stage 3 gate: {"s1Discriminates":true,"fitRegistered":true,"fallPairs":true,"zombiePairs":true,"authorityS6":true,"open":true}
+[so] 2026-12-07T07:57:29.268Z RUN plan-s3: node.exe so_arr.js --run C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\survival-only\analysis\plan-v1\survival-only\plans\s3.json
+[so] 2026-12-07T08:27:29.259Z END plan-s3: exit 0 in 1800s
+[so] 2026-12-07T08:27:29.265Z STEP s3 done: {"attempted":30,"ok":30,"planned":30,"failed":[]}
+[so] 2026-12-07T08:27:29.278Z RUN score-s3: node.exe score_so.js s3
+[so] 2026-12-07T08:27:29.461Z END score-s3: exit 0 in 0s
+[so] 2026-12-07T08:27:29.465Z STEP score-s3 done: {"exit":0,"result":{"stage":3,"primary":{"X":"S6","Y":"P0","measure":"survival seconds on K (X - Y)","n":10,"mean":1.15,"sd":5.783,"lo":-2.987,"hi":5.287,"p2":0.5352,"verdict":"NO CLEAR DIFFERENCE","survX":41,"survY":39.9,"deathsX":9,"deathsY":9,"escapesX":1,"escapesY":1,"defendedX":0,"defendedY":0,"contactX":0.225,"contactY":0.202,"attacksX":0,"attacksY":0,"zombieHPLostX":29,"zombieHPLostY":20,"fallHarm":{"n":10,"mean":0.5,"sd":1.354,"lo":-0.469,"hi":1.469,"p2":0.5},"zombieHarm":{"n":10,"mean":-0.75,"sd":1.112,"lo":-1.545,"hi":0.045,"p2":0.125},"fallHarmX":48,"fallHarmY":43,"zombieHarmX":194.5,"zombieHarmY":202},"vsA0":{"X":"S6","Y":"A0","measure":"survival seconds on K (X - Y)","n":10,"mea
+[so] 2026-12-07T08:27:29.467Z SO COMPLETE

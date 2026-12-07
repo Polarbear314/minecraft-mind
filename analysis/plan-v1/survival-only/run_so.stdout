@@ -1,0 +1,11 @@
+[so] 2026-12-07T04:10:53.027Z orchestrator pid 42160
+[so] 2026-12-07T04:10:53.034Z RUN plan-s1: node.exe so_arr.js --run C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\survival-only\analysis\plan-v1\survival-only\plans\s1.json
+[so] 2026-12-07T04:38:11.973Z END plan-s1: exit 0 in 1639s
+[so] 2026-12-07T04:38:12.003Z STEP s1 done: {"attempted":32,"ok":31,"planned":32,"failed":["s1-Z1-s1y06-A0"]}
+[so] 2026-12-07T04:38:12.284Z RUN score-s1: node.exe score_so.js s1
+[so] 2026-12-07T04:38:12.374Z END score-s1: exit 1 in 0s
+[so] 2026-12-07T04:38:12.417Z STEP score-s1 done: {"exit":1,"result":null,"authority":null}
+[so] 2026-12-07T04:38:12.424Z RUN plan-col: node.exe so_arr.js --run C:\Users\hrisch\Documents\minecraft-mind\.claude\worktrees\survival-only\analysis\plan-v1\survival-only\plans\col.json
+[so] 2026-12-07T05:18:50.058Z END plan-col: exit 0 in 2438s
+[so] 2026-12-07T05:18:50.066Z STEP col done: {"attempted":20,"ok":20,"planned":20,"failed":[]}
+[so] 2026-12-07T05:18:50.067Z STOP-SO present: halting before rows

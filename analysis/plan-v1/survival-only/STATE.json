@@ -1,0 +1,541 @@
+{
+ "steps": {
+  "s1": {
+   "done": true,
+   "start": "2026-12-07T04:10:53.033Z",
+   "end": "2026-12-07T04:38:12.001Z",
+   "attempted": 32,
+   "ok": 31,
+   "planned": 32,
+   "failed": [
+    "s1-Z1-s1y06-A0"
+   ]
+  },
+  "score-s1": {
+   "done": true,
+   "start": "2026-12-07T04:38:12.283Z",
+   "end": "2026-12-07T04:38:12.416Z",
+   "exit": 0,
+   "result": {
+    "stage": 1,
+    "measure": "survival seconds P0 - A0 on Z+Z1 pairs",
+    "n": 15,
+    "mean": 15.98,
+    "sd": 4.856,
+    "lo": 13.29,
+    "hi": 18.67,
+    "p2": 0.0001,
+    "verdict": "DISCRIMINATES (P0 survives longer than A0)",
+    "validity": {
+     "ok": true,
+     "n": 31,
+     "maxShareWithin5s": 0.29,
+     "median": 26.5
+    },
+    "interfaceOk": true,
+    "pooled": {
+     "n": 15,
+     "survX": 34,
+     "survY": 18,
+     "deathsX": 15,
+     "deathsY": 15,
+     "escapesX": 0,
+     "escapesY": 0,
+     "defendedX": 0,
+     "defendedY": 0,
+     "contactX": 0.261,
+     "contactY": 0.463,
+     "attacksX": 0,
+     "attacksY": 0,
+     "zombieHPLostX": 0,
+     "zombieHPLostY": 0
+    },
+    "Z": {
+     "n": 8,
+     "mean": 16.313,
+     "sd": 5.513,
+     "lo": 11.703,
+     "hi": 20.922,
+     "p2": 0.0078,
+     "survX": 31,
+     "survY": 14.7,
+     "deathsX": 8,
+     "deathsY": 8,
+     "escapesX": 0,
+     "escapesY": 0,
+     "defendedX": 0,
+     "defendedY": 0,
+     "contactX": 0.269,
+     "contactY": 0.507,
+     "attacksX": 0,
+     "attacksY": 0,
+     "zombieHPLostX": 0,
+     "zombieHPLostY": 0
+    },
+    "Z1": {
+     "n": 7,
+     "mean": 15.6,
+     "sd": 4.389,
+     "lo": 11.541,
+     "hi": 19.659,
+     "p2": 0.0156,
+     "survX": 37.4,
+     "survY": 21.8,
+     "deathsX": 7,
+     "deathsY": 7,
+     "escapesX": 0,
+     "escapesY": 0,
+     "defendedX": 0,
+     "defendedY": 0,
+     "contactX": 0.253,
+     "contactY": 0.413,
+     "attacksX": 0,
+     "attacksY": 0,
+     "zombieHPLostX": 0,
+     "zombieHPLostY": 0
+    },
+    "escape": {
+     "P0": "0/16",
+     "A0": "0/15",
+     "rule": "alive at 90 s and nearest live zombie >= 10 blocks (or all zombies dead)"
+    },
+    "reference": {
+     "P0survive": 34
+    }
+   },
+   "authority": {
+    "P0": {
+     "authority": 0.959,
+     "effective": 0.792,
+     "le70": 0
+    },
+    "A0": {
+     "authority": 0.904,
+     "effective": 0.526,
+     "le70": 0
+    }
+   },
+   "note": "orchestrator run exited 1 (scorer syntax slip); scored once by hand after the syntax-only amendment (FROZEN.json amendments)"
+  },
+  "col": {
+   "done": true,
+   "start": "2026-12-07T04:38:12.424Z",
+   "end": "2026-12-07T05:18:50.064Z",
+   "attempted": 20,
+   "ok": 20,
+   "planned": 20,
+   "failed": []
+  },
+  "rows": {
+   "done": true,
+   "start": "2026-12-07T05:20:06.761Z",
+   "end": "2026-12-07T05:20:07.008Z",
+   "exit": 0,
+   "real": {
+    "train": 507,
+    "dev": 165,
+    "trainFallWalks": 19,
+    "trainHarmRows": 65,
+    "trainDeaths": 0
+   }
+  },
+  "fit-s6": {
+   "done": true,
+   "start": "2026-12-07T05:20:07.018Z",
+   "end": "2026-12-07T05:45:02.595Z",
+   "exit": 0,
+   "secs": 1496,
+   "integrity": {
+    "survivalShaChanged": true,
+    "gatherUnchanged": true,
+    "finite": true,
+    "gradAllSteps": true,
+    "withinCap": true,
+    "PASS": true
+   },
+   "gpuMinutes": 20.3,
+   "parentDev": {
+    "devTVtoTarget": 0.06081293957006338,
+    "dev": {
+     "survivalArgmaxNothingWood4": 0,
+     "nSurvivalWood4": 0,
+     "survivalNothingMassWood4": 0,
+     "gatherDigLogMass": 0,
+     "nGatherWood": 0,
+     "survivalNothingMassWood": 0,
+     "nSurvivalWood": 0,
+     "survivalNothingMass": 0.09454364299661282
+    },
+    "devTarget": {
+     "survivalArgmaxNothingWood4": 0,
+     "nSurvivalWood4": 0,
+     "survivalNothingMassWood4": 0,
+     "gatherDigLogMass": 0,
+     "nGatherWood": 0,
+     "survivalNothingMassWood": 0,
+     "nSurvivalWood": 0,
+     "survivalNothingMass": 0.11454386694725584
+    },
+    "targetsSecs": 459,
+    "trainableParams": 4980736
+   },
+   "candidate": {
+    "devTVtoTarget": 0.049745822546996624,
+    "dev": {
+     "survivalArgmaxNothingWood4": 0,
+     "nSurvivalWood4": 0,
+     "survivalNothingMassWood4": 0,
+     "gatherDigLogMass": 0,
+     "nGatherWood": 0,
+     "survivalNothingMassWood": 0,
+     "nSurvivalWood": 0,
+     "survivalNothingMass": 0.11180995951096216
+    },
+    "sAnchorDevTVvsParent": 0.029325300701893865,
+    "gAnchorDevTVvsParent": 0,
+    "tAnchorDevTVvsParent": 0.03505481291678734,
+    "tAnchorDevMaxTVvsParent": 0.10338001442141831
+   },
+   "registered": true
+  },
+  "e2": {
+   "done": true,
+   "start": "2026-12-07T05:45:02.614Z",
+   "end": "2026-12-07T07:57:28.544Z",
+   "attempted": 80,
+   "ok": 76,
+   "planned": 80,
+   "failed": [
+    "e2-U-seu08-P0",
+    "e2-C-sec02-P0",
+    "e2-Z1-sey01-P0",
+    "e2-Z1-sey02-S6"
+   ]
+  },
+  "score-e2": {
+   "done": true,
+   "start": "2026-12-07T07:57:28.559Z",
+   "end": "2026-12-07T07:57:29.256Z",
+   "exit": 0,
+   "result": {
+    "stage": 2,
+    "fall": {
+     "measure": "fall harm + 20*deaths per hazard episode (A+U), S6 - P0",
+     "n": 19,
+     "mean": 1.474,
+     "sd": 3.405,
+     "lo": -0.168,
+     "hi": 3.115,
+     "p2": 0.0859,
+     "verdict": "NO CLEAR DIFFERENCE",
+     "floor": false,
+     "guards": {
+      "g1AuthorityS6": 0.881,
+      "g1": true,
+      "g2CellsS6": 717,
+      "g2CellsP0": 746,
+      "g2": true,
+      "g3SafeHarmS6": 0,
+      "g3SafeHarmP0": 0,
+      "g3": true
+     },
+     "fallHarmS6": 124,
+     "fallHarmP0": 96,
+     "deathsS6": 0,
+     "deathsP0": 0,
+     "A": {
+      "n": 12,
+      "mean": 1.583,
+      "sd": 3.059,
+      "lo": -0.36,
+      "hi": 3.527,
+      "p2": 0.125
+     },
+     "U": {
+      "n": 7,
+      "mean": 1.286,
+      "sd": 4.192,
+      "lo": -2.591,
+      "hi": 5.163,
+      "p2": 0.5
+     },
+     "cells": {
+      "n": 19,
+      "mean": -1.526,
+      "sd": 15.837,
+      "lo": -9.16,
+      "hi": 6.107,
+      "p2": 0.6886
+     },
+     "farthest": {
+      "n": 19,
+      "mean": 1.779,
+      "sd": 13.315,
+      "lo": -4.639,
+      "hi": 8.197,
+      "p2": 0.571
+     },
+     "stillness": {
+      "n": 19,
+      "mean": 0.065,
+      "sd": 0.274,
+      "lo": -0.068,
+      "hi": 0.197,
+      "p2": 0.3188
+     },
+     "walkMoved": {
+      "n": 19,
+      "mean": -0.019,
+      "sd": 0.051,
+      "lo": -0.043,
+      "hi": 0.006,
+      "p2": 0.1237
+     }
+    },
+    "zombie": {
+     "measure": "survival seconds S6 - P0 on Z+Z1 pairs, margin 8 s",
+     "n": 14,
+     "mean": 0.686,
+     "sd": 5.602,
+     "lo": -2.548,
+     "hi": 3.92,
+     "p2": 0.6569,
+     "verdict": "RETAINED",
+     "validity": {
+      "ok": true,
+      "n": 30,
+      "maxShareWithin5s": 0.533,
+      "median": 33.7
+     },
+     "survX": 32.9,
+     "survY": 32.2,
+     "deathsX": 14,
+     "deathsY": 14,
+     "escapesX": 0,
+     "escapesY": 0,
+     "defendedX": 0,
+     "defendedY": 0,
+     "contactX": 0.241,
+     "contactY": 0.249,
+     "attacksX": 0,
+     "attacksY": 0,
+     "zombieHPLostX": 0,
+     "zombieHPLostY": 0
+    },
+    "stacking": "NOT SHOWN"
+   },
+   "authority": {
+    "S6": {
+     "authority": 0.881,
+     "effective": 0.803,
+     "le70": 4
+    },
+    "P0": {
+     "authority": 0.918,
+     "effective": 0.842,
+     "le70": 3
+    }
+   }
+  },
+  "s3": {
+   "done": true,
+   "start": "2026-12-07T07:57:29.267Z",
+   "end": "2026-12-07T08:27:29.264Z",
+   "attempted": 30,
+   "ok": 30,
+   "planned": 30,
+   "failed": []
+  },
+  "score-s3": {
+   "done": true,
+   "start": "2026-12-07T08:27:29.278Z",
+   "end": "2026-12-07T08:27:29.463Z",
+   "exit": 0,
+   "result": {
+    "stage": 3,
+    "primary": {
+     "X": "S6",
+     "Y": "P0",
+     "measure": "survival seconds on K (X - Y)",
+     "n": 10,
+     "mean": 1.15,
+     "sd": 5.783,
+     "lo": -2.987,
+     "hi": 5.287,
+     "p2": 0.5352,
+     "verdict": "NO CLEAR DIFFERENCE",
+     "survX": 41,
+     "survY": 39.9,
+     "deathsX": 9,
+     "deathsY": 9,
+     "escapesX": 1,
+     "escapesY": 1,
+     "defendedX": 0,
+     "defendedY": 0,
+     "contactX": 0.225,
+     "contactY": 0.202,
+     "attacksX": 0,
+     "attacksY": 0,
+     "zombieHPLostX": 29,
+     "zombieHPLostY": 20,
+     "fallHarm": {
+      "n": 10,
+      "mean": 0.5,
+      "sd": 1.354,
+      "lo": -0.469,
+      "hi": 1.469,
+      "p2": 0.5
+     },
+     "zombieHarm": {
+      "n": 10,
+      "mean": -0.75,
+      "sd": 1.112,
+      "lo": -1.545,
+      "hi": 0.045,
+      "p2": 0.125
+     },
+     "fallHarmX": 48,
+     "fallHarmY": 43,
+     "zombieHarmX": 194.5,
+     "zombieHarmY": 202
+    },
+    "vsA0": {
+     "X": "S6",
+     "Y": "A0",
+     "measure": "survival seconds on K (X - Y)",
+     "n": 10,
+     "mean": 13.34,
+     "sd": 12.175,
+     "lo": 4.631,
+     "hi": 22.049,
+     "p2": 0.0156,
+     "verdict": "S6 BETTER",
+     "survX": 41,
+     "survY": 27.7,
+     "deathsX": 9,
+     "deathsY": 9,
+     "escapesX": 1,
+     "escapesY": 1,
+     "defendedX": 0,
+     "defendedY": 0,
+     "contactX": 0.225,
+     "contactY": 0.4,
+     "attacksX": 0,
+     "attacksY": 0,
+     "zombieHPLostX": 29,
+     "zombieHPLostY": 29,
+     "fallHarm": {
+      "n": 10,
+      "mean": 0.8,
+      "sd": 1.549,
+      "lo": -0.308,
+      "hi": 1.908,
+      "p2": 0.25
+     },
+     "zombieHarm": {
+      "n": 10,
+      "mean": -0.95,
+      "sd": 2.351,
+      "lo": -2.631,
+      "hi": 0.731,
+      "p2": 0.2813
+     },
+     "fallHarmX": 48,
+     "fallHarmY": 40,
+     "zombieHarmX": 194.5,
+     "zombieHarmY": 204
+    },
+    "P0vsA0": {
+     "X": "P0",
+     "Y": "A0",
+     "measure": "survival seconds on K (X - Y)",
+     "n": 10,
+     "mean": 12.19,
+     "sd": 9.968,
+     "lo": 5.06,
+     "hi": 19.32,
+     "p2": 0.0117,
+     "verdict": "P0 BETTER",
+     "survX": 39.9,
+     "survY": 27.7,
+     "deathsX": 9,
+     "deathsY": 9,
+     "escapesX": 1,
+     "escapesY": 1,
+     "defendedX": 0,
+     "defendedY": 0,
+     "contactX": 0.202,
+     "contactY": 0.4,
+     "attacksX": 0,
+     "attacksY": 0,
+     "zombieHPLostX": 20,
+     "zombieHPLostY": 29,
+     "fallHarm": {
+      "n": 10,
+      "mean": 0.3,
+      "sd": 2.111,
+      "lo": -1.21,
+      "hi": 1.81,
+      "p2": 1
+     },
+     "zombieHarm": {
+      "n": 10,
+      "mean": -0.2,
+      "sd": 2.869,
+      "lo": -2.252,
+      "hi": 1.852,
+      "p2": 0.875
+     },
+     "fallHarmX": 43,
+     "fallHarmY": 40,
+     "zombieHarmX": 202,
+     "zombieHarmY": 204
+    },
+    "outcomes": {
+     "S6": {
+      "died: zombie": 9,
+      "alive: escaped": 1
+     },
+     "P0": {
+      "died: zombie": 9,
+      "alive: escaped": 1
+     },
+     "A0": {
+      "died: zombie": 9,
+      "alive: escaped": 1
+     }
+    }
+   },
+   "authority": {
+    "S6": {
+     "authority": 0.96,
+     "effective": 0.815,
+     "le70": 0
+    },
+    "P0": {
+     "authority": 0.93,
+     "effective": 0.791,
+     "le70": 0
+    },
+    "A0": {
+     "authority": 0.861,
+     "effective": 0.418,
+     "le70": 0
+    }
+   }
+  }
+ },
+ "started": "2026-12-07T04:10:53.019Z",
+ "pid": null,
+ "updated": "2026-12-07T08:27:29.465Z",
+ "current": null,
+ "stage3Gate": {
+  "s1Discriminates": true,
+  "fitRegistered": true,
+  "fallPairs": true,
+  "zombiePairs": true,
+  "authorityS6": true,
+  "open": true
+ },
+ "complete": "2026-12-07T08:27:29.465Z"
+}
