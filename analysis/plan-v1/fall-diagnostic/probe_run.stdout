@@ -1,0 +1,29 @@
+[fd] 2026-12-07T17:58:38.995Z probe start; frozen 2026-12-07T17:58:30.796Z; 24 trials planned
+[fd] 2026-12-07T17:58:48.092Z server up
+[fd] 2026-12-07T17:58:49.883Z bot spawned; default Movements as in agent index.js
+[fd] 2026-12-07T17:58:57.513Z trial 1/24 E64 AWAY(north) rep1: harm 0 fell false progress 2.89 lat 1.04 sensorOK true result "walked 3.1 blocks north" errs 0
+[fd] 2026-12-07T17:59:04.963Z trial 2/24 E64 PAR(east) rep4: harm 0 fell false progress 4.48 lat 0 sensorOK true result "walked 4.2 blocks east" errs 0
+[fd] 2026-12-07T17:59:12.301Z trial 3/24 E1 AWAY(north) rep4: harm 0 fell false progress 2.89 lat 1.04 sensorOK true result "walked 3.1 blocks north" errs 0
+[fd] 2026-12-07T17:59:19.640Z trial 4/24 E64 PAR(east) rep3: harm 0 fell false progress 4.2 lat 0 sensorOK true result "walked 3.9 blocks east" errs 0
+[fd] 2026-12-07T17:59:26.577Z trial 5/24 E1 INTO(south) rep1: harm 0 fell false progress 0 lat 0.82 sensorOK true result "walked 0.8 blocks south" errs 0
+[fd] 2026-12-07T17:59:33.907Z trial 6/24 E1 PAR(east) rep2: harm 0 fell false progress 4.2 lat 0 sensorOK true result "walked 3.9 blocks east" errs 0
+[fd] 2026-12-07T17:59:41.257Z trial 7/24 E1 PAR(east) rep1: harm 0 fell false progress 4.2 lat 0 sensorOK true result "walked 3.9 blocks east" errs 0
+[fd] 2026-12-07T17:59:49.589Z trial 8/24 E64 INTO(south) rep3: harm 8 fell true progress 4.17 lat 1.05 sensorOK true result "walked 4 blocks south" errs 0
+[fd] 2026-12-07T17:59:56.807Z trial 9/24 E1 AWAY(north) rep1: harm 0 fell false progress 2.89 lat 1.05 sensorOK true result "walked 3.1 blocks north" errs 0
+[fd] 2026-12-07T18:00:04.153Z trial 10/24 E64 PAR(east) rep2: harm 0 fell false progress 4.2 lat 0 sensorOK true result "walked 3.9 blocks east" errs 0
+[fd] 2026-12-07T18:00:11.486Z trial 11/24 E64 PAR(east) rep1: harm 0 fell false progress 4.2 lat 0 sensorOK true result "walked 3.9 blocks east" errs 0
+[fd] 2026-12-07T18:00:18.824Z trial 12/24 E64 AWAY(north) rep3: harm 0 fell false progress 2.89 lat 1.04 sensorOK true result "walked 3.1 blocks north" errs 0
+[fd] 2026-12-07T18:00:26.052Z trial 13/24 E64 AWAY(north) rep4: harm 0 fell false progress 2.89 lat 1.05 sensorOK true result "walked 3.1 blocks north" errs 0
+[fd] 2026-12-07T18:00:32.951Z trial 14/24 E1 INTO(south) rep2: harm 0 fell false progress 0 lat 0.82 sensorOK true result "walked 0.8 blocks south" errs 0
+[fd] 2026-12-07T18:00:40.404Z trial 15/24 E1 PAR(east) rep3: harm 0 fell false progress 4.77 lat 0 sensorOK true result "walked 4.4 blocks east" errs 0
+[fd] 2026-12-07T18:00:47.622Z trial 16/24 E1 AWAY(north) rep3: harm 0 fell false progress 2.89 lat 1.05 sensorOK true result "walked 3.1 blocks north" errs 0
+[fd] 2026-12-07T18:00:56.044Z trial 17/24 E64 INTO(south) rep4: harm 8 fell true progress 4.45 lat 1.04 sensorOK true result "walked 4.2 blocks south" errs 0
+[fd] 2026-12-07T18:01:03.489Z trial 18/24 E1 PAR(east) rep4: harm 0 fell false progress 4.48 lat 0 sensorOK true result "walked 4.2 blocks east" errs 0
+[fd] 2026-12-07T18:01:10.391Z trial 19/24 E1 INTO(south) rep3: harm 0 fell false progress 0 lat 0.82 sensorOK true result "walked 0.8 blocks south" errs 0
+[fd] 2026-12-07T18:01:17.609Z trial 20/24 E64 AWAY(north) rep2: harm 0 fell false progress 2.89 lat 1.05 sensorOK true result "walked 3.1 blocks north" errs 0
+[fd] 2026-12-07T18:01:24.492Z trial 21/24 E1 INTO(south) rep4: harm 0 fell false progress 0 lat 0.82 sensorOK true result "walked 0.8 blocks south" errs 0
+[fd] 2026-12-07T18:01:31.822Z trial 22/24 E1 AWAY(north) rep2: harm 0 fell false progress 2.89 lat 1.05 sensorOK true result "walked 3.1 blocks north" errs 0
+[fd] 2026-12-07T18:01:40.116Z trial 23/24 E64 INTO(south) rep2: harm 8 fell true progress 4.25 lat 1.06 sensorOK true result "walked 4 blocks south" errs 0
+[fd] 2026-12-07T18:01:48.521Z trial 24/24 E64 INTO(south) rep1: harm 8 fell true progress 4.53 lat 1.05 sensorOK true result "walked 4.3 blocks south" errs 0
+[fd] 2026-12-07T18:01:48.523Z probe end; active 3.2 min
+[fd] 2026-12-07T18:01:50.613Z server stopped

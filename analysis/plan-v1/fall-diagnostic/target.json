@@ -1,0 +1,44 @@
+{
+ "train|line_hazard": {
+  "n": 19,
+  "harmN": 18,
+  "hp": 113,
+  "meanHP": 5.95,
+  "rate": 0.947
+ },
+ "train|line_safe_no_edge": {
+  "n": 375,
+  "harmN": 1,
+  "hp": 3,
+  "meanHP": 0.01,
+  "rate": 0.003
+ },
+ "train|line_safe_side_edge": {
+  "n": 11,
+  "harmN": 3,
+  "hp": 10,
+  "meanHP": 0.91,
+  "rate": 0.273
+ },
+ "dev|line_safe_no_edge": {
+  "n": 112,
+  "harmN": 0,
+  "hp": 0,
+  "meanHP": 0,
+  "rate": 0
+ },
+ "dev|line_hazard": {
+  "n": 9,
+  "harmN": 6,
+  "hp": 50,
+  "meanHP": 5.56,
+  "rate": 0.667
+ },
+ "dev|line_safe_side_edge": {
+  "n": 5,
+  "harmN": 0,
+  "hp": 0,
+  "meanHP": 0,
+  "rate": 0
+ }
+}

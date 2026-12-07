@@ -1,0 +1,37 @@
+{
+ "prev_toward_edge": {
+  "n": 25,
+  "harm": 6,
+  "rate": 0.24
+ },
+ "start_centred": {
+  "n": 140,
+  "harm": 24,
+  "rate": 0.171
+ },
+ "start_offcentre": {
+  "n": 52,
+  "harm": 8,
+  "rate": 0.154
+ },
+ "prev_reversal": {
+  "n": 126,
+  "harm": 19,
+  "rate": 0.151
+ },
+ "prev_same": {
+  "n": 31,
+  "harm": 7,
+  "rate": 0.226
+ },
+ "prev_not_walk": {
+  "n": 5,
+  "harm": 0,
+  "rate": 0
+ },
+ "prev_away_from_edge": {
+  "n": 5,
+  "harm": 0,
+  "rate": 0
+ }
+}
