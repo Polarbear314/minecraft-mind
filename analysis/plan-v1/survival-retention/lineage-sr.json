@@ -1,0 +1,70 @@
+{
+ "note": "SR lineage (Survival skill + retention study, 12-06/07). p0, d2, c0 copied byte-identically from lineage-pr.json; a0g and s1g from lineage-dr.json (references). New tags are added only by train_sr.py.",
+ "tags": {
+  "p0": {
+   "survival": {
+    "file": "survival-mc-mc3.pt",
+    "sha": "e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5"
+   },
+   "gather": {
+    "file": "gather-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "parent": null
+  },
+  "d2": {
+   "survival": {
+    "file": "survival-gd-d2.pt",
+    "sha": "f49fcb1c67138024c7bfd34547cdac7ca19129a0c7a55186ce4cff81ec7bdeb8"
+   },
+   "gather": {
+    "file": "gather-gd-d2.pt",
+    "sha": "674bdbcc8ae33fc49503156a96ff24eb97e9112a6a7cecc0ea2fa5dfc68ac17c"
+   },
+   "parent": "d1",
+   "arm": "D",
+   "cycle": 2,
+   "registeredAt": "2026-12-05T14:09:20Z"
+  },
+  "c0": {
+   "survival": {
+    "file": "survival-mc-mc3.pt",
+    "sha": "e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5"
+   },
+   "gather": {
+    "file": "gather-gd-d2.pt",
+    "sha": "674bdbcc8ae33fc49503156a96ff24eb97e9112a6a7cecc0ea2fa5dfc68ac17c"
+   },
+   "parent": null,
+   "composite": {
+    "survivalFrom": "p0",
+    "gatherFrom": "d2"
+   },
+   "registeredAt": "2026-12-06T09:55:00Z"
+  },
+  "a0g": {
+   "survival": {
+    "file": "survival-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "gather": {
+    "file": "gather-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "parent": null,
+   "ref": true
+  },
+  "s1g": {
+   "survival": {
+    "file": "survival-rg-S1.pt",
+    "sha": "3706c477aebb98cdda4fc6c23563216c0e7ae6e4b98993eddb9982d742f2973c"
+   },
+   "gather": {
+    "file": "gather-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "parent": null,
+   "ref": true
+  }
+ }
+}

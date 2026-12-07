@@ -1,0 +1,99 @@
+{
+ "col5": {
+  "train": [
+   "src501",
+   "src502",
+   "src503",
+   "src504",
+   "src505",
+   "src506",
+   "src507",
+   "src508",
+   "src509",
+   "src510",
+   "src511",
+   "src512",
+   "src513",
+   "src514",
+   "src515",
+   "src516",
+   "src517",
+   "src518"
+  ],
+  "dev": [
+   "src519",
+   "src520",
+   "src521",
+   "src522",
+   "src523",
+   "src524"
+  ]
+ },
+ "evalS": {
+  "T": [
+   "srt01",
+   "srt02",
+   "srt03",
+   "srt04",
+   "srt05",
+   "srt06",
+   "srt07",
+   "srt08",
+   "srt09",
+   "srt10",
+   "srt11",
+   "srt12",
+   "srt13",
+   "srt14",
+   "srt15",
+   "srt16",
+   "srt17",
+   "srt18",
+   "srt19",
+   "srt20",
+   "srt21",
+   "srt22",
+   "srt23",
+   "srt24",
+   "srt25",
+   "srt26",
+   "srt27",
+   "srt28",
+   "srt29",
+   "srt30"
+  ],
+  "V": [
+   "srv01",
+   "srv02",
+   "srv03",
+   "srv04",
+   "srv05",
+   "srv06",
+   "srv07",
+   "srv08",
+   "srv09",
+   "srv10"
+  ],
+  "Z": [
+   "srz01",
+   "srz02",
+   "srz03",
+   "srz04",
+   "srz05",
+   "srz06",
+   "srz07",
+   "srz08",
+   "srz09",
+   "srz10",
+   "srz11",
+   "srz12",
+   "srz13",
+   "srz14"
+  ]
+ },
+ "zFamily": "Z",
+ "pilotSeeds": [
+  "srp01",
+  "srp02"
+ ]
+}

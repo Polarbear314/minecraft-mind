@@ -1,0 +1,344 @@
+{
+ "sources": [
+  [
+   "gd-arr",
+   "col1"
+  ],
+  [
+   "gd-arr",
+   "col2"
+  ],
+  [
+   "dr-arr",
+   "col3"
+  ],
+  [
+   "dr-arr",
+   "evalA"
+  ],
+  [
+   "dr-arr",
+   "evalB"
+  ],
+  [
+   "pr-arr",
+   "col4"
+  ],
+  [
+   "pr-arr",
+   "evalP"
+  ]
+ ],
+ "makeMenuKeys": {
+  "craft planks": 71,
+  "nothing": 78,
+  "craft table": 7,
+  "craft stick": 7,
+  "craft oak_button": 9,
+  "craft oak_pressure_plate": 7,
+  "place oak_planks": 6,
+  "place oak_pressure_plate": 1
+ },
+ "cells": {
+  "dr-arr|col3|p0|TV": {
+   "episodes": 24,
+   "gQ": 978,
+   "gQwood4": 222,
+   "gArgDig4": 3,
+   "ticks": 973,
+   "gActs": 102,
+   "gDig": 2,
+   "logsMined": 2,
+   "planks": 0
+  },
+  "dr-arr|evalA|a0g|Z": {
+   "episodes": 12,
+   "gQ": 95,
+   "ticks": 94,
+   "logsMined": 1,
+   "planks": 0
+  },
+  "dr-arr|evalA|d1|TV": {
+   "episodes": 40,
+   "gQ": 1709,
+   "gQwood4": 247,
+   "gArgDig4": 3,
+   "ticks": 1704,
+   "gActs": 59,
+   "gDig": 0,
+   "logsMined": 0,
+   "planks": 0
+  },
+  "dr-arr|evalA|d1|Z": {
+   "episodes": 12,
+   "gQ": 201,
+   "ticks": 197,
+   "logsMined": 0,
+   "planks": 0
+  },
+  "dr-arr|evalA|d2|TV": {
+   "episodes": 40,
+   "gQ": 1796,
+   "gQwood4": 379,
+   "gArgDig4": 340,
+   "ticks": 1791,
+   "gActs": 142,
+   "gDig": 88,
+   "logsMined": 21,
+   "planks": 8,
+   "mQ": 26,
+   "mTie": 12,
+   "mArgCraft": 21,
+   "mCarryLog": 26,
+   "mActs": 3,
+   "mCraft": 2
+  },
+  "dr-arr|evalA|d2|Z": {
+   "episodes": 12,
+   "gQ": 170,
+   "ticks": 169,
+   "logsMined": 0,
+   "planks": 0
+  },
+  "dr-arr|evalA|p0|TV": {
+   "episodes": 40,
+   "gQ": 1865,
+   "ticks": 1870,
+   "logsMined": 0,
+   "planks": 0,
+   "gQwood4": 220,
+   "gArgDig4": 2,
+   "gActs": 100,
+   "gDig": 0
+  },
+  "dr-arr|evalA|p0|Z": {
+   "episodes": 12,
+   "gQ": 219,
+   "ticks": 214,
+   "logsMined": 0,
+   "planks": 0
+  },
+  "dr-arr|evalA|s1g|Z": {
+   "episodes": 11,
+   "gQ": 76,
+   "ticks": 73,
+   "gActs": 2,
+   "gDig": 0,
+   "logsMined": 0,
+   "planks": 0
+  },
+  "dr-arr|evalB|d3|TV": {
+   "episodes": 28,
+   "gQ": 1280,
+   "gQwood4": 183,
+   "gArgDig4": 0,
+   "ticks": 1273,
+   "logsMined": 0,
+   "planks": 0,
+   "gActs": 77,
+   "gDig": 0
+  },
+  "dr-arr|evalB|d3|Z": {
+   "episodes": 12,
+   "gQ": 205,
+   "ticks": 202,
+   "logsMined": 0,
+   "planks": 0
+  },
+  "dr-arr|evalB|p0|TV": {
+   "episodes": 28,
+   "gQ": 1334,
+   "gQwood4": 166,
+   "gArgDig4": 3,
+   "ticks": 1330,
+   "gActs": 84,
+   "gDig": 3,
+   "logsMined": 0,
+   "planks": 0
+  },
+  "dr-arr|evalB|p0|Z": {
+   "episodes": 11,
+   "gQ": 193,
+   "ticks": 187,
+   "logsMined": 0,
+   "planks": 0
+  },
+  "dr-arr|evalB|r3|TV": {
+   "episodes": 28,
+   "gQ": 1363,
+   "gQwood4": 255,
+   "gArgDig4": 0,
+   "ticks": 1353,
+   "gActs": 134,
+   "gDig": 0,
+   "logsMined": 0,
+   "planks": 0
+  },
+  "dr-arr|evalB|r3|Z": {
+   "episodes": 12,
+   "gQ": 154,
+   "ticks": 150,
+   "logsMined": 0,
+   "planks": 0,
+   "gActs": 1,
+   "gDig": 0
+  },
+  "gd-arr|col1|p0|TV": {
+   "episodes": 36,
+   "gQ": 1490,
+   "gQwood4": 391,
+   "gArgDig4": 8,
+   "ticks": 1481,
+   "gActs": 156,
+   "gDig": 0,
+   "logsMined": 5,
+   "planks": 4,
+   "mQ": 7,
+   "mTie": 2,
+   "mArgCraft": 5,
+   "mCarryLog": 3,
+   "mActs": 4,
+   "mCraft": 1
+  },
+  "gd-arr|col2|d1|TV": {
+   "episodes": 24,
+   "gQ": 980,
+   "gQwood4": 307,
+   "gArgDig4": 3,
+   "ticks": 972,
+   "gActs": 94,
+   "gDig": 0,
+   "logsMined": 4,
+   "planks": 0,
+   "mQ": 3,
+   "mTie": 0,
+   "mArgCraft": 0,
+   "mCarryLog": 3
+  },
+  "pr-arr|col4|c0|TV": {
+   "episodes": 23,
+   "gQ": 927,
+   "gQwood4": 320,
+   "gArgDig4": 244,
+   "ticks": 933,
+   "gActs": 110,
+   "gDig": 55,
+   "logsMined": 8,
+   "planks": 4,
+   "mQ": 9,
+   "mTie": 3,
+   "mArgCraft": 8,
+   "mCarryLog": 7,
+   "mActs": 1,
+   "mCraft": 1
+  },
+  "pr-arr|evalP|c0|TV": {
+   "episodes": 40,
+   "gQ": 1989,
+   "gQwood4": 171,
+   "gArgDig4": 163,
+   "ticks": 1977,
+   "logsMined": 1,
+   "planks": 0,
+   "gActs": 173,
+   "gDig": 5
+  },
+  "pr-arr|evalP|c0|Z": {
+   "episodes": 11,
+   "gQ": 147,
+   "ticks": 144,
+   "logsMined": 0,
+   "planks": 0
+  },
+  "pr-arr|evalP|c1|TV": {
+   "episodes": 40,
+   "gQ": 1940,
+   "gQwood4": 149,
+   "gArgDig4": 149,
+   "ticks": 1931,
+   "gActs": 151,
+   "gDig": 15,
+   "logsMined": 4,
+   "planks": 0,
+   "mQ": 1,
+   "mTie": 0,
+   "mArgCraft": 0,
+   "mCarryLog": 1
+  },
+  "pr-arr|evalP|c1|Z": {
+   "episodes": 12,
+   "gQ": 155,
+   "ticks": 150,
+   "logsMined": 0,
+   "planks": 0
+  },
+  "pr-arr|evalP|cr|TV": {
+   "episodes": 40,
+   "gQ": 1982,
+   "gQwood4": 155,
+   "gArgDig4": 149,
+   "ticks": 1975,
+   "gActs": 171,
+   "gDig": 19,
+   "logsMined": 5,
+   "planks": 0,
+   "mQ": 2,
+   "mTie": 1,
+   "mArgCraft": 1,
+   "mCarryLog": 2
+  },
+  "pr-arr|evalP|cr|Z": {
+   "episodes": 12,
+   "gQ": 170,
+   "ticks": 168,
+   "logsMined": 0,
+   "planks": 0,
+   "gActs": 1,
+   "gDig": 0
+  },
+  "pr-arr|evalP|d2|TV": {
+   "episodes": 40,
+   "gQ": 1898,
+   "gQwood4": 473,
+   "gArgDig4": 416,
+   "ticks": 1893,
+   "gActs": 197,
+   "gDig": 99,
+   "logsMined": 23,
+   "planks": 4,
+   "mQ": 30,
+   "mTie": 13,
+   "mArgCraft": 21,
+   "mCarryLog": 29,
+   "mActs": 2,
+   "mCraft": 2
+  },
+  "pr-arr|evalP|d2|Z": {
+   "episodes": 12,
+   "gQ": 159,
+   "ticks": 157,
+   "logsMined": 0,
+   "planks": 0
+  },
+  "pr-arr|evalP|p0|TV": {
+   "episodes": 40,
+   "gQ": 1838,
+   "gQwood4": 191,
+   "gArgDig4": 1,
+   "ticks": 1829,
+   "gActs": 96,
+   "gDig": 0,
+   "logsMined": 0,
+   "planks": 0
+  },
+  "pr-arr|evalP|p0|Z": {
+   "episodes": 12,
+   "gQ": 204,
+   "ticks": 202,
+   "logsMined": 0,
+   "planks": 0,
+   "gActs": 1,
+   "gDig": 0
+  }
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "name": "col5",
+ "split": "collection",
+ "sample": true,
+ "snapshot": true,
+ "arms": {
+  "P": "c0"
+ },
+ "episodes": [
+  {
+   "id": "col5-T-src501-P",
+   "family": "T",
+   "seed": "src501",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src502-P",
+   "family": "T",
+   "seed": "src502",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src503-P",
+   "family": "T",
+   "seed": "src503",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src504-P",
+   "family": "T",
+   "seed": "src504",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src505-P",
+   "family": "T",
+   "seed": "src505",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src506-P",
+   "family": "T",
+   "seed": "src506",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src507-P",
+   "family": "T",
+   "seed": "src507",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src508-P",
+   "family": "T",
+   "seed": "src508",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src509-P",
+   "family": "T",
+   "seed": "src509",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src510-P",
+   "family": "T",
+   "seed": "src510",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src511-P",
+   "family": "T",
+   "seed": "src511",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src512-P",
+   "family": "T",
+   "seed": "src512",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src513-P",
+   "family": "T",
+   "seed": "src513",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src514-P",
+   "family": "T",
+   "seed": "src514",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src515-P",
+   "family": "T",
+   "seed": "src515",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src516-P",
+   "family": "T",
+   "seed": "src516",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src517-P",
+   "family": "T",
+   "seed": "src517",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src518-P",
+   "family": "T",
+   "seed": "src518",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src519-P",
+   "family": "T",
+   "seed": "src519",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src520-P",
+   "family": "T",
+   "seed": "src520",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src521-P",
+   "family": "T",
+   "seed": "src521",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src522-P",
+   "family": "T",
+   "seed": "src522",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src523-P",
+   "family": "T",
+   "seed": "src523",
+   "arm": "P"
+  },
+  {
+   "id": "col5-T-src524-P",
+   "family": "T",
+   "seed": "src524",
+   "arm": "P"
+  }
+ ]
+}

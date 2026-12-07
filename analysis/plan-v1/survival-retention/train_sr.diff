@@ -1,0 +1,145 @@
+1c1,7
+< """PR trainer: DERIVED by post-retention/make_pr.js from dream-retention/train_dr.py. Changes: home sandbox/pr-arr, lineage-pr.json,
+---
+> """SR trainer: DERIVED by survival-retention/make_sr_train.py from post-retention/train_pr.py. Changes: home sandbox/sr-arr,
+> lineage-sr.json, write.lock by "survival-retention", and ROLE-SCOPED to SURVIVAL: only the Survival adapter is trainable (Gather loaded
+> frozen; its file and sha carried into the new tag; isolation checked on Gather dev + Gather natural-anchor dev questions); rows restricted
+> to role survival; per step 1 Survival anchor + 1 threat anchor (hostile-in-view Survival questions), both distilled to the parent.
+> Integrity: Survival sha changed, Gather unchanged (file sha equal AND max TV < 1e-3), finite, gradients on every step, <= 120 GPU-min.
+> PR docstring follows.
+> PR trainer: DERIVED by post-retention/make_pr.js from dream-retention/train_dr.py. Changes: home sandbox/pr-arr, lineage-pr.json,
+24c30
+< import glob, hashlib, json, math, os, random, shutil, sys, time
+---
+> import glob, hashlib, json, math, os, random, re, shutil, sys, time
+27c33
+< HOME = os.path.join(M, "sandbox", "pr-arr")
+---
+> HOME = os.path.join(M, "sandbox", "sr-arr")
+32a39
+> EVALP = os.path.join(M, "sandbox", "pr-arr", "runs", "evalP")  # SR: threat anchors (questions only; no outcome is used)
+56c63
+<     return json.load(open(os.path.join(HERE, "lineage-pr.json")))
+---
+>     return json.load(open(os.path.join(HERE, "lineage-sr.json")))
+63c70
+<     json.dump({"by": "post-retention", "pid": os.getpid(), "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, open(WLOCK, "w"))
+---
+>     json.dump({"by": "survival-retention", "pid": os.getpid(), "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, open(WLOCK, "w"))
+68c75
+<         if json.load(open(WLOCK)).get("by") == "post-retention":
+---
+>         if json.load(open(WLOCK)).get("by") == "survival-retention":
+91a99,125
+> def threat_anchors():
+>     """SR: Survival questions with a hostile in view ('Hostile:' in the situation) from PR evalP Z episodes of arms C0 and P0 (both serve
+>     survival-mc-mc3.pt, the parent's Survival file). Seed split: pz01-08 train, pz09-12 dev. Deduplicated; seeded sample. Targets are the
+>     parent's own probabilities (preservation of the zombie-field behaviour), never an outcome."""
+>     out = {"train": [], "dev": []}; seen = set()
+>     for f in sorted(glob.glob(os.path.join(EVALP, "evalP-Z-pz*-*", "logs", "questions-*.jsonl"))):
+>         ep = os.path.basename(os.path.dirname(os.path.dirname(f)))
+>         if ep.split("-")[-1] not in ("C0", "P0"):
+>             continue
+>         split = "train" if int(ep.split("-")[2][2:]) <= 8 else "dev"
+>         for q in rows(f):
+>             if q.get("layer") != "survival" or "Hostile:" not in q.get("situation", "") or len(q.get("keys", [])) < 2:
+>                 continue
+>             h = hashlib.sha256((q["situation"] + "|" + "|".join(q["keys"])).encode()).hexdigest()[:16]
+>             if h in seen:
+>                 continue
+>             seen.add(h)
+>             out[split].append({"id": f"ta-{ep}-{q['ts']}", "role": "survival", "q": {"job": q["job"], "situation": q["situation"], "memories": q.get("memories", []), "keys": q["keys"], "acts": q["acts"]}})
+>     random.Random(17).shuffle(out["train"]); random.Random(18).shuffle(out["dev"])
+>     return out["train"][:CAP_A], out["dev"][:N_DEV]
+> 
+> 
+> def wood_dist(sit):
+>     m = re.search(r"Nearest wood: [^.]*?(\d+) blocks?", sit)
+>     return int(m.group(1)) if m else None
+> 
+> 
+160,161c194,195
+<     FdAll = list(Fd)  # PR: dev stats keep both roles (Survival must be unchanged)
+<     F = [r for r in F if r["role"] == "gather"]; Fd = [r for r in Fd if r["role"] == "gather"]; Dr = [r for r in Dr if r["role"] == "gather"]
+---
+>     FdAll = list(Fd)  # SR: dev stats keep both roles (Gather must be unchanged)
+>     F = [r for r in F if r["role"] == "survival"]; Fd = [r for r in Fd if r["role"] == "survival"]; Dr = [r for r in Dr if r["role"] == "survival"]
+168,169c202,203
+<     GA, GAd = gather_anchors()
+<     random.Random(SEED + 1).shuffle(Fd); Fd = Fd[:300]; random.Random(SEED + 2).shuffle(FdAll); FdS = [r for r in FdAll if r["role"] == "survival"][:150]
+---
+>     GA, GAd = gather_anchors(); TA, TAd = threat_anchors()
+>     random.Random(SEED + 1).shuffle(Fd); Fd = Fd[:300]; random.Random(SEED + 2).shuffle(FdAll); FdS = [r for r in FdAll if r["role"] == "gather"][:150] + GAd  # SR: Gather isolation set
+171,172c205,206
+<            "config": {"steps": STEPS, "batch": "6 real Gather + 1 G-anchor" if arm == "R" else "3 real Gather + 3 dream Gather + 1 G-anchor", "roleScope": "gather only (Survival frozen)", "lr": LR, "seed": SEED, "beta": BETA, "sampling": "prop. to TV(p,target)+0.01 within pool", "anchorTargets": f"parent {ptag}"},
+<            "rows": {"real": len(F), "realDev": len(Fd), "dream": len(Dr), "sAnchors": len(SA), "sAnchorsDev": len(SAd), "gAnchors": len(GA), "gAnchorsDev": len(GAd)}}
+---
+>            "config": {"steps": STEPS, "batch": "6 real Survival + 1 S-anchor + 1 threat-anchor" if arm == "R" else "3 real Survival + 3 dream Survival + 1 S-anchor + 1 threat-anchor", "roleScope": "survival only (Gather frozen)", "lr": LR, "seed": SEED, "beta": BETA, "sampling": "prop. to TV(p,target)+0.01 within pool", "anchorTargets": f"parent {ptag}"},
+>            "rows": {"real": len(F), "realDev": len(Fd), "dream": len(Dr), "sAnchors": len(SA), "sAnchorsDev": len(SAd), "gAnchors": len(GA), "gAnchorsDev": len(GAd), "tAnchors": len(TA), "tAnchorsDev": len(TAd)}}
+180,181c214,215
+<         As = ad.load(S.model, os.path.join(PATCHES, P["survival"]["file"]), name="survivala", trainable=False); As.gate = lambda: S.L.get("active") == "survivala"
+<         Ag = ad.load(S.model, os.path.join(PATCHES, P["gather"]["file"]), name="gathera", trainable=True); Ag.gate = lambda: S.L.get("active") == "gathera"
+---
+>         As = ad.load(S.model, os.path.join(PATCHES, P["survival"]["file"]), name="survivala", trainable=True); As.gate = lambda: S.L.get("active") == "survivala"
+>         Ag = ad.load(S.model, os.path.join(PATCHES, P["gather"]["file"]), name="gathera", trainable=False); Ag.gate = lambda: S.L.get("active") == "gathera"
+183c217
+<         params = Ag.parameters()
+---
+>         params = As.parameters()
+188c222
+<         need = [r for r in SA + SAd + GA + GAd if r["id"] not in cache["p"] or cache["h"][r["id"]] != qh(r)]
+---
+>         need = [r for r in SA + SAd + GA + GAd + TA + TAd if r["id"] not in cache["p"] or cache["h"][r["id"]] != qh(r)]
+206c240,243
+<             return {"gatherDigLogMass": sum(mass(r["q"]["keys"], p, isdig) for r, p in g) / max(1, len(g)), "nGatherWood": len(g),
+---
+>             sw4 = [(r, p) for r, p in s if (wood_dist(r["q"]["situation"]) or 99) <= 4 and "Hostile:" not in r["q"]["situation"] and "nothing" in r["q"]["keys"]]
+>             return {"survivalArgmaxNothingWood4": sum(1 for r, p in sw4 if r["q"]["keys"][max(range(len(p)), key=lambda i: p[i])] == "nothing") / max(1, len(sw4)), "nSurvivalWood4": len(sw4),
+>                     "survivalNothingMassWood4": sum(mass(r["q"]["keys"], p, isnot) for r, p in sw4) / max(1, len(sw4)),
+>                     "gatherDigLogMass": sum(mass(r["q"]["keys"], p, isdig) for r, p in g) / max(1, len(g)), "nGatherWood": len(g),
+209c246
+<         preS = {r["id"]: S.probs(r["q"], VIEW["survival"]) for r in FdS}
+---
+>         preS = {r["id"]: S.probs(r["q"], VIEW["gather"]) for r in FdS}
+216c253
+<         atg = {r["id"]: cache["p"][r["id"]] for r in SA + GA}
+---
+>         atg = {r["id"]: cache["p"][r["id"]] for r in SA + GA + TA}
+229c266
+<             a2 = random.choice(GA); batch += [(a2, atg[a2["id"]])]
+---
+>             a1 = random.choice(SA); a3 = random.choice(TA); batch += [(a1, atg[a1["id"]]), (a3, atg[a3["id"]])]
+248,253c285,290
+<         files = {"gather": f"gather-pr-{tag}.pt"}
+<         note = f"PR {tag} ({arm}): {ptag} + ONE Gather-only own-experience update (cycle {k}); Survival frozen - sandbox only, never promoted"
+<         Ag.save(os.path.join(OUT, files["gather"]), {"note": note, "parentSha": P["gather"]["sha"]})
+<         rep["adapters"] = {"gather": {"file": files["gather"], "sha": sha(os.path.join(OUT, files["gather"])), "norm": round(Ag.norm(), 4)}}
+<         postS = {r["id"]: S.probs(r["q"], VIEW["survival"]) for r in FdS}
+<         rep["survivalIsolation"] = {"n": len(FdS), "maxTV": max([tv1(preS[i], postS[i]) for i in preS] or [0]), "survivalFileSha": sha(os.path.join(PATCHES, P["survival"]["file"]))}
+---
+>         files = {"survival": f"survival-sr-{tag}.pt"}
+>         note = f"SR {tag} ({arm}): {ptag} + ONE Survival-only own-experience update (cycle {k}); Gather frozen - sandbox only, never promoted"
+>         As.save(os.path.join(OUT, files["survival"]), {"note": note, "parentSha": P["survival"]["sha"]})
+>         rep["adapters"] = {"survival": {"file": files["survival"], "sha": sha(os.path.join(OUT, files["survival"])), "norm": round(As.norm(), 4)}}
+>         postS = {r["id"]: S.probs(r["q"], VIEW["gather"]) for r in FdS}
+>         rep["gatherIsolation"] = {"n": len(FdS), "maxTV": max([tv1(preS[i], postS[i]) for i in preS] or [0]), "gatherFileSha": sha(os.path.join(PATCHES, P["gather"]["file"]))}
+255c292
+<         postA = {r["id"]: S.probs(r["q"], VIEW[r["role"]]) for r in SAd + GAd}
+---
+>         postA = {r["id"]: S.probs(r["q"], VIEW[r["role"]]) for r in SAd + GAd + TAd}
+259,260c296,299
+<                                  "gAnchorDevTVvsParent": sum(tv1(postA[r["id"]], cache["p"][r["id"]]) for r in GAd) / max(1, len(GAd))}
+<         rep["integrity"] = {"gatherShaChanged": rep["adapters"]["gather"]["sha"] != P["gather"]["sha"], "survivalUnchanged": rep["survivalIsolation"]["survivalFileSha"] == P["survival"]["sha"] and rep["survivalIsolation"]["maxTV"] < 1e-3, "finite": finite and badLoss == 0, "gradAllSteps": gsteps == STEPS and stopped is None, "withinCap": (time.time() - t0) <= 120 * 60}
+---
+>                                  "gAnchorDevTVvsParent": sum(tv1(postA[r["id"]], cache["p"][r["id"]]) for r in GAd) / max(1, len(GAd)),
+>                                  "tAnchorDevTVvsParent": sum(tv1(postA[r["id"]], cache["p"][r["id"]]) for r in TAd) / max(1, len(TAd)),
+>                                  "tAnchorDevMaxTVvsParent": max([tv1(postA[r["id"]], cache["p"][r["id"]]) for r in TAd] or [0])}
+>         rep["integrity"] = {"survivalShaChanged": rep["adapters"]["survival"]["sha"] != P["survival"]["sha"], "gatherUnchanged": rep["gatherIsolation"]["gatherFileSha"] == P["gather"]["sha"] and rep["gatherIsolation"]["maxTV"] < 1e-3, "finite": finite and badLoss == 0, "gradAllSteps": gsteps == STEPS and stopped is None, "withinCap": (time.time() - t0) <= 120 * 60}
+268c307
+<             lin = lineage(); lin["tags"][tag] = {"survival": dict(P["survival"]), "gather": {"file": files["gather"], "sha": rep["adapters"]["gather"]["sha"]}, "roleScope": "gather",
+---
+>             lin = lineage(); lin["tags"][tag] = {"survival": {"file": files["survival"], "sha": rep["adapters"]["survival"]["sha"]}, "gather": dict(P["gather"]), "roleScope": "survival",
+270c309
+<             json.dump(lin, open(os.path.join(HERE, "lineage-pr.json"), "w"), indent=1)
+---
+>             json.dump(lin, open(os.path.join(HERE, "lineage-sr.json"), "w"), indent=1)

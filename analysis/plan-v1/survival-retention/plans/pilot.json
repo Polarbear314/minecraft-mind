@@ -1,0 +1,22 @@
+{
+ "name": "pilot",
+ "split": "engineering",
+ "sample": false,
+ "arms": {
+  "C0": "c0"
+ },
+ "episodes": [
+  {
+   "id": "pilot-T-srp01-C0",
+   "family": "T",
+   "seed": "srp01",
+   "arm": "C0"
+  },
+  {
+   "id": "pilot-Z-srp02-C0",
+   "family": "Z",
+   "seed": "srp02",
+   "arm": "C0"
+  }
+ ]
+}
