@@ -7,7 +7,7 @@
   "scen_so.js": "a5d9f7b9407e92637820d19c907940f025878345c1deab3524f57112be444102",
   "rows_so.js": "552573c6489b16974ca4dc4d46f0ff9076ae4c737963f28d64ba3263ee5e29c5",
   "train_so.py": "6b7119e0e68922b613834d438859f664c5db0774ee728c6934a98bdb4308486e",
-  "score_so.js": "5cf27c8e95e8c3dd7061903640a56006799a80dcee09c6a6280e40994ddfb53b",
+  "score_so.js": "b8dd2ad47d4fd1744ae16112be5d9d18446efea0ffeb1be55a00f15ea38670a1",
   "run_so.js": "9c8e9a697a21763f4439e39ca8c3b717661188e11205f9521a9def865e32f6c1",
   "mk_plans_so.js": "54726593991407422d0b9616a6b6f2cd6aef704de17c4c8cd018fb31acf3f641",
   "splits.json": "b675cc22b9685d635054f470beeeded4f496413d19c4ec49354761e7f853feec",
@@ -57,5 +57,14 @@
   "GATHER_MODE": "off",
   "MAKE_MODE": "off"
  },
- "gpuMinutesBeforeFreeze": 0
+ "gpuMinutesBeforeFreeze": 0,
+ "amendments": [
+  {
+   "at": "2026-12-07T04:39:22.489Z",
+   "file": "score_so.js",
+   "oldSha": "5cf27c8e95e8c3dd7061903640a56006799a80dcee09c6a6280e40994ddfb53b",
+   "newSha": "b8dd2ad47d4fd1744ae16112be5d9d18446efea0ffeb1be55a00f15ea38670a1",
+   "why": "SYNTAX ONLY: the last pre-freeze edit put a // comment mid-line, commenting out the rest of the attack-count line and leaving the file unparseable (score-s1 exited 1, no score written). The comment became /* */; no rule, measure, margin or threshold changed. Seen before the fix: only the runner log lines (per-episode seconds/deaths), no score."
+  }
+ ]
 }

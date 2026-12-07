@@ -43,7 +43,7 @@ function episode(dir) {
   for (let i = 0; i < ticks.length; i++) {
     const t = ticks[i]; const a = t.action || {}; const fresh = MDLS.catOf(t) === 'model_fresh';
     if (t.pos && s0) far = Math.max(far, Math.hypot(t.pos.x - s0[0], t.pos.z - s0[2]));
-    if (fresh && a.type === 'swingAt' && (a.prov || {}).key === 'attack') { // the Survival menu key 'attack' (the logged act carries no target) atk += 1; if (t.result && /swung at/.test(String(t.result.did || ''))) swung += 1; }
+    if (fresh && a.type === 'swingAt' && (a.prov || {}).key === 'attack') { /* the Survival menu key 'attack' (the logged act carries no target) */ atk += 1; if (t.result && /swung at/.test(String(t.result.did || ''))) swung += 1; }
     if (fresh && a.type === 'walk' && !(t.result && t.result.ok === false)) { walks += 1; const nx = ticks[i + 1]; if (nx && nx.pos && t.pos && Math.hypot(nx.pos.x - t.pos.x, nx.pos.z - t.pos.z) >= 1) walkMoved += 1; }
   }
   Object.assign(e, { attacks: atk, swingsLanded: swung, walks, walkMoved: walks ? +(walkMoved / walks).toFixed(3) : null, farthest: +far.toFixed(1), variant: null });
