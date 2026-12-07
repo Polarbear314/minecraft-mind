@@ -1,0 +1,49 @@
+{
+ "desc": "sensed-safe chosen walks in A/U/C; edge1 = a side direction had a >=4 drop at 1 block; edge2 = side at 2 or rear at 1",
+ "groups": {
+  "edge1": {
+   "n": 192,
+   "harm": 32,
+   "hp": 189,
+   "rate": 0.167
+  },
+  "edge2": {
+   "n": 253,
+   "harm": 1,
+   "hp": 3,
+   "rate": 0.004
+  },
+  "none": {
+   "n": 2297,
+   "harm": 6,
+   "hp": 21,
+   "rate": 0.003
+  }
+ },
+ "byArm": {
+  "P0|edge2": {
+   "n": 168,
+   "harm": 1
+  },
+  "P0|none": {
+   "n": 1362,
+   "harm": 4
+  },
+  "P0|edge1": {
+   "n": 138,
+   "harm": 17
+  },
+  "S6|none": {
+   "n": 935,
+   "harm": 2
+  },
+  "S6|edge2": {
+   "n": 85,
+   "harm": 0
+  },
+  "S6|edge1": {
+   "n": 54,
+   "harm": 15
+  }
+ }
+}

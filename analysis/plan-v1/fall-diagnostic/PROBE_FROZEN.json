@@ -1,0 +1,8 @@
+{
+ "frozenAt": "2026-12-07T17:58:30.796Z",
+ "note": "frozen before any probe trial; audit outputs (audit.json, edge.json) were seen, probe outcomes not",
+ "files": {
+  "PROBE_PROTOCOL.md": "01445319ca83ed476d44245197458e8c0f87147251e2ec6c5a43d18134dee42c",
+  "probe_fd.js": "74fda122d21a7d0a7287fe1d986e0ab35abef12ae5ba79244330ea1c164327ab"
+ }
+}
