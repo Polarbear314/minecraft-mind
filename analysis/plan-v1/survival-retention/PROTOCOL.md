@@ -134,3 +134,16 @@ stillness guards) **s5 vs mc3** (the parent's Survival file), new layout seed **
 - The critic's wood buckets are an evidence-led design choice targeting the stated behaviour (disclosed); they shape the value of
   existing menu options, they add no act and never choose.
 - Threat anchors reuse questions (not outcomes) from PR's completed, scored evaluation episodes; they are not this study's test set.
+
+## 10. Engineering checks before freezing (never scored)
+
+- **Setup** 12-07 00:49Z: agent tree `62b2d427bc11` (= PR = DR); arena harness setup fidelity 24/24 oldT jobs byte-equal to SP4E at seed 6262.
+- **Pilot** (`plans/pilot.json`, 00:49–00:59Z): 2/2 episodes ok. The service log shows c0 served as `survival-mc-mc3.pt` + `gather-gd-d2.pt`
+  (on gather-v5). T srp01: 90 s, no death. Z srp02: died at 17 s. Game outcomes not scored. Seeds srp01–02 consumed.
+- **Trainer smoke** (12-07 01:01–01:37Z; `GD_SMOKE=1 train_sr.py 99 D c0 smokes`, 10 steps, on a COPY of PR's cycle-4 rows at `sr-arr/fit/c99`
+  — all-lineage rows, class critic, i.e. not this study's rows; nothing registered or served): integrity PASS (Survival sha changed; Gather
+  file sha equal and max TV 0.0 on 162 Gather questions; finite; gradient on all 10 steps). Data: 219 train / 100 dev threat anchors found.
+  After 10 steps: Survival-anchor dev TV vs parent .048, threat-anchor dev TV .090 (max .139), Survival `nothing` mass with wood ≤ 4 on dev
+  .093 → .128. GPU 35.4 min (model load + 1,119 parent anchor probabilities cached in `sr-arr/fit/anchor-cache-c0.json`, reused by the
+  real fit + targets for 2,846 rows). Counted in the 360-min budget. The early anchor drift is reported here as a known risk; the frozen
+  fit settings are not changed because of it.

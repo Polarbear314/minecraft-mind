@@ -1,0 +1,92 @@
+{
+ "frozenAt": "2026-12-07T01:41:45.832Z",
+ "files": {
+  "PROTOCOL.md": "2362ee138bee314692eb782aa3575aa6817f58c898c452af646113e7c1e81f6c",
+  "make_sr.js": "c06ae7f0daa25c9551c59df04ea06a3579d931694d175f621334bd237bafeae6",
+  "make_sr_train.py": "6403b8683d62e21e2048065f29c0768d692595ba321d0f7b6dbc1991b4593233",
+  "sr_arr.js": "b61266855dc55072b2ea15373911c1a0dd2b8fa754281104a13eb7a2fa0a34bc",
+  "sr_ret.js": "41bccc222a0ba1be77659715c7752739fcefacec4e1bbb050bf3db4d819288c6",
+  "sr_sp4env.js": "55705aa88efe9623479c6d4394994b34aecbbbe022bd31ee1a46656c6feefa63",
+  "train_sr.py": "d65e58cc6b4d4c3ae02737abcfaaf3bff399e423e76020c6022198af75c411c0",
+  "states_sr.js": "edfd18ac899cc000f86d649d12664921740f098590c617cd827225a868991b84",
+  "rows_sr.js": "8756230e997bc4f5aa7c04dee05e8e50625e36867b8075ab0d8f0a953addccb2",
+  "score_sr.js": "b9d409053f35707376708cc6bc18cf21c059378ac1263ba3cf5db3d5c699a699",
+  "run_sr.js": "b0812cdc3e474c9c2d3e3b7618d74c0807d34123e4f023f3892e27f583993ecf",
+  "mk_plans_sr.js": "e561ba272fcf43c4c9a11c46ad3f3ae05697f98a70d7c7e9f3f07d5cb8318cd1",
+  "splits.json": "1b9cbb169a1a83e96b8f586d11a1e02006f5e84261b415accd350e180a98dbfb",
+  "plans/col5.json": "2f515191cbfae2ef52ddf251494ea9350883485c74ceb10f9d99998ca140b084",
+  "plans/evalS.json": "fb76e923bcd7bea513ac65a95d5ead6e2f0c4f74240433bbbbb6897105d9edea"
+ },
+ "gpuMinutesBeforeFreeze": 35.4,
+ "retentionSeeds": [
+  7373
+ ],
+ "creatures": {
+  "p0": {
+   "survival": {
+    "file": "survival-mc-mc3.pt",
+    "sha": "e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5"
+   },
+   "gather": {
+    "file": "gather-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "parent": null
+  },
+  "d2": {
+   "survival": {
+    "file": "survival-gd-d2.pt",
+    "sha": "f49fcb1c67138024c7bfd34547cdac7ca19129a0c7a55186ce4cff81ec7bdeb8"
+   },
+   "gather": {
+    "file": "gather-gd-d2.pt",
+    "sha": "674bdbcc8ae33fc49503156a96ff24eb97e9112a6a7cecc0ea2fa5dfc68ac17c"
+   },
+   "parent": "d1",
+   "arm": "D",
+   "cycle": 2,
+   "registeredAt": "2026-12-05T14:09:20Z"
+  },
+  "c0": {
+   "survival": {
+    "file": "survival-mc-mc3.pt",
+    "sha": "e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5"
+   },
+   "gather": {
+    "file": "gather-gd-d2.pt",
+    "sha": "674bdbcc8ae33fc49503156a96ff24eb97e9112a6a7cecc0ea2fa5dfc68ac17c"
+   },
+   "parent": null,
+   "composite": {
+    "survivalFrom": "p0",
+    "gatherFrom": "d2"
+   },
+   "registeredAt": "2026-12-06T09:55:00Z"
+  },
+  "a0g": {
+   "survival": {
+    "file": "survival-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "gather": {
+    "file": "gather-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "parent": null,
+   "ref": true
+  },
+  "s1g": {
+   "survival": {
+    "file": "survival-rg-S1.pt",
+    "sha": "3706c477aebb98cdda4fc6c23563216c0e7ae6e4b98993eddb9982d742f2973c"
+   },
+   "gather": {
+    "file": "gather-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "parent": null,
+   "ref": true
+  }
+ },
+ "agentTree": "62b2d427bc11300b5a4a01d0186c2caa4dd335c4cd1fecb49221b5792858af0e"
+}
