@@ -1,0 +1,131 @@
+{
+ "name": "col",
+ "split": "col",
+ "sample": true,
+ "arms": {
+  "P0": "p0"
+ },
+ "episodes": [
+  {
+   "id": "col-A-soa01-P0",
+   "family": "A",
+   "seed": "soa01",
+   "arm": "P0"
+  },
+  {
+   "id": "col-A-soa02-P0",
+   "family": "A",
+   "seed": "soa02",
+   "arm": "P0"
+  },
+  {
+   "id": "col-A-soa03-P0",
+   "family": "A",
+   "seed": "soa03",
+   "arm": "P0"
+  },
+  {
+   "id": "col-A-soa04-P0",
+   "family": "A",
+   "seed": "soa04",
+   "arm": "P0"
+  },
+  {
+   "id": "col-A-soa05-P0",
+   "family": "A",
+   "seed": "soa05",
+   "arm": "P0"
+  },
+  {
+   "id": "col-A-soa06-P0",
+   "family": "A",
+   "seed": "soa06",
+   "arm": "P0"
+  },
+  {
+   "id": "col-A-soa07-P0",
+   "family": "A",
+   "seed": "soa07",
+   "arm": "P0"
+  },
+  {
+   "id": "col-A-soa08-P0",
+   "family": "A",
+   "seed": "soa08",
+   "arm": "P0"
+  },
+  {
+   "id": "col-A-soa09-P0",
+   "family": "A",
+   "seed": "soa09",
+   "arm": "P0"
+  },
+  {
+   "id": "col-A-soa10-P0",
+   "family": "A",
+   "seed": "soa10",
+   "arm": "P0"
+  },
+  {
+   "id": "col-A-soa11-P0",
+   "family": "A",
+   "seed": "soa11",
+   "arm": "P0"
+  },
+  {
+   "id": "col-A-soa12-P0",
+   "family": "A",
+   "seed": "soa12",
+   "arm": "P0"
+  },
+  {
+   "id": "col-A-soa13-P0",
+   "family": "A",
+   "seed": "soa13",
+   "arm": "P0"
+  },
+  {
+   "id": "col-A-soa14-P0",
+   "family": "A",
+   "seed": "soa14",
+   "arm": "P0"
+  },
+  {
+   "id": "col-A-soa15-P0",
+   "family": "A",
+   "seed": "soa15",
+   "arm": "P0"
+  },
+  {
+   "id": "col-A-soa16-P0",
+   "family": "A",
+   "seed": "soa16",
+   "arm": "P0"
+  },
+  {
+   "id": "col-A-soa17-P0",
+   "family": "A",
+   "seed": "soa17",
+   "arm": "P0"
+  },
+  {
+   "id": "col-A-soa18-P0",
+   "family": "A",
+   "seed": "soa18",
+   "arm": "P0"
+  },
+  {
+   "id": "col-A-soa19-P0",
+   "family": "A",
+   "seed": "soa19",
+   "arm": "P0"
+  },
+  {
+   "id": "col-A-soa20-P0",
+   "family": "A",
+   "seed": "soa20",
+   "arm": "P0"
+  }
+ ],
+ "needFrozen": "FROZEN.json"
+}

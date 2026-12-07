@@ -1,0 +1,28 @@
+{
+ "note": "SO lineage (Survival-only study 12-06/07). p0 and a0g copied byte-identically from lineage-sr.json. Gather is OFF in play; the gather entry only satisfies the service identity check. New tags only by train_so.py.",
+ "tags": {
+  "p0": {
+   "survival": {
+    "file": "survival-mc-mc3.pt",
+    "sha": "e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5"
+   },
+   "gather": {
+    "file": "gather-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "parent": null
+  },
+  "a0g": {
+   "survival": {
+    "file": "survival-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "gather": {
+    "file": "gather-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "parent": null,
+   "ref": true
+  }
+ }
+}

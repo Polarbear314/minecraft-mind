@@ -1,0 +1,3 @@
+{"name":"pilot-atk","split":"pilot","pilot":true,"probeAttack":true,"sample":false,"arms":{"P0":"p0"},"episodes":[
+ {"id":"pilot-atk-K-sop04-P0","family":"K","seed":"sop04","arm":"P0"},
+ {"id":"pilot-atk-Z1-sop05-P0","family":"Z1","seed":"sop05","arm":"P0"}]}

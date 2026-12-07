@@ -1,0 +1,4 @@
+{"name":"pilot","split":"pilot","pilot":true,"sample":false,"arms":{"P0":"p0"},"episodes":[
+ {"id":"pilot-A-sop01-P0","family":"A","seed":"sop01","arm":"P0"},
+ {"id":"pilot-Z1-sop02-P0","family":"Z1","seed":"sop02","arm":"P0"},
+ {"id":"pilot-K-sop03-P0","family":"K","seed":"sop03","arm":"P0"}]}

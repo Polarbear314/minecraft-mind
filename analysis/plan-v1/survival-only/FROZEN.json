@@ -1,0 +1,61 @@
+{
+ "frozenAt": "2026-12-07T04:10:43.037Z",
+ "files": {
+  "PROTOCOL.md": "b60708b2e7489b91759ecf054a2b2933de72935e83316fbb5662276c307f26e5",
+  "make_so.js": "7c891083036984424cfbb3bc117c3850d8f7d92b20e1f6ede95d16dad70b1918",
+  "so_arr.js": "ba3adf4a4934092d813347e6d91d4e5632160b0b27c8fc4ae002fa27cfc39ce3",
+  "scen_so.js": "a5d9f7b9407e92637820d19c907940f025878345c1deab3524f57112be444102",
+  "rows_so.js": "552573c6489b16974ca4dc4d46f0ff9076ae4c737963f28d64ba3263ee5e29c5",
+  "train_so.py": "6b7119e0e68922b613834d438859f664c5db0774ee728c6934a98bdb4308486e",
+  "score_so.js": "5cf27c8e95e8c3dd7061903640a56006799a80dcee09c6a6280e40994ddfb53b",
+  "run_so.js": "9c8e9a697a21763f4439e39ca8c3b717661188e11205f9521a9def865e32f6c1",
+  "mk_plans_so.js": "54726593991407422d0b9616a6b6f2cd6aef704de17c4c8cd018fb31acf3f641",
+  "splits.json": "b675cc22b9685d635054f470beeeded4f496413d19c4ec49354761e7f853feec",
+  "plans/s1.json": "bd54aa324ce97ccf0ebdb79b8580347e34eb5e7e9a6699a13a050b01df68c796",
+  "plans/col.json": "47e9c72eaf0ed4cbf0988d1eba58cffe2c9b1c71bc46f503fefc1869db9bd6a8",
+  "plans/e2.json": "1030a1edb0480e047e936c283e8a7944628a2d95bcfdffe3944e356302d7e991",
+  "plans/s3.json": "5a532e98b6937a40dd5d501c0aa5ace5307b69e79113830b02548613672d5cd6"
+ },
+ "creatures": {
+  "p0": {
+   "survival": {
+    "file": "survival-mc-mc3.pt",
+    "sha": "e2c85d3cd50069e71b7c613ecf3076b1b54a1b23683319d27ad70756ba45dab5"
+   },
+   "gather": {
+    "file": "gather-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "parent": null
+  },
+  "a0g": {
+   "survival": {
+    "file": "survival-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "gather": {
+    "file": "gather-a0-empty.pt",
+    "sha": "7726510224d659ce565ab022baf63459db426fc64faecc9a615a53e361582d7a"
+   },
+   "parent": null,
+   "ref": true
+  }
+ },
+ "agentTreeSha": "62b2d427bc11300b5a4a01d0186c2caa4dd335c4cd1fecb49221b5792858af0e",
+ "armEnv": {
+  "MINDBOT_CONTROL": "model",
+  "MINDBOT_ACTS": "atomic",
+  "MINDBOT_DROP_SENSE": "on",
+  "MINDBOT_WALK_MAX_DROP": "64",
+  "MINDBOT_WALK_FRESH": "on",
+  "MINDBOT_WALK_FRESH_GATHER": "on",
+  "MINDBOT_GATHER_GROUND": "on",
+  "MINDBOT_ASK_FRESH": "on",
+  "MINDBOT_SCAN_ALL": "on",
+  "MINDBOT_IDLE_FIX": "on",
+  "MINDBOT_ASK_FRESH_THREAT": "on",
+  "GATHER_MODE": "off",
+  "MAKE_MODE": "off"
+ },
+ "gpuMinutesBeforeFreeze": 0
+}

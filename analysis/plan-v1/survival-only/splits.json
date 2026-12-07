@@ -1,0 +1,28 @@
+{
+ "col": {
+  "train": [
+   "soa01",
+   "soa02",
+   "soa03",
+   "soa04",
+   "soa05",
+   "soa06",
+   "soa07",
+   "soa08",
+   "soa09",
+   "soa10",
+   "soa11",
+   "soa12",
+   "soa13",
+   "soa14",
+   "soa15"
+  ],
+  "dev": [
+   "soa16",
+   "soa17",
+   "soa18",
+   "soa19",
+   "soa20"
+  ]
+ }
+}
