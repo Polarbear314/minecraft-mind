@@ -1,0 +1,1548 @@
+{
+ "epoch": "b",
+ "freshFrom": "2026-11-27T16:30:00.000Z",
+ "support": {
+  "fresh": 6104,
+  "freshLives": 31,
+  "lastFresh": "2026-11-27T20:58:14.425Z",
+  "eligiblePairs": 35,
+  "needPairs": 6,
+  "livesInEligible": 30,
+  "needLives": 30,
+  "perPair": [
+   {
+    "pair": "fine day|fed|open|nofood|hurt|calm | nothing -> hunt",
+    "nA": 5,
+    "nB": 0,
+    "livesA": 1,
+    "livesB": 0
+   },
+   {
+    "pair": "fine night|fed|open|nofood|well|calm | dig below -> place left",
+    "nA": 37,
+    "nB": 3,
+    "livesA": 14,
+    "livesB": 2
+   },
+   {
+    "pair": "fine night|fed|open|nofood|well|calm | nothing -> place left",
+    "nA": 211,
+    "nB": 3,
+    "livesA": 21,
+    "livesB": 2
+   },
+   {
+    "pair": "fine day|fed|open|nofood|well|calm | nothing -> hunt",
+    "nA": 174,
+    "nB": 0,
+    "livesA": 13,
+    "livesB": 0
+   },
+   {
+    "pair": "fine day|peckish|open|nofood|well|calm | nothing -> hunt",
+    "nA": 152,
+    "nB": 0,
+    "livesA": 11,
+    "livesB": 0
+   },
+   {
+    "pair": "coarse day|peckish|roofed|nofood | nothing -> place ahead",
+    "nA": 16,
+    "nB": 0,
+    "livesA": 8,
+    "livesB": 0
+   },
+   {
+    "pair": "fine day|peckish|roofed|nofood|low|calm | nothing -> hunt",
+    "nA": 3,
+    "nB": 0,
+    "livesA": 3,
+    "livesB": 0
+   },
+   {
+    "pair": "fine dusk|hungry|open|nofood|hurt|calm | dig below -> place above",
+    "nA": 7,
+    "nB": 0,
+    "livesA": 3,
+    "livesB": 0
+   },
+   {
+    "pair": "fine dusk|hungry|open|nofood|hurt|calm | look for food -> place above",
+    "nA": 29,
+    "nB": 0,
+    "livesA": 3,
+    "livesB": 0
+   },
+   {
+    "pair": "fine day|peckish|open|nofood|well|calm | nothing -> place above",
+    "nA": 152,
+    "nB": 5,
+    "livesA": 11,
+    "livesB": 4
+   },
+   {
+    "pair": "fine night|fed|open|nofood|well|calm | stay -> place left",
+    "nA": 290,
+    "nB": 3,
+    "livesA": 21,
+    "livesB": 2
+   },
+   {
+    "pair": "fine night|fed|open|nofood|well|calm | nothing -> place behind",
+    "nA": 211,
+    "nB": 4,
+    "livesA": 21,
+    "livesB": 3
+   },
+   {
+    "pair": "fine day|peckish|open|nofood|well|calm | dig below -> hunt",
+    "nA": 43,
+    "nB": 0,
+    "livesA": 11,
+    "livesB": 0
+   },
+   {
+    "pair": "fine day|hungry|open|nofood|low|calm | nothing -> hunt",
+    "nA": 293,
+    "nB": 0,
+    "livesA": 11,
+    "livesB": 0
+   },
+   {
+    "pair": "fine dusk|fed|open|nofood|well|calm | nothing -> dig below",
+    "nA": 7,
+    "nB": 4,
+    "livesA": 2,
+    "livesB": 2
+   },
+   {
+    "pair": "fine night|fed|open|nofood|well|calm | dig below -> place above",
+    "nA": 37,
+    "nB": 5,
+    "livesA": 14,
+    "livesB": 4
+   },
+   {
+    "pair": "fine day|hungry|roofed|nofood|well|calm | look for food -> nothing",
+    "nA": 6,
+    "nB": 3,
+    "livesA": 5,
+    "livesB": 3
+   },
+   {
+    "pair": "fine night|fed|open|nofood|well|calm | nothing -> place above",
+    "nA": 211,
+    "nB": 5,
+    "livesA": 21,
+    "livesB": 4
+   },
+   {
+    "pair": "fine dusk|hungry|open|nofood|well|calm | nothing -> dig below",
+    "nA": 2,
+    "nB": 2,
+    "livesA": 1,
+    "livesB": 1
+   },
+   {
+    "pair": "fine night|hungry|roofed|nofood|low|calm | nothing -> stay",
+    "nA": 16,
+    "nB": 31,
+    "livesA": 4,
+    "livesB": 5
+   },
+   {
+    "pair": "fine night|fed|open|nofood|well|calm | stay -> place above",
+    "nA": 290,
+    "nB": 5,
+    "livesA": 21,
+    "livesB": 4
+   },
+   {
+    "pair": "fine day|fed|roofed|nofood|well|calm | nothing -> stay",
+    "nA": 7,
+    "nB": 2,
+    "livesA": 5,
+    "livesB": 2
+   },
+   {
+    "pair": "coarse day|fed|roofed|nofood | nothing -> hunt",
+    "nA": 7,
+    "nB": 0,
+    "livesA": 5,
+    "livesB": 0
+   },
+   {
+    "pair": "fine night|peckish|open|nofood|well|calm | nothing -> place above",
+    "nA": 84,
+    "nB": 0,
+    "livesA": 10,
+    "livesB": 0
+   },
+   {
+    "pair": "coarse dusk|fed|open|nofood | nothing -> dig below",
+    "nA": 7,
+    "nB": 4,
+    "livesA": 2,
+    "livesB": 2
+   },
+   {
+    "pair": "fine night|hungry|open|nofood|well|calm | look for food -> stay",
+    "nA": 3,
+    "nB": 8,
+    "livesA": 1,
+    "livesB": 1
+   },
+   {
+    "pair": "fine night|hungry|roofed|nofood|low|calm | look for food -> stay",
+    "nA": 19,
+    "nB": 31,
+    "livesA": 2,
+    "livesB": 5
+   },
+   {
+    "pair": "coarse dusk|hungry|roofed|nofood | dig below -> stay",
+    "nA": 2,
+    "nB": 3,
+    "livesA": 2,
+    "livesB": 3
+   },
+   {
+    "pair": "coarse night|fed|open|nofood | dig below -> place above",
+    "nA": 43,
+    "nB": 7,
+    "livesA": 15,
+    "livesB": 5
+   },
+   {
+    "pair": "coarse night|fed|open|nofood | place ahead -> place left",
+    "nA": 5,
+    "nB": 3,
+    "livesA": 5,
+    "livesB": 2
+   },
+   {
+    "pair": "fine day|fed|open|nofood|well|calm | look for food -> dig below",
+    "nA": 171,
+    "nB": 55,
+    "livesA": 13,
+    "livesB": 11
+   },
+   {
+    "pair": "fine dusk|hungry|open|nofood|hurt|calm | stay -> place above",
+    "nA": 26,
+    "nB": 0,
+    "livesA": 3,
+    "livesB": 0
+   },
+   {
+    "pair": "fine dusk|hungry|open|nofood|hurt|calm | stay -> place left",
+    "nA": 26,
+    "nB": 0,
+    "livesA": 3,
+    "livesB": 0
+   },
+   {
+    "pair": "fine night|fed|roofed|nofood|well|calm | look for food -> stay",
+    "nA": 9,
+    "nB": 22,
+    "livesA": 4,
+    "livesB": 9
+   },
+   {
+    "pair": "fine night|fed|open|nofood|well|calm | place ahead -> place left",
+    "nA": 5,
+    "nB": 3,
+    "livesA": 5,
+    "livesB": 2
+   },
+   {
+    "pair": "fine night|fed|open|nofood|well|calm | look for food -> place left",
+    "nA": 120,
+    "nB": 3,
+    "livesA": 18,
+    "livesB": 2
+   },
+   {
+    "pair": "fine day|hungry|open|nofood|hurt|calm | dig below -> place above",
+    "nA": 73,
+    "nB": 2,
+    "livesA": 11,
+    "livesB": 1
+   },
+   {
+    "pair": "fine night|fed|open|nofood|well|calm | look for food -> place above",
+    "nA": 120,
+    "nB": 5,
+    "livesA": 18,
+    "livesB": 4
+   },
+   {
+    "pair": "coarse dusk|hungry|open|nofood | look for food -> place above",
+    "nA": 93,
+    "nB": 1,
+    "livesA": 11,
+    "livesB": 1
+   },
+   {
+    "pair": "coarse day|peckish|open|nofood | dig below -> hunt",
+    "nA": 59,
+    "nB": 0,
+    "livesA": 15,
+    "livesB": 0
+   },
+   {
+    "pair": "coarse night|fed|open|nofood | look for food -> place above",
+    "nA": 134,
+    "nB": 7,
+    "livesA": 19,
+    "livesB": 5
+   },
+   {
+    "pair": "fine day|peckish|open|nofood|well|calm | dig below -> place above",
+    "nA": 43,
+    "nB": 5,
+    "livesA": 11,
+    "livesB": 4
+   },
+   {
+    "pair": "coarse night|fed|roofed|nofood | look for food -> stay",
+    "nA": 9,
+    "nB": 27,
+    "livesA": 4,
+    "livesB": 11
+   },
+   {
+    "pair": "coarse night|fed|open|nofood | stay -> place left",
+    "nA": 329,
+    "nB": 3,
+    "livesA": 21,
+    "livesB": 2
+   },
+   {
+    "pair": "coarse night|fed|open|nofood | look for food -> place left",
+    "nA": 134,
+    "nB": 3,
+    "livesA": 19,
+    "livesB": 2
+   },
+   {
+    "pair": "coarse day|peckish|open|nofood | look for food -> place above",
+    "nA": 257,
+    "nB": 5,
+    "livesA": 17,
+    "livesB": 4
+   },
+   {
+    "pair": "coarse dusk|fed|open|nofood | stay -> dig below",
+    "nA": 18,
+    "nB": 4,
+    "livesA": 2,
+    "livesB": 2
+   },
+   {
+    "pair": "coarse dusk|hungry|roofed|nofood | dig below -> look for food",
+    "nA": 2,
+    "nB": 5,
+    "livesA": 2,
+    "livesB": 4
+   },
+   {
+    "pair": "fine night|hungry|roofed|nofood|well|calm | stay -> look for food",
+    "nA": 4,
+    "nB": 0,
+    "livesA": 1,
+    "livesB": 0
+   },
+   {
+    "pair": "coarse night|hungry|open|nofood | place left -> place right",
+    "nA": 7,
+    "nB": 5,
+    "livesA": 4,
+    "livesB": 4
+   },
+   {
+    "pair": "coarse night|fed|open|nofood | stay -> place above",
+    "nA": 329,
+    "nB": 7,
+    "livesA": 21,
+    "livesB": 5
+   },
+   {
+    "pair": "coarse day|peckish|open|nofood | look for food -> place right",
+    "nA": 257,
+    "nB": 3,
+    "livesA": 17,
+    "livesB": 2
+   },
+   {
+    "pair": "coarse day|fed|roofed|nofood | nothing -> stay",
+    "nA": 7,
+    "nB": 2,
+    "livesA": 5,
+    "livesB": 2
+   },
+   {
+    "pair": "coarse day|peckish|open|nofood | dig below -> place above",
+    "nA": 59,
+    "nB": 5,
+    "livesA": 15,
+    "livesB": 4
+   },
+   {
+    "pair": "fine night|fed|open|nofood|well|calm | stay -> step up",
+    "nA": 290,
+    "nB": 23,
+    "livesA": 21,
+    "livesB": 7
+   },
+   {
+    "pair": "fine night|fed|open|nofood|well|calm | look for food -> step up",
+    "nA": 120,
+    "nB": 23,
+    "livesA": 18,
+    "livesB": 7
+   },
+   {
+    "pair": "fine night|fed|open|nofood|well|calm | nothing -> step up",
+    "nA": 211,
+    "nB": 23,
+    "livesA": 21,
+    "livesB": 7
+   },
+   {
+    "pair": "fine night|fed|open|nofood|well|calm | dig below -> step up",
+    "nA": 37,
+    "nB": 23,
+    "livesA": 14,
+    "livesB": 7
+   },
+   {
+    "pair": "fine day|fed|open|nofood|well|calm | nothing -> step up",
+    "nA": 174,
+    "nB": 14,
+    "livesA": 13,
+    "livesB": 7
+   },
+   {
+    "pair": "fine day|fed|open|nofood|well|calm | dig below -> step up",
+    "nA": 55,
+    "nB": 14,
+    "livesA": 11,
+    "livesB": 7
+   },
+   {
+    "pair": "fine day|fed|open|nofood|well|calm | look for food -> step up",
+    "nA": 171,
+    "nB": 14,
+    "livesA": 13,
+    "livesB": 7
+   },
+   {
+    "pair": "fine day|fed|roofed|nofood|well|calm | nothing -> step up",
+    "nA": 7,
+    "nB": 1,
+    "livesA": 5,
+    "livesB": 1
+   },
+   {
+    "pair": "fine day|fed|roofed|nofood|well|calm | look for food -> step up",
+    "nA": 16,
+    "nB": 1,
+    "livesA": 7,
+    "livesB": 1
+   },
+   {
+    "pair": "fine day|fed|roofed|nofood|well|calm | dig below -> step up",
+    "nA": 2,
+    "nB": 1,
+    "livesA": 2,
+    "livesB": 1
+   },
+   {
+    "pair": "fine day|peckish|open|nofood|well|calm | nothing -> step up",
+    "nA": 152,
+    "nB": 10,
+    "livesA": 11,
+    "livesB": 5
+   },
+   {
+    "pair": "fine day|peckish|open|nofood|well|calm | dig below -> step up",
+    "nA": 43,
+    "nB": 10,
+    "livesA": 11,
+    "livesB": 5
+   },
+   {
+    "pair": "fine day|peckish|open|nofood|well|calm | look for food -> step up",
+    "nA": 169,
+    "nB": 10,
+    "livesA": 11,
+    "livesB": 5
+   },
+   {
+    "pair": "fine day|peckish|roofed|nofood|well|calm | look for food -> step up",
+    "nA": 13,
+    "nB": 0,
+    "livesA": 6,
+    "livesB": 0
+   },
+   {
+    "pair": "fine day|peckish|open|nofood|well|calm | place above -> step up",
+    "nA": 5,
+    "nB": 10,
+    "livesA": 4,
+    "livesB": 5
+   },
+   {
+    "pair": "fine day|peckish|open|nofood|well|calm | place right -> step up",
+    "nA": 2,
+    "nB": 10,
+    "livesA": 1,
+    "livesB": 5
+   },
+   {
+    "pair": "coarse night|hungry|open|nofood | place left -> step up",
+    "nA": 7,
+    "nB": 33,
+    "livesA": 4,
+    "livesB": 11
+   },
+   {
+    "pair": "fine day|hungry|open|nofood|hurt|calm | nothing -> step up",
+    "nA": 286,
+    "nB": 25,
+    "livesA": 12,
+    "livesB": 8
+   },
+   {
+    "pair": "fine day|hungry|open|nofood|hurt|calm | look for food -> step up",
+    "nA": 326,
+    "nB": 25,
+    "livesA": 12,
+    "livesB": 8
+   },
+   {
+    "pair": "fine day|hungry|open|nofood|hurt|calm | dig below -> step up",
+    "nA": 73,
+    "nB": 25,
+    "livesA": 11,
+    "livesB": 8
+   },
+   {
+    "pair": "fine day|hungry|roofed|nofood|hurt|calm | look for food -> step up",
+    "nA": 34,
+    "nB": 6,
+    "livesA": 7,
+    "livesB": 1
+   },
+   {
+    "pair": "fine day|hungry|roofed|nofood|hurt|calm | nothing -> step up",
+    "nA": 27,
+    "nB": 6,
+    "livesA": 5,
+    "livesB": 1
+   },
+   {
+    "pair": "fine day|hungry|roofed|nofood|hurt|calm | dig below -> step up",
+    "nA": 2,
+    "nB": 6,
+    "livesA": 2,
+    "livesB": 1
+   },
+   {
+    "pair": "fine day|hungry|open|nofood|hurt|calm | place above -> step up",
+    "nA": 2,
+    "nB": 25,
+    "livesA": 1,
+    "livesB": 8
+   },
+   {
+    "pair": "fine day|hungry|roofed|nofood|hurt|calm | place behind -> step up",
+    "nA": 1,
+    "nB": 6,
+    "livesA": 1,
+    "livesB": 1
+   },
+   {
+    "pair": "fine day|hungry|open|nofood|hurt|calm | place behind -> step up",
+    "nA": 17,
+    "nB": 25,
+    "livesA": 9,
+    "livesB": 8
+   },
+   {
+    "pair": "fine dusk|hungry|open|nofood|hurt|calm | look for food -> step up",
+    "nA": 29,
+    "nB": 1,
+    "livesA": 3,
+    "livesB": 1
+   },
+   {
+    "pair": "fine dusk|hungry|open|nofood|hurt|calm | stay -> step up",
+    "nA": 26,
+    "nB": 1,
+    "livesA": 3,
+    "livesB": 1
+   },
+   {
+    "pair": "fine night|hungry|open|nofood|hurt|calm | stay -> step up",
+    "nA": 17,
+    "nB": 1,
+    "livesA": 4,
+    "livesB": 1
+   },
+   {
+    "pair": "fine night|hungry|open|nofood|hurt|calm | dig below -> step up",
+    "nA": 6,
+    "nB": 1,
+    "livesA": 3,
+    "livesB": 1
+   },
+   {
+    "pair": "coarse night|hungry|open|nofood | place right -> step up",
+    "nA": 5,
+    "nB": 33,
+    "livesA": 4,
+    "livesB": 11
+   },
+   {
+    "pair": "coarse night|hungry|open|nofood | place behind -> step up",
+    "nA": 4,
+    "nB": 33,
+    "livesA": 4,
+    "livesB": 11
+   },
+   {
+    "pair": "fine day|fed|open|nofood|well|calm | stay -> step up",
+    "nA": 31,
+    "nB": 14,
+    "livesA": 5,
+    "livesB": 7
+   },
+   {
+    "pair": "fine day|hungry|open|nofood|well|calm | place above -> step up",
+    "nA": 3,
+    "nB": 6,
+    "livesA": 3,
+    "livesB": 4
+   },
+   {
+    "pair": "fine day|hungry|open|nofood|well|calm | place left -> step up",
+    "nA": 5,
+    "nB": 6,
+    "livesA": 3,
+    "livesB": 4
+   },
+   {
+    "pair": "fine day|hungry|open|nofood|well|calm | place behind -> step up",
+    "nA": 4,
+    "nB": 6,
+    "livesA": 3,
+    "livesB": 4
+   },
+   {
+    "pair": "coarse day|hungry|roofed|nofood | place behind -> step up",
+    "nA": 2,
+    "nB": 7,
+    "livesA": 2,
+    "livesB": 2
+   },
+   {
+    "pair": "fine dusk|hungry|open|nofood|hurt|calm | dig below -> step up",
+    "nA": 7,
+    "nB": 1,
+    "livesA": 3,
+    "livesB": 1
+   },
+   {
+    "pair": "fine night|hungry|open|nofood|hurt|calm | place behind -> step up",
+    "nA": 0,
+    "nB": 1,
+    "livesA": 0,
+    "livesB": 1
+   },
+   {
+    "pair": "fine day|hungry|open|nofood|hurt|calm | stay -> step up",
+    "nA": 13,
+    "nB": 25,
+    "livesA": 2,
+    "livesB": 8
+   },
+   {
+    "pair": "fine day|peckish|open|nofood|well|calm | place left -> step up",
+    "nA": 2,
+    "nB": 10,
+    "livesA": 2,
+    "livesB": 5
+   }
+  ]
+ },
+ "reached": true,
+ "at": "2026-11-27T21:00:11.153Z",
+ "point": {
+  "hard": {
+   "A": 6.984153522952279,
+   "B": 6.44374428830434
+  },
+  "trap": {
+   "A": 0.39710855966413316,
+   "B": 0.5276402229479993
+  },
+  "stuck": {
+   "A": 3.2810307821506846,
+   "B": 4.597049413097454
+  },
+  "ate": {
+   "A": 4.455786398962589,
+   "B": 3.250936461264204
+  },
+  "walked": {
+   "A": 5120.123034019283,
+   "B": 4716.284988501706
+  },
+  "picked": {
+   "A": 1.1139465997406472,
+   "B": 0.812734115316051
+  }
+ },
+ "hardRatio": 0.9226235172420004,
+ "hardRatioHi95": 1.2260429388870453,
+ "guards": {
+  "trapNotWorse": false,
+  "stuckFracNotWorse": false
+ },
+ "sensitivityNoRescue": {
+  "hard": {
+   "A": 6.984153522952279,
+   "B": 6.44374428830434
+  },
+  "trap": {
+   "A": 0.39710855966413316,
+   "B": 0.5276402229479993
+  },
+  "stuck": {
+   "A": 3.2810307821506846,
+   "B": 4.597049413097454
+  },
+  "ate": {
+   "A": 4.455786398962589,
+   "B": 3.250936461264204
+  },
+  "walked": {
+   "A": 5120.123034019283,
+   "B": 4716.284988501706
+  },
+  "picked": {
+   "A": 1.1139465997406472,
+   "B": 0.812734115316051
+  }
+ },
+ "perPair": [
+  {
+   "pair": "fine day|peckish|open|nofood|well|calm | nothing -> place above",
+   "nA": 152,
+   "nB": 5,
+   "livesA": 11,
+   "livesB": 4,
+   "hardPerH": [
+    4.848345299641973,
+    4.437162841103041
+   ],
+   "trapPerH": [
+    0.7345977726730262,
+    1.1092907102757603
+   ],
+   "stuckPerH": [
+    4.213052902538131,
+    6.361985593395037
+   ],
+   "eatPerH": [
+    2.6445519816228944,
+    0
+   ]
+  },
+  {
+   "pair": "fine night|fed|open|nofood|well|calm | dig below -> place above",
+   "nA": 37,
+   "nB": 5,
+   "livesA": 14,
+   "livesB": 4,
+   "hardPerH": [
+    7.181304272249894,
+    9.548524540769018
+   ],
+   "trapPerH": [
+    0,
+    0
+   ],
+   "stuckPerH": [
+    0,
+    0
+   ],
+   "eatPerH": [
+    13.564685847583132,
+    22.91645889784564
+   ]
+  },
+  {
+   "pair": "fine night|fed|open|nofood|well|calm | nothing -> place above",
+   "nA": 211,
+   "nB": 5,
+   "livesA": 21,
+   "livesB": 4,
+   "hardPerH": [
+    7.047685925668223,
+    9.548524540769018
+   ],
+   "trapPerH": [
+    0,
+    0
+   ],
+   "stuckPerH": [
+    0,
+    0
+   ],
+   "eatPerH": [
+    14.976332592044974,
+    22.91645889784564
+   ]
+  },
+  {
+   "pair": "fine night|hungry|roofed|nofood|low|calm | nothing -> stay",
+   "nA": 16,
+   "nB": 31,
+   "livesA": 4,
+   "livesB": 5,
+   "hardPerH": [
+    3.8021620421110565,
+    2.0877320419121226
+   ],
+   "trapPerH": [
+    0,
+    0
+   ],
+   "stuckPerH": [
+    28.03640962441881,
+    27.938227359560887
+   ],
+   "eatPerH": [
+    0,
+    0
+   ]
+  },
+  {
+   "pair": "fine night|fed|open|nofood|well|calm | stay -> place above",
+   "nA": 290,
+   "nB": 5,
+   "livesA": 21,
+   "livesB": 4,
+   "hardPerH": [
+    6.140653410880018,
+    9.548524540769018
+   ],
+   "trapPerH": [
+    0,
+    0
+   ],
+   "stuckPerH": [
+    0,
+    0
+   ],
+   "eatPerH": [
+    12.9325882441261,
+    22.91645889784564
+   ]
+  },
+  {
+   "pair": "coarse night|fed|open|nofood | dig below -> place above",
+   "nA": 43,
+   "nB": 7,
+   "livesA": 15,
+   "livesB": 5,
+   "hardPerH": [
+    8.059984623127217,
+    10.901945651205226
+   ],
+   "trapPerH": [
+    0,
+    0
+   ],
+   "stuckPerH": [
+    0,
+    0
+   ],
+   "eatPerH": [
+    13.049498913634542,
+    18.68904968778039
+   ]
+  },
+  {
+   "pair": "fine day|fed|open|nofood|well|calm | look for food -> dig below",
+   "nA": 171,
+   "nB": 55,
+   "livesA": 13,
+   "livesB": 11,
+   "hardPerH": [
+    4.737601813553974,
+    4.986006031476019
+   ],
+   "trapPerH": [
+    0.7444802849870531,
+    0.8486818776980458
+   ],
+   "stuckPerH": [
+    4.2697309224529985,
+    4.867346160275869
+   ],
+   "eatPerH": [
+    0,
+    0
+   ]
+  },
+  {
+   "pair": "fine night|fed|roofed|nofood|well|calm | look for food -> stay",
+   "nA": 9,
+   "nB": 22,
+   "livesA": 4,
+   "livesB": 9,
+   "hardPerH": [
+    10.489072426073891,
+    7.914407679533641
+   ],
+   "trapPerH": [
+    0,
+    0
+   ],
+   "stuckPerH": [
+    0,
+    0
+   ],
+   "eatPerH": [
+    0,
+    4.316949643381986
+   ]
+  },
+  {
+   "pair": "fine night|fed|open|nofood|well|calm | look for food -> place above",
+   "nA": 120,
+   "nB": 5,
+   "livesA": 18,
+   "livesB": 4,
+   "hardPerH": [
+    6.06985076718979,
+    9.548524540769018
+   ],
+   "trapPerH": [
+    0,
+    0
+   ],
+   "stuckPerH": [
+    0,
+    0
+   ],
+   "eatPerH": [
+    9.62426788311174,
+    22.91645889784564
+   ]
+  },
+  {
+   "pair": "coarse night|fed|open|nofood | look for food -> place above",
+   "nA": 134,
+   "nB": 7,
+   "livesA": 19,
+   "livesB": 5,
+   "hardPerH": [
+    6.641860841591367,
+    10.901945651205226
+   ],
+   "trapPerH": [
+    0,
+    0
+   ],
+   "stuckPerH": [
+    0,
+    0
+   ],
+   "eatPerH": [
+    9.351740064960643,
+    18.68904968778039
+   ]
+  },
+  {
+   "pair": "fine day|peckish|open|nofood|well|calm | dig below -> place above",
+   "nA": 43,
+   "nB": 5,
+   "livesA": 11,
+   "livesB": 4,
+   "hardPerH": [
+    4.800816052227689,
+    4.437162841103041
+   ],
+   "trapPerH": [
+    0.7785107111720576,
+    1.1092907102757603
+   ],
+   "stuckPerH": [
+    4.464901655535465,
+    6.361985593395037
+   ],
+   "eatPerH": [
+    1.5570214223441152,
+    0
+   ]
+  },
+  {
+   "pair": "coarse night|fed|roofed|nofood | look for food -> stay",
+   "nA": 9,
+   "nB": 27,
+   "livesA": 4,
+   "livesB": 11,
+   "hardPerH": [
+    10.489072426073891,
+    9.073455503242128
+   ],
+   "trapPerH": [
+    0,
+    0
+   ],
+   "stuckPerH": [
+    0,
+    0
+   ],
+   "eatPerH": [
+    0,
+    4.0326468903298345
+   ]
+  },
+  {
+   "pair": "coarse day|peckish|open|nofood | look for food -> place above",
+   "nA": 257,
+   "nB": 5,
+   "livesA": 17,
+   "livesB": 4,
+   "hardPerH": [
+    5.5498575830679915,
+    4.437162841103041
+   ],
+   "trapPerH": [
+    0.5841955350597886,
+    1.1092907102757603
+   ],
+   "stuckPerH": [
+    3.3504684960826494,
+    6.361985593395037
+   ],
+   "eatPerH": [
+    4.965662048008204,
+    0
+   ]
+  },
+  {
+   "pair": "coarse night|hungry|open|nofood | place left -> place right",
+   "nA": 7,
+   "nB": 5,
+   "livesA": 4,
+   "livesB": 4,
+   "hardPerH": [
+    18.32253152238861,
+    28.628458277998238
+   ],
+   "trapPerH": [
+    0,
+    0
+   ],
+   "stuckPerH": [
+    0,
+    0
+   ],
+   "eatPerH": [
+    0,
+    0
+   ]
+  },
+  {
+   "pair": "coarse night|fed|open|nofood | stay -> place above",
+   "nA": 329,
+   "nB": 7,
+   "livesA": 21,
+   "livesB": 5,
+   "hardPerH": [
+    6.739713205861753,
+    10.901945651205226
+   ],
+   "trapPerH": [
+    0,
+    0
+   ],
+   "stuckPerH": [
+    0,
+    0
+   ],
+   "eatPerH": [
+    12.4082137167521,
+    18.68904968778039
+   ]
+  },
+  {
+   "pair": "coarse day|peckish|open|nofood | dig below -> place above",
+   "nA": 59,
+   "nB": 5,
+   "livesA": 15,
+   "livesB": 4,
+   "hardPerH": [
+    5.158998856587273,
+    4.437162841103041
+   ],
+   "trapPerH": [
+    0.595269098836993,
+    1.1092907102757603
+   ],
+   "stuckPerH": [
+    3.4139774144982744,
+    6.361985593395037
+   ],
+   "eatPerH": [
+    5.9526909883699295,
+    0
+   ]
+  },
+  {
+   "pair": "fine night|fed|open|nofood|well|calm | stay -> step up",
+   "nA": 290,
+   "nB": 23,
+   "livesA": 21,
+   "livesB": 7,
+   "hardPerH": [
+    6.1406534108800175,
+    6.108804283320791
+   ],
+   "trapPerH": [
+    0,
+    0
+   ],
+   "stuckPerH": [
+    0,
+    0
+   ],
+   "eatPerH": [
+    12.932588244126098,
+    3.332075063629522
+   ]
+  },
+  {
+   "pair": "fine night|fed|open|nofood|well|calm | look for food -> step up",
+   "nA": 120,
+   "nB": 23,
+   "livesA": 18,
+   "livesB": 7,
+   "hardPerH": [
+    6.0698507671897906,
+    6.108804283320791
+   ],
+   "trapPerH": [
+    0,
+    0
+   ],
+   "stuckPerH": [
+    0,
+    0
+   ],
+   "eatPerH": [
+    9.62426788311174,
+    3.332075063629522
+   ]
+  },
+  {
+   "pair": "fine night|fed|open|nofood|well|calm | nothing -> step up",
+   "nA": 211,
+   "nB": 23,
+   "livesA": 21,
+   "livesB": 7,
+   "hardPerH": [
+    7.0476859256682225,
+    6.108804283320791
+   ],
+   "trapPerH": [
+    0,
+    0
+   ],
+   "stuckPerH": [
+    0,
+    0
+   ],
+   "eatPerH": [
+    14.976332592044974,
+    3.332075063629522
+   ]
+  },
+  {
+   "pair": "fine night|fed|open|nofood|well|calm | dig below -> step up",
+   "nA": 37,
+   "nB": 23,
+   "livesA": 14,
+   "livesB": 7,
+   "hardPerH": [
+    7.1813042722498945,
+    6.108804283320791
+   ],
+   "trapPerH": [
+    0,
+    0
+   ],
+   "stuckPerH": [
+    0,
+    0
+   ],
+   "eatPerH": [
+    13.564685847583133,
+    3.332075063629522
+   ]
+  },
+  {
+   "pair": "fine day|fed|open|nofood|well|calm | nothing -> step up",
+   "nA": 174,
+   "nB": 14,
+   "livesA": 13,
+   "livesB": 7,
+   "hardPerH": [
+    4.42046976966356,
+    5.868693684484083
+   ],
+   "trapPerH": [
+    0.8577030896362131,
+    0
+   ],
+   "stuckPerH": [
+    4.919084464630118,
+    0
+   ],
+   "eatPerH": [
+    0,
+    0
+   ]
+  },
+  {
+   "pair": "fine day|fed|open|nofood|well|calm | dig below -> step up",
+   "nA": 55,
+   "nB": 14,
+   "livesA": 11,
+   "livesB": 7,
+   "hardPerH": [
+    4.986006031476019,
+    5.868693684484083
+   ],
+   "trapPerH": [
+    0.8486818776980457,
+    0
+   ],
+   "stuckPerH": [
+    4.867346160275869,
+    0
+   ],
+   "eatPerH": [
+    0,
+    0
+   ]
+  },
+  {
+   "pair": "fine day|fed|open|nofood|well|calm | look for food -> step up",
+   "nA": 171,
+   "nB": 14,
+   "livesA": 13,
+   "livesB": 7,
+   "hardPerH": [
+    4.737601813553974,
+    5.868693684484083
+   ],
+   "trapPerH": [
+    0.7444802849870531,
+    0
+   ],
+   "stuckPerH": [
+    4.2697309224529985,
+    0
+   ],
+   "eatPerH": [
+    0,
+    0
+   ]
+  },
+  {
+   "pair": "fine day|peckish|open|nofood|well|calm | nothing -> step up",
+   "nA": 152,
+   "nB": 10,
+   "livesA": 11,
+   "livesB": 5,
+   "hardPerH": [
+    4.848345299641973,
+    3.443207637581081
+   ],
+   "trapPerH": [
+    0.7345977726730262,
+    1.4756604161061777
+   ],
+   "stuckPerH": [
+    4.213052902538131,
+    8.463183024111883
+   ],
+   "eatPerH": [
+    2.6445519816228944,
+    0
+   ]
+  },
+  {
+   "pair": "fine day|peckish|open|nofood|well|calm | dig below -> step up",
+   "nA": 43,
+   "nB": 10,
+   "livesA": 11,
+   "livesB": 5,
+   "hardPerH": [
+    4.800816052227689,
+    3.443207637581081
+   ],
+   "trapPerH": [
+    0.7785107111720576,
+    1.4756604161061777
+   ],
+   "stuckPerH": [
+    4.464901655535465,
+    8.463183024111883
+   ],
+   "eatPerH": [
+    1.5570214223441152,
+    0
+   ]
+  },
+  {
+   "pair": "fine day|peckish|open|nofood|well|calm | look for food -> step up",
+   "nA": 169,
+   "nB": 10,
+   "livesA": 11,
+   "livesB": 5,
+   "hardPerH": [
+    4.806334303581165,
+    3.443207637581081
+   ],
+   "trapPerH": [
+    0.8010557172635278,
+    1.4756604161061777
+   ],
+   "stuckPerH": [
+    4.5942013987211645,
+    8.463183024111883
+   ],
+   "eatPerH": [
+    1.6021114345270555,
+    0
+   ]
+  },
+  {
+   "pair": "fine day|peckish|open|nofood|well|calm | place above -> step up",
+   "nA": 5,
+   "nB": 10,
+   "livesA": 4,
+   "livesB": 5,
+   "hardPerH": [
+    4.437162841103041,
+    3.443207637581081
+   ],
+   "trapPerH": [
+    1.1092907102757603,
+    1.4756604161061777
+   ],
+   "stuckPerH": [
+    6.361985593395037,
+    8.463183024111883
+   ],
+   "eatPerH": [
+    0,
+    0
+   ]
+  },
+  {
+   "pair": "coarse night|hungry|open|nofood | place left -> step up",
+   "nA": 7,
+   "nB": 33,
+   "livesA": 4,
+   "livesB": 11,
+   "hardPerH": [
+    18.32253152238861,
+    12.713343964082451
+   ],
+   "trapPerH": [
+    0,
+    0
+   ],
+   "stuckPerH": [
+    0,
+    21.266396204007382
+   ],
+   "eatPerH": [
+    0,
+    0
+   ]
+  },
+  {
+   "pair": "fine day|hungry|open|nofood|hurt|calm | nothing -> step up",
+   "nA": 286,
+   "nB": 25,
+   "livesA": 12,
+   "livesB": 8,
+   "hardPerH": [
+    8.159221036617874,
+    6.296350740050245
+   ],
+   "trapPerH": [
+    0.6693111006600598,
+    1.1993049028667133
+   ],
+   "stuckPerH": [
+    3.838621869320566,
+    6.878233490506126
+   ],
+   "eatPerH": [
+    3.0597078887317024,
+    2.3986098057334266
+   ]
+  },
+  {
+   "pair": "fine day|hungry|open|nofood|hurt|calm | look for food -> step up",
+   "nA": 326,
+   "nB": 25,
+   "livesA": 12,
+   "livesB": 8,
+   "hardPerH": [
+    8.576452401788414,
+    6.296350740050245
+   ],
+   "trapPerH": [
+    0.6619409571850119,
+    1.1993049028667133
+   ],
+   "stuckPerH": [
+    3.796352745298195,
+    6.878233490506126
+   ],
+   "eatPerH": [
+    2.0721629964052544,
+    2.3986098057334266
+   ]
+  },
+  {
+   "pair": "fine day|hungry|open|nofood|hurt|calm | dig below -> step up",
+   "nA": 73,
+   "nB": 25,
+   "livesA": 11,
+   "livesB": 8,
+   "hardPerH": [
+    9.694406904264271,
+    6.296350740050245
+   ],
+   "trapPerH": [
+    0.41547458161132594,
+    1.1993049028667133
+   ],
+   "stuckPerH": [
+    2.3828228958809166,
+    6.878233490506126
+   ],
+   "eatPerH": [
+    2.215864435260405,
+    2.3986098057334266
+   ]
+  },
+  {
+   "pair": "fine day|hungry|open|nofood|hurt|calm | place behind -> step up",
+   "nA": 17,
+   "nB": 25,
+   "livesA": 9,
+   "livesB": 8,
+   "hardPerH": [
+    7.24847198183694,
+    6.296350740050245
+   ],
+   "trapPerH": [
+    0.9664629309115921,
+    1.1993049028667133
+   ],
+   "stuckPerH": [
+    5.542842093648648,
+    6.878233490506127
+   ],
+   "eatPerH": [
+    0,
+    2.3986098057334266
+   ]
+  },
+  {
+   "pair": "coarse night|hungry|open|nofood | place right -> step up",
+   "nA": 5,
+   "nB": 33,
+   "livesA": 4,
+   "livesB": 11,
+   "hardPerH": [
+    28.628458277998238,
+    12.713343964082451
+   ],
+   "trapPerH": [
+    0,
+    0
+   ],
+   "stuckPerH": [
+    0,
+    21.266396204007382
+   ],
+   "eatPerH": [
+    0,
+    0
+   ]
+  },
+  {
+   "pair": "fine day|fed|open|nofood|well|calm | stay -> step up",
+   "nA": 31,
+   "nB": 14,
+   "livesA": 5,
+   "livesB": 7,
+   "hardPerH": [
+    4.888186858145054,
+    5.868693684484083
+   ],
+   "trapPerH": [
+    0,
+    0
+   ],
+   "stuckPerH": [
+    0,
+    0
+   ],
+   "eatPerH": [
+    0,
+    0
+   ]
+  },
+  {
+   "pair": "fine day|hungry|open|nofood|well|calm | place left -> step up",
+   "nA": 5,
+   "nB": 6,
+   "livesA": 3,
+   "livesB": 4,
+   "hardPerH": [
+    7.868522239066688,
+    5.007696551394129
+   ],
+   "trapPerH": [
+    0,
+    1.0015393102788257
+   ],
+   "stuckPerH": [
+    0,
+    5.744011559989284
+   ],
+   "eatPerH": [
+    0,
+    0
+   ]
+  }
+ ],
+ "verdict": "FAIL"
+}
