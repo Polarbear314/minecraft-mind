@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 605" role="img" aria-label="MindBot's learning agent: three model layers (Survival built; Exploration and Creation planned) on a reflex floor, and the sleep-time loop that rewrites its weights from logged experience" font-family="Inter, system-ui, sans-serif">
+<style>
+.bg{fill:#f6f8f4}.t{fill:#1d2420}.m{fill:#5b675f}.ln{stroke:#5b675f;fill:none}
+.hand{fill:#e7ece6;stroke:#9aa89e}.clf{fill:#e3eef3;stroke:#7d9fb0}.lm{fill:#e6f1e8;stroke:#3d7a4f}.lrn{fill:#fbf0df;stroke:#a5641a}.box{fill:#ffffff;stroke:#9aa89e}
+.acc{fill:#3d7a4f}.warn{fill:#a5641a}
+@media (prefers-color-scheme:dark){.bg{fill:#141a16}.t{fill:#e3eae4}.m{fill:#9aa89e}.ln{stroke:#9aa89e}
+.hand{fill:#222b25;stroke:#55635a}.clf{fill:#1d2a31;stroke:#4f7484}.lm{fill:#1c2b20;stroke:#7cc490}.lrn{fill:#2e2618;stroke:#e0a456}.box{fill:#1c241f;stroke:#55635a}.acc{fill:#7cc490}.warn{fill:#e0a456}}
+</style>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="acc"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#808b84"/></marker></defs>
+<rect class="bg" width="760" height="605"/>
+<text x="20" y="30" class="t" font-size="17" font-weight="700">MindBot's learning agent</text>
+<text x="20" y="50" class="m" font-size="12">By day the stack acts and every tick is logged. Higher layers suppress lower ones: the first that speaks gets the body.</text>
+
+<!-- senses -->
+<rect x="20" y="80" width="110" height="300" rx="6" class="box"/>
+<text x="75" y="102" text-anchor="middle" class="t" font-size="13" font-weight="700">Senses</text>
+<g class="m" font-size="11" text-anchor="middle"><text x="75" y="130">blocks, items</text><text x="75" y="152">mobs, animals</text><text x="75" y="174">health, food</text><text x="75" y="196">time of day</text><text x="75" y="218">shelter</text><text x="75" y="240">what it carries</text></g>
+<path d="M130 230H158" class="ln" stroke-width="1.5" marker-end="url(#ag)"/>
+
+<!-- stack: three model layers on a reflex floor (design-three-layers-and-a-teacher.md, STACK=three) -->
+<text x="300" y="72" text-anchor="middle" class="m" font-size="11">priority: Survive &gt; Survival &gt; Creation &gt; Exploration</text>
+<g font-size="12">
+<rect x="160" y="80" width="280" height="58" rx="5" class="lm" stroke-dasharray="5 3"/><text x="172" y="100" class="t" font-weight="700">Creation <tspan class="m" font-weight="400" font-size="11">· planned, step 3</tspan></text><text x="172" y="118" class="m" font-size="11">crafts, runs plans, posts wants downward</text><text x="172" y="132" class="m" font-size="11">today: the Make model stands in (shadow)</text>
+<rect x="160" y="146" width="280" height="58" rx="5" class="lm" stroke-dasharray="5 3"/><text x="172" y="166" class="t" font-weight="700">Exploration <tspan class="m" font-weight="400" font-size="11">· planned, step 2</tspan></text><text x="172" y="184" class="m" font-size="11">explores, picks up, breaks blocks</text><text x="172" y="198" class="m" font-size="11">today: Gather model (v5) and Wander stand in</text>
+<rect x="160" y="212" width="280" height="84" rx="5" class="lrn" stroke-width="1.5"/><text x="172" y="232" class="t" font-weight="700">Survival <tspan class="m" font-weight="400" font-size="11">· built, step 1</tspan></text><text x="172" y="250" class="m" font-size="11">Qwen2.5-3B, patch at layer 34 down_proj</text><text x="172" y="266" class="m" font-size="11">stands in for Shelter + Forage; acts scored by words</text><text x="172" y="284" class="t" font-size="11">real creature: v21, shadow · sandbox: r8replay acts</text>
+<rect x="160" y="304" width="280" height="50" rx="5" class="hand"/><text x="172" y="324" class="t" font-weight="700">Survive <tspan class="m" font-weight="400" font-size="11">· reflex floor</tspan></text><text x="172" y="342" class="m" font-size="11">wired: flee, eat when starving · never learns</text>
+</g>
+<path d="M150 346V90" class="ln" stroke-width="1.5" marker-end="url(#ag)"/>
+<path d="M440 230H468" class="ln" stroke-width="1.5" marker-end="url(#ag)"/>
+<rect x="470" y="205" width="80" height="50" rx="6" class="box"/>
+<text x="510" y="227" text-anchor="middle" class="t" font-size="13" font-weight="700">Body</text>
+<text x="510" y="243" text-anchor="middle" class="m" font-size="10">one act / tick</text>
+
+<!-- fallback -->
+<rect x="570" y="212" width="170" height="120" rx="6" class="hand"/>
+<text x="582" y="232" class="t" font-size="12" font-weight="700">Fallback (old layers)</text>
+<g class="m" font-size="11"><text x="582" y="250">hand-written Shelter and</text><text x="582" y="265">Forage act when Survival</text><text x="582" y="280">is in shadow, says "nothing",</text><text x="582" y="295">or is unreachable; in v3</text><text x="582" y="310">also at night</text></g>
+<path d="M570 268H442" class="ln" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ag)"/>
+
+<!-- legend -->
+<g font-size="10" class="m"><rect x="160" y="583" width="12" height="12" class="hand"/><text x="177" y="593">hand-written</text>
+<rect x="255" y="583" width="12" height="12" class="lm" stroke-dasharray="3 2"/><text x="272" y="593">model layer, planned</text>
+<rect x="385" y="583" width="12" height="12" class="lrn"/><text x="402" y="593">model layer that learns from its own outcomes</text></g>
+
+<!-- loop -->
+<text x="20" y="440" class="t" font-size="14" font-weight="700">Learning from its own experience (while it sleeps)</text>
+<g font-size="11">
+<rect x="20" y="455" width="160" height="62" rx="6" class="box"/><text x="30" y="475" class="t" font-weight="700">1. Log every tick</text><text x="30" y="492" class="m">situation, act,</text><text x="30" y="507" class="m">what followed</text>
+<rect x="205" y="455" width="160" height="62" rx="6" class="box"/><text x="215" y="475" class="t" font-weight="700">2. Label</text><text x="215" y="492" class="m">best act for that kind</text><text x="215" y="507" class="m">of moment, by outcome</text>
+<rect x="390" y="455" width="160" height="62" rx="6" class="box"/><text x="400" y="475" class="t" font-weight="700">3. Write a patch</text><text x="400" y="492" class="m">on top of the live one,</text><text x="400" y="507" class="m">replaying earlier nights</text>
+<rect x="575" y="455" width="165" height="62" rx="6" class="lrn"/><text x="585" y="475" class="t" font-weight="700">4. Gate</text><text x="585" y="492" class="m">beat live on held-out days?</text><text x="585" y="507" class="m">yes: serve · no: keep on disk</text>
+</g>
+<g class="ln" stroke-width="1.5"><path d="M180 486H203" marker-end="url(#ag)"/><path d="M365 486H388" marker-end="url(#ag)"/><path d="M550 486H573" marker-end="url(#ag)"/></g>
+<path d="M657 455V372H455V290H442" class="ln" stroke-width="1.5" stroke="#3d7a4f" marker-end="url(#ar)"/>
+<text x="600" y="366" class="acc" font-size="10">new weights</text>
+<path d="M510 255V430H100V453" class="ln" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#ag)"/>
+<text x="300" y="424" class="m" font-size="10" text-anchor="middle">every act and its result</text>
+<text x="20" y="550" class="m" font-size="11">The lesson comes only from the creature's own outcomes; nobody tells it the right answer. The old hand-written layers stay as the fallback.</text>
+<text x="20" y="568" class="m" font-size="11">Sandbox trials test whether a gated patch makes it play better before it may act on the real creature.</text>
+</svg>
